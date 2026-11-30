@@ -51,9 +51,9 @@ GAMES = [
          status=("plan", "Konzept"),
          where="Soundkarte und PC-Lautsprecher",
          pitch="Ein ruhiges Logikspiel. Seit dem Neustart ist der PC stumm, die Klänge haben sich auf der Soundkarte verirrt. "
-               "Du leitest sie Brett für Brett in den Lautsprecher, bis am Ende der Startton des PCs wieder erklingt.",
-         play=["Drehe die Umlenker und tippe dann einen Klangimpuls an: Nur wenn er unten im Lautsprecher ankommt, ist er befreit.",
-               "Wände und andere Impulse lassen ihn abprallen und kosten Klangbalken. Ton braucht man zum Spielen nicht.",
+               "Du leitest sie Brett für Brett zum Lautsprecher, bis der PC wieder ganz ist.",
+         play=["Drehe die Umlenker und tippe dann einen Klangimpuls an: Nur wenn er unten durch die Öffnung fliegt, ist er befreit.",
+               "Doppel-Umlenker drehen sich gemeinsam, Kippschalter nach jedem Durchflug von selbst. Dann zählt die Reihenfolge.",
                "Ein Run führt über vier Abschnitte, Roboter helfen mit ihrer Eigenart."],
          places=["Soundkarte", "Kabel zur Front", "PC-Lautsprecher"],
          links=[]),
