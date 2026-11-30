@@ -50,11 +50,11 @@ GAMES = [
     dict(slug="echoes-and-encores", letter="E", name="Echoes &amp; Encores", color="#ff5cf0", category="Logikspiel",
          status=("plan", "Konzept"),
          where="Soundkarte und PC-Lautsprecher",
-         pitch="Ein ruhiges Pfeil-Logikspiel. Seit dem Neustart ist der PC stumm, die Klänge haben sich auf der Soundkarte verkeilt. "
-               "Du schickst sie Brett für Brett zum Lautsprecher, bis am Ende der Startton des PCs wieder erklingt.",
-         play=["Tippe einen Klangimpuls an: Ist sein Weg frei, fliegt er in Pfeilrichtung davon und erklingt als Echo.",
-               "Ist das Brett leer, spielt der Lautsprecher die befreiten Töne als Zugabe.",
-               "Ein Run führt über vier Abschnitte. Fehltipper kosten Klangbalken, Roboter helfen mit ihrer Eigenart."],
+         pitch="Ein ruhiges Logikspiel. Seit dem Neustart ist der PC stumm, die Klänge haben sich auf der Soundkarte verirrt. "
+               "Du leitest sie Brett für Brett in den Lautsprecher, bis am Ende der Startton des PCs wieder erklingt.",
+         play=["Drehe die Umlenker und tippe dann einen Klangimpuls an: Nur wenn er unten im Lautsprecher ankommt, ist er befreit.",
+               "Wände und andere Impulse lassen ihn abprallen und kosten Klangbalken. Ton braucht man zum Spielen nicht.",
+               "Ein Run führt über vier Abschnitte, Roboter helfen mit ihrer Eigenart."],
          places=["Soundkarte", "Kabel zur Front", "PC-Lautsprecher"],
          links=[]),
     dict(slug="lines-and-loads", letter="L", name="Lines &amp; Loads", color="#4de8ff", category="Aufbau &amp; Automatisierung",
