@@ -7,6 +7,7 @@ Die alten Archive (archiv/, archiv2/) gibt es nicht mehr. Die Welt steht in tool
 import os
 
 import babel_art
+import babel_roboter
 from archiv_data import ORDER
 from babel_details import FOES, copy_images, copy_amps_images, extra
 
@@ -83,7 +84,7 @@ def skeleton(depth, title, desc, body, wide=True):
 <link rel="icon" href="{depth}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{depth}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{depth}apple-touch-icon.png">
-<link rel="stylesheet" href="{depth}style.css?v=202611171215">
+<link rel="stylesheet" href="{depth}style.css?v=202612041700">
 </head>
 <body class="babel-page">
 
@@ -251,6 +252,7 @@ PEOPLE = """
       <p>Sie sind mit dem Strom aufgewacht, jeder mit einer Heimat irgendwo im PC und einer Eigenart, die er in jedes Spiel mitbringt.
       In <a href="bots-and-buddies/">Bots &amp; Buddies</a> holt man sie aus dem Schacht, in <a href="bits-and-bolts/">Bits &amp; Bolts</a> ihre Erinnerungen zurück.</p>
       <img class="pix babel-crowd" src="img/crowd.png" alt="Alle 22 Roboter als Gruppenbild" width="1160" height="392" loading="lazy">
+      <p><a class="babel-more" href="roboter/">Alle Roboter ansehen und mit Lack und Glow ausprobieren →</a></p>
     </section>
 
     <section class="babel-band" id="stoerungen">
@@ -275,6 +277,7 @@ index_body = f"""  <div class="wrap wrap-wide">
 
 copy_images()
 copy_amps_images()
+babel_roboter.build_images()
 babel_art.logos()
 babel_art.crowd(ORDER)
 babel_art.foes([f[0] for f in FOES])
@@ -282,6 +285,10 @@ babel_art.foes([f[0] for f in FOES])
 write("babel", skeleton("../", "B.A.B.E.L. – fünf Spiele in einem alten PC",
                         "B.A.B.E.L.: Bots &amp; Buddies, Amps &amp; Arcs, Bits &amp; Bolts, Echoes &amp; Encores und Lines &amp; Loads. Fünf Spiele mit Robotern in einem alten Tower-PC.",
                         index_body))
+
+
+write("babel/roboter", skeleton("../../", "Die Roboter – B.A.B.E.L.",
+                                "Alle Roboter aus B.A.B.E.L. mit jedem Lack und Glow ausprobieren.", babel_roboter.body(), wide=False))
 
 
 # ── Seiten der Spiele ────────────────────────────────────────────────────────
