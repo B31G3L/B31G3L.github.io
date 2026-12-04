@@ -150,7 +150,11 @@ LACKE = [("werk", "Werkslack", "Hat jeder Roboter von Anfang an."),
          ("waben", "Wabenlack", "Kommt mit dem Geheim-Roboter DUO aus " + LL + "."),
          ("blueten", "Blütenlack", "Kommt mit dem Geheim-Roboter LILY aus " + BUB + "."),
          ("lights", "LED-Lack", "Errungenschaft in " + BB + ": ein Sieg ohne Tipp."),
-         ("negative", "LED-Lack hell", "Errungenschaft in " + BB + ": ein Sieg mit nur noch einer Ladung.")]
+         ("negative", "LED-Lack hell", "Errungenschaft in " + BB + ": ein Sieg mit nur noch einer Ladung."),
+         ("chrom", "Chromlack", "Errungenschaft in " + AA + ": ein Sieg mit weniger als 10 % Akku."),
+         ("schrott", "Schrottlack", "Errungenschaft in " + BUB + ": ein Sieg, in dem nur noch ein Roboter steht."),
+         ("platine", "Platinenlack", "Errungenschaft in " + LL + ": 10 000 Teile geliefert."),
+         ("noten", "Notenlack", "Errungenschaft in " + EE + ": ein Sieg ohne Tipp.")]
 # (id, Name, Art, Farbe für Teilchen und Knopf, wo)
 GLOWS = [("aus", "Ohne Glow", "", "transparent", "Einfach nur der Lack."),
          ("bnb", "Bernsteinglut", "ruhig", "#ffb000", STUFE5 + BB), ("aa", "Rotglut", "ruhig", "#ff5252", STUFE5 + AA),
@@ -162,7 +166,13 @@ GLOWS = [("aus", "Ohne Glow", "", "transparent", "Einfach nur der Lack."),
          ("tropen", "Tropenschein", "pulsierend", "linear-gradient(135deg,#ff3b4e 33%,#3d7bff 33% 66%,#ffd33d 66%)",
           "Kommt mit ARA aus " + EE + "."),
          ("pollen", "Pollenfunken", "Funken", "#ffd33d", "Kommt mit DUO aus " + LL + "."),
-         ("bluete", "Blütenhauch", "Blüten", "#ff9ec8", "Kommt mit LILY aus " + BUB + ".")]
+         ("bluete", "Blütenhauch", "Blüten", "#ff9ec8", "Kommt mit LILY aus " + BUB + "."),
+         ("funkenregen", "Funkenregen", "Regen", "#ffb000", "Errungenschaft in " + BB + ": ein Sieg ohne Kurzschluss."),
+         ("blitz", "Blitzglut", "flackernd", "#bfe8ff", "Errungenschaft in " + AA + ": 10 000 Rauschen entstört."),
+         ("team", "Teamglut", "pulsierend", "#3dff7a", "Errungenschaft in " + BUB + ": ein Sieg mit drei Robotern, die noch stehen."),
+         ("loet", "Lötfunken", "Funken", "#ff8a2c", "Errungenschaft in " + LL + ": eine Schicht mit weniger als 10 Sekunden Rest."),
+         ("klang", "Klangwelle", "pulsierend", "linear-gradient(135deg,#ff5cf0 50%,#b46cff 50%)",
+          "Errungenschaft in " + EE + ": 10 Bretter ohne Fehler.")]
 DEFAULT_GLOW = "bnb"
 SPARKS = 10
 
@@ -250,13 +260,17 @@ def css():
             continue
         anim = {"pulsierend": "lab-tropen 4.2s ease-in-out infinite", "flackernd": "lab-flacker 1.7s steps(1) infinite",
                 "Regenbogen": "lab-hue 3s linear infinite", "Blüten": "lab-atmen 3s ease-in-out infinite"}.get(kind, "none")
+        # Nur der Tropenschein wechselt die Farbe, die anderen pulsierenden pochen in ihrer eigenen
+        if kind == "pulsierend" and gid != "tropen":
+            anim = "lab-puls 1.1s ease-in-out infinite"
         rules.append(f"#g-{gid}:checked~.lab-body .lab-glow{{background-image:url(../img/lab/glow_{gid}.png);animation:{anim}}}")
-        if kind in ("Funken", "Blüten"):
+        if kind in ("Funken", "Blüten", "Regen"):
             rules.append(f"#g-{gid}:checked~.lab-body .lab-fx{{display:block;--pc:{col}}}")
     rules.append(",".join(sel) + "{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}")
     rules.append(",".join(show) + "{display:block}")
     rules.append("#g-bluete:checked~.lab-body .lab-fx i{width:3%;height:2.5%;border-radius:50% 0;background:#ffd6e8;"
                  "animation-name:lab-schweben}")
+    rules.append("#g-funkenregen:checked~.lab-body .lab-fx i{animation-name:lab-fallen}")
     rules.append(".ab-step-a{background-image:url(../img/lab/back_a.png)}.ab-step-b{background-image:url(../img/lab/back_b.png)}")
     # Trick: 7× auf die Überschrift tippen. Jeder Schalter zeigt den nächsten, der siebte deckt die Geheimen auf.
     rules.append(".lab-tap label[for=t1]{display:block}")
@@ -365,7 +379,7 @@ def body():
 {about}
 
         <h3 class="lab-h">Lack und Glow</h3>
-        <p class="lab-note">In jedem Spiel lässt sich der Roboter in der Werkstatt lackieren, dazu kommt ein Glow, ein Schein rings um ihn. Beides lässt sich frei kombinieren, und was man in einem Spiel erspielt, gilt in allen. Die neuen Lacke und Glows sind ein Entwurf und kommen erst noch in die Spiele.</p>
+        <p class="lab-note">In jedem Spiel lässt sich der Roboter in der Werkstatt lackieren, dazu kommt ein Glow, ein Schein rings um ihn. Beides lässt sich frei kombinieren, und was man in einem Spiel erspielt, gilt in allen.</p>
         <div class="lab-stage">
           <div class="lab-glow"></div>
           <div class="lab-fx">{sparks}</div>

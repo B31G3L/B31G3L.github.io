@@ -860,6 +860,8 @@ a.mini-bot:hover { text-decoration: none; border-color: var(--bot); }
   50% { transform: translate(120%, -420%) rotate(120deg); } 100% { transform: translate(-80%, -820%) rotate(260deg); opacity: 0; } }
 @keyframes lab-hue { to { filter: hue-rotate(360deg); } }
 @keyframes lab-atmen { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes lab-puls { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes lab-fallen { 0% { transform: translateY(-820%); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
 @keyframes lab-flacker { 0% { opacity: 1; } 18% { opacity: .55; } 22% { opacity: 1; } 47% { opacity: .85; } 63% { opacity: .35; }
   67% { opacity: 1; } 88% { opacity: .7; } }
 @keyframes lab-tropen { 0% { filter: none; opacity: .5; } 16% { opacity: 1; } 32% { filter: none; opacity: .5; }
