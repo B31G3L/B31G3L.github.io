@@ -12,6 +12,9 @@ from archiv_data import ORDER
 from babel_details import FOES, copy_images, copy_amps_images, extra
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+# Version des Stylesheets aus seinem Inhalt, damit Browser nach jeder Änderung die neue Fassung laden
+import hashlib  # noqa: E402
+CSS_V = hashlib.md5(open(os.path.join(OUT, "style.css"), "rb").read()).hexdigest()[:10]
 
 # Reihenfolge wie im Wort: B, A, B, E, L
 GAMES = [
@@ -84,7 +87,7 @@ def skeleton(depth, title, desc, body, wide=True):
 <link rel="icon" href="{depth}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{depth}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{depth}apple-touch-icon.png">
-<link rel="stylesheet" href="{depth}style.css?v=202612041700">
+<link rel="stylesheet" href="{depth}style.css?v={CSS_V}">
 </head>
 <body class="babel-page">
 

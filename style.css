@@ -914,3 +914,14 @@ a.mini-bot:hover { text-decoration: none; border-color: var(--bot); }
 @keyframes ab-step-b { 0% { opacity: 0; } 50% { opacity: 1; } }
 @keyframes ab-lunge { 0%, 60%, 100% { transform: none; } 70% { transform: translateX(-12%); } 76% { transform: translateX(45%); } 86% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lab-anim * { animation: none !important; } }
+/* Roboter-Seite: Trick (7× auf die Überschrift) und die Geheimen */
+.lab-head .page-title { position: relative; display: inline-block; }
+.lab-tap label { display: none; position: absolute; inset: 0; cursor: default; -webkit-tap-highlight-color: transparent; }
+.lab-bots .lab-sbot { display: none; width: 52px; height: 60px; border: 1px solid var(--line); border-radius: 10px; background-color: #0f1612;
+  place-items: center; cursor: pointer; }
+.lab-sbot img { width: 40px; height: 48px; }
+.lab-tag { font-family: var(--mono); font-size: .8rem; vertical-align: middle; padding: 2px 8px; border-radius: 999px;
+  background: linear-gradient(90deg, #ff5252, #ffb000, #3dff7a, #4de8ff, #b46cff); color: #0b110d; }
+@keyframes lab-reveal { 0% { box-shadow: 0 0 0 0 #ff5252; } 25% { box-shadow: 0 0 22px 6px #ffb000; } 50% { box-shadow: 0 0 22px 6px #3dff7a; }
+  75% { box-shadow: 0 0 22px 6px #b46cff; } 100% { box-shadow: none; } }
+.lab-bots { border-radius: 12px; }

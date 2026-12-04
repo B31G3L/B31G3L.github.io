@@ -8,7 +8,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="../../style.css?v=202612041700">
+<link rel="stylesheet" href="../../style.css?v=3fe2c13ca4">
 </head>
 <body class="babel-page">
 
@@ -28,8 +28,6 @@
   <div class="wrap babel-game lab-page">
     <a class="back-link" href="../">← B.A.B.E.L.</a>
     <p class="eyebrow">Steckbriefe · Lacke · Animationen</p>
-    <h1 class="page-title">Die Roboter</h1>
-    <p class="lead">22 Roboter wohnen in BABEL, jeder mit einem Zuhause im PC und einer Eigenart, die er in jedes Spiel mitbringt. Tipp einen an.</p>
 
     <div class="lab">
       <input class="lab-r" type="radio" name="bot" id="b-byte" checked>
@@ -54,6 +52,11 @@
       <input class="lab-r" type="radio" name="bot" id="b-error">
       <input class="lab-r" type="radio" name="bot" id="b-daemon">
       <input class="lab-r" type="radio" name="bot" id="b-morse">
+      <input class="lab-r" type="radio" name="bot" id="b-uni">
+      <input class="lab-r" type="radio" name="bot" id="b-rex">
+      <input class="lab-r" type="radio" name="bot" id="b-ara">
+      <input class="lab-r" type="radio" name="bot" id="b-duo">
+      <input class="lab-r" type="radio" name="bot" id="b-lily">
       <input class="lab-r" type="radio" name="lack" id="l-werk" checked>
       <input class="lab-r" type="radio" name="lack" id="l-bnb">
       <input class="lab-r" type="radio" name="lack" id="l-aa">
@@ -78,6 +81,17 @@
       <input class="lab-r" type="radio" name="glow" id="g-tropen">
       <input class="lab-r" type="radio" name="glow" id="g-pollen">
       <input class="lab-r" type="radio" name="glow" id="g-bluete">
+      <input class="lab-r" type="checkbox" id="t1" tabindex="-1">
+      <input class="lab-r" type="checkbox" id="t2" tabindex="-1">
+      <input class="lab-r" type="checkbox" id="t3" tabindex="-1">
+      <input class="lab-r" type="checkbox" id="t4" tabindex="-1">
+      <input class="lab-r" type="checkbox" id="t5" tabindex="-1">
+      <input class="lab-r" type="checkbox" id="t6" tabindex="-1">
+      <input class="lab-r" type="checkbox" id="t7" tabindex="-1">
+      <div class="lab-head">
+        <h1 class="page-title">Die Roboter<span class="lab-tap"><label for="t1"></label><label for="t2"></label><label for="t3"></label><label for="t4"></label><label for="t5"></label><label for="t6"></label><label for="t7"></label></span></h1>
+        <p class="lead">22 Roboter wohnen in BABEL, jeder mit einem Zuhause im PC und einer Eigenart, die er in jedes Spiel mitbringt. Tipp einen an.</p>
+      </div>
       <div class="lab-body">
         <div class="lab-bots">
         <label for="b-byte" title="BYTE"><img class="pix" src="../img/bots/byte.png" alt="BYTE" width="40" height="48"></label>
@@ -107,6 +121,11 @@
         <span class="lab-secret" title="ARA: geheim, freischaltbar in Echoes &amp; Encores"><img class="pix" src="../img/lab/umriss_ara.png" alt="Geheimer Roboter" width="40" height="48"><b>?</b></span>
         <span class="lab-secret" title="DUO: geheim, freischaltbar in Lines &amp; Loads"><img class="pix" src="../img/lab/umriss_duo.png" alt="Geheimer Roboter" width="40" height="48"><b>?</b></span>
         <span class="lab-secret" title="LILY: geheim, freischaltbar in Bots &amp; Buddies"><img class="pix" src="../img/lab/umriss_lily.png" alt="Geheimer Roboter" width="40" height="48"><b>?</b></span>
+        <label class="lab-sbot" for="b-uni" title="UNI"><img class="pix" src="../img/lab/uni.png" alt="UNI" width="40" height="48"></label>
+        <label class="lab-sbot" for="b-rex" title="REX"><img class="pix" src="../img/lab/rex.png" alt="REX" width="40" height="48"></label>
+        <label class="lab-sbot" for="b-ara" title="ARA"><img class="pix" src="../img/lab/ara.png" alt="ARA" width="40" height="48"></label>
+        <label class="lab-sbot" for="b-duo" title="DUO"><img class="pix" src="../img/lab/duo.png" alt="DUO" width="40" height="48"></label>
+        <label class="lab-sbot" for="b-lily" title="LILY"><img class="pix" src="../img/lab/lily.png" alt="LILY" width="40" height="48"></label>
         </div>
         <div class="lab-about c-b-byte">
           <h2 class="lab-name">BYTE</h2>
@@ -240,6 +259,36 @@
           <h3 class="lab-h">Was er in den Spielen macht</h3>
           <ul class="lab-roles"><li style="--c:#3dff7a"><b>Bots &amp; Buddies</b><span>Zielt nach hinten, +25 % Erfahrung fürs Team.<span class="lab-plan">geplant: Angriffe abwechselnd kurz (60 %) und lang (160 %).</span></span></li><li style="--c:#ff5252"><b>Amps &amp; Arcs</b><span>Abwechselnd kurz (60 %) und lang (160 %).</span></li><li style="--c:#ffb000"><b>Bits &amp; Bolts</b><span>Ereignis „Nebel“.</span></li><li style="--c:#ff5cf0"><b>Echoes &amp; Encores</b><span>Hat noch kein Rätsel und bleibt gesperrt.<span class="lab-plan">geplant: Neues Rätsel „Strichcode“.</span></span></li><li style="--c:#4de8ff"><b>Lines &amp; Loads</b><span>Kommt als Besucher mit Aufträgen.</span></li></ul>
         </div>
+        <div class="lab-about c-b-uni">
+          <h2 class="lab-name">UNI <span class="lab-tag">geheim</span></h2>
+          <p class="lab-desc">Einhorn von der Seite, Regenbogenmähne und goldenes Horn. Versteckt in Bits &amp; Bolts: frei mit einem Trick auf der Startseite oder durch einen Sieg auf Stufe 5 ohne Kurzschluss. Einmal frei, lebt er in allen BABEL-Spielen.</p>
+          <h3 class="lab-h">Was er in den Spielen macht</h3>
+          <ul class="lab-roles"><li style="--c:#3dff7a"><b>Bots &amp; Buddies</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ff5252"><b>Amps &amp; Arcs</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ffb000"><b>Bits &amp; Bolts</b><span>Behält seine eigene Regel, den Joker.</span></li><li style="--c:#ff5cf0"><b>Echoes &amp; Encores</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#4de8ff"><b>Lines &amp; Loads</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li></ul>
+        </div>
+        <div class="lab-about c-b-rex">
+          <h2 class="lab-name">REX <span class="lab-tag">geheim</span></h2>
+          <p class="lab-desc">Grüner Dino mit Rückenzacken und Bildschirm auf der Brust. Versteckt in Amps &amp; Arcs: frei mit einem Trick auf der Startseite oder durch einen Sieg auf Stufe 5. Einmal frei, lebt er in allen BABEL-Spielen.</p>
+          <h3 class="lab-h">Was er in den Spielen macht</h3>
+          <ul class="lab-roles"><li style="--c:#3dff7a"><b>Bots &amp; Buddies</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ff5252"><b>Amps &amp; Arcs</b><span>Behält seine eigenen Werte.</span></li><li style="--c:#ffb000"><b>Bits &amp; Bolts</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ff5cf0"><b>Echoes &amp; Encores</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#4de8ff"><b>Lines &amp; Loads</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li></ul>
+        </div>
+        <div class="lab-about c-b-ara">
+          <h2 class="lab-name">ARA <span class="lab-tag">geheim</span></h2>
+          <p class="lab-desc">Scharlachroter Papagei mit blau-gelben Flügeln, sitzt auf einer Stange. Versteckt in Echoes &amp; Encores: frei mit einem Trick auf der Startseite oder durch einen Lauf auf Stufe 5 ohne einen einzigen Fehler. Einmal frei, lebt er in allen BABEL-Spielen.</p>
+          <h3 class="lab-h">Was er in den Spielen macht</h3>
+          <ul class="lab-roles"><li style="--c:#3dff7a"><b>Bots &amp; Buddies</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ff5252"><b>Amps &amp; Arcs</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ffb000"><b>Bits &amp; Bolts</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ff5cf0"><b>Echoes &amp; Encores</b><span>Plappert nach wie ein Echo. Seine Rolle kommt noch.</span></li><li style="--c:#4de8ff"><b>Lines &amp; Loads</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li></ul>
+        </div>
+        <div class="lab-about c-b-duo">
+          <h2 class="lab-name">DUO <span class="lab-tag">geheim</span></h2>
+          <p class="lab-desc">Zwei Hummeln, die zusammen einen Roboter bilden. Versteckt in Lines &amp; Loads: frei mit einem Trick auf der Startseite oder durch einen gewonnenen Run auf Stufe 5. Einmal frei, lebt er in allen BABEL-Spielen.</p>
+          <h3 class="lab-h">Was er in den Spielen macht</h3>
+          <ul class="lab-roles"><li style="--c:#3dff7a"><b>Bots &amp; Buddies</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ff5252"><b>Amps &amp; Arcs</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ffb000"><b>Bits &amp; Bolts</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ff5cf0"><b>Echoes &amp; Encores</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#4de8ff"><b>Lines &amp; Loads</b><span>Seine Rolle kommt noch.</span></li></ul>
+        </div>
+        <div class="lab-about c-b-lily">
+          <h2 class="lab-name">LILY <span class="lab-tag">geheim</span></h2>
+          <p class="lab-desc">Zierliche Blumenfee mit Blütenflügeln und kleiner Sternlilie. Versteckt in Bots &amp; Buddies: frei mit einem Trick auf der Startseite oder durch einen Sieg auf Stufe 5, ohne dass ein Roboter ausfällt. Einmal frei, lebt er in allen BABEL-Spielen.</p>
+          <h3 class="lab-h">Was er in den Spielen macht</h3>
+          <ul class="lab-roles"><li style="--c:#3dff7a"><b>Bots &amp; Buddies</b><span>Ihre Rolle kommt noch.</span></li><li style="--c:#ff5252"><b>Amps &amp; Arcs</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ffb000"><b>Bits &amp; Bolts</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#ff5cf0"><b>Echoes &amp; Encores</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li><li style="--c:#4de8ff"><b>Lines &amp; Loads</b><span>Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit.</span></li></ul>
+        </div>
 
         <h3 class="lab-h">Lack und Glow</h3>
         <p class="lab-note">In jedem Spiel lässt sich der Roboter in der Werkstatt lackieren, dazu kommt ein Glow, ein Schein rings um ihn. Beides lässt sich frei kombinieren, und was man in einem Spiel erspielt, gilt in allen. Die neuen Lacke und Glows sind ein Entwurf und kommen erst noch in die Spiele.</p>
@@ -324,7 +373,7 @@
           </figure>
           <figure class="lab-anim ab-sig">
             <div class="ab-box"><div class="ab-move"><div class="ab ab-paint"></div></div></div>
-            <figcaption><b>Seine eigene Aktion</b><small class="lab-sigcap"><span class="c-b-byte">BYTE hüpft vor Freude.</span><span class="c-b-okta">OKTA wackelt mit den Armen.</span><span class="c-b-gate">GATE hüpft vor Freude.</span><span class="c-b-null">NULL wird fast unsichtbar.</span><span class="c-b-hexa">HEXA dreht sich einmal.</span><span class="c-b-pari">PARI hüpft vor Freude.</span><span class="c-b-aski">ASKI wird platt und schnellt hoch.</span><span class="c-b-qubit">QUBIT blinkt zwischen zwei Orten.</span><span class="c-b-chroma">CHROMA wechselt Rot, Grün, Blau.</span><span class="c-b-nibble">NIBBLE beißt zu.</span><span class="c-b-glitch">GLITCH zuckt und flackert.</span><span class="c-b-patch">PATCH duckt sich.</span><span class="c-b-loop">LOOP dreht sich rückwärts.</span><span class="c-b-xor">XOR hüpft vor Freude.</span><span class="c-b-mira">MIRA spiegelt sich.</span><span class="c-b-pixa">PIXA hüpft vor Freude.</span><span class="c-b-shift">SHIFT rutscht zur Seite.</span><span class="c-b-root">ROOT springt und landet hart.</span><span class="c-b-virus">VIRUS bläht sich auf.</span><span class="c-b-error">ERROR blinkt rot und wackelt.</span><span class="c-b-daemon">DAEMON wird dunkel.</span><span class="c-b-morse">MORSE funkt kurz-kurz-kurz.</span></small><span>Antippen auf der Startseite.</span></figcaption>
+            <figcaption><b>Seine eigene Aktion</b><small class="lab-sigcap"><span class="c-b-byte">BYTE hüpft vor Freude.</span><span class="c-b-okta">OKTA wackelt mit den Armen.</span><span class="c-b-gate">GATE hüpft vor Freude.</span><span class="c-b-null">NULL wird fast unsichtbar.</span><span class="c-b-hexa">HEXA dreht sich einmal.</span><span class="c-b-pari">PARI hüpft vor Freude.</span><span class="c-b-aski">ASKI wird platt und schnellt hoch.</span><span class="c-b-qubit">QUBIT blinkt zwischen zwei Orten.</span><span class="c-b-chroma">CHROMA wechselt Rot, Grün, Blau.</span><span class="c-b-nibble">NIBBLE beißt zu.</span><span class="c-b-glitch">GLITCH zuckt und flackert.</span><span class="c-b-patch">PATCH duckt sich.</span><span class="c-b-loop">LOOP dreht sich rückwärts.</span><span class="c-b-xor">XOR hüpft vor Freude.</span><span class="c-b-mira">MIRA spiegelt sich.</span><span class="c-b-pixa">PIXA hüpft vor Freude.</span><span class="c-b-shift">SHIFT rutscht zur Seite.</span><span class="c-b-root">ROOT springt und landet hart.</span><span class="c-b-virus">VIRUS bläht sich auf.</span><span class="c-b-error">ERROR blinkt rot und wackelt.</span><span class="c-b-daemon">DAEMON wird dunkel.</span><span class="c-b-morse">MORSE funkt kurz-kurz-kurz.</span><span class="c-b-uni">UNI hüpft vor Freude.</span><span class="c-b-rex">REX hüpft vor Freude.</span><span class="c-b-ara">ARA hüpft vor Freude.</span><span class="c-b-duo">DUO hüpft vor Freude.</span><span class="c-b-lily">LILY hüpft vor Freude.</span></small><span>Antippen auf der Startseite.</span></figcaption>
           </figure>
           <figure class="lab-anim ab-hinten">
             <div class="ab-box"><div class="ab-move"><div class="ab ab-step-a"></div><div class="ab ab-step-b"></div></div></div>
@@ -349,51 +398,64 @@
     </ul>
   </div>
 <style>
-.lab-body{--n:22}.lab-paints label{background-size:calc(22 * 100%) 100%}
+.lab-body{--n:27}.lab-paints label{background-size:calc(27 * 100%) 100%}
 #b-byte:checked~.lab-body{--x:0.0000%}
 #b-byte:checked~.lab-body .ab-sig .ab{animation-name:sig-byte}@keyframes sig-byte{15%{transform:translateY(-35%)}35%{transform:none}}
-#b-okta:checked~.lab-body{--x:4.7619%}
+#b-okta:checked~.lab-body{--x:3.8462%}
 #b-okta:checked~.lab-body .ab-sig .ab{animation-name:sig-okta}@keyframes sig-okta{20%{transform:rotate(12deg)}40%{transform:rotate(-12deg)}55%{transform:rotate(9deg)}70%{transform:rotate(-9deg)}80%{transform:none}}
-#b-gate:checked~.lab-body{--x:9.5238%}
+#b-gate:checked~.lab-body{--x:7.6923%}
 #b-gate:checked~.lab-body .ab-sig .ab{animation-name:sig-gate}@keyframes sig-gate{15%{transform:translateY(-35%)}35%{transform:none}}
-#b-null:checked~.lab-body{--x:14.2857%}
+#b-null:checked~.lab-body{--x:11.5385%}
 #b-null:checked~.lab-body .ab-sig .ab{animation-name:sig-null}@keyframes sig-null{30%,50%{opacity:.2}70%{opacity:1}}
-#b-hexa:checked~.lab-body{--x:19.0476%}
+#b-hexa:checked~.lab-body{--x:15.3846%}
 #b-hexa:checked~.lab-body .ab-sig .ab{animation-name:sig-hexa}@keyframes sig-hexa{60%{transform:rotate(360deg)}60.1%,100%{transform:none}}
-#b-pari:checked~.lab-body{--x:23.8095%}
+#b-pari:checked~.lab-body{--x:19.2308%}
 #b-pari:checked~.lab-body .ab-sig .ab{animation-name:sig-pari}@keyframes sig-pari{15%{transform:translateY(-35%)}35%{transform:none}}
-#b-aski:checked~.lab-body{--x:28.5714%}
+#b-aski:checked~.lab-body{--x:23.0769%}
 #b-aski:checked~.lab-body .ab-sig .ab{animation-name:sig-aski}@keyframes sig-aski{12%{transform:scale(1.18,.78)}28%{transform:scale(.9,1.14)}42%{transform:scale(1.04,.94)}55%{transform:none}}
-#b-qubit:checked~.lab-body{--x:33.3333%}
+#b-qubit:checked~.lab-body{--x:26.9231%}
 #b-qubit:checked~.lab-body .ab-sig .ab{animation-name:sig-qubit}@keyframes sig-qubit{10%,30%{opacity:.3}20%,40%{opacity:1}}
-#b-chroma:checked~.lab-body{--x:38.0952%}
+#b-chroma:checked~.lab-body{--x:30.7692%}
 #b-chroma:checked~.lab-body .ab-sig .ab{animation-name:sig-chroma}@keyframes sig-chroma{15%{filter:sepia(1) saturate(6) hue-rotate(-40deg)}35%{filter:sepia(1) saturate(6) hue-rotate(70deg)}55%{filter:sepia(1) saturate(6) hue-rotate(180deg)}70%{filter:none}}
-#b-nibble:checked~.lab-body{--x:42.8571%}
+#b-nibble:checked~.lab-body{--x:34.6154%}
 #b-nibble:checked~.lab-body .ab-sig .ab{animation-name:sig-nibble}@keyframes sig-nibble{10%{transform:scaleX(1.2)}20%{transform:scaleX(.9)}30%{transform:scaleX(1.15)}40%{transform:none}}
-#b-glitch:checked~.lab-body{--x:47.6190%}
+#b-glitch:checked~.lab-body{--x:38.4615%}
 #b-glitch:checked~.lab-body .ab-sig .ab{animation-name:sig-glitch}@keyframes sig-glitch{5%{transform:translateX(8%);filter:hue-rotate(90deg)}10%{transform:translateX(-6%)}15%{transform:none;filter:hue-rotate(200deg)}20%{transform:translateX(5%)}25%{transform:none;filter:none}}
-#b-patch:checked~.lab-body{--x:52.3810%}
+#b-patch:checked~.lab-body{--x:42.3077%}
 #b-patch:checked~.lab-body .ab-sig .ab{animation-name:sig-patch}@keyframes sig-patch{15%{transform:scaleY(.8)}30%{transform:scaleY(1.1)}45%{transform:none}}
-#b-loop:checked~.lab-body{--x:57.1429%}
+#b-loop:checked~.lab-body{--x:46.1538%}
 #b-loop:checked~.lab-body .ab-sig .ab{animation-name:sig-loop}@keyframes sig-loop{60%{transform:rotate(-360deg)}60.1%,100%{transform:none}}
-#b-xor:checked~.lab-body{--x:61.9048%}
+#b-xor:checked~.lab-body{--x:50.0000%}
 #b-xor:checked~.lab-body .ab-sig .ab{animation-name:sig-xor}@keyframes sig-xor{15%{transform:translateY(-35%)}35%{transform:none}}
-#b-mira:checked~.lab-body{--x:66.6667%}
+#b-mira:checked~.lab-body{--x:53.8462%}
 #b-mira:checked~.lab-body .ab-sig .ab{animation-name:sig-mira}@keyframes sig-mira{35%,70%{transform:scaleX(-1)}}
-#b-pixa:checked~.lab-body{--x:71.4286%}
+#b-pixa:checked~.lab-body{--x:57.6923%}
 #b-pixa:checked~.lab-body .ab-sig .ab{animation-name:sig-pixa}@keyframes sig-pixa{15%{transform:translateY(-35%)}35%{transform:none}}
-#b-shift:checked~.lab-body{--x:76.1905%}
+#b-shift:checked~.lab-body{--x:61.5385%}
 #b-shift:checked~.lab-body .ab-sig .ab{animation-name:sig-shift}@keyframes sig-shift{15%{transform:translateX(40%)}35%{transform:translateX(-20%)}50%{transform:none}}
-#b-root:checked~.lab-body{--x:80.9524%}
+#b-root:checked~.lab-body{--x:65.3846%}
 #b-root:checked~.lab-body .ab-sig .ab{animation-name:sig-root}@keyframes sig-root{20%{transform:translateY(-30%)}45%{transform:none}52%{transform:translateY(-6%)}58%{transform:none}}
-#b-virus:checked~.lab-body{--x:85.7143%}
+#b-virus:checked~.lab-body{--x:69.2308%}
 #b-virus:checked~.lab-body .ab-sig .ab{animation-name:sig-virus}@keyframes sig-virus{15%{transform:scale(1.25)}30%{transform:scale(.9)}45%{transform:none}}
-#b-error:checked~.lab-body{--x:90.4762%}
+#b-error:checked~.lab-body{--x:73.0769%}
 #b-error:checked~.lab-body .ab-sig .ab{animation-name:sig-error}@keyframes sig-error{8%,24%{filter:sepia(1) saturate(8) hue-rotate(-50deg);transform:rotate(8deg)}16%{filter:none;transform:rotate(-8deg)}32%{filter:none;transform:none}}
-#b-daemon:checked~.lab-body{--x:95.2381%}
+#b-daemon:checked~.lab-body{--x:76.9231%}
 #b-daemon:checked~.lab-body .ab-sig .ab{animation-name:sig-daemon}@keyframes sig-daemon{30%,50%{filter:brightness(.45) sepia(1) hue-rotate(220deg) saturate(3)}75%{filter:none}}
-#b-morse:checked~.lab-body{--x:100.0000%}
+#b-morse:checked~.lab-body{--x:80.7692%}
 #b-morse:checked~.lab-body .ab-sig .ab{animation-name:sig-morse}@keyframes sig-morse{6%,18%,30%{filter:brightness(2.2)}12%,24%,36%{filter:none}}
+#b-uni:checked~.lab-body{--x:84.6154%}
+#b-uni:checked~.lab-body .ab-sig .ab{animation-name:sig-uni}@keyframes sig-uni{15%{transform:translateY(-35%)}35%{transform:none}}
+#b-rex:checked~.lab-body{--x:88.4615%}
+#b-rex:checked~.lab-body .ab-sig .ab{animation-name:sig-rex}@keyframes sig-rex{15%{transform:translateY(-35%)}35%{transform:none}}
+#b-ara:checked~.lab-body .ab-hinten{display:none}
+#b-ara:checked~.lab-body{--x:92.3077%}
+#b-ara:checked~.lab-body .ab-sig .ab{animation-name:sig-ara}@keyframes sig-ara{15%{transform:translateY(-35%)}35%{transform:none}}
+#b-duo:checked~.lab-body .ab-hinten{display:none}
+#b-duo:checked~.lab-body{--x:96.1538%}
+#b-duo:checked~.lab-body .ab-sig .ab{animation-name:sig-duo}@keyframes sig-duo{15%{transform:translateY(-35%)}35%{transform:none}}
+#b-lily:checked~.lab-body .ab-hinten{display:none}
+#b-lily:checked~.lab-body{--x:100.0000%}
+#b-lily:checked~.lab-body .ab-sig .ab{animation-name:sig-lily}@keyframes sig-lily{15%{transform:translateY(-35%)}35%{transform:none}}
 #l-werk:checked~.lab-body :is(.lab-bot,.ab-paint){background-image:url(../img/lab/lack_werk.png)}
 .lab-paints label[for=l-werk]{background-image:url(../img/lab/lack_werk.png)}
 #l-bnb:checked~.lab-body :is(.lab-bot,.ab-paint){background-image:url(../img/lab/lack_bnb.png)}
@@ -443,10 +505,25 @@
 .lab-glows label[for=g-bluete] i{background:#ff9ec8}
 #g-bluete:checked~.lab-body .lab-glow{background-image:url(../img/lab/glow_bluete.png);animation:lab-atmen 3s ease-in-out infinite}
 #g-bluete:checked~.lab-body .lab-fx{display:block;--pc:#ff9ec8}
-#b-byte:checked~.lab-body label[for=b-byte],#b-okta:checked~.lab-body label[for=b-okta],#b-gate:checked~.lab-body label[for=b-gate],#b-null:checked~.lab-body label[for=b-null],#b-hexa:checked~.lab-body label[for=b-hexa],#b-pari:checked~.lab-body label[for=b-pari],#b-aski:checked~.lab-body label[for=b-aski],#b-qubit:checked~.lab-body label[for=b-qubit],#b-chroma:checked~.lab-body label[for=b-chroma],#b-nibble:checked~.lab-body label[for=b-nibble],#b-glitch:checked~.lab-body label[for=b-glitch],#b-patch:checked~.lab-body label[for=b-patch],#b-loop:checked~.lab-body label[for=b-loop],#b-xor:checked~.lab-body label[for=b-xor],#b-mira:checked~.lab-body label[for=b-mira],#b-pixa:checked~.lab-body label[for=b-pixa],#b-shift:checked~.lab-body label[for=b-shift],#b-root:checked~.lab-body label[for=b-root],#b-virus:checked~.lab-body label[for=b-virus],#b-error:checked~.lab-body label[for=b-error],#b-daemon:checked~.lab-body label[for=b-daemon],#b-morse:checked~.lab-body label[for=b-morse],#l-werk:checked~.lab-body label[for=l-werk],#l-bnb:checked~.lab-body label[for=l-bnb],#l-aa:checked~.lab-body label[for=l-aa],#l-bb:checked~.lab-body label[for=l-bb],#l-ll:checked~.lab-body label[for=l-ll],#l-ee:checked~.lab-body label[for=l-ee],#l-unicorn:checked~.lab-body label[for=l-unicorn],#l-urzeit:checked~.lab-body label[for=l-urzeit],#l-feder:checked~.lab-body label[for=l-feder],#l-waben:checked~.lab-body label[for=l-waben],#l-blueten:checked~.lab-body label[for=l-blueten],#l-lights:checked~.lab-body label[for=l-lights],#l-negative:checked~.lab-body label[for=l-negative],#g-aus:checked~.lab-body label[for=g-aus],#g-bnb:checked~.lab-body label[for=g-bnb],#g-aa:checked~.lab-body label[for=g-aa],#g-bb:checked~.lab-body label[for=g-bb],#g-ll:checked~.lab-body label[for=g-ll],#g-ee:checked~.lab-body label[for=g-ee],#g-regenbogen:checked~.lab-body label[for=g-regenbogen],#g-lava:checked~.lab-body label[for=g-lava],#g-tropen:checked~.lab-body label[for=g-tropen],#g-pollen:checked~.lab-body label[for=g-pollen],#g-bluete:checked~.lab-body label[for=g-bluete]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-#b-byte:checked~.lab-body .c-b-byte,#b-okta:checked~.lab-body .c-b-okta,#b-gate:checked~.lab-body .c-b-gate,#b-null:checked~.lab-body .c-b-null,#b-hexa:checked~.lab-body .c-b-hexa,#b-pari:checked~.lab-body .c-b-pari,#b-aski:checked~.lab-body .c-b-aski,#b-qubit:checked~.lab-body .c-b-qubit,#b-chroma:checked~.lab-body .c-b-chroma,#b-nibble:checked~.lab-body .c-b-nibble,#b-glitch:checked~.lab-body .c-b-glitch,#b-patch:checked~.lab-body .c-b-patch,#b-loop:checked~.lab-body .c-b-loop,#b-xor:checked~.lab-body .c-b-xor,#b-mira:checked~.lab-body .c-b-mira,#b-pixa:checked~.lab-body .c-b-pixa,#b-shift:checked~.lab-body .c-b-shift,#b-root:checked~.lab-body .c-b-root,#b-virus:checked~.lab-body .c-b-virus,#b-error:checked~.lab-body .c-b-error,#b-daemon:checked~.lab-body .c-b-daemon,#b-morse:checked~.lab-body .c-b-morse,#l-werk:checked~.lab-body .c-l-werk,#l-bnb:checked~.lab-body .c-l-bnb,#l-aa:checked~.lab-body .c-l-aa,#l-bb:checked~.lab-body .c-l-bb,#l-ll:checked~.lab-body .c-l-ll,#l-ee:checked~.lab-body .c-l-ee,#l-unicorn:checked~.lab-body .c-l-unicorn,#l-urzeit:checked~.lab-body .c-l-urzeit,#l-feder:checked~.lab-body .c-l-feder,#l-waben:checked~.lab-body .c-l-waben,#l-blueten:checked~.lab-body .c-l-blueten,#l-lights:checked~.lab-body .c-l-lights,#l-negative:checked~.lab-body .c-l-negative,#g-aus:checked~.lab-body .c-g-aus,#g-bnb:checked~.lab-body .c-g-bnb,#g-aa:checked~.lab-body .c-g-aa,#g-bb:checked~.lab-body .c-g-bb,#g-ll:checked~.lab-body .c-g-ll,#g-ee:checked~.lab-body .c-g-ee,#g-regenbogen:checked~.lab-body .c-g-regenbogen,#g-lava:checked~.lab-body .c-g-lava,#g-tropen:checked~.lab-body .c-g-tropen,#g-pollen:checked~.lab-body .c-g-pollen,#g-bluete:checked~.lab-body .c-g-bluete{display:block}
+#b-byte:checked~.lab-body label[for=b-byte],#b-okta:checked~.lab-body label[for=b-okta],#b-gate:checked~.lab-body label[for=b-gate],#b-null:checked~.lab-body label[for=b-null],#b-hexa:checked~.lab-body label[for=b-hexa],#b-pari:checked~.lab-body label[for=b-pari],#b-aski:checked~.lab-body label[for=b-aski],#b-qubit:checked~.lab-body label[for=b-qubit],#b-chroma:checked~.lab-body label[for=b-chroma],#b-nibble:checked~.lab-body label[for=b-nibble],#b-glitch:checked~.lab-body label[for=b-glitch],#b-patch:checked~.lab-body label[for=b-patch],#b-loop:checked~.lab-body label[for=b-loop],#b-xor:checked~.lab-body label[for=b-xor],#b-mira:checked~.lab-body label[for=b-mira],#b-pixa:checked~.lab-body label[for=b-pixa],#b-shift:checked~.lab-body label[for=b-shift],#b-root:checked~.lab-body label[for=b-root],#b-virus:checked~.lab-body label[for=b-virus],#b-error:checked~.lab-body label[for=b-error],#b-daemon:checked~.lab-body label[for=b-daemon],#b-morse:checked~.lab-body label[for=b-morse],#b-uni:checked~.lab-body label[for=b-uni],#b-rex:checked~.lab-body label[for=b-rex],#b-ara:checked~.lab-body label[for=b-ara],#b-duo:checked~.lab-body label[for=b-duo],#b-lily:checked~.lab-body label[for=b-lily],#l-werk:checked~.lab-body label[for=l-werk],#l-bnb:checked~.lab-body label[for=l-bnb],#l-aa:checked~.lab-body label[for=l-aa],#l-bb:checked~.lab-body label[for=l-bb],#l-ll:checked~.lab-body label[for=l-ll],#l-ee:checked~.lab-body label[for=l-ee],#l-unicorn:checked~.lab-body label[for=l-unicorn],#l-urzeit:checked~.lab-body label[for=l-urzeit],#l-feder:checked~.lab-body label[for=l-feder],#l-waben:checked~.lab-body label[for=l-waben],#l-blueten:checked~.lab-body label[for=l-blueten],#l-lights:checked~.lab-body label[for=l-lights],#l-negative:checked~.lab-body label[for=l-negative],#g-aus:checked~.lab-body label[for=g-aus],#g-bnb:checked~.lab-body label[for=g-bnb],#g-aa:checked~.lab-body label[for=g-aa],#g-bb:checked~.lab-body label[for=g-bb],#g-ll:checked~.lab-body label[for=g-ll],#g-ee:checked~.lab-body label[for=g-ee],#g-regenbogen:checked~.lab-body label[for=g-regenbogen],#g-lava:checked~.lab-body label[for=g-lava],#g-tropen:checked~.lab-body label[for=g-tropen],#g-pollen:checked~.lab-body label[for=g-pollen],#g-bluete:checked~.lab-body label[for=g-bluete]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+#b-byte:checked~.lab-body .c-b-byte,#b-okta:checked~.lab-body .c-b-okta,#b-gate:checked~.lab-body .c-b-gate,#b-null:checked~.lab-body .c-b-null,#b-hexa:checked~.lab-body .c-b-hexa,#b-pari:checked~.lab-body .c-b-pari,#b-aski:checked~.lab-body .c-b-aski,#b-qubit:checked~.lab-body .c-b-qubit,#b-chroma:checked~.lab-body .c-b-chroma,#b-nibble:checked~.lab-body .c-b-nibble,#b-glitch:checked~.lab-body .c-b-glitch,#b-patch:checked~.lab-body .c-b-patch,#b-loop:checked~.lab-body .c-b-loop,#b-xor:checked~.lab-body .c-b-xor,#b-mira:checked~.lab-body .c-b-mira,#b-pixa:checked~.lab-body .c-b-pixa,#b-shift:checked~.lab-body .c-b-shift,#b-root:checked~.lab-body .c-b-root,#b-virus:checked~.lab-body .c-b-virus,#b-error:checked~.lab-body .c-b-error,#b-daemon:checked~.lab-body .c-b-daemon,#b-morse:checked~.lab-body .c-b-morse,#b-uni:checked~.lab-body .c-b-uni,#b-rex:checked~.lab-body .c-b-rex,#b-ara:checked~.lab-body .c-b-ara,#b-duo:checked~.lab-body .c-b-duo,#b-lily:checked~.lab-body .c-b-lily,#l-werk:checked~.lab-body .c-l-werk,#l-bnb:checked~.lab-body .c-l-bnb,#l-aa:checked~.lab-body .c-l-aa,#l-bb:checked~.lab-body .c-l-bb,#l-ll:checked~.lab-body .c-l-ll,#l-ee:checked~.lab-body .c-l-ee,#l-unicorn:checked~.lab-body .c-l-unicorn,#l-urzeit:checked~.lab-body .c-l-urzeit,#l-feder:checked~.lab-body .c-l-feder,#l-waben:checked~.lab-body .c-l-waben,#l-blueten:checked~.lab-body .c-l-blueten,#l-lights:checked~.lab-body .c-l-lights,#l-negative:checked~.lab-body .c-l-negative,#g-aus:checked~.lab-body .c-g-aus,#g-bnb:checked~.lab-body .c-g-bnb,#g-aa:checked~.lab-body .c-g-aa,#g-bb:checked~.lab-body .c-g-bb,#g-ll:checked~.lab-body .c-g-ll,#g-ee:checked~.lab-body .c-g-ee,#g-regenbogen:checked~.lab-body .c-g-regenbogen,#g-lava:checked~.lab-body .c-g-lava,#g-tropen:checked~.lab-body .c-g-tropen,#g-pollen:checked~.lab-body .c-g-pollen,#g-bluete:checked~.lab-body .c-g-bluete{display:block}
 #g-bluete:checked~.lab-body .lab-fx i{width:3%;height:2.5%;border-radius:50% 0;background:#ffd6e8;animation-name:lab-schweben}
 .ab-step-a{background-image:url(../img/lab/back_a.png)}.ab-step-b{background-image:url(../img/lab/back_b.png)}
+.lab-tap label[for=t1]{display:block}
+#t1:checked~.lab-head .lab-tap label[for=t2]{display:block}
+#t2:checked~.lab-head .lab-tap label[for=t3]{display:block}
+#t3:checked~.lab-head .lab-tap label[for=t4]{display:block}
+#t4:checked~.lab-head .lab-tap label[for=t5]{display:block}
+#t5:checked~.lab-head .lab-tap label[for=t6]{display:block}
+#t6:checked~.lab-head .lab-tap label[for=t7]{display:block}
+#t1:checked~.lab-head .lab-tap label[for=t1]{display:none}
+#t2:checked~.lab-head .lab-tap label[for=t2]{display:none}
+#t3:checked~.lab-head .lab-tap label[for=t3]{display:none}
+#t4:checked~.lab-head .lab-tap label[for=t4]{display:none}
+#t5:checked~.lab-head .lab-tap label[for=t5]{display:none}
+#t6:checked~.lab-head .lab-tap label[for=t6]{display:none}
+#t7:checked~.lab-head .lab-tap label[for=t7]{display:none}
+#t7:checked~.lab-body .lab-secret{display:none}#t7:checked~.lab-body .lab-bots .lab-sbot{display:grid}#t7:checked~.lab-body .lab-bots{animation:lab-reveal 1.4s ease-out}#t7:checked~.lab-head .page-title{animation:lab-hue 1.4s linear}
 </style>
 </main>
 

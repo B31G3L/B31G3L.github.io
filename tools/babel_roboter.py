@@ -120,6 +120,24 @@ SIGN = {"OKTA": "wackelt mit den Armen", "HEXA": "dreht sich einmal", "ASKI": "w
         "QUBIT": "blinkt zwischen zwei Orten", "ROOT": "springt und landet hart", "VIRUS": "bläht sich auf",
         "ERROR": "blinkt rot und wackelt", "DAEMON": "wird dunkel", "MORSE": "funkt kurz-kurz-kurz"}
 
+# Geheim-Roboter: Aussehen, Spiel (Kürzel wie SPIELE), Errungenschaft, eigene Rolle dort
+SECRET_INFO = {
+    "UNI": ("Einhorn von der Seite, Regenbogenmähne und goldenes Horn", "bnb",
+            "einen Sieg auf Stufe 5 ohne Kurzschluss", "Behält seine eigene Regel, den Joker."),
+    "REX": ("Grüner Dino mit Rückenzacken und Bildschirm auf der Brust", "aa",
+            "einen Sieg auf Stufe 5", "Behält seine eigenen Werte."),
+    "ARA": ("Scharlachroter Papagei mit blau-gelben Flügeln, sitzt auf einer Stange", "ee",
+            "einen Lauf auf Stufe 5 ohne einen einzigen Fehler", "Plappert nach wie ein Echo. Seine Rolle kommt noch."),
+    "DUO": ("Zwei Hummeln, die zusammen einen Roboter bilden", "ll",
+            "einen gewonnenen Run auf Stufe 5", "Seine Rolle kommt noch."),
+    "LILY": ("Zierliche Blumenfee mit Blütenflügeln und kleiner Sternlilie", "bb",
+             "einen Sieg auf Stufe 5, ohne dass ein Roboter ausfällt", "Ihre Rolle kommt noch."),
+}
+ALL = ORDER + [s[0] for s in SECRET]
+# Rückansichten gibt es in Amps & Arcs nur für diese Geheimen
+BACK_SECRET = {"UNI", "REX"}
+TAPS = 7
+
 BB, AA, BUB, LL, EE = "Bits &amp; Bolts", "Amps &amp; Arcs", "Bots &amp; Buddies", "Lines &amp; Loads", "Echoes &amp; Encores"
 STUFE5 = "Sieg auf Stufe 5 mit diesem Roboter in "
 # (id, Name, wo man ihn bekommt)
@@ -155,18 +173,24 @@ def build_images():
     from PIL import Image
     sys.path.insert(0, os.path.join(BNB, "tools"))
     import lack_art
-    bots = [b.lower() for b in ORDER]
-    for b in bots:
+    for b in [b.lower() for b in ORDER]:
         shutil.copy(os.path.join(BNB, "assets", "robots", b + ".png"), os.path.join(IMG, "bots", b + ".png"))
+    bots = [b.lower() for b in ALL]
     lab = os.path.join(IMG, "lab")
     lack_art.site(lab, bots)
     for _, key, _, _ in SECRET:
         lack_art.silhouette(key, os.path.join(lab, f"umriss_{key}.png"))
+        src = os.path.join(BNB, "assets", "robots", key + ".png")
+        if not os.path.exists(src):
+            src = os.path.join(BNB, "assets", "robots", "planned", key + ".png")
+        shutil.copy(src, os.path.join(lab, key + ".png"))
     amps = os.path.join(OUT, "..", "Amps-and-Arcs", "assets", "robots")
     for view in ("back_a", "back_b"):
         atlas = Image.new("RGBA", (40 * len(bots), 48), (0, 0, 0, 0))
         for i, b in enumerate(bots):
-            atlas.paste(Image.open(os.path.join(amps, f"{b}_{view}.png")).convert("RGBA"), (i * 40, 0))
+            src = os.path.join(amps, f"{b}_{view}.png")
+            if os.path.exists(src):
+                atlas.paste(Image.open(src).convert("RGBA"), (i * 40, 0))
         atlas.save(os.path.join(lab, f"{view}.png"), optimize=True)
 
 
@@ -201,11 +225,13 @@ SIG_DEFAULT = "15%{transform:translateY(-35%)}35%{transform:none}"
 
 
 def css():
-    n = len(ORDER)
+    n = len(ALL)
     rules = [f".lab-body{{--n:{n}}}.lab-paints label{{background-size:calc({n} * 100%) 100%}}"]
     sel, show = [], []
-    for i, b in enumerate(ORDER):
+    for i, b in enumerate(ALL):
         k = b.lower()
+        if b in SECRET_INFO and b not in BACK_SECRET:
+            rules.append(f"#b-{k}:checked~.lab-body .ab-hinten{{display:none}}")
         rules.append(f"#b-{k}:checked~.lab-body{{--x:{i / (n - 1) * 100:.4f}%}}")
         sel.append(f"#b-{k}:checked~.lab-body label[for=b-{k}]")
         show.append(f"#b-{k}:checked~.lab-body .c-b-{k}")
@@ -232,11 +258,25 @@ def css():
     rules.append("#g-bluete:checked~.lab-body .lab-fx i{width:3%;height:2.5%;border-radius:50% 0;background:#ffd6e8;"
                  "animation-name:lab-schweben}")
     rules.append(".ab-step-a{background-image:url(../img/lab/back_a.png)}.ab-step-b{background-image:url(../img/lab/back_b.png)}")
+    # Trick: 7× auf die Überschrift tippen. Jeder Schalter zeigt den nächsten, der siebte deckt die Geheimen auf.
+    rules.append(".lab-tap label[for=t1]{display:block}")
+    rules += [f"#t{k}:checked~.lab-head .lab-tap label[for=t{k + 1}]{{display:block}}" for k in range(1, TAPS)]
+    rules += [f"#t{k}:checked~.lab-head .lab-tap label[for=t{k}]{{display:none}}" for k in range(1, TAPS + 1)]
+    rules.append(f"#t{TAPS}:checked~.lab-body .lab-secret{{display:none}}"
+                 f"#t{TAPS}:checked~.lab-body .lab-bots .lab-sbot{{display:grid}}"
+                 f"#t{TAPS}:checked~.lab-body .lab-bots{{animation:lab-reveal 1.4s ease-out}}"
+                 f"#t{TAPS}:checked~.lab-head .page-title{{animation:lab-hue 1.4s linear}}")
     return "\n".join(rules)
 
 
 def roles_html(b):
     rows = []
+    if b in SECRET_INFO:
+        form, home, ach, own = SECRET_INFO[b]
+        for gid, gname, col in SPIELE:
+            txt = own if gid == home else "Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit."
+            rows.append(f'<li style="--c:{col}"><b>{gname}</b><span>{txt}</span></li>')
+        return "".join(rows)
     for gid, gname, col in SPIELE:
         now = ROLES[b][[s[0] for s in SPIELE].index(gid)]
         plan = PLAN.get(b, {}).get(gid)
@@ -246,6 +286,16 @@ def roles_html(b):
 
 
 def about_html(b):
+    if b in SECRET_INFO:
+        form, home, ach, own = SECRET_INFO[b]
+        game = dict((g, n) for g, n, _ in SPIELE)[home]
+        return (f'        <div class="lab-about c-b-{b.lower()}">\n'
+                f'          <h2 class="lab-name">{b} <span class="lab-tag">geheim</span></h2>\n'
+                f'          <p class="lab-desc">{form}. Versteckt in {game}: frei mit einem Trick auf der Startseite oder durch {ach}. '
+                f'Einmal frei, lebt er in allen BABEL-Spielen.</p>\n'
+                f'          <h3 class="lab-h">Was er in den Spielen macht</h3>\n'
+                f'          <ul class="lab-roles">{roles_html(b)}</ul>\n'
+                f'        </div>')
     return (f'        <div class="lab-about c-b-{b.lower()}">\n'
             f'          <h2 class="lab-name">{b}</h2>\n'
             f'          <p class="lab-desc">{FORM[b]}. Zuhause: {HOME[b]}.</p>\n'
@@ -269,13 +319,18 @@ def anim_html(cls, title, where, sig_cap):
 def body():
     n = len(ORDER)
     inputs = []
-    for b in ORDER:
+    for b in ALL:
         k = b.lower()
         inputs.append(f'<input class="lab-r" type="radio" name="bot" id="b-{k}"{" checked" if b == "BYTE" else ""}>')
     for lid, *_ in LACKE:
         inputs.append(f'<input class="lab-r" type="radio" name="lack" id="l-{lid}"{" checked" if lid == "werk" else ""}>')
     for gid, *_ in GLOWS:
         inputs.append(f'<input class="lab-r" type="radio" name="glow" id="g-{gid}"{" checked" if gid == DEFAULT_GLOW else ""}>')
+    for k in range(1, TAPS + 1):
+        inputs.append(f'<input class="lab-r" type="checkbox" id="t{k}" tabindex="-1">')
+    taps = "".join(f'<label for="t{k}"></label>' for k in range(1, TAPS + 1))
+    sbots = "\n".join(f'        <label class="lab-sbot" for="b-{key}" title="{name}"><img class="pix" src="../img/lab/{key}.png" alt="{name}" width="40" height="48"></label>'
+                       for name, key, _, _ in SECRET)
 
     bots = "\n".join(f'        <label for="b-{b.lower()}" title="{b}"><img class="pix" src="../img/bots/{b.lower()}.png" alt="{b}" width="40" height="48"></label>'
                      for b in ORDER)
@@ -283,26 +338,29 @@ def body():
                        for name, key, game, _ in SECRET)
     paints = "\n".join(f'          <label for="l-{lid}" title="{name}"></label>' for lid, name, _ in LACKE)
     glows = "\n".join(f'          <label for="g-{gid}" title="{name}"><i></i><span>{name}</span></label>' for gid, name, *_ in GLOWS)
-    about = "\n".join(about_html(b) for b in ORDER)
+    about = "\n".join(about_html(b) for b in ALL)
     cap_l = "\n".join(f'          <p class="c-l-{lid}"><b>{name}</b> · {where}</p>' for lid, name, where in LACKE)
     cap_g = "\n".join(f'          <p class="c-g-{gid}"><b>{name}</b>{" (" + kind + ")" if kind else ""} · {where}</p>'
                       for gid, name, kind, _, where in GLOWS)
-    sig_cap = "".join(f'<span class="c-b-{b.lower()}">{b} {SIGN.get(b, "hüpft vor Freude")}.</span>' for b in ORDER)
+    sig_cap = "".join(f'<span class="c-b-{b.lower()}">{b} {SIGN.get(b, "hüpft vor Freude")}.</span>' for b in ALL)
     sparks = "".join(f'<i style="left:{12 + (k * 37) % 76}%;animation-delay:-{k * 0.37:.2f}s"></i>' for k in range(SPARKS))
     anims = "\n".join(anim_html(c, t, w, sig_cap) for c, t, w in ANIMS)
     secrets_list = "\n".join(f'        <li><b>{name}</b>, {form}, kommt aus {game}.</li>' for name, _, game, form in SECRET)
     return f"""  <div class="wrap babel-game lab-page">
     <a class="back-link" href="../">← B.A.B.E.L.</a>
     <p class="eyebrow">Steckbriefe · Lacke · Animationen</p>
-    <h1 class="page-title">Die Roboter</h1>
-    <p class="lead">{n} Roboter wohnen in BABEL, jeder mit einem Zuhause im PC und einer Eigenart, die er in jedes Spiel mitbringt. Tipp einen an.</p>
 
     <div class="lab">
       {chr(10).join("      " + s for s in inputs).strip()}
+      <div class="lab-head">
+        <h1 class="page-title">Die Roboter<span class="lab-tap">{taps}</span></h1>
+        <p class="lead">{n} Roboter wohnen in BABEL, jeder mit einem Zuhause im PC und einer Eigenart, die er in jedes Spiel mitbringt. Tipp einen an.</p>
+      </div>
       <div class="lab-body">
         <div class="lab-bots">
 {bots}
 {secret}
+{sbots}
         </div>
 {about}
 
