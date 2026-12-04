@@ -866,3 +866,51 @@ a.mini-bot:hover { text-decoration: none; border-color: var(--bot); }
   33% { filter: hue-rotate(226deg); opacity: .5; } 50% { filter: hue-rotate(226deg); opacity: 1; } 66% { filter: hue-rotate(226deg); opacity: .5; }
   67% { filter: hue-rotate(51deg); opacity: .5; } 83% { filter: hue-rotate(51deg); opacity: 1; } 100% { filter: hue-rotate(51deg); opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .lab-glow { animation: none !important; } .lab-fx { display: none !important; } }
+/* Roboter-Seite: Steckbrief, Rollen je Spiel, Animationen */
+.lab-about, .lab-sigcap span { display: none; }
+.lab-bots { margin-top: 10px; }
+.lab-name { margin: 22px 0 2px !important; font-size: 2rem !important; }
+.lab-desc { margin: 0 0 6px; color: var(--ink-soft); }
+.lab-roles { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 6px; }
+.lab-roles li { display: grid; grid-template-columns: 11.5em 1fr; gap: 12px; padding: 9px 12px; border: 1px solid var(--line);
+  border-left: 4px solid var(--c); border-radius: 10px; background: var(--surface); font-size: .95rem; }
+.lab-roles li b { color: var(--c); font-weight: 600; }
+.lab-plan { display: block; margin-top: 3px; font-size: .86rem; color: var(--ink-soft); }
+.lab-plan::before { content: "→ "; color: var(--accent); }
+@media (max-width: 560px) { .lab-roles li { grid-template-columns: 1fr; gap: 2px; } }
+.lab-anims { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 8px; }
+.lab-anim { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.lab-anim figcaption { padding: 8px 12px 12px; font-size: .86rem; color: var(--ink-soft); display: grid; gap: 2px; }
+.lab-anim figcaption b { color: var(--ink); font-size: .95rem; }
+.lab-sigcap { color: var(--accent); font-size: .86rem; }
+.ab-box { position: relative; height: 150px; background: radial-gradient(circle at 50% 70%, #18231d, #0b110d 75%); overflow: hidden; }
+.ab-box::after { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 2px; background: #26312b; }
+.ab-move { position: absolute; left: 50%; bottom: 20px; width: 80px; height: 96px; margin-left: -40px; }
+.ab { position: absolute; inset: 0; background-repeat: no-repeat; image-rendering: pixelated; transform-origin: 50% 100%;
+  background-size: calc(var(--n) * 100%) 100%; background-position: var(--x) 0; }
+.ab-steh .ab { animation: ab-wipp 2.4s ease-in-out infinite; }
+.ab-lauf .ab-move { animation: ab-walk 7s linear infinite; }
+.ab-lauf .ab { animation: ab-bob .36s ease-in-out infinite alternate; }
+.ab-hops .ab { animation: ab-hop 1.8s ease-out infinite; }
+.ab-schuett .ab { animation: ab-shake 2.2s linear infinite; }
+.ab-sig .ab { animation-duration: 2.6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.ab-hinten .ab-box { background: repeating-linear-gradient(180deg, #121a15 0 18px, #0d140f 18px 36px); animation: ab-lane .6s linear infinite; }
+.ab-hinten .ab-box::after { display: none; }
+.ab-hinten .ab-move { animation: ab-bob .3s ease-in-out infinite alternate; }
+.ab-step-a { animation: ab-step-a .6s steps(1) infinite; }
+.ab-step-b { animation: ab-step-b .6s steps(1) infinite; }
+.ab-kampf .ab-move { animation: ab-lunge 2.6s ease-in-out infinite; }
+.ab-kampf .ab { animation: ab-wipp 1.2s ease-in-out infinite; }
+@keyframes ab-wipp { 0%, 100% { transform: none; } 50% { transform: translateY(-4%); } }
+@keyframes ab-bob { to { transform: translateY(-5%); } }
+@keyframes ab-walk { 0% { transform: translateX(-75%); } 49.9% { transform: translateX(75%); }
+  50% { transform: translateX(75%) scaleX(-1); } 99.9% { transform: translateX(-75%) scaleX(-1); } 100% { transform: translateX(-75%); } }
+@keyframes ab-hop { 0%, 45%, 100% { transform: none; } 8% { transform: scale(1.08, .9); } 20% { transform: translateY(-32%) scale(.95, 1.06); }
+  33% { transform: scale(1.1, .88); } }
+@keyframes ab-shake { 0%, 40%, 100% { transform: none; filter: none; } 5%, 15%, 25% { transform: rotate(-7deg); filter: sepia(1) saturate(7) hue-rotate(-50deg); }
+  10%, 20%, 30% { transform: rotate(7deg); } }
+@keyframes ab-lane { to { background-position: 0 36px; } }
+@keyframes ab-step-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes ab-step-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes ab-lunge { 0%, 60%, 100% { transform: none; } 70% { transform: translateX(-12%); } 76% { transform: translateX(45%); } 86% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lab-anim * { animation: none !important; } }

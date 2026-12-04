@@ -36,6 +36,90 @@ SECRET = [("UNI", "uni", "Bits &amp; Bolts", "Einhorn"), ("REX", "rex", "Amps &a
           ("ARA", "ara", "Echoes &amp; Encores", "Papagei"), ("DUO", "duo", "Lines &amp; Loads", "zwei Hummeln"),
           ("LILY", "lily", "Bots &amp; Buddies", "Blumenfee")]
 
+# Spiele in der Reihenfolge von B.A.B.E.L.
+SPIELE = [("bb", "Bots &amp; Buddies", "#3dff7a"), ("aa", "Amps &amp; Arcs", "#ff5252"), ("bnb", "Bits &amp; Bolts", "#ffb000"),
+          ("ee", "Echoes &amp; Encores", "#ff5cf0"), ("ll", "Lines &amp; Loads", "#4de8ff")]
+BESUCH = "Kommt als Besucher mit Aufträgen."
+FEHLT = "Ist hier noch nicht dabei."
+OHNE = "Hat noch kein Rätsel und bleibt gesperrt."
+# Was jeder Roboter heute in den Spielen tut: bb, aa, bnb, ee, ll
+ROLES = {
+    "BYTE": ["Werte 3/3/3/3, heilt 2 je Zug.", "Der Allrounder mit Grundwerten.", "Die Grundregel ohne Zusatz.",
+             "Rätsel „Nullen &amp; Einsen“, +2 Tipps.", "Alles läuft 8 % schneller."],
+    "OKTA": ["Rundumschlag: trifft alle Gegner.", "8 statt 6 Werkzeugplätze.", "Hinweise als Oktalzahlen.",
+             "Rätsel „Futoshiki“, der erste Fehler je Etage kostet nichts.", BESUCH],
+    "GATE": ["Tank: zieht Angriffe auf sich, Panzerung +2.", "Nur Nahkampf, Schutz wird zu Schaden.",
+             "Zeichen = und × zwischen den Zellen.", "Rätsel „Bauteile“, der erste Fehler je Etage kostet nichts.",
+             "Maschinen arbeiten 15 % schneller."],
+    "NULL": ["20 % Ausweichen.", "Nur Nahkampf, seine Aura wächst mit dem Akku („Nullfeld“).",
+             "Zeigt, wo die erste 0 einer Linie steht.", "Rätsel „Kakurasu“, +1 Ladung.", "Schächte arbeiten 30 % schneller."],
+    "HEXA": ["+20 % Volltreffer.", "Jeder 8. Treffer zählt dreifach („Hexschuss“).", "Hinweise als Hexzahlen.",
+             "Rätsel „Sterne“, +2 Tipps.", BESUCH],
+    "PARI": ["Stromdieb: holt sich 30 % des Schadens zurück.", "Je 4 Funken +1 % Schaden, die Werkbank kostet 20 % mehr.",
+             "Blöcke mit gleich vielen Nullen und Einsen.", "Rätsel „Zahlenpaare“.", BESUCH],
+    "ASKI": ["+30 % Schrauben fürs Team.", "Bauteile wirken doppelt, die Werkbank zeigt nur 3 Angebote.",
+             "Hinweise als ASCII-Zeichen.", "Rätsel „Nonogramm“, Belohnungen doppelt.", "Jede Schicht dauert 30 s länger."],
+    "QUBIT": ["30 % Ausweichen.", "Updates werden zufällig eine Güte besser oder schlechter.", "Verschränkte Paare.",
+              "Rätsel „Licht an“, +1 Ladung.", BESUCH],
+    "CHROMA": ["+50 % Erfahrung fürs Team.", "Wechselt jeden Takt zwischen Fern- und Nahkampf („Prisma“).",
+               "Farbbalken als Hinweise.", OHNE, BESUCH],
+    "NIBBLE": ["Stromdieb 20 %, +15 % Schrauben.", "Nur 4 Werkzeugplätze, dafür zählen die Werkzeuge doppelt.",
+               "Summen-Rahmen über 4 Zellen.", "Rätsel „Nurikabe“, der erste Fehler je Etage kostet nichts.", BESUCH],
+    "GLITCH": ["Glaskanone, +30 % Volltreffer.", "Springt bei einem Treffer an eine freie Stelle.",
+               "Zwei Pixelmuster, nur eines stimmt.", "Rätsel „Hitori“, +2 Tipps.", BESUCH],
+    "PATCH": ["Schild: blockt 2 Treffer.", "Ladeperlen zählen doppelt, Zerlegen bringt den vollen Preis.",
+              "Der erste Kurzschluss je Rätsel kostet nichts.", "Rätsel „Flicken“, Belohnungen doppelt.",
+              "Zeigt die Anleitung im ersten Run, Bänder 30 % schneller."],
+    "LOOP": ["+20 % Tempo.", "Jeder 4. Einsatz wiederholt sich.", "Das Raster hat keinen Rand und läuft an den Seiten weiter.",
+             "Rätsel „Stromkreis“, +1 Ladung.", BESUCH],
+    "XOR": ["Scharfschütze: zielt auf die hintere Reihe.", "Nur die stärkste Bauart zählt, dafür eine Stufe mehr.",
+            "Zählt die Unterschiede zwischen Nachbarlinien.", OHNE, "Aufrüster arbeiten 40 % schneller."],
+    "MIRA": ["Stacheln 3: wirft Schaden zurück.", "Schüsse gehen gespiegelt auch nach hinten, mit halbem Schaden.",
+             "Verbindet Linien, die Spiegelbilder sind.", OHNE, "Die Lötstation baut jedes 4. Teil doppelt."],
+    "PIXA": ["Heilt 3 je Zug.", "Geschosse teilen sich beim Treffer.", "Pixelblöcke an Zeilen und Spalten.",
+             "Rätsel „Lieferwege“, Belohnungen doppelt.", BESUCH],
+    "SHIFT": ["Ist als Erster dran, 10 % Ausweichen.", "In Fahrt +50 % Schaden, im Stand −25 %.",
+              "Nachbarlinien sind um eine Stelle verschoben.", "Rätsel „Rohre“, der erste Fehler je Etage kostet nichts.",
+              "Schredder arbeiten 30 % schneller."],
+    "ROOT": ["Panzerung +2.", "Wächst mit jedem Update („Wurzelbeben“).", "Keine drei Gleichen auf den Diagonalen.",
+             "Rätsel „Zelte“.", BESUCH],
+    "VIRUS": ["Getroffene rosten: 2 Schaden je Zug.", "Steckt an, aber das Rauschen kommt 10 % schneller.",
+              "Ereignis: Ansteckung nach einem Kurzschluss.", OHNE, FEHLT],
+    "ERROR": ["Stacheln 2, +10 % Volltreffer.", "Unter halbem Akku +50 % Schaden („Absturz“).",
+              "Ereignis: Eine Vorgabe ist falsch.", "Rätsel „Minen“, +1 Ladung.", FEHLT],
+    "DAEMON": ["Ist als Erster dran, Stromdieb 15 %.", "2 Hilfsprozesse, später mehr („Hintergrunddienst“).",
+               "Ereignis „Eile“: Aufträge mit Frist.", OHNE, FEHLT],
+    "MORSE": ["Zielt nach hinten, +25 % Erfahrung fürs Team.", "Abwechselnd kurz (60 %) und lang (160 %).",
+              "Ereignis „Nebel“.", OHNE, BESUCH],
+}
+# Beschlossene Änderungen (docs/BABEL.md, 04.12.2026), noch nicht in den Spielen: Spiel -> neue Rolle
+PLAN = {
+    "OKTA": {"ee": "Rätsel „Minen“ (jede Zahl zählt 8 Nachbarn).", "ll": "Wird spielbar."},
+    "GATE": {"ee": "+1 Ladung.", "ll": "Filter und Weichen arbeiten schneller."},
+    "PATCH": {"ee": "Der erste Fehler je Etage kostet nichts.", "ll": "Abriss gibt alles zurück."},
+    "LOOP": {"bb": "Jeder 3. Angriff wird wiederholt."},
+    "HEXA": {"aa": "Jeder 16. Treffer zählt fünffach."},
+    "ASKI": {"ee": "Rätsel „Lieferwege“."},
+    "PIXA": {"ee": "Rätsel „Nonogramm“.", "bb": "Blendet: Gegner verfehlen ihn zu 15 %."},
+    "CHROMA": {"bb": "Wechselt jede Runde die Farbe: Rot Angriff, Grün Abwehr, Blau Tempo.", "ee": "Neues Rätsel „Fillomino“."},
+    "PARI": {"bb": "Nimmt die Hälfte des Schadens eines Teamkollegen."},
+    "MIRA": {"ee": "Neues Rätsel „Spiegellabyrinth“."},
+    "SHIFT": {"ll": "Bänder arbeiten 30 % schneller."},
+    "XOR": {"ee": "Neues Rätsel „Unterschiede“."},
+    "GLITCH": {"bb": "Sein Schaden schwankt zufällig zwischen 50 und 200 %.", "ee": "Rätsel „Futoshiki“."},
+    "ROOT": {"bb": "„Admin“: das ganze Team +10 % Angriff."},
+    "VIRUS": {"ee": "Neues Rätsel „Ansteckung“.", "ll": BESUCH},
+    "ERROR": {"ee": "Rätsel „Hitori“.", "ll": BESUCH, "bb": "Unter halber Energie +50 % Schaden."},
+    "DAEMON": {"bb": "Ein Hilfsprozess greift jede Runde mit an.", "ee": "Neues Rätsel „Wolkenkratzer“.", "ll": BESUCH},
+    "MORSE": {"bb": "Angriffe abwechselnd kurz (60 %) und lang (160 %).", "ee": "Neues Rätsel „Strichcode“."},
+}
+# Eigene Aktion beim Antippen auf der Startseite (wie home_crew.gd in Bits & Bolts)
+SIGN = {"OKTA": "wackelt mit den Armen", "HEXA": "dreht sich einmal", "ASKI": "wird platt und schnellt hoch",
+        "CHROMA": "wechselt Rot, Grün, Blau", "MIRA": "spiegelt sich", "SHIFT": "rutscht zur Seite", "LOOP": "dreht sich rückwärts",
+        "GLITCH": "zuckt und flackert", "NULL": "wird fast unsichtbar", "PATCH": "duckt sich", "NIBBLE": "beißt zu",
+        "QUBIT": "blinkt zwischen zwei Orten", "ROOT": "springt und landet hart", "VIRUS": "bläht sich auf",
+        "ERROR": "blinkt rot und wackelt", "DAEMON": "wird dunkel", "MORSE": "funkt kurz-kurz-kurz"}
+
 BB, AA, BUB, LL, EE = "Bits &amp; Bolts", "Amps &amp; Arcs", "Bots &amp; Buddies", "Lines &amp; Loads", "Echoes &amp; Encores"
 STUFE5 = "Sieg auf Stufe 5 mit diesem Roboter in "
 # (id, Name, wo man ihn bekommt)
@@ -66,7 +150,9 @@ SPARKS = 10
 
 
 def build_images():
-    """Roboterbilder aus Bits & Bolts übernehmen und die Atlanten für Lacke und Glows schreiben."""
+    """Roboterbilder aus Bits & Bolts übernehmen, Atlanten für Lacke und Glows schreiben und die Rückansichten
+    aus Amps & Arcs (Schritt a und b) als Atlanten zusammensetzen."""
+    from PIL import Image
     sys.path.insert(0, os.path.join(BNB, "tools"))
     import lack_art
     bots = [b.lower() for b in ORDER]
@@ -76,18 +162,57 @@ def build_images():
     lack_art.site(lab, bots)
     for _, key, _, _ in SECRET:
         lack_art.silhouette(key, os.path.join(lab, f"umriss_{key}.png"))
+    amps = os.path.join(OUT, "..", "Amps-and-Arcs", "assets", "robots")
+    for view in ("back_a", "back_b"):
+        atlas = Image.new("RGBA", (40 * len(bots), 48), (0, 0, 0, 0))
+        for i, b in enumerate(bots):
+            atlas.paste(Image.open(os.path.join(amps, f"{b}_{view}.png")).convert("RGBA"), (i * 40, 0))
+        atlas.save(os.path.join(lab, f"{view}.png"), optimize=True)
+
+
+# Animationen: (Klasse, Titel, wo im Spiel)
+ANIMS = [("steh", "Steht und wippt", "Startseite aller Spiele: die Gruppe wippt sanft in einer Welle."),
+         ("lauf", "Läuft hin und her", "Bits &amp; Bolts und Echoes unter dem Raster, Lines &amp; Loads durch die Halle. Er dreht sich in Laufrichtung."),
+         ("hops", "Freut sich", "Hüpft bei einer gelösten Zeile oder einem Sieg."),
+         ("schuett", "Schüttelt sich", "Bei einem Kurzschluss oder Fehler blinkt er rot und wackelt."),
+         ("sig", "Seine eigene Aktion", "Antippen auf der Startseite."),
+         ("hinten", "Von hinten", "Amps &amp; Arcs: läuft durch den Schlauch, Schritt für Schritt."),
+         ("kampf", "Im Kampf", "Bots &amp; Buddies: wippt in der Reihe und macht einen Ausfallschritt zum Angriff.")]
+SIG_KF = {
+    "OKTA": "20%{transform:rotate(12deg)}40%{transform:rotate(-12deg)}55%{transform:rotate(9deg)}70%{transform:rotate(-9deg)}80%{transform:none}",
+    "HEXA": "60%{transform:rotate(360deg)}60.1%,100%{transform:none}",
+    "LOOP": "60%{transform:rotate(-360deg)}60.1%,100%{transform:none}",
+    "ASKI": "12%{transform:scale(1.18,.78)}28%{transform:scale(.9,1.14)}42%{transform:scale(1.04,.94)}55%{transform:none}",
+    "CHROMA": "15%{filter:sepia(1) saturate(6) hue-rotate(-40deg)}35%{filter:sepia(1) saturate(6) hue-rotate(70deg)}55%{filter:sepia(1) saturate(6) hue-rotate(180deg)}70%{filter:none}",
+    "MIRA": "35%,70%{transform:scaleX(-1)}",
+    "SHIFT": "15%{transform:translateX(40%)}35%{transform:translateX(-20%)}50%{transform:none}",
+    "GLITCH": "5%{transform:translateX(8%);filter:hue-rotate(90deg)}10%{transform:translateX(-6%)}15%{transform:none;filter:hue-rotate(200deg)}20%{transform:translateX(5%)}25%{transform:none;filter:none}",
+    "NULL": "30%,50%{opacity:.2}70%{opacity:1}",
+    "PATCH": "15%{transform:scaleY(.8)}30%{transform:scaleY(1.1)}45%{transform:none}",
+    "NIBBLE": "10%{transform:scaleX(1.2)}20%{transform:scaleX(.9)}30%{transform:scaleX(1.15)}40%{transform:none}",
+    "QUBIT": "10%,30%{opacity:.3}20%,40%{opacity:1}",
+    "ROOT": "20%{transform:translateY(-30%)}45%{transform:none}52%{transform:translateY(-6%)}58%{transform:none}",
+    "VIRUS": "15%{transform:scale(1.25)}30%{transform:scale(.9)}45%{transform:none}",
+    "ERROR": "8%,24%{filter:sepia(1) saturate(8) hue-rotate(-50deg);transform:rotate(8deg)}16%{filter:none;transform:rotate(-8deg)}32%{filter:none;transform:none}",
+    "DAEMON": "30%,50%{filter:brightness(.45) sepia(1) hue-rotate(220deg) saturate(3)}75%{filter:none}",
+    "MORSE": "6%,18%,30%{filter:brightness(2.2)}12%,24%,36%{filter:none}",
+}
+SIG_DEFAULT = "15%{transform:translateY(-35%)}35%{transform:none}"
 
 
 def css():
     n = len(ORDER)
-    rules = []
+    rules = [f".lab-body{{--n:{n}}}.lab-paints label{{background-size:calc({n} * 100%) 100%}}"]
+    sel, show = [], []
     for i, b in enumerate(ORDER):
         k = b.lower()
         rules.append(f"#b-{k}:checked~.lab-body{{--x:{i / (n - 1) * 100:.4f}%}}")
-    sel = [f"#b-{b.lower()}:checked~.lab-body label[for=b-{b.lower()}]" for b in ORDER]
-    show = [f"#b-{b.lower()}:checked~.lab-body .c-b-{b.lower()}" for b in ORDER]
+        sel.append(f"#b-{k}:checked~.lab-body label[for=b-{k}]")
+        show.append(f"#b-{k}:checked~.lab-body .c-b-{k}")
+        rules.append(f"#b-{k}:checked~.lab-body .ab-sig .ab{{animation-name:sig-{k}}}"
+                     f"@keyframes sig-{k}{{{SIG_KF.get(b, SIG_DEFAULT)}}}")
     for lid, *_ in LACKE:
-        rules.append(f"#l-{lid}:checked~.lab-body .lab-bot{{background-image:url(../img/lab/lack_{lid}.png)}}")
+        rules.append(f"#l-{lid}:checked~.lab-body :is(.lab-bot,.ab-paint){{background-image:url(../img/lab/lack_{lid}.png)}}")
         sel.append(f"#l-{lid}:checked~.lab-body label[for=l-{lid}]")
         show.append(f"#l-{lid}:checked~.lab-body .c-l-{lid}")
         rules.append(f".lab-paints label[for=l-{lid}]{{background-image:url(../img/lab/lack_{lid}.png)}}")
@@ -106,8 +231,39 @@ def css():
     rules.append(",".join(show) + "{display:block}")
     rules.append("#g-bluete:checked~.lab-body .lab-fx i{width:3%;height:2.5%;border-radius:50% 0;background:#ffd6e8;"
                  "animation-name:lab-schweben}")
-    rules.append(f".lab-body{{--n:{n}}}.lab-paints label{{background-size:calc({n} * 100%) 100%}}")
+    rules.append(".ab-step-a{background-image:url(../img/lab/back_a.png)}.ab-step-b{background-image:url(../img/lab/back_b.png)}")
     return "\n".join(rules)
+
+
+def roles_html(b):
+    rows = []
+    for gid, gname, col in SPIELE:
+        now = ROLES[b][[s[0] for s in SPIELE].index(gid)]
+        plan = PLAN.get(b, {}).get(gid)
+        extra = f'<span class="lab-plan">geplant: {plan}</span>' if plan else ""
+        rows.append(f'<li style="--c:{col}"><b>{gname}</b><span>{now}{extra}</span></li>')
+    return "".join(rows)
+
+
+def about_html(b):
+    return (f'        <div class="lab-about c-b-{b.lower()}">\n'
+            f'          <h2 class="lab-name">{b}</h2>\n'
+            f'          <p class="lab-desc">{FORM[b]}. Zuhause: {HOME[b]}.</p>\n'
+            f'          <h3 class="lab-h">Was er in den Spielen macht</h3>\n'
+            f'          <ul class="lab-roles">{roles_html(b)}</ul>\n'
+            f'        </div>')
+
+
+def anim_html(cls, title, where, sig_cap):
+    if cls == "hinten":
+        sprite = '<div class="ab ab-step-a"></div><div class="ab ab-step-b"></div>'
+    else:
+        sprite = '<div class="ab ab-paint"></div>'
+    note = f'<small class="lab-sigcap">{sig_cap}</small>' if cls == "sig" else ""
+    return (f'          <figure class="lab-anim ab-{cls}">\n'
+            f'            <div class="ab-box"><div class="ab-move">{sprite}</div></div>\n'
+            f'            <figcaption><b>{title}</b>{note}<span>{where}</span></figcaption>\n'
+            f'          </figure>')
 
 
 def body():
@@ -125,46 +281,53 @@ def body():
                      for b in ORDER)
     secret = "\n".join(f'        <span class="lab-secret" title="{name}: geheim, freischaltbar in {game}"><img class="pix" src="../img/lab/umriss_{key}.png" alt="Geheimer Roboter" width="40" height="48"><b>?</b></span>'
                        for name, key, game, _ in SECRET)
-    paints = "\n".join(f'        <label for="l-{lid}" title="{name}"></label>' for lid, name, _ in LACKE)
-    glows = "\n".join(f'        <label for="g-{gid}" title="{name}"><i></i><span>{name}</span></label>' for gid, name, *_ in GLOWS)
-    cap_b = "\n".join(f'          <p class="c-b-{b.lower()}"><b>{b}</b> · {FORM[b]}. Zuhause: {HOME[b]}.</p>' for b in ORDER)
+    paints = "\n".join(f'          <label for="l-{lid}" title="{name}"></label>' for lid, name, _ in LACKE)
+    glows = "\n".join(f'          <label for="g-{gid}" title="{name}"><i></i><span>{name}</span></label>' for gid, name, *_ in GLOWS)
+    about = "\n".join(about_html(b) for b in ORDER)
     cap_l = "\n".join(f'          <p class="c-l-{lid}"><b>{name}</b> · {where}</p>' for lid, name, where in LACKE)
     cap_g = "\n".join(f'          <p class="c-g-{gid}"><b>{name}</b>{" (" + kind + ")" if kind else ""} · {where}</p>'
                       for gid, name, kind, _, where in GLOWS)
+    sig_cap = "".join(f'<span class="c-b-{b.lower()}">{b} {SIGN.get(b, "hüpft vor Freude")}.</span>' for b in ORDER)
     sparks = "".join(f'<i style="left:{12 + (k * 37) % 76}%;animation-delay:-{k * 0.37:.2f}s"></i>' for k in range(SPARKS))
+    anims = "\n".join(anim_html(c, t, w, sig_cap) for c, t, w in ANIMS)
     secrets_list = "\n".join(f'        <li><b>{name}</b>, {form}, kommt aus {game}.</li>' for name, _, game, form in SECRET)
     return f"""  <div class="wrap babel-game lab-page">
     <a class="back-link" href="../">← B.A.B.E.L.</a>
-    <p class="eyebrow">Werkstatt · Lacke und Glows</p>
+    <p class="eyebrow">Steckbriefe · Lacke · Animationen</p>
     <h1 class="page-title">Die Roboter</h1>
-    <p class="lead">{n} Roboter wohnen in BABEL. In jedem der fünf Spiele lassen sie sich in der Werkstatt lackieren, und dazu kommt ein Glow, ein Schein rings um den Roboter. Lack und Glow lassen sich frei kombinieren. Was man in einem Spiel erspielt, gilt in allen.</p>
-    <p class="lab-note">Hier kannst du jeden Roboter mit jedem Lack und Glow ausprobieren. Die neuen Lacke und Glows sind ein Entwurf und kommen erst noch in die Spiele.</p>
+    <p class="lead">{n} Roboter wohnen in BABEL, jeder mit einem Zuhause im PC und einer Eigenart, die er in jedes Spiel mitbringt. Tipp einen an.</p>
 
     <div class="lab">
       {chr(10).join("      " + s for s in inputs).strip()}
       <div class="lab-body">
+        <div class="lab-bots">
+{bots}
+{secret}
+        </div>
+{about}
+
+        <h3 class="lab-h">Lack und Glow</h3>
+        <p class="lab-note">In jedem Spiel lässt sich der Roboter in der Werkstatt lackieren, dazu kommt ein Glow, ein Schein rings um ihn. Beides lässt sich frei kombinieren, und was man in einem Spiel erspielt, gilt in allen. Die neuen Lacke und Glows sind ein Entwurf und kommen erst noch in die Spiele.</p>
         <div class="lab-stage">
           <div class="lab-glow"></div>
           <div class="lab-fx">{sparks}</div>
           <div class="lab-bot"></div>
         </div>
         <div class="lab-cap">
-{cap_b}
 {cap_l}
 {cap_g}
         </div>
-        <h2 class="lab-h">Roboter</h2>
-        <div class="lab-bots">
-{bots}
-{secret}
-        </div>
-        <h2 class="lab-h">Lack</h2>
         <div class="lab-paints">
 {paints}
         </div>
-        <h2 class="lab-h">Glow</h2>
         <div class="lab-glows">
 {glows}
+        </div>
+
+        <h3 class="lab-h">Animationen</h3>
+        <p class="lab-note">So bewegt er sich in den Spielen, im gewählten Lack. Von hinten gibt es ihn bisher nur im Werkslack.</p>
+        <div class="lab-anims">
+{anims}
         </div>
       </div>
     </div>
