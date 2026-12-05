@@ -41,7 +41,6 @@ SPIELE = [("bb", "Bots &amp; Buddies", "#3dff7a"), ("aa", "Amps &amp; Arcs", "#f
           ("ee", "Echoes &amp; Encores", "#ff5cf0"), ("ll", "Lines &amp; Loads", "#4de8ff")]
 BESUCH = "Kommt als Besucher mit Aufträgen."
 FEHLT = "Ist hier noch nicht dabei."
-OHNE = "Hat noch kein Rätsel und bleibt gesperrt."
 # Was jeder Roboter heute in den Spielen tut: bb, aa, bnb, ee, ll
 ROLES = {
     "BYTE": ["Werte 3/3/3/3, heilt 2 je Zug.", "Der Allrounder mit Grundwerten.", "Die Grundregel ohne Zusatz.", "Rätsel „Nullen &amp; Einsen“, +2 Tipps.", "Alles läuft 8 % schneller."],
@@ -52,30 +51,23 @@ ROLES = {
     "PARI": ["Nimmt die Hälfte des Schadens eines Teamkollegen.", "Je 4 Funken +1 % Schaden, die Werkbank kostet 20 % mehr.", "Blöcke mit gleich vielen Nullen und Einsen.", "Rätsel „Zahlenpaare“.", BESUCH],
     "ASKI": ["+30 % Schrauben fürs Team.", "Bauteile wirken doppelt, die Werkbank zeigt nur 3 Angebote.", "Hinweise als ASCII-Zeichen.", "Rätsel „Lieferwege“, Belohnungen doppelt.", "Jede Schicht dauert 30 s länger."],
     "QUBIT": ["30 % Ausweichen.", "Updates werden zufällig eine Güte besser oder schlechter.", "Verschränkte Paare.", "Rätsel „Licht an“, +1 Ladung.", BESUCH],
-    "CHROMA": ["Wechselt jede Runde die Farbe: Rot Angriff, Grün Abwehr, Blau Tempo.", "Wechselt jeden Takt zwischen Fern- und Nahkampf („Prisma“).", "Farbbalken als Hinweise.", OHNE, BESUCH],
+    "CHROMA": ["Wechselt jede Runde die Farbe: Rot Angriff, Grün Abwehr, Blau Tempo.", "Wechselt jeden Takt zwischen Fern- und Nahkampf („Prisma“).", "Farbbalken als Hinweise.", "Rätsel „Fillomino“, +2 Tipps.", BESUCH],
     "NIBBLE": ["Stromdieb 20 %, +15 % Schrauben.", "Nur 4 Werkzeugplätze, dafür zählen die Werkzeuge doppelt.", "Summen-Rahmen über 4 Zellen.", "Rätsel „Nurikabe“, der erste Fehler je Etage kostet nichts.", BESUCH],
     "GLITCH": ["Schaden schwankt zufällig zwischen 50 und 200 %.", "Springt bei einem Treffer an eine freie Stelle.", "Zwei Pixelmuster, nur eines stimmt.", "Rätsel „Futoshiki“, der erste Fehler je Etage kostet nichts.", BESUCH],
     "PATCH": ["Schild: blockt 2 Treffer.", "Ladeperlen zählen doppelt, Zerlegen bringt den vollen Preis.", "Der erste Kurzschluss je Rätsel kostet nichts.", "Rätsel „Flicken“, der erste Fehler je Etage kostet nichts.", "Beim Abreißen gehen die Teile nicht verloren."],
     "LOOP": ["Jeder 3. Angriff wird wiederholt.", "Jeder 4. Einsatz wiederholt sich.", "Das Raster hat keinen Rand und läuft an den Seiten weiter.", "Rätsel „Stromkreis“, +1 Ladung.", BESUCH],
-    "XOR": ["Scharfschütze: zielt auf die hintere Reihe.", "Nur die stärkste Bauart zählt, dafür eine Stufe mehr.", "Zählt die Unterschiede zwischen Nachbarlinien.", OHNE, "Aufrüster arbeiten 40 % schneller."],
-    "MIRA": ["Stacheln 3: wirft Schaden zurück.", "Schüsse gehen gespiegelt auch nach hinten, mit halbem Schaden.", "Verbindet Linien, die Spiegelbilder sind.", OHNE, "Die Lötstation baut jedes 4. Teil doppelt."],
+    "XOR": ["Scharfschütze: zielt auf die hintere Reihe.", "Nur die stärkste Bauart zählt, dafür eine Stufe mehr.", "Zählt die Unterschiede zwischen Nachbarlinien.", "Rätsel „Unterschiede“, der erste Fehler je Etage kostet nichts.", "Aufrüster arbeiten 40 % schneller."],
+    "MIRA": ["Stacheln 3: wirft Schaden zurück.", "Schüsse gehen gespiegelt auch nach hinten, mit halbem Schaden.", "Verbindet Linien, die Spiegelbilder sind.", "Rätsel „Spiegellabyrinth“, Belohnungen doppelt.", "Die Lötstation baut jedes 4. Teil doppelt."],
     "PIXA": ["Blendet: Gegner verfehlen 15 % öfter.", "Geschosse teilen sich beim Treffer.", "Pixelblöcke an Zeilen und Spalten.", "Rätsel „Nonogramm“, Belohnungen doppelt.", BESUCH],
     "SHIFT": ["Ist als Erster dran, 10 % Ausweichen.", "In Fahrt +50 % Schaden, im Stand −25 %.", "Nachbarlinien sind um eine Stelle verschoben.", "Rätsel „Rohre“, der erste Fehler je Etage kostet nichts.", "Bänder laufen 30 % schneller."],
     "ROOT": ["„Admin“: das ganze Team +10 % Angriff.", "Wächst mit jedem Update („Wurzelbeben“).", "Keine drei Gleichen auf den Diagonalen.", "Rätsel „Zelte“.", BESUCH],
-    "VIRUS": ["Getroffene rosten: 2 Schaden je Zug.", "Steckt an, aber das Rauschen kommt 10 % schneller.", "Ereignis: Ansteckung nach einem Kurzschluss.", OHNE, BESUCH],
+    "VIRUS": ["Getroffene rosten: 2 Schaden je Zug.", "Steckt an, aber das Rauschen kommt 10 % schneller.", "Ereignis: Ansteckung nach einem Kurzschluss.", "Rätsel „Ansteckung“, +1 Ladung.", BESUCH],
     "ERROR": ["Unter halber Energie +50 % Schaden.", "Unter halbem Akku +50 % Schaden („Absturz“).", "Ereignis: Eine Vorgabe ist falsch.", "Rätsel „Hitori“, +2 Tipps.", BESUCH],
-    "DAEMON": ["Ein Hilfsprozess greift jede Runde mit an.", "2 Hilfsprozesse, später mehr („Hintergrunddienst“).", "Ereignis „Eile“: Aufträge mit Frist.", OHNE, BESUCH],
-    "MORSE": ["Angriffe abwechselnd kurz (60 %) und lang (160 %).", "Abwechselnd kurz (60 %) und lang (160 %).", "Ereignis „Nebel“.", OHNE, BESUCH],
+    "DAEMON": ["Ein Hilfsprozess greift jede Runde mit an.", "2 Hilfsprozesse, später mehr („Hintergrunddienst“).", "Ereignis „Eile“: Aufträge mit Frist.", "Rätsel „Wolkenkratzer“, +2 Tipps.", BESUCH],
+    "MORSE": ["Angriffe abwechselnd kurz (60 %) und lang (160 %).", "Abwechselnd kurz (60 %) und lang (160 %).", "Ereignis „Nebel“.", "Rätsel „Strichcode“, +1 Ladung.", BESUCH],
 }
-# Beschlossene Änderungen (docs/BABEL.md, 04.12.2026), noch nicht in den Spielen: Spiel -> neue Rolle
-PLAN = {
-    "CHROMA": {"ee": "Neues Rätsel „Fillomino“."},
-    "MIRA": {"ee": "Neues Rätsel „Spiegellabyrinth“."},
-    "XOR": {"ee": "Neues Rätsel „Unterschiede“."},
-    "VIRUS": {"ee": "Neues Rätsel „Ansteckung“."},
-    "DAEMON": {"ee": "Neues Rätsel „Wolkenkratzer“."},
-    "MORSE": {"ee": "Neues Rätsel „Strichcode“."},
-}
+# Beschlossene Änderungen (docs/BABEL.md), noch nicht in den Spielen: Roboter -> {Spiel: neue Rolle}. Zurzeit alle gebaut.
+PLAN = {}
 # Eigene Aktion beim Antippen auf der Startseite (wie home_crew.gd in Bits & Bolts)
 SIGN = {"OKTA": "wackelt mit den Armen", "HEXA": "dreht sich einmal", "ASKI": "wird platt und schnellt hoch",
         "CHROMA": "wechselt Rot, Grün, Blau", "MIRA": "spiegelt sich", "SHIFT": "rutscht zur Seite", "LOOP": "dreht sich rückwärts",
