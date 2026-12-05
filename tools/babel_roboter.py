@@ -46,7 +46,7 @@ OHNE = "Hat noch kein Rätsel und bleibt gesperrt."
 ROLES = {
     "BYTE": ["Werte 3/3/3/3, heilt 2 je Zug.", "Der Allrounder mit Grundwerten.", "Die Grundregel ohne Zusatz.", "Rätsel „Nullen &amp; Einsen“, +2 Tipps.", "Alles läuft 8 % schneller."],
     "OKTA": ["Rundumschlag: trifft alle Gegner.", "8 statt 6 Werkzeugplätze.", "Hinweise als Oktalzahlen.", "Rätsel „Minensuche“ (jede Zahl zählt 8 Nachbarn), +1 Ladung.", "Verteiler teilen auf drei Seiten."],
-    "GATE": ["Tank: zieht Angriffe auf sich, Panzerung +2.", "Nur Nahkampf, Schutz wird zu Schaden.", "Zeichen = und × zwischen den Zellen.", "Rätsel „Bauteile“, +1 Ladung.", "Weichen, Verteiler und Prüfstände arbeiten 30 % schneller."],
+    "GATE": ["Tank: zieht Angriffe auf sich, Panzerung +2.", "Nur Nahkampf, Schutz wird zu Schaden.", "Zeichen = und × zwischen den Zellen.", "Rätsel „Bauteile“, +1 Ladung.", "Weichen, Verteiler, Prüfstände und Kreuzungen arbeiten 30 % schneller."],
     "NULL": ["20 % Ausweichen.", "Nur Nahkampf, seine Aura wächst mit dem Akku („Nullfeld“).", "Zeigt, wo die erste 0 einer Linie steht.", "Rätsel „Kakurasu“, +1 Ladung.", "Schächte arbeiten 30 % schneller."],
     "HEXA": ["+20 % Volltreffer.", "Jeder 16. Treffer zählt fünffach („Hexschuss“).", "Hinweise als Hexzahlen.", "Rätsel „Sterne“, +2 Tipps.", BESUCH],
     "PARI": ["Nimmt die Hälfte des Schadens eines Teamkollegen.", "Je 4 Funken +1 % Schaden, die Werkbank kostet 20 % mehr.", "Blöcke mit gleich vielen Nullen und Einsen.", "Rätsel „Zahlenpaare“.", BESUCH],
