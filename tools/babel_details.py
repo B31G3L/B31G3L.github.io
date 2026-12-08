@@ -149,94 +149,101 @@ def bits_and_bolts():
 
 
 # ── Bots & Buddies ───────────────────────────────────────────────────────────
+## Seit 08.12.2026 ein Rundenkampf (Bots-and-Buddies/docs/KONZEPT-Crew.md). Bilder aus dessen Store-Paket.
+BB_SHOTS = [("01", "Du wählst jeden Zug"), ("02", "Kurzschluss im Kabelsalat"), ("03", "Team wählen"), ("04", "Items finden"),
+            ("05", "Wähle deinen Weg"), ("06", "Endlos"), ("07", "Werkbank"), ("08", "Startseite")]
+BB_TEAM = [  # Roboter, Rolle, Farbe, Fähigkeiten, Eigenheit, wie er ins Team kommt
+    ("BYTE", "Nahkampf", "3DFF7A", "Lötschlag · Stromstoß · Lötkolben", "Repariert sich jede Runde ein wenig.", "von Anfang an dabei"),
+    ("GATE", "Schutz", "FFD34D", "Rammen · Sperre · Wegschieben", "Dickes Gehäuse, zieht Angriffe auf sich.", "3 Firewalls besiegen (oder nach 2 Siegen wählen)"),
+    ("PATCH", "Medi", "5C8DFF", "Tackern · Flicken · Isolierband", "Flicken gibt dazu einen Schild.", "3 Kämpfe ohne Ausfall (oder nach 2 Siegen wählen)"),
+    ("OKTA", "Fernkampf", "FF9E2C", "Bitschuss · Oktett-Salve · Zielbit", "Die Salve wird stärker, je mehr Gegner stehen.", "den Bluescreen besiegen"),
+    ("LOOP", "Technik", "7CFFB0", "Kühlspritzer · Wiederholen · Zurückspulen", "Früh dran, lässt Freunde nochmal ran.", "3 Kämpfe im Kabelsalat gewinnen"),
+    ("LILY", "Medi", "FF8FC7", "Tackern · Flicken · Blütenstaub", "Zweite Blüte: einmal je Run bleibt der Erste, der ausfallen würde, mit 1 Leben stehen.", "geheim: drei Blüten auf der Startseite"),
+    ("UNI", "Gast", "FF9EDB", "wie BYTE · Regenbogen", "Einmal je Run heilt der Regenbogen alle.", "Gast aus Bits &amp; Bolts"),
+    ("REX", "Gast", "9CC46E", "wie BYTE · Stampfen", "Einmal je Run trifft Stampfen alle Gegner hart.", "Gast aus Amps &amp; Arcs"),
+    ("LUNA", "Gast", "E0A84A", "wie BYTE · Bellen", "Einmal je Run macht Bellen alle Gegner Offen.", "Gast aus Echoes &amp; Encores"),
+    ("DUO", "Gast", "EDE24A", "wie BYTE · Schwarm", "Einmal je Run sticht der Schwarm dreimal.", "Gast aus Lines &amp; Loads"),
+]
+BB_LAYERS = [  # Ebene, Farbe, Neues, Gegner, Boss
+    ("Schraubenhalde", "C9D3DC", "Nass, Heiß, Offen", ["bug", "drone", "worm", "turret"], ("boss", "Bluescreen", "Friert den Schnellsten ein, flackert über alle, ruft ab halbem Leben Bugs.")),
+    ("Kabelsalat", "FF9A3D", "Rückschlag: Wer im Nahkampf trifft, bekommt selbst etwas ab", ["bug", "spark", "drone", "worm"], ("short", "Kurzschluss", "Funkenflug auf alle, dann Doppelschlag.")),
+    ("Lüftergrund", "4DE8FF", "Vereist: später dran, Heiß taut auf", ["frost", "drone", "spark", "turret"], ("chiller", "Kältekern", "Kältewelle auf alle, Eiszapfen auf den Schwächsten, dann ein Schild.")),
+    ("Netzteil", "FF5252", "Heiß auf alle", ["heat", "spark", "frost", "worm"], ("trafo", "Brummtrafo", "Brummt alle heiß, ab halbem Leben Überlast.")),
+]
+BB_FOE_NAMES = {"bug": "Bug", "drone": "Spam-Drohne", "worm": "Rostwurm", "turret": "Firewall", "spark": "Wackelkontakt",
+                "frost": "Frostbug", "heat": "Überhitzer"}
+
+
+def copy_bb_images():
+    """Bildschirmfotos aus dem Store-Paket von Bots & Buddies daneben, verkleinert."""
+    src = os.path.join(OUT, "..", "Bots-and-Buddies", "store", "de", "screenshots")
+    if os.path.isdir(src):
+        from PIL import Image
+        for key, _ in BB_SHOTS:
+            p = os.path.join(src, key + ".png")
+            if os.path.exists(p):
+                Image.open(p).convert("RGB").resize((360, 720), Image.LANCZOS).save(os.path.join(IMG, "bb_" + key + ".jpg"), quality=82)
+
+
 def bots_and_buddies():
-    layers = [("Schraubenhalde", "1–10", "die vier ersten Gegner gleich oft", "Bluescreen", "Bluescreen"),
-              ("Kabelsalat", "11–20", "vor allem Wackelkontakte, Rostwürmer doppelt", "Bluescreen mit Wackelkontakten", "Kurzschluss"),
-              ("Lüftergrund", "21–30", "vor allem Frostbugs", "Kurzschluss", "Kältekern"),
-              ("Netzteil", "ab 31", "vor allem Überhitzer, dazu alles gemischt", "Kältekern", "Brummtrafo")]
-    layer_figs = "\n".join(
-        f'        <figure><img class="pix" src="../img/bb_layer_{i}.png" alt="{n}" width="320" height="180" loading="lazy">'
-        f'<figcaption><b>{n}</b> · Kampf {k}</figcaption></figure>' for i, (n, k, *_) in enumerate(layers))
-    foes = "\n".join(
-        f'        <li class="babel-foe" style="--bc:#{f[3]}"><img class="pix" src="../img/foes/{f[0]}.png" alt="" width="48" height="48" loading="lazy">'
-        f'<div><b>{f[1]}</b> <span class="babel-tag">{f[2]}</span><p>{f[11]}</p><small>{f[9]} · {f[10]}</small></div></li>'
-        for f in FOES)
-    stations = [("dock", "Ladeleiste", "Schlafende laden 35 / 70 / 100 % schneller", "60 / 180 / 450"),
-                ("bath", "Ölbad", "Pflege sinkt 15 / 30 / 45 % langsamer", "60 / 180 / 450"),
-                ("play", "Spielecke", "Laune sinkt 15 / 30 / 45 % langsamer", "60 / 180 / 450"),
-                ("bench", "Werkbank", "zerlegen und aufwerten, dann 25 und 50 % günstiger", "80 / 200 / 450"),
-                ("lift", "Aufzug", "2 und 3 Aufträge gleichzeitig", "250 / 600"),
-                ("radio", "Funkantenne", "kommt mit der Verbindung zu den anderen Spielen", "–")]
-    st = "\n".join(f'        <li><img class="pix" src="../img/bb_station_{k}.png" alt="" width="180" height="69" loading="lazy">'
-                   f'<div><b>{n}</b><p>{d}</p><small>{p + " Schrauben" if p != "–" else "noch nicht zu bauen"}</small></div></li>' for k, n, d, p in stations)
-    bots = "\n".join(
-        f'        <li class="babel-bot" style="--bc:#{COLORS[b]}">{bot_img(b)}<div><b>{b}</b> <span class="babel-tag">„{SAYS[b]}“</span>'
-        f'<p>{TRAIT[b][0].upper() + TRAIT[b][1:]}.</p>'
-        f'<small>{" · ".join(f"{a[:3]} {v}" for a, v in zip(ATTR, BASE[b]))}<br>'
-        f'{"Von Anfang an dabei" if b == "BYTE" else "Wartet in: " + LAYERS[HOME[b]][0]} · Bringt mit: {KEEPSAKE[b]}</small></div></li>'
-        for b in ORDER)
+    copy_bb_images()
+    shots = "\n".join(f'        <figure><img src="../img/bb_{k}.jpg" alt="{t}" width="180" height="360" loading="lazy"><figcaption>{t}</figcaption></figure>'
+                       for k, t in BB_SHOTS)
+    team = "\n".join(
+        f'        <li class="babel-bot" style="--bc:#{c}">{bot_img(b)}<div><b>{b}</b> <span class="babel-tag">{r}</span>'
+        f'<p>{sk}. {t}</p><small>{how}</small></div></li>' for b, r, c, sk, t, how in BB_TEAM)
+    layers = ""
+    for name, col, new, foes, boss in BB_LAYERS:
+        items = "".join(
+            f'<li class="babel-foe" style="--bc:#{col}"><img class="pix" src="../img/foes/{k}.png" alt="" width="48" height="48" loading="lazy"><div><b>{BB_FOE_NAMES[k]}</b></div></li>'
+            for k in foes)
+        items += (f'<li class="babel-foe" style="--bc:#{col}"><img class="pix" src="../img/foes/{boss[0]}.png" alt="" width="48" height="48" loading="lazy">'
+                  f'<div><b>{boss[1]}</b> <span class="babel-tag">Boss</span><p>{boss[2]}</p></div></li>')
+        layers += f"""
+    <h3 style="color:#{col}">{name}</h3>
+    <p>Neu: {new}.</p>
+    <ul class="babel-bots babel-foes">{items}</ul>
+"""
     return f"""
-    <figure class="babel-hero-img"><img class="pix" src="../img/bb_workshop.png" alt="Die Werkstatt mit Robotern" width="900" height="600" loading="lazy">
-      <figcaption>Die Werkstatt: Lochwand, Aufzugstür, Teileregal und die Ladeleiste.</figcaption></figure>
+    <h2>Bilder</h2>
+    <div class="babel-shots">
+{shots}
+    </div>
 
-    <h2>Die Werkstatt</h2>
-    <p>Alle geretteten Roboter laufen frei in der Werkstatt herum. Jeder bringt ein persönliches Teil mit, das danach an seinem festen Platz steht: OKTA ein Aquarium, HEXA einen Snackautomaten, DAEMON eine Kaffeemaschine. So füllt sich die Werkstatt mit jedem Roboter. Antippen wählt einen aus, nochmal antippen streichelt ihn.</p>
-    {table(["Wert", "sinkt", "steigt durch"], [
-        ["Energie", "1 Punkt in 6 Minuten", "Akku (+35), Schlafen an der Ladeleiste"],
-        ["Laune", "1 Punkt in 5 Minuten, rostig doppelt so schnell", "Spielen, Streicheln, Expeditionen"],
-        ["Pflege", "1 Punkt in 8 Minuten", "Ölkanne (+40)"],
-    ])}
-    <p>Die Werte sinken auch, wenn das Spiel zu ist, höchstens für 48 Stunden. Ist der Akku leer, schaltet der Roboter ab und lädt. Kaputt geht nichts.</p>
-
-    <h2>Ausbau</h2>
-    <p>Stationen kosten Schrauben, stehen sichtbar im Raum und machen die Pflege leichter, aber nie überflüssig. Alles zusammen kostet 3650 Schrauben, das reicht für etwa ein bis zwei Wochen Spielen.</p>
-    <ul class="babel-stations">
-{st}
-    </ul>
-
-    <h2>Ausrüstung</h2>
-    {table(["Attribut", "wirkt auf"], [["Leistung", "Schaden"], ["Takt", "Tempo und Ausweichen"], ["Logik", "Volltreffer"], ["Gehäuse", "Leben"]])}
+    <h2>Ein Run</h2>
     <ul class="babel-list">
-      <li>Drei Plätze: <b>Waffe</b>, <b>Rüstung</b>, <b>Chip</b>, in vier Seltenheiten: Schrott, solide, selten, legendär.</li>
-      <li>An der Werkbank lassen sich Teile zerlegen oder eine Seltenheit höher aufwerten.</li>
-      <li>Im Shop gibt es Akkus, Öl, Schrottkisten, Tresorkisten und Trainingsdaten.</li>
-      <li>Der Zustand zählt im Kampf: Gut gepflegte Roboter haben mehr Leben, mehr Volltreffer und weichen öfter aus.</li>
-    </ul>
-
-    <h2>Expeditionen</h2>
-    <ul class="babel-list">
-      <li>Ein Team aus bis zu drei Robotern kämpft sich Kampf für Kampf tiefer. Die Kämpfe laufen von selbst, entschieden wird davor und dazwischen.</li>
-      <li><b>Nach jedem Sieg</b> eine von drei Belohnungen: ein Modul fürs Team, ein Teil für zuhause, oder Reparatur und Vorräte.</li>
-      <li><b>Rettung:</b> Nach Kampf 2, 5, 8 und so weiter wird ein Roboter gerettet, jeder wartet in seiner Ebene.</li>
-      <li><b>Aufzug:</b> weiter oder mit der ganzen Beute heim. Der nächste Kampf ist schon zu sehen, dazu gibt es einen Nebenschacht mit zäheren Gegnern und mehr Schrauben.</li>
-      <li><b>Haltestellen:</b> Wer den Wächter einer Ebene besiegt, kann später direkt in der nächsten einsteigen.</li>
-      <li>Fällt das ganze Team aus, bleibt die halbe Beute liegen. Gerettete Roboter und Erfahrung bleiben immer.</li>
+      <li><b>Rundenkampf mit offenen Karten:</b> Die Gegner zeigen vorher, was sie vorhaben. Fähigkeit antippen, dann zeigt jedes mögliche Ziel die Wirkung, zum Beispiel „−7, wird Offen“. Im Kampf gibt es keinen Zufall.</li>
+      <li><b>Team</b> aus bis zu drei Robotern in vorderer und hinterer Reihe, eine Tempo-Leiste zeigt, wer wann dran ist. Jeder hat einen Grundangriff und zwei Fähigkeiten mit Abklingzeit.</li>
+      <li><b>Zustände</b> spielen zusammen: Nass und Strom, Heiß und Wasser, Offen für den nächsten Treffer, Vereist und Hitze.</li>
+      <li><b>Zwölf Kämpfe</b> in vier Ebenen, jede mit einem Boss. Vor jedem Kampf wählt man den Weg: Hauptschacht, Elite mit besserer Beute oder Wartungsgang mit Heilung.</li>
+      <li><b>Items:</b> zwölf für Werkzeug, Gehäuse und Chip in vier Seltenheiten. Sie bleiben im Lager, auch nach einer Niederlage, und zwei gleiche verschmelzen an der Werkbank.</li>
+      <li>Gespeichert wird nach jeder Aktion, ein Run geht genau dort weiter.</li>
     </ul>
 
     <h2>Die vier Ebenen</h2>
-    <div class="babel-layers">
-{layer_figs}
-    </div>
-    {table(["Ebene", "Kämpfe", "Gegner", "Boss in der Mitte", "Wächter"], [list(l) for l in layers])}
-
-    <h2>Gegner</h2>
-    <p>Keine Feinde mit Absicht, sondern Getier, das im Schacht wuchert, wo kein Roboter wohnt.</p>
-    <ul class="babel-bots babel-foes">
-{foes}
-    </ul>
-
-    <h2>Teams, Aufträge und Tagesschacht</h2>
-    <ul class="babel-list">
-      <li><b>Teams:</b> Bis zu sechs Teams aus je drei Robotern. Genau eins ist aktiv und lebt in der Werkstatt, die anderen ruhen bei ihren persönlichen Teilen.</li>
-      <li><b>Aufträge:</b> Ein ruhendes Team geht für 1, 4, 8 oder 12 Stunden allein los und kommt mit Beute und Erfahrung zurück.</li>
-      <li><b>Tagesschacht:</b> Einmal am Tag eine Expedition mit fester Vorgabe: keine Reparatur, allein, Glaskanonen oder Schatzsuche. Danach gibt es immer ein Teil.</li>
-      <li><b>Erinnerungen:</b> Auf Wunsch meldet sich das Spiel, wenn ein Roboter etwas braucht oder ein Team zurück ist. Standardmäßig aus, höchstens eine am Tag.</li>
-    </ul>
-
-    <h2>Die 22 Roboter</h2>
-    <p>Jeder verteilt 12 Punkte anders auf Leistung, Takt, Logik und Gehäuse und hat eine Eigenheit im Kampf. Gerettet wird jeder in seiner Ebene.</p>
+    <p>Keine Feinde mit Absicht, sondern Getier, das im Schacht wuchert, wo kein Roboter wohnt. Jede Ebene bringt eine neue Regel.</p>
+{layers}
+    <h2>Das Team</h2>
+    <p>BYTE ist von Anfang an da. Die anderen kommen über Aufgaben, die man anpinnen kann, die Gäste über die anderen B.A.B.E.L.-Spiele auf dem Gerät.</p>
     <ul class="babel-bots">
-{bots}
+{team}
+    </ul>
+
+    <h2>Sechs Stufen und Endlos</h2>
+    {table(["Stufe", "Was sich ändert"], [
+        ["0", "Schwächere Gegner, Items höchstens episch"],
+        ["1", "Normal"],
+        ["2", "Gegner zäher und stärker, ab jetzt legendäre Items"],
+        ["3–4", "Noch zäher und stärker"],
+        ["5", "Die härteste Stufe. Ein Sieg bringt dem ganzen Team die Grünglut"],
+    ])}
+    <p><b>Endlos</b> ist frei nach dem ersten Sieg: Kampf um Kampf ohne Items, jeder dritte ein Boss, alle zwölf Kämpfe eine Stufe härter. Es zählen die gewonnenen Kämpfe.</p>
+
+    <h2>Dazu</h2>
+    <ul class="babel-list">
+      <li><b>22 Errungenschaften</b> und am Ende jedes Runs das nächste Ziel.</li>
+      <li>Ein Archiv mit Robotern, Gegnern und Items, Verlauf und Statistik.</li>
+      <li>Die Werkstatt mit Lackierungen, auch aus den anderen B.A.B.E.L.-Spielen.</li>
     </ul>
 """
 

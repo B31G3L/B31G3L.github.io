@@ -18,15 +18,15 @@ CSS_V = hashlib.md5(open(os.path.join(OUT, "style.css"), "rb").read()).hexdigest
 
 # Reihenfolge wie im Wort: B, A, B, E, L
 GAMES = [
-    dict(slug="bots-and-buddies", letter="B", name="Bots &amp; Buddies", color="#3dff7a", category="Roboter-Pflege &amp; Auto-Kampf",
+    dict(slug="bots-and-buddies", letter="B", name="Bots &amp; Buddies", color="#3dff7a", category="Rundenkampf &amp; Roguelite",
          status=("dev", "In Arbeit"),
-         where="Werkstatt und Schrottschacht",
-         pitch="Roboter pflegen, ausrüsten und als Team hinunter in den Schrottschacht schicken. Dort unten warten die Roboter, "
-               "die beim langen Stillstand heruntergefallen sind, und man holt sie Schicht für Schicht zurück.",
-         play=["Roboter füttern, reparieren und bei Laune halten, ein bisschen wie ein Tamagotchi.",
-               "Expeditionen als Auto-Kämpfe: Das Team kämpft selbst, du stellst es zusammen und rüstest es aus.",
-               "Gerettete Roboter ziehen in die Werkstatt ein und machen in den anderen Spielen mit."],
-         places=["Werkstatt in einem leeren Laufwerksschacht", "Schraubenhalde", "Kabelsalat", "Lüftergrund", "Netzteil mit dem Brummtrafo"],
+         where="Schrottschacht",
+         pitch="Ein Rundenkampf mit offenen Karten. BYTE steigt mit bis zu zwei Freunden hinab in den Schrottschacht, "
+               "durch vier Ebenen voller Bugs und Störungen, bis zum Brummtrafo ganz unten.",
+         play=["Du wählst jeden Zug: Die Gegner zeigen vorher, was sie tun, jedes Ziel zeigt die Wirkung.",
+               "Zustände spielen zusammen: Nass und Strom, Heiß und Wasser, Offen, Vereist, Rückschlag.",
+               "Items in vier Seltenheiten, Stufen 0 bis 5 und Endlos. Neue Roboter kommen über Aufgaben."],
+         places=["Schraubenhalde", "Kabelsalat", "Lüftergrund", "Netzteil mit dem Brummtrafo"],
          links=[("Datenschutz / Privacy", "../../bolt-buddies/")]),
     dict(slug="amps-and-arcs", letter="A", name="Amps &amp; Arcs", color="#ff5252", category="Action-Roguelite",
          status=("dev", "In Arbeit"),
