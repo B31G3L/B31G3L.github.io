@@ -42,9 +42,9 @@
     <h2>So spielt es sich</h2>
     <ul class="babel-list">
       <li>Nullen und Einsen nach wenigen, klaren Regeln eintragen.</li>
-      <li>22 Roboter, jeder mit einer eigenen Regel, die das Rätsel verändert.</li>
+      <li>22 Roboter, jeder mit einer eigenen Regel, die das Rätsel verändert, dazu fünf Geheim-Roboter.</li>
       <li>Unterwegs Ereignisse wie Stromausfall oder Störsignal, oben der Hauptrechner als Ziel jedes Aufstiegs.</li>
-      <li>Meisterlacke für jeden Roboter, die auch in Amps &amp; Arcs gelten.</li>
+      <li>Endlos-Modus mit Rangliste, Run der Woche und Meisterlacke, die in allen BABEL-Spielen gelten.</li>
     </ul>
 
     <h2>Wo es spielt</h2>
@@ -63,7 +63,7 @@
         <figure><img src="../img/bnb_03.jpg" alt="Tipps erklären statt verraten" width="180" height="360" loading="lazy"><figcaption>Tipps erklären statt verraten</figcaption></figure>
         <figure><img src="../img/bnb_04.jpg" alt="Spiegel, Hex, Pixel und mehr" width="180" height="360" loading="lazy"><figcaption>Spiegel, Hex, Pixel und mehr</figcaption></figure>
         <figure><img src="../img/bnb_05.jpg" alt="Der Hauptrechner" width="180" height="360" loading="lazy"><figcaption>Der Hauptrechner</figcaption></figure>
-        <figure><img src="../img/bnb_06.jpg" alt="22 Roboter, jeder mit eigener Regel" width="180" height="360" loading="lazy"><figcaption>22 Roboter, jeder mit eigener Regel</figcaption></figure>
+        <figure><img src="../img/bnb_06.jpg" alt="22 Roboter und fünf Geheime" width="180" height="360" loading="lazy"><figcaption>22 Roboter und fünf Geheime</figcaption></figure>
         <figure><img src="../img/bnb_07.jpg" alt="Werkstatt mit Meisterlacken" width="180" height="360" loading="lazy"><figcaption>Werkstatt mit Meisterlacken</figcaption></figure>
         <figure><img src="../img/bnb_08.jpg" alt="BABEL im Archiv" width="180" height="360" loading="lazy"><figcaption>BABEL im Archiv</figcaption></figure>
     </div>
@@ -81,10 +81,12 @@
 
     <h2>Ein Run</h2>
     <ul class="babel-list">
-      <li><b>Kurzschluss:</b> Eine falsche Ziffer wird nicht eingetragen, sie kostet eine Ladung, und BYTE sagt, warum sie falsch war. Ist der Akku leer, ist der Run vorbei.</li>
-      <li><b>Ladung und Tipps</b> hängen am Roboter, BYTE hat 5 Ladungen und 3 Tipps. Tipps erklären den nächsten Schritt, statt die Lösung zu verraten.</li>
-      <li><b>10 Etagen:</b> 7 Rätsel, 2 Zwischenrechner (Etage 4 und 7, schwerer, mit Ereignis, danach +2 Ladung oder +1 Tipp) und oben der Hauptrechner mit 1 bis 4 Sektoren.</li>
+      <li><b>Kurzschluss:</b> Eine falsche Ziffer wird nicht eingetragen, sie kostet eine Ladung, und der Roboter sagt, warum sie falsch war. Ist der Akku leer, ist der Run vorbei.</li>
+      <li><b>5 Ladungen und 3 Tipps</b> zum Start, für jeden Roboter gleich. Tipps erklären den nächsten Schritt, statt die Lösung zu verraten.</li>
+      <li><b>10 Etagen:</b> 7 Rätsel, 2 Zwischenrechner (Etage 4 und 7, schwerer, mit Ereignis, danach +2 Ladungen, ab Stufe 4 +3, oder +1 Tipp) und oben der Hauptrechner mit 1 bis 4 Sektoren, nach jedem +1 Ladung.</li>
       <li><b>Gastroboter:</b> Die ersten zwei Etagen kommen vom gewählten Roboter, danach mischen andere freigeschaltete Roboter mit ihren Regeln mit.</li>
+      <li><b>Der Roboter spielt mit:</b> Er lebt unter dem Raster, atmet, schaut zu, nickt bei einer fertigen Linie und zuckt beim Kurzschluss. Wer mag, hört freche Sprüche, passiv-sarkastisch, nie beleidigend. Abschaltbar.</li>
+      <li><b>Nächstes Ziel:</b> Nach jedem Run steht da, was als Nächstes erreichbar ist.</li>
       <li>Ein unterbrochener Run geht genau so weiter, mit derselben Karte und denselben Rätseln.</li>
     </ul>
 
@@ -92,14 +94,23 @@
     <div class="babel-table-wrap"><table class="babel-table">
         <thead><tr><th>Etage</th><th>Gegend</th><th>Wetter dort</th></tr></thead>
         <tbody>
-        <tr><td>1–2</td><td>Steckkarten</td><td>Wackelkontakt: Immer wieder wackelt eine deiner Ziffern. Tippst du sie schnell an, sitzt sie wieder fest, sonst erlischt sie.</td></tr>
-        <tr><td>3–4</td><td>Knopfzelle</td><td>Stromausfall: Nach einem Countdown erlöschen die Vorgaben. Wer vorher eine Ziffer daneben setzt, hält sie an.</td></tr>
-        <tr><td>5–7</td><td>Chipsatz</td><td>Überspannung: Ein Kurzschluss kostet 2 Ladungen statt 1.</td></tr>
-        <tr><td>8–9</td><td>Arbeitsspeicher</td><td>Störsignal: Immer wieder rauscht ein Feld aus vier Zellen ein paar Sekunden lang. Dort siehst du nichts und kannst nichts eintragen.</td></tr>
+        <tr><td>1–2</td><td>Steckkarten</td><td>keins, so weit unten wird kein Rätsel verflucht</td></tr>
+        <tr><td>3–4</td><td>Knopfzelle</td><td>Stromausfall</td></tr>
+        <tr><td>5–7</td><td>Chipsatz</td><td>Überspannung oder Ansteckung</td></tr>
+        <tr><td>8–9</td><td>Arbeitsspeicher</td><td>Störsignal oder Nebel</td></tr>
         <tr><td>10</td><td>Hauptrechner</td><td>Alles kommt zusammen. Jeder Sektor bringt eine Erinnerung zurück.</td></tr>
         </tbody>
       </table></div>
-    <p>Dazu bringen vier Roboter ihre eigenen Ereignisse mit: <b>Falsche Vorgabe</b> (ERROR, Suchen kostet nichts), <b>Ansteckung</b> (VIRUS), <b>Zeitdruck</b> (DAEMON) und <b>Nebel</b> (MORSE).</p>
+    <p>Wird ein Rätsel verflucht, bringt es in der Hälfte der Fälle das Wetter seiner Gegend, sonst ein zufälliges Ereignis. Ereignisse zählen in Zügen, nicht in Sekunden, und alles, was sie verlangen, lässt sich logisch herleiten:</p>
+    <ul class="babel-list">
+      <li><b>Stromausfall:</b> Nach deiner 4. Ziffer (8×8: 6.) fällt der Strom aus, und die Vorgaben erlöschen. Vorgaben direkt neben deinen Ziffern bleiben an, eine Ziffer daneben holt sie auch später zurück. Plane, welche du sicherst.</li>
+      <li><b>Überspannung:</b> Ein Kurzschluss kostet 2 Ladungen statt 1.</li>
+      <li><b>Störsignal:</b> Ein Feld aus vier Zellen rauscht, auf 8×8 sind es zwei. Dort siehst du nichts und kannst nichts eintragen. Setze eine Ziffer direkt daneben, dann ist das Feld für immer frei.</li>
+      <li><b>Falsche Vorgabe:</b> Eine Vorgabe zeigt die falsche Ziffer. Findest du sie, wische die andere Ziffer darauf. Ein falscher Verdacht ist frei, jeder weitere kostet 1 Ladung. Fehler, die nur aus der falschen Vorgabe folgen, kosten nichts.</li>
+      <li><b>Ansteckung:</b> Nach einem Kurzschluss ist eine Ziffer daneben befallen. Setzt du mit einer deiner nächsten 2 Ziffern eine direkt neben sie, ist sie geheilt. Sonst erlischt sie, und der Befall wandert weiter.</li>
+      <li><b>Auftrag:</b> Ab und zu wird eine Zelle markiert. Fülle sie mit einer deiner nächsten 4 Ziffern (8×8: 5), sonst kostet das 1 Ladung. Sie lässt sich in dieser Zeit immer herleiten.</li>
+      <li><b>Nebel:</b> Klar sind nur die Zeile und die Spalte der zuletzt berührten Zelle und die Zellen direkt rundherum. Tippe in den Nebel, um dort hinzusehen. Jede richtige Ziffer lichtet den Nebel um sich herum für immer.</li>
+    </ul>
 
     <h2>Sechs Stufen</h2>
     <p>Jeder Sieg öffnet die nächste Stufe. Die Stufe ändert nicht Ladung und Tipps, sie macht die Rätsel schwerer.</p>
@@ -107,54 +118,71 @@
         <thead><tr><th>Stufe</th><th>Was dazukommt</th></tr></thead>
         <tbody>
         <tr><td>0</td><td>nur 6×6, leichtere Rätsel, 1 Regel je Rätsel, keine Ereignisse</td></tr>
-        <tr><td>1</td><td>bis 2 Regeln je Rätsel, 1 Ereignis bei den Rechnern</td></tr>
+        <tr><td>1</td><td>bis 2 Regeln je Rätsel, 1 Ereignis bei Rechnern</td></tr>
         <tr><td>2</td><td>Rätsel ohne Erleichterung, Sensoren</td></tr>
-        <tr><td>3</td><td>Ereignisse und schwerere Rätsel ab Etage 4, bis 3 Regeln, Einzigartig, 2 Ereignisse im Hauptrechner</td></tr>
-        <tr><td>4</td><td>schwerere Rätsel ab Etage 5, 8×8 ab Etage 6, Hauptrechner in 8×8</td></tr>
-        <tr><td>5</td><td>schwerere Rätsel, 8×8 ab Etage 4, Ereignisse ab Etage 3, bis 2 Ereignisse je Rätsel, bis 4 Regeln, stärkerer Hauptrechner</td></tr>
+        <tr><td>3</td><td>Ereignisse ab Etage 4, schwerere Rätsel ab Etage 4, bis 3 Regeln, Einzigartig, 2 Ereignisse im Hauptrechner</td></tr>
+        <tr><td>4</td><td>8×8 ab Etage 8, Zwischenrechner geben 3 Ladungen, schwerere Rätsel ab Etage 5, Hauptrechner in 8×8</td></tr>
+        <tr><td>5</td><td>schwerere Rätsel, 8×8 ab Etage 6, Ereignisse ab Etage 3, bis 2 Ereignisse je Rätsel, bis 4 Regeln, stärkerer Hauptrechner</td></tr>
         </tbody>
       </table></div>
 
+    <h2>Endlos, Rangliste und Run der Woche</h2>
+    <ul class="babel-list">
+      <li><b>Endlos</b> öffnet sich nach dem ersten Sieg: ein Rätsel nach dem anderen, Etage um Etage, jede etwas schwerer, ab Etage 91 so schwer wie es geht. Akku und Tipps bleiben, jede 10. Etage gibt Ladung oder einen Tipp. Eine Tabelle zeigt vorher, ab welcher Etage welche Stufe, welches Raster und wie viel Vorausdenken kommt, und markiert die eigene Bestmarke.</li>
+      <li><b>Rangliste</b> über Google Play Games, mit Freunden oder allen. Nach jeder Etage steht der eigene Platz da, im Rätsel sogar live: wie viele Etagen bis zum nächsten Platz fehlen. Ohne Anmeldung zählt einfach die eigene Bestmarke.</li>
+      <li><b>Run der Woche:</b> jede Woche eine feste Karte mit festem Roboter und fester Stufe, so oft man mag. Es zählt das Beste der Woche.</li>
+    </ul>
+
     <h2>Die 22 Roboter</h2>
-    <p>Jeder Roboter bringt einen Hinweis, eine Zusatzregel, ein Ereignis oder eine Fähigkeit mit. Die ersten sechs kommen mit den Siegen, alle anderen schaltet frei, was man gespielt hat.</p>
+    <p>Jeder Roboter bringt einen Hinweis, eine Zusatzregel, ein Ereignis oder eine Fähigkeit mit, jeder mit einem kurzen Probespiel. Die ersten sechs kommen mit den Siegen, alle anderen schaltet frei, was man gespielt hat. Jeder Roboter hat seine eigene Ansicht: Farben und ein leises Motiv im Hintergrund, auf der Karte und in seinen Rätseln.</p>
     <ul class="babel-bots">
-        <li class="babel-bot" style="--bc:#3DFF7A"><img class="pix" src="../img/bots/byte.png" alt="" width="40" height="48" loading="lazy"><div><b>BYTE</b> <span class="babel-tag">Allrounder</span><p>Der Allrounder. 5 Ladungen, 3 Tipps, keine Besonderheiten.</p><small>Von Anfang an dabei</small></div></li>
-        <li class="babel-bot" style="--bc:#FF9E2C"><img class="pix" src="../img/bots/okta.png" alt="" width="40" height="48" loading="lazy"><div><b>OKTA</b> <span class="babel-tag">Rätselhinweis</span><p>Liest Oktalzahlen an den Zeilen, startet aber mit 1 Ladung weniger.</p><small>Frei nach 4 Siegen</small></div></li>
-        <li class="babel-bot" style="--bc:#FFD34D"><img class="pix" src="../img/bots/gate.png" alt="" width="40" height="48" loading="lazy"><div><b>GATE</b> <span class="babel-tag">Zusatzregel</span><p>Bringt in jedes Rätsel Zeichen zwischen Zellen: = heißt gleich, × heißt verschieden.</p><small>Frei nach 1 Sieg</small></div></li>
-        <li class="babel-bot" style="--bc:#B4BECC"><img class="pix" src="../img/bots/null.png" alt="" width="40" height="48" loading="lazy"><div><b>NULL</b> <span class="babel-tag">Rätselhinweis</span><p>Zeigt, wo in einer Linie die erste 0 steht, von jeder Seite aus gezählt. Hat aber nur 2 Tipps.</p><small>Frei nach 3 Siegen</small></div></li>
-        <li class="babel-bot" style="--bc:#4DE8FF"><img class="pix" src="../img/bots/hexa.png" alt="" width="40" height="48" loading="lazy"><div><b>HEXA</b> <span class="babel-tag">Rätselhinweis</span><p>Liest Hexzahlen an den Zeilen. 4 Tipps, aber 1 Ladung weniger.</p><small>Frei nach 5 Siegen</small></div></li>
+        <li class="babel-bot" style="--bc:#3DFF7A"><img class="pix" src="../img/bots/byte.png" alt="" width="40" height="48" loading="lazy"><div><b>BYTE</b> <span class="babel-tag">Allrounder</span><p>Der Allrounder ohne Besonderheiten.</p><small>Von Anfang an dabei</small></div></li>
+        <li class="babel-bot" style="--bc:#FF9E2C"><img class="pix" src="../img/bots/okta.png" alt="" width="40" height="48" loading="lazy"><div><b>OKTA</b> <span class="babel-tag">Rätselhinweis</span><p>Liest Oktalzahlen an den Zeilen.</p><small>Frei nach 4 Siegen</small></div></li>
+        <li class="babel-bot" style="--bc:#FFD34D"><img class="pix" src="../img/bots/gate.png" alt="" width="40" height="48" loading="lazy"><div><b>GATE</b> <span class="babel-tag">Zusatzregel</span><p>Bringt in jedes Rätsel Zeichen zwischen Zellen: = heißt gleich, x heißt verschieden.</p><small>Frei nach 1 Sieg</small></div></li>
+        <li class="babel-bot" style="--bc:#B4BECC"><img class="pix" src="../img/bots/null.png" alt="" width="40" height="48" loading="lazy"><div><b>NULL</b> <span class="babel-tag">Rätselhinweis</span><p>Zeigt, wo in einer Linie die zweite 0 steht.</p><small>Frei nach 3 Siegen</small></div></li>
+        <li class="babel-bot" style="--bc:#4DE8FF"><img class="pix" src="../img/bots/hexa.png" alt="" width="40" height="48" loading="lazy"><div><b>HEXA</b> <span class="babel-tag">Rätselhinweis</span><p>Liest Hexzahlen an den Zeilen.</p><small>Frei nach 5 Siegen</small></div></li>
         <li class="babel-bot" style="--bc:#2CE6B0"><img class="pix" src="../img/bots/pari.png" alt="" width="40" height="48" loading="lazy"><div><b>PARI</b> <span class="babel-tag">Zusatzregel</span><p>Bringt in jedes Rätsel Blöcke mit gleich vielen Nullen und Einsen.</p><small>Frei nach 2 Siegen</small></div></li>
-        <li class="babel-bot" style="--bc:#E8F0FF"><img class="pix" src="../img/bots/aski.png" alt="" width="40" height="48" loading="lazy"><div><b>ASKI</b> <span class="babel-tag">Rätselhinweis</span><p>Liest ASCII-Zeichen an den Zeilen. 5 Ladungen, aber nur 2 Tipps.</p><small>Frei nach 6 Siegen</small></div></li>
-        <li class="babel-bot" style="--bc:#7DF9FF"><img class="pix" src="../img/bots/qubit.png" alt="" width="40" height="48" loading="lazy"><div><b>QUBIT</b> <span class="babel-tag">Zusatzregel</span><p>Verschränkt Zellen: Von zwei Zellen mit gleichem Buchstaben ist genau eine 1.</p><small>Frei nach 15 Rätseln mit Sensoren</small></div></li>
-        <li class="babel-bot" style="--bc:#7FB2FF"><img class="pix" src="../img/bots/chroma.png" alt="" width="40" height="48" loading="lazy"><div><b>CHROMA</b> <span class="babel-tag">Rätselhinweis</span><p>Liest Farbbalken an den Zeilen, hat aber nur 2 Tipps.</p><small>Frei nach 15 Rätseln mit Hex</small></div></li>
-        <li class="babel-bot" style="--bc:#C6FF3D"><img class="pix" src="../img/bots/nibble.png" alt="" width="40" height="48" loading="lazy"><div><b>NIBBLE</b> <span class="babel-tag">Zusatzregel</span><p>Zählt in Häppchen: Rahmen um vier Zellen sagen, wie viele Einsen darin stehen.</p><small>Frei nach 15 Rätseln mit Blöcken</small></div></li>
-        <li class="babel-bot" style="--bc:#B07CFF"><img class="pix" src="../img/bots/glitch.png" alt="" width="40" height="48" loading="lazy"><div><b>GLITCH</b> <span class="babel-tag">Rätselhinweis</span><p>Zeigt zwei Pixelmuster an einer Linie, nur eines stimmt. 4 Tipps, aber 1 Ladung weniger.</p><small>Frei nach 10 Rätseln mit Wackelkontakt oder Störsignal</small></div></li>
-        <li class="babel-bot" style="--bc:#5C8DFF"><img class="pix" src="../img/bots/patch.png" alt="" width="40" height="48" loading="lazy"><div><b>PATCH</b> <span class="babel-tag">Fähigkeit</span><p>Flickt sich selbst: Der erste Kurzschluss in jedem Rätsel kostet nichts. Dafür 2 Ladungen weniger.</p><small>Frei nach 50 überstandenen Kurzschlüssen</small></div></li>
+        <li class="babel-bot" style="--bc:#E8F0FF"><img class="pix" src="../img/bots/aski.png" alt="" width="40" height="48" loading="lazy"><div><b>ASKI</b> <span class="babel-tag">Rätselhinweis</span><p>Liest ASCII-Zeichen an den Zeilen.</p><small>Frei nach 6 Siegen</small></div></li>
+        <li class="babel-bot" style="--bc:#7DF9FF"><img class="pix" src="../img/bots/qubit.png" alt="" width="40" height="48" loading="lazy"><div><b>QUBIT</b> <span class="babel-tag">Zusatzregel</span><p>Verschränkt Zellen: Alle Paare mit gleichen Buchstaben verhalten sich gleich. Ob gleich oder verschieden, findest du selbst heraus.</p><small>Frei nach 15 Rätseln mit „Sensor“</small></div></li>
+        <li class="babel-bot" style="--bc:#7FB2FF"><img class="pix" src="../img/bots/chroma.png" alt="" width="40" height="48" loading="lazy"><div><b>CHROMA</b> <span class="babel-tag">Rätselhinweis</span><p>Liest Farbbalken an den Zeilen.</p><small>Frei nach 15 Rätseln mit „Hex“</small></div></li>
+        <li class="babel-bot" style="--bc:#C6FF3D"><img class="pix" src="../img/bots/nibble.png" alt="" width="40" height="48" loading="lazy"><div><b>NIBBLE</b> <span class="babel-tag">Zusatzregel</span><p>Zählt in Häppchen: Rahmen um vier Zellen sagen, wie viele Einsen darin stehen.</p><small>Frei nach 15 Rätseln mit „Block“</small></div></li>
+        <li class="babel-bot" style="--bc:#B07CFF"><img class="pix" src="../img/bots/glitch.png" alt="" width="40" height="48" loading="lazy"><div><b>GLITCH</b> <span class="babel-tag">Rätselhinweis</span><p>Zeigt zwei Pixelmuster an einer Linie, nur eines stimmt.</p><small>Frei nach 5 Rätseln mit „Störsignal“</small></div></li>
+        <li class="babel-bot" style="--bc:#5C8DFF"><img class="pix" src="../img/bots/patch.png" alt="" width="40" height="48" loading="lazy"><div><b>PATCH</b> <span class="babel-tag">Fähigkeit</span><p>Flickt sich selbst: Der erste Kurzschluss in jedem Rätsel kostet nichts.</p><small>Frei nach 50 überstandenen Kurzschlüssen</small></div></li>
         <li class="babel-bot" style="--bc:#7CFFB0"><img class="pix" src="../img/bots/loop.png" alt="" width="40" height="48" loading="lazy"><div><b>LOOP</b> <span class="babel-tag">Zusatzregel</span><p>Seine Raster haben keinen Rand: Nie drei gleiche gilt auch über den Rand hinweg.</p><small>Frei nach Siegen mit 6 verschiedenen Robotern</small></div></li>
-        <li class="babel-bot" style="--bc:#FF7A45"><img class="pix" src="../img/bots/xor.png" alt="" width="40" height="48" loading="lazy"><div><b>XOR</b> <span class="babel-tag">Rätselhinweis</span><p>Zählt, an wie vielen Stellen sich zwei Nachbarlinien unterscheiden. Dafür 4 Tipps.</p><small>Frei nach 15 Rätseln mit Zeichen</small></div></li>
-        <li class="babel-bot" style="--bc:#C9A8FF"><img class="pix" src="../img/bots/mira.png" alt="" width="40" height="48" loading="lazy"><div><b>MIRA</b> <span class="babel-tag">Rätselhinweis</span><p>Verbindet Linien, die Spiegelbilder sind. 5 Ladungen, 3 Tipps.</p><small>Frei nach 10 Rätseln mit Einzigartig</small></div></li>
-        <li class="babel-bot" style="--bc:#FF5CF0"><img class="pix" src="../img/bots/pixa.png" alt="" width="40" height="48" loading="lazy"><div><b>PIXA</b> <span class="babel-tag">Rätselhinweis</span><p>Zeigt Pixelblöcke an Zeilen und Spalten. 5 Ladungen, 3 Tipps.</p><small>Frei nach 10 Rätseln mit Farbe</small></div></li>
-        <li class="babel-bot" style="--bc:#6FC3FF"><img class="pix" src="../img/bots/shift.png" alt="" width="40" height="48" loading="lazy"><div><b>SHIFT</b> <span class="babel-tag">Rätselhinweis</span><p>Verbindet Nachbarlinien, die um eine Stelle verschoben sind. 5 Ladungen, 3 Tipps.</p><small>Frei nach 10 Rätseln mit Spiegeln</small></div></li>
-        <li class="babel-bot" style="--bc:#4CC26A"><img class="pix" src="../img/bots/root.png" alt="" width="40" height="48" loading="lazy"><div><b>ROOT</b> <span class="babel-tag">Zusatzregel</span><p>Sieht auch schräg: Nie drei gleiche gilt bei ihm auch auf den beiden langen Diagonalen. Dafür 1 Tipp mehr.</p><small>Frei nach 10 Rätseln in 8×8</small></div></li>
-        <li class="babel-bot" style="--bc:#8CFF4D"><img class="pix" src="../img/bots/virus.png" alt="" width="40" height="48" loading="lazy"><div><b>VIRUS</b> <span class="babel-tag">Ereignis</span><p>Steckt an: Bei einem Kurzschluss erlischt auch eine Ziffer daneben. Dafür 1 Ladung mehr.</p><small>Frei nach 5 Rätseln mit Ansteckung</small></div></li>
-        <li class="babel-bot" style="--bc:#FF4D4D"><img class="pix" src="../img/bots/error.png" alt="" width="40" height="48" loading="lazy"><div><b>ERROR</b> <span class="babel-tag">Ereignis</span><p>Baut Fehler ein: Eine Vorgabe ist falsch. Dafür 1 Tipp mehr.</p><small>Frei nach 5 Rätseln mit falscher Vorgabe</small></div></li>
-        <li class="babel-bot" style="--bc:#C04DFF"><img class="pix" src="../img/bots/daemon.png" alt="" width="40" height="48" loading="lazy"><div><b>DAEMON</b> <span class="babel-tag">Ereignis</span><p>Läuft im Hintergrund: Wer zu lange nichts Richtiges einträgt, verliert Ladung. Dafür 1 Ladung mehr.</p><small>Frei nach 5 Rätseln mit Zeitdruck</small></div></li>
-        <li class="babel-bot" style="--bc:#FFC66B"><img class="pix" src="../img/bots/morse.png" alt="" width="40" height="48" loading="lazy"><div><b>MORSE</b> <span class="babel-tag">Ereignis</span><p>Funkt im Nebel: Klar zu sehen ist nur die Umgebung der letzten Zelle, richtige Ziffern lichten ihn. Dafür 1 Tipp mehr.</p><small>Frei nach 5 Rätseln im Nebel</small></div></li>
+        <li class="babel-bot" style="--bc:#FF7A45"><img class="pix" src="../img/bots/xor.png" alt="" width="40" height="48" loading="lazy"><div><b>XOR</b> <span class="babel-tag">Rätselhinweis</span><p>Zählt, an wie vielen Stellen sich zwei Nachbarlinien unterscheiden.</p><small>Frei nach 15 Rätseln mit „Zeichen“</small></div></li>
+        <li class="babel-bot" style="--bc:#C9A8FF"><img class="pix" src="../img/bots/mira.png" alt="" width="40" height="48" loading="lazy"><div><b>MIRA</b> <span class="babel-tag">Rätselhinweis</span><p>Verbindet Linien, die Spiegelbilder sind.</p><small>Frei nach 5 Rätseln mit „Einzigartig“</small></div></li>
+        <li class="babel-bot" style="--bc:#FF5CF0"><img class="pix" src="../img/bots/pixa.png" alt="" width="40" height="48" loading="lazy"><div><b>PIXA</b> <span class="babel-tag">Rätselhinweis</span><p>Zeigt Pixelblöcke an Zeilen und Spalten.</p><small>Frei nach 10 Rätseln mit „Farbe“</small></div></li>
+        <li class="babel-bot" style="--bc:#6FC3FF"><img class="pix" src="../img/bots/shift.png" alt="" width="40" height="48" loading="lazy"><div><b>SHIFT</b> <span class="babel-tag">Rätselhinweis</span><p>Verbindet Nachbarlinien, die um eine Stelle verschoben sind.</p><small>Frei nach 10 Rätseln mit „Spiegel“</small></div></li>
+        <li class="babel-bot" style="--bc:#4CC26A"><img class="pix" src="../img/bots/root.png" alt="" width="40" height="48" loading="lazy"><div><b>ROOT</b> <span class="babel-tag">Zusatzregel</span><p>Sieht auch schräg: Nie drei gleiche gilt bei ihm auch auf den beiden langen Diagonalen.</p><small>Frei nach 10 Rätseln in 8×8</small></div></li>
+        <li class="babel-bot" style="--bc:#8CFF4D"><img class="pix" src="../img/bots/virus.png" alt="" width="40" height="48" loading="lazy"><div><b>VIRUS</b> <span class="babel-tag">Ereignis</span><p>Steckt an: Nach einem Kurzschluss ist eine Ziffer daneben befallen und muss gerettet werden.</p><small>Frei nach 5 Rätseln mit „Ansteckung“</small></div></li>
+        <li class="babel-bot" style="--bc:#FF4D4D"><img class="pix" src="../img/bots/error.png" alt="" width="40" height="48" loading="lazy"><div><b>ERROR</b> <span class="babel-tag">Ereignis</span><p>Baut Fehler ein: Eine Vorgabe ist falsch.</p><small>Frei nach 5 Rätseln mit „Falsche Vorgabe“</small></div></li>
+        <li class="babel-bot" style="--bc:#C04DFF"><img class="pix" src="../img/bots/daemon.png" alt="" width="40" height="48" loading="lazy"><div><b>DAEMON</b> <span class="babel-tag">Ereignis</span><p>Läuft im Hintergrund und verteilt Aufträge: markierte Zellen, die rechtzeitig gefüllt sein müssen.</p><small>Frei nach 5 Rätseln mit „Auftrag“</small></div></li>
+        <li class="babel-bot" style="--bc:#FFC66B"><img class="pix" src="../img/bots/morse.png" alt="" width="40" height="48" loading="lazy"><div><b>MORSE</b> <span class="babel-tag">Ereignis</span><p>Funkt im Nebel: Klar zu sehen sind nur Zeile und Spalte der letzten Zelle, richtige Ziffern lichten ihn.</p><small>Frei nach 5 Rätseln mit „Nebel“</small></div></li>
+    </ul>
+
+    <h2>Geheim-Roboter</h2>
+    <p>Dazu kommen fünf Geheim-Roboter, je einer aus jedem BABEL-Spiel. Bis sie frei sind, bleiben sie verborgen. Wer einen spielt, bekommt sein Thema mit Farben und Gästen im Rätsel und einmal je Run eine eigene Fähigkeit.</p>
+    <ul class="babel-bots">
+        <li class="babel-bot" style="--bc:#FF9EDB"><img class="pix" src="../img/bots/uni.png" alt="" width="40" height="48" loading="lazy"><div><b>UNI</b> <span class="babel-tag">Joker</span><p>Das Einhorn ist der Joker: Jede Station bringt die Regel eines anderen Roboters mit, nie zweimal dieselbe.</p><small>Stufe 5 ohne Kurzschluss gewinnen, oder ein Geheimnis auf der Startseite</small></div></li>
+        <li class="babel-bot" style="--bc:#9CC46E"><img class="pix" src="../img/bots/rex.png" alt="" width="40" height="48" loading="lazy"><div><b>REX</b> <span class="babel-tag">Gast aus Amps &amp; Arcs</span><p>Uralter Großroboter aus Amps & Arcs. Stampft einmal im Run, dann sitzen zwei LEDs. Bringt das Urzeit-Thema mit.</p><small>Kommt, sobald er in Amps &amp; Arcs frei ist</small></div></li>
+        <li class="babel-bot" style="--bc:#E0A84A"><img class="pix" src="../img/bots/luna.png" alt="" width="40" height="48" loading="lazy"><div><b>LUNA</b> <span class="babel-tag">Gast aus Echoes &amp; Encores</span><p>Eine Hündin aus Echoes & Encores, golden mit Mondmarke am Halsband. Ihre Spürnase findet einmal im Run den nächsten sicheren Schritt.</p><small>Kommt, sobald sie in Echoes &amp; Encores frei ist</small></div></li>
+        <li class="babel-bot" style="--bc:#EDE24A"><img class="pix" src="../img/bots/duo.png" alt="" width="40" height="48" loading="lazy"><div><b>DUO</b> <span class="babel-tag">Gast aus Lines &amp; Loads</span><p>Zwei Hummeln aus Lines & Loads, die zusammen einen Roboter bilden. Einmal im Run hilft beim Tipp die zweite mit.</p><small>Kommt, sobald es in Lines &amp; Loads frei ist</small></div></li>
+        <li class="babel-bot" style="--bc:#FF8FC7"><img class="pix" src="../img/bots/lily.png" alt="" width="40" height="48" loading="lazy"><div><b>LILY</b> <span class="babel-tag">Gast aus Bots &amp; Buddies</span><p>Eine Blumenfee aus Bots & Buddies, zierlich und stark. Wäre der Akku leer, blüht sie einmal im Run noch einmal auf.</p><small>Kommt, sobald sie in Bots &amp; Buddies frei ist</small></div></li>
     </ul>
 
     <h2>Werkstatt und BABEL</h2>
     <ul class="babel-list">
-      <li><b>Meisterlack:</b> Gewinnt ein Roboter einen Run auf Stufe 5, bekommt er die Bernsteinglut, einen Lack in der Farbe des Spiels mit leuchtendem Schein. Jeder Roboter verdient seinen eigenen. Angelegt wird er in der Werkstatt.</li>
-      <li><b>Zwischen den Spielen:</b> Ist auch Amps &amp; Arcs auf demselben Gerät, wandern die Meisterlacke hin und her. Die Bernsteinglut trägt der Roboter dann auch dort, die Rotglut aus Amps &amp; Arcs kommt hierher. Ohne Konto und ohne Internet. Spätere BABEL-Spiele machen mit.</li>
-      <li><b>BABEL:</b> Ein kurzes Intro stellt beim ersten Start den alten Tower-PC vor. Die Run-Karte zeigt auf einem kleinen Lageplan, wo man gerade klettert, das Archiv den ganzen PC mit den Wohnorten aller 22 Roboter.</li>
+      <li><b>Meisterlack:</b> Gewinnt ein Roboter einen Run auf Stufe 5, bekommt er die Bernsteinglut, einen Lack in der Farbe des Spiels mit leuchtendem Schein. Jeder Roboter verdient seinen eigenen. Dazu LED-Lacke für einen Sieg ohne Tipp oder mit der letzten Ladung und der Einhornlack.</li>
+      <li><b>Zwischen den Spielen:</b> Sind mehrere BABEL-Spiele auf demselben Gerät, wandern Meisterlacke und freigeschaltete Geheim-Roboter hin und her. Ohne Konto und ohne Internet. Wer in jedem BABEL-Spiel einen Meisterlack hat, bekommt die BABEL-Glut.</li>
+      <li><b>BABEL:</b> Ein kurzes Intro stellt beim ersten Start den alten Tower-PC vor. Die Run-Karte zeigt auf einem kleinen Lageplan, wo man gerade klettert, und den Fortschritt der anderen BABEL-Spiele. Das Archiv zeigt den ganzen PC mit den Wohnorten aller Roboter.</li>
     </ul>
 
     <h2>Erinnerungen und Archiv</h2>
     <ul class="babel-list">
-      <li><b>66 Erinnerungen:</b> Der Hauptrechner ist das Gedächtnis des PCs. Jeder gelöste Sektor bringt eine Erinnerung des Roboters zurück, von dem er stammt, drei je Roboter.</li>
-      <li><b>27 Errungenschaften</b> im Spiel, ohne Konto. Wer mag, meldet sie zusätzlich bei Google Play Games.</li>
-      <li><b>Üben</b> in 6×6 und 8×8, auch mit mehreren Robotern zugleich, und ein Verlauf aller Runs.</li>
-      <li>Deutsch und Englisch. Musik im 8-Bit-Stil, voll produziert: ein ruhiger Leerlauf in den Menüs, im Run ein eigenes Stück mit Aufbau und Drop, im Hauptrechner noch eine Spur mehr. Alles abschaltbar. Keine Werbung, kein Konto, kein Internet nötig.</li>
+      <li><b>66 Erinnerungen:</b> Der Hauptrechner ist das Gedächtnis des PCs. Jeder gelöste Sektor bringt eine Erinnerung des Roboters zurück, von dem er stammt, drei je Roboter. Roboter mit offenen Erinnerungen kommen dort zuerst dran.</li>
+      <li><b>27 Errungenschaften</b> im Spiel, jede mit einem eigenen Abzeichen im Pixelstil der Roboter, Reihen in Bronze, Silber und Gold. Wer mag, sammelt sie zusätzlich bei Google Play Games.</li>
+      <li><b>Üben</b> in 6×6 und 8×8, auch mit mehreren Robotern zugleich, ein Verlauf aller Runs und eine Statistik über alles Gespielte.</li>
+      <li>Deutsch und Englisch. Musik im 8-Bit-Stil: ein ruhiger Leerlauf in den Menüs, im Run ein eigenes Stück, im Hauptrechner noch eine Spur mehr. Alles abschaltbar, und nichts im Spiel braucht den Ton.</li>
     </ul>
 
     <nav class="babel-pager">

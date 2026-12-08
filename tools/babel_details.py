@@ -42,7 +42,7 @@ FOES = [
 ]
 
 SHOTS = [("01", "Nur Nullen und Einsen"), ("02", "10 Etagen bis zum Hauptrechner"), ("03", "Tipps erklären statt verraten"),
-         ("04", "Spiegel, Hex, Pixel und mehr"), ("05", "Der Hauptrechner"), ("06", "22 Roboter, jeder mit eigener Regel"),
+         ("04", "Spiegel, Hex, Pixel und mehr"), ("05", "Der Hauptrechner"), ("06", "22 Roboter und fünf Geheime"),
          ("07", "Werkstatt mit Meisterlacken"), ("08", "BABEL im Archiv")]
 
 
@@ -71,13 +71,69 @@ def bot_img(b, size=40):
 
 
 # ── Bits & Bolts ─────────────────────────────────────────────────────────────
+## Seit 08.12.2026 (Stand 1.2.3): Roboter, Freischaltungen, Ereignisse und Stufen kommen direkt aus dem Spiel
+## (Bits-and-Bolts/i18n/de.json und core/run_logic.gd daneben), damit die Seite nicht wieder veraltet.
+BNB = os.path.join(OUT, "..", "Bits-and-Bolts")
+BNB_SECRET = {"UNI": ("Joker", "Stufe 5 ohne Kurzschluss gewinnen, oder ein Geheimnis auf der Startseite"),
+              "REX": ("Gast aus Amps &amp; Arcs", "kommt, sobald er in Amps &amp; Arcs frei ist"),
+              "LUNA": ("Gast aus Echoes &amp; Encores", "kommt, sobald sie in Echoes &amp; Encores frei ist"),
+              "DUO": ("Gast aus Lines &amp; Loads", "kommt, sobald es in Lines &amp; Loads frei ist"),
+              "LILY": ("Gast aus Bots &amp; Buddies", "kommt, sobald sie in Bots &amp; Buddies frei ist")}
+SECRET_COLORS = {"UNI": "FF9EDB", "REX": "9CC46E", "LUNA": "E0A84A", "DUO": "EDE24A", "LILY": "FF8FC7"}
+
+
+def _bnb_text():
+    import json
+    with open(os.path.join(BNB, "i18n", "de.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _bnb_logic():
+    """BOTS und UNLOCKS aus core/run_logic.gd."""
+    import re
+    src = open(os.path.join(BNB, "core", "run_logic.gd"), encoding="utf-8").read()
+    bots = re.findall(r'"(\w+)"', re.search(r"^const BOTS := \[(.*?)\]", src, re.S | re.M).group(1))
+    unlocks = {}
+    for m in re.finditer(r'"(\w+)": \{"(wins|stat)": (\d+|\[[^\]]*\])(?:, "need": (\d+))?', src[src.index("const UNLOCKS"):]):
+        if m.group(2) == "wins":
+            unlocks[m.group(1)] = ("wins", int(m.group(3)), [])
+        else:
+            unlocks[m.group(1)] = ("stat", int(m.group(4)), re.findall(r'"([\w:]+)"', m.group(3)))
+    return bots, unlocks
+
+
+def _bnb_unlock(bot, unlocks, t):
+    if bot == "BYTE":
+        return "Von Anfang an dabei"
+    kind, need, stats = unlocks[bot]
+    if kind == "wins":
+        return "Frei nach %d %s" % (need, "Sieg" if need == 1 else "Siegen")
+    key = stats[0]
+    if key.startswith("rule:"):
+        return "Frei nach %d Rätseln mit „%s“" % (need, t["rule_%s_name" % key[5:]])
+    if key.startswith("event:"):
+        return "Frei nach %d Rätseln mit %s" % (need, " oder ".join("„%s“" % t["curse_" + s[6:]] for s in stats))
+    return {"zaps": "Frei nach %d überstandenen Kurzschlüssen", "size8": "Frei nach %d Rätseln in 8×8",
+            "bots_won": "Frei nach Siegen mit %d verschiedenen Robotern"}[key] % need
+
+
 def bits_and_bolts():
-    shots = "\n".join(f'        <figure><img src="../img/bnb_{k}.jpg" alt="{t}" width="180" height="360" loading="lazy"><figcaption>{t}</figcaption></figure>'
-                      for k, t in SHOTS)
-    bots = "\n".join(
+    t = _bnb_text()
+    bots, unlocks = _bnb_logic()
+    shots = "\n".join(f'        <figure><img src="../img/bnb_{k}.jpg" alt="{n}" width="180" height="360" loading="lazy"><figcaption>{n}</figcaption></figure>'
+                      for k, n in SHOTS)
+    regular = [b for b in bots if b not in BNB_SECRET]
+    bot_items = "\n".join(
         f'        <li class="babel-bot" style="--bc:#{COLORS[b]}">{bot_img(b)}<div><b>{b}</b> <span class="babel-tag">{ROLE[b]}</span>'
-        f'<p>{PUZZLE[b]}</p><small>{"Von Anfang an dabei" if b == "BYTE" else "Frei " + UNLOCK[b]}</small></div></li>'
-        for b in ORDER)
+        f'<p>{t["bot_%s_d" % b.lower()]}</p><small>{_bnb_unlock(b, unlocks, t)}</small></div></li>'
+        for b in regular)
+    secret_items = "\n".join(
+        f'        <li class="babel-bot" style="--bc:#{SECRET_COLORS[b]}">{bot_img(b)}<div><b>{b}</b> <span class="babel-tag">{BNB_SECRET[b][0]}</span>'
+        f'<p>{t["bot_%s_d" % b.lower()]}</p><small>{BNB_SECRET[b][1][0].upper() + BNB_SECRET[b][1][1:]}</small></div></li>'
+        for b in bots if b in BNB_SECRET)
+    ev = lambda k: f'<b>{t["curse_" + k]}:</b> {t["curse_" + k + "_d"]}'
+    events = "\n".join(f"      <li>{ev(k)}</li>" for k in ["dark", "surge", "noise", "err", "virus", "rush", "fog"])
+    levels = [["0", t["level_none"].replace("6x6", "6×6")]] + [[str(n), t["level_fx_%d" % n].replace("8x8", "8×8")] for n in range(1, 6)]
     return f"""
     <h2>Bilder</h2>
     <div class="babel-shots">
@@ -97,53 +153,64 @@ def bits_and_bolts():
 
     <h2>Ein Run</h2>
     <ul class="babel-list">
-      <li><b>Kurzschluss:</b> Eine falsche Ziffer wird nicht eingetragen, sie kostet eine Ladung, und BYTE sagt, warum sie falsch war. Ist der Akku leer, ist der Run vorbei.</li>
-      <li><b>Ladung und Tipps</b> hängen am Roboter, BYTE hat 5 Ladungen und 3 Tipps. Tipps erklären den nächsten Schritt, statt die Lösung zu verraten.</li>
-      <li><b>10 Etagen:</b> 7 Rätsel, 2 Zwischenrechner (Etage 4 und 7, schwerer, mit Ereignis, danach +2 Ladung oder +1 Tipp) und oben der Hauptrechner mit 1 bis 4 Sektoren.</li>
+      <li><b>Kurzschluss:</b> Eine falsche Ziffer wird nicht eingetragen, sie kostet eine Ladung, und der Roboter sagt, warum sie falsch war. Ist der Akku leer, ist der Run vorbei.</li>
+      <li><b>5 Ladungen und 3 Tipps</b> zum Start, für jeden Roboter gleich. Tipps erklären den nächsten Schritt, statt die Lösung zu verraten.</li>
+      <li><b>10 Etagen:</b> 7 Rätsel, 2 Zwischenrechner (Etage 4 und 7, schwerer, mit Ereignis, danach +2 Ladungen, ab Stufe 4 +3, oder +1 Tipp) und oben der Hauptrechner mit 1 bis 4 Sektoren, nach jedem +1 Ladung.</li>
       <li><b>Gastroboter:</b> Die ersten zwei Etagen kommen vom gewählten Roboter, danach mischen andere freigeschaltete Roboter mit ihren Regeln mit.</li>
+      <li><b>Der Roboter spielt mit:</b> Er lebt unter dem Raster, atmet, schaut zu, nickt bei einer fertigen Linie und zuckt beim Kurzschluss. Wer mag, hört freche Sprüche, passiv-sarkastisch, nie beleidigend. Abschaltbar.</li>
+      <li><b>Nächstes Ziel:</b> Nach jedem Run steht da, was als Nächstes erreichbar ist.</li>
       <li>Ein unterbrochener Run geht genau so weiter, mit derselben Karte und denselben Rätseln.</li>
     </ul>
 
     <h2>Der Weg nach oben</h2>
     {table(["Etage", "Gegend", "Wetter dort"], [
-        ["1–2", "Steckkarten", "Wackelkontakt: Immer wieder wackelt eine deiner Ziffern. Tippst du sie schnell an, sitzt sie wieder fest, sonst erlischt sie."],
-        ["3–4", "Knopfzelle", "Stromausfall: Nach einem Countdown erlöschen die Vorgaben. Wer vorher eine Ziffer daneben setzt, hält sie an."],
-        ["5–7", "Chipsatz", "Überspannung: Ein Kurzschluss kostet 2 Ladungen statt 1."],
-        ["8–9", "Arbeitsspeicher", "Störsignal: Immer wieder rauscht ein Feld aus vier Zellen ein paar Sekunden lang. Dort siehst du nichts und kannst nichts eintragen."],
+        ["1–2", "Steckkarten", "keins, so weit unten wird kein Rätsel verflucht"],
+        ["3–4", "Knopfzelle", "Stromausfall"],
+        ["5–7", "Chipsatz", "Überspannung oder Ansteckung"],
+        ["8–9", "Arbeitsspeicher", "Störsignal oder Nebel"],
         ["10", "Hauptrechner", "Alles kommt zusammen. Jeder Sektor bringt eine Erinnerung zurück."],
     ])}
-    <p>Dazu bringen vier Roboter ihre eigenen Ereignisse mit: <b>Falsche Vorgabe</b> (ERROR, Suchen kostet nichts), <b>Ansteckung</b> (VIRUS), <b>Zeitdruck</b> (DAEMON) und <b>Nebel</b> (MORSE).</p>
+    <p>Wird ein Rätsel verflucht, bringt es in der Hälfte der Fälle das Wetter seiner Gegend, sonst ein zufälliges Ereignis. Ereignisse zählen in Zügen, nicht in Sekunden, und alles, was sie verlangen, lässt sich logisch herleiten:</p>
+    <ul class="babel-list">
+{events}
+    </ul>
 
     <h2>Sechs Stufen</h2>
     <p>Jeder Sieg öffnet die nächste Stufe. Die Stufe ändert nicht Ladung und Tipps, sie macht die Rätsel schwerer.</p>
-    {table(["Stufe", "Was dazukommt"], [
-        ["0", "nur 6×6, leichtere Rätsel, 1 Regel je Rätsel, keine Ereignisse"],
-        ["1", "bis 2 Regeln je Rätsel, 1 Ereignis bei den Rechnern"],
-        ["2", "Rätsel ohne Erleichterung, Sensoren"],
-        ["3", "Ereignisse und schwerere Rätsel ab Etage 4, bis 3 Regeln, Einzigartig, 2 Ereignisse im Hauptrechner"],
-        ["4", "schwerere Rätsel ab Etage 5, 8×8 ab Etage 6, Hauptrechner in 8×8"],
-        ["5", "schwerere Rätsel, 8×8 ab Etage 4, Ereignisse ab Etage 3, bis 2 Ereignisse je Rätsel, bis 4 Regeln, stärkerer Hauptrechner"],
-    ])}
+    {table(["Stufe", "Was dazukommt"], levels)}
+
+    <h2>Endlos, Rangliste und Run der Woche</h2>
+    <ul class="babel-list">
+      <li><b>Endlos</b> öffnet sich nach dem ersten Sieg: ein Rätsel nach dem anderen, Etage um Etage, jede etwas schwerer, ab Etage 91 so schwer wie es geht. Akku und Tipps bleiben, jede 10. Etage gibt Ladung oder einen Tipp. Eine Tabelle zeigt vorher, ab welcher Etage welche Stufe, welches Raster und wie viel Vorausdenken kommt, und markiert die eigene Bestmarke.</li>
+      <li><b>Rangliste</b> über Google Play Games, mit Freunden oder allen. Nach jeder Etage steht der eigene Platz da, im Rätsel sogar live: wie viele Etagen bis zum nächsten Platz fehlen. Ohne Anmeldung zählt einfach die eigene Bestmarke.</li>
+      <li><b>Run der Woche:</b> jede Woche eine feste Karte mit festem Roboter und fester Stufe, so oft man mag. Es zählt das Beste der Woche.</li>
+    </ul>
 
     <h2>Die 22 Roboter</h2>
-    <p>Jeder Roboter bringt einen Hinweis, eine Zusatzregel, ein Ereignis oder eine Fähigkeit mit. Die ersten sechs kommen mit den Siegen, alle anderen schaltet frei, was man gespielt hat.</p>
+    <p>Jeder Roboter bringt einen Hinweis, eine Zusatzregel, ein Ereignis oder eine Fähigkeit mit, jeder mit einem kurzen Probespiel. Die ersten sechs kommen mit den Siegen, alle anderen schaltet frei, was man gespielt hat. Jeder Roboter hat seine eigene Ansicht: Farben und ein leises Motiv im Hintergrund, auf der Karte und in seinen Rätseln.</p>
     <ul class="babel-bots">
-{bots}
+{bot_items}
+    </ul>
+
+    <h2>Geheim-Roboter</h2>
+    <p>Dazu kommen fünf Geheim-Roboter, je einer aus jedem BABEL-Spiel. Bis sie frei sind, bleiben sie verborgen. Wer einen spielt, bekommt sein Thema mit Farben und Gästen im Rätsel und einmal je Run eine eigene Fähigkeit.</p>
+    <ul class="babel-bots">
+{secret_items}
     </ul>
 
     <h2>Werkstatt und BABEL</h2>
     <ul class="babel-list">
-      <li><b>Meisterlack:</b> Gewinnt ein Roboter einen Run auf Stufe 5, bekommt er die Bernsteinglut, einen Lack in der Farbe des Spiels mit leuchtendem Schein. Jeder Roboter verdient seinen eigenen. Angelegt wird er in der Werkstatt.</li>
-      <li><b>Zwischen den Spielen:</b> Ist auch Amps &amp; Arcs auf demselben Gerät, wandern die Meisterlacke hin und her. Die Bernsteinglut trägt der Roboter dann auch dort, die Rotglut aus Amps &amp; Arcs kommt hierher. Ohne Konto und ohne Internet. Spätere BABEL-Spiele machen mit.</li>
-      <li><b>BABEL:</b> Ein kurzes Intro stellt beim ersten Start den alten Tower-PC vor. Die Run-Karte zeigt auf einem kleinen Lageplan, wo man gerade klettert, das Archiv den ganzen PC mit den Wohnorten aller 22 Roboter.</li>
+      <li><b>Meisterlack:</b> Gewinnt ein Roboter einen Run auf Stufe 5, bekommt er die Bernsteinglut, einen Lack in der Farbe des Spiels mit leuchtendem Schein. Jeder Roboter verdient seinen eigenen. Dazu LED-Lacke für einen Sieg ohne Tipp oder mit der letzten Ladung und der Einhornlack.</li>
+      <li><b>Zwischen den Spielen:</b> Sind mehrere BABEL-Spiele auf demselben Gerät, wandern Meisterlacke und freigeschaltete Geheim-Roboter hin und her. Ohne Konto und ohne Internet. Wer in jedem BABEL-Spiel einen Meisterlack hat, bekommt die BABEL-Glut.</li>
+      <li><b>BABEL:</b> Ein kurzes Intro stellt beim ersten Start den alten Tower-PC vor. Die Run-Karte zeigt auf einem kleinen Lageplan, wo man gerade klettert, und den Fortschritt der anderen BABEL-Spiele. Das Archiv zeigt den ganzen PC mit den Wohnorten aller Roboter.</li>
     </ul>
 
     <h2>Erinnerungen und Archiv</h2>
     <ul class="babel-list">
-      <li><b>66 Erinnerungen:</b> Der Hauptrechner ist das Gedächtnis des PCs. Jeder gelöste Sektor bringt eine Erinnerung des Roboters zurück, von dem er stammt, drei je Roboter.</li>
-      <li><b>27 Errungenschaften</b> im Spiel, ohne Konto. Wer mag, meldet sie zusätzlich bei Google Play Games.</li>
-      <li><b>Üben</b> in 6×6 und 8×8, auch mit mehreren Robotern zugleich, und ein Verlauf aller Runs.</li>
-      <li>Deutsch und Englisch. Musik im 8-Bit-Stil, voll produziert: ein ruhiger Leerlauf in den Menüs, im Run ein eigenes Stück mit Aufbau und Drop, im Hauptrechner noch eine Spur mehr. Alles abschaltbar. Keine Werbung, kein Konto, kein Internet nötig.</li>
+      <li><b>66 Erinnerungen:</b> Der Hauptrechner ist das Gedächtnis des PCs. Jeder gelöste Sektor bringt eine Erinnerung des Roboters zurück, von dem er stammt, drei je Roboter. Roboter mit offenen Erinnerungen kommen dort zuerst dran.</li>
+      <li><b>27 Errungenschaften</b> im Spiel, jede mit einem eigenen Abzeichen im Pixelstil der Roboter, Reihen in Bronze, Silber und Gold. Wer mag, sammelt sie zusätzlich bei Google Play Games.</li>
+      <li><b>Üben</b> in 6×6 und 8×8, auch mit mehreren Robotern zugleich, ein Verlauf aller Runs und eine Statistik über alles Gespielte.</li>
+      <li>Deutsch und Englisch. Musik im 8-Bit-Stil: ein ruhiger Leerlauf in den Menüs, im Run ein eigenes Stück, im Hauptrechner noch eine Spur mehr. Alles abschaltbar, und nichts im Spiel braucht den Ton.</li>
     </ul>
 """
 

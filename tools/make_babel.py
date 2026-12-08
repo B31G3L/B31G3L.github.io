@@ -45,9 +45,9 @@ GAMES = [
          pitch="Binär-Rätsel als Roguelite. Ein Roboter klettert Etage für Etage über die Platine hinauf zum Hauptrechner, "
                "dem Gedächtnis des PCs. Jedes Rätsel setzt alte Daten wieder zusammen und holt ein Stück Erinnerung zurück.",
          play=["Nullen und Einsen nach wenigen, klaren Regeln eintragen.",
-               "22 Roboter, jeder mit einer eigenen Regel, die das Rätsel verändert.",
+               "22 Roboter, jeder mit einer eigenen Regel, die das Rätsel verändert, dazu fünf Geheim-Roboter.",
                "Unterwegs Ereignisse wie Stromausfall oder Störsignal, oben der Hauptrechner als Ziel jedes Aufstiegs.",
-               "Meisterlacke für jeden Roboter, die auch in Amps &amp; Arcs gelten."],
+               "Endlos-Modus mit Rangliste, Run der Woche und Meisterlacke, die in allen BABEL-Spielen gelten."],
          places=["Steckkarten", "Knopfzelle", "Chipsatz", "Arbeitsspeicher", "Hauptrechner"],
          links=[("Im Play Store ↗", "https://play.google.com/store/apps/details?id=com.beigel.bitsandbolts"),
                 ("Datenschutz / Privacy", "../../bits-and-bolts/")]),
