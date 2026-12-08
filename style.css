@@ -896,11 +896,6 @@ a.mini-bot:hover { text-decoration: none; border-color: var(--bot); }
 .ab-hops .ab { animation: ab-hop 1.8s ease-out infinite; }
 .ab-schuett .ab { animation: ab-shake 2.2s linear infinite; }
 .ab-sig .ab { animation-duration: 2.6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
-.ab-hinten .ab-box { background: repeating-linear-gradient(180deg, #121a15 0 18px, #0d140f 18px 36px); animation: ab-lane .6s linear infinite; }
-.ab-hinten .ab-box::after { display: none; }
-.ab-hinten .ab-move { animation: ab-bob .3s ease-in-out infinite alternate; }
-.ab-step-a { animation: ab-step-a .6s steps(1) infinite; }
-.ab-step-b { animation: ab-step-b .6s steps(1) infinite; }
 .ab-kampf .ab-move { animation: ab-lunge 2.6s ease-in-out infinite; }
 .ab-kampf .ab { animation: ab-wipp 1.2s ease-in-out infinite; }
 @keyframes ab-wipp { 0%, 100% { transform: none; } 50% { transform: translateY(-4%); } }
@@ -911,9 +906,6 @@ a.mini-bot:hover { text-decoration: none; border-color: var(--bot); }
   33% { transform: scale(1.1, .88); } }
 @keyframes ab-shake { 0%, 40%, 100% { transform: none; filter: none; } 5%, 15%, 25% { transform: rotate(-7deg); filter: sepia(1) saturate(7) hue-rotate(-50deg); }
   10%, 20%, 30% { transform: rotate(7deg); } }
-@keyframes ab-lane { to { background-position: 0 36px; } }
-@keyframes ab-step-a { 0% { opacity: 1; } 50% { opacity: 0; } }
-@keyframes ab-step-b { 0% { opacity: 0; } 50% { opacity: 1; } }
 @keyframes ab-lunge { 0%, 60%, 100% { transform: none; } 70% { transform: translateX(-12%); } 76% { transform: translateX(45%); } 86% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lab-anim * { animation: none !important; } }
 /* Roboter-Seite: Trick (7× auf die Überschrift) und die Geheimen */

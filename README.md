@@ -40,6 +40,7 @@ Für Housepot eignet sich `https://b31g3l.github.io/housepot/#konto-loeschen` al
 ## Aufbau
 
 - `tools/babel_world_data.py` – die Welt BABEL: Orte, Formen, Heimat der Roboter, welches Spiel wo spielt. Quelle für /babel/ und für `core/babel.gd` in den Spielen (`Bits-and-Bolts/tools/babel_world.py`).
+- `tools/aa_turm.py` – liest Roboter (Turm-Art, Fähigkeit, Anführer-Vorteil), Rauschen, Bauteile, Stufen und Bahnen aus `../Amps-and-Arcs` (Tower Defense, `core/turm.gd`, `core/kit.gd`) für die Seite von Amps & Arcs und das Roboter-Labor; Bilder und Bildtexte kommen aus dessen `store/`.
 - `style.css` – ein Stylesheet für alle Seiten, helles und dunkles Farbschema über `prefers-color-scheme`.
 - Bausteine der Datenschutzseiten: `.summary` (Kurzfassung), `.callout` (Hinweis), `article.policy` (Text),
   `.lang-switch` und `.lang-divider` für zweisprachige Seiten.

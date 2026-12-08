@@ -28,15 +28,16 @@ GAMES = [
                "Items in vier Seltenheiten, Stufen 0 bis 5 und Endlos. Neue Roboter kommen über Aufgaben."],
          places=["Schraubenhalde", "Kabelsalat", "Lüftergrund", "Netzteil mit dem Brummtrafo"],
          links=[("Datenschutz / Privacy", "../../bolt-buddies/")]),
-    dict(slug="amps-and-arcs", letter="A", name="Amps &amp; Arcs", color="#ff5252", category="Action-Roguelite",
+    dict(slug="amps-and-arcs", letter="A", name="Amps &amp; Arcs", color="#ff5252", category="Tower Defense",
          status=("dev", "In Arbeit"),
          where="Anschlüsse bis Grafikkarte",
-         pitch="Ein actionreiches Roguelite. Über die Anschlüsse rieselt Rauschen in den PC: Störsignale, Datenmüll, Funken. "
-               "Ein Roboter läuft von selbst durch die Leitungen, entstört Welle um Welle und baut sich dabei Bauteil für Bauteil "
-               "zu einer kleinen Störschutz-Maschine aus, bis vier Torwächter besiegt sind.",
-         play=["Der Roboter läuft von selbst, der Daumen steuert nur seitlich. Gefeuert wird von selbst.",
-               "Gesammelter Schrott füllt eine Leiste, dann wird eingebaut: Bauteile, Waffenstufen, Schaltungen und Überladungen.",
-               "22 Roboter in vier Familien, jeder mit eigener Waffe. Stufen 0 bis 5 wie in Bits &amp; Bolts."],
+         pitch="Ein Tower Defense. Über die Anschlüsse rieselt Rauschen in den PC und läuft über die Leiterbahnen zur CPU. "
+               "Die Roboter stellen sich neben die Bahn und entstören es Welle um Welle, zwölf Wellen auf vier Steckkarten, "
+               "bis der Wächter der Grafikkarte fällt.",
+         play=["Roboter neben die Bahn stellen, sie feuern von selbst. Was durchkommt, kostet Akku.",
+               "Zwischen den Wellen mit Funken neue Roboter, Upgrades und Bauteile kaufen, gezielt aufwerten und umstellen.",
+               "27 Roboter, jeder ein eigener Turm mit Fähigkeit. Der erste führt die Mannschaft an und bringt einen Vorteil mit.",
+               "Stufen 0 bis 5 wie in Bits &amp; Bolts, jede mit eigener Bahn von Kupfer bis Graphen, dazu Endlos mit Rangliste."],
          places=["Anschlüsse", "Netzwerkkarte", "Soundkarte", "Grafikkarte"],
          links=[("Datenschutz / Privacy", "../../amps-and-arcs/")]),
     dict(slug="bits-and-bolts", letter="B", name="Bits &amp; Bolts", color="#ffb000", category="Rätsel-Roguelite",

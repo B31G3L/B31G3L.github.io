@@ -315,92 +315,86 @@ def bots_and_buddies():
 
 
 # ── Amps & Arcs ──────────────────────────────────────────────────────────────
-AA_SHOTS = [("01", "Der Gang hinter dem Roboter"), ("02", "Torwächter Wackelstecker"), ("03", "Einbauen: Schaltung und Überladung"),
-            ("04", "Ausgebaut: Laser und Salve"), ("05", "Roboter wählen"), ("06", "VIRUS in der Soundkarte"),
-            ("07", "Errungenschaften"), ("08", "Ergebnis eines Runs")]
-AA_FAMILIES = [
-    ("Prozesse", "3DFF7A", "Takt", "Nach jedem entstörten Rauschen feuern die Waffen eine Sekunde lang schneller.",
-     [("BYTE", "Blaster", "Fernkampf", "Einzelschüsse auf das nächste Rauschen."),
-      ("LOOP", "Schleife", "Nahkampf", "Kugeln kreisen um ihn und schwingen hinaus."),
-      ("MORSE", "Funkspruch", "Fernkampf", "Punkt, Punkt, Strich, der Strich schlägt durch alles."),
-      ("SHIFT", "Bitschieber", "Streuung", "Schnelle Schüsse, Bit für Bit über die ganze Breite geschoben."),
-      ("DAEMON", "Hintergrunddienst", "Fernkampf", "Drohnen schweben vor ihm und schießen selbst."),
-      ("ROOT", "Wurzelbeben", "Nahkampf", "Eine breite Welle läuft vor ihm durch die Leitung.")]),
-    ("Zahlensysteme", "FF9E2C", "Präzision", "Mehr Volltreffer, und jeder Volltreffer sprüht Funken auf ein Rauschen daneben.",
-     [("OKTA", "Oktett", "Streuung", "Acht Schüsse im Ring um ihn herum."),
-      ("PIXA", "Pixelstreuung", "Streuung", "Ein Fächer aus Pixeln mit kurzer Reichweite."),
-      ("HEXA", "Hexschuss", "Fernkampf", "Ein sehr starker Schuss auf das zäheste Rauschen."),
-      ("ASKI", "Zeilenumbruch", "Fernkampf", "Ein Zeichen fliegt hinaus und trifft auf dem Rückweg noch einmal."),
-      ("CHROMA", "Prisma", "Streuung", "Farbige Strahlen im Fächer."),
-      ("NIBBLE", "Knabbern", "Nahkampf", "Beißt schnell in das nächste Rauschen.")]),
-    ("Logikgatter", "FFD34D", "Panzerung", "Jeder Treffer gegen dich wird kleiner, Funken der Torwächter noch mehr.",
-     [("GATE", "Schlagbaum", "Nahkampf", "Schwingt vorn einen Balken durch alles."),
-      ("XOR", "Kreuzfeuer", "Fernkampf", "Schüsse schräg nach vorn, die sich kreuzen."),
-      ("NULL", "Nullfeld", "Nahkampf", "Ein Feld um ihn trifft alles, was hineinkommt."),
-      ("PARI", "Paritätsbogen", "Fernkampf", "Ein Blitz springt durch mehrere Rauschen."),
-      ("QUBIT", "Überlagerung", "Streuung", "Schüsse tauchen direkt vor dem Rauschen auf."),
-      ("MIRA", "Spiegelschuss", "Fernkampf", "Schüsse prallen von den Wänden ab.")]),
-    ("Störenfriede", "FF5252", "Rost", "Jeder Treffer rostet nach, ein Viertel des Schadens kommt noch dazu.",
-     [("VIRUS", "Ansteckung", "Fernkampf", "Sporen rosten stark nach, der Rost springt beim Entstören weiter."),
-      ("ERROR", "Absturz", "Nahkampf", "Regelmäßig eine Explosion um ihn herum."),
-      ("GLITCH", "Bildfehler", "Streuung", "Sehr schnelle Schüsse in zufällige Richtungen."),
-      ("PATCH", "Flicken", "Fernkampf", "Langsame Flicken, die im Ring explodieren.")]),
+## Seit 08.12.2026 ein Tower Defense. Roboter, Fähigkeiten, Bauteile, Rauschen, Stufen und Bahnen kommen aus dem
+## Spielordner daneben (aa_turm.py liest core/turm.gd und core/kit.gd), die Bilder aus dessen Store-Paket.
+AA_DIR = os.path.join(OUT, "..", "Amps-and-Arcs")
+## Welches Rauschen auf welcher Steckkarte dazukommt (wie Turm.wave_groups), dann Störherd oder Wächter mit Welle
+AA_KARTEN = [
+    ("FF5252", ["knister", "laeufer", "panzer"], "herd", "Störherd · Welle 3"),
+    ("4DA8FF", ["ping"], "paketflut", "Störherd · Welle 6"),
+    ("FF5CF0", ["echo", "bit", "glimmer"], "rueckkopplung", "Störherd · Welle 9"),
+    ("4DE8FF", ["pixel", "nest"], "waechter", "Wächter · Welle 12"),
 ]
-AA_NOISE = [
-    ("Anschlüsse", "FF5252", ["flea", "dust", "crack"], "boss", "Wackelstecker"),
-    ("Netzwerkkarte", "4DA8FF", ["louse", "ping"], "storm", "Paketsturm"),
-    ("Soundkarte", "FF5CF0", ["hummer"], "feedback", "Rückkopplung"),
-    ("Grafikkarte", "4DE8FF", ["pixel", "stripe"], "artifact", "Artefakt"),
-]
-AA_NOISE_NAMES = {"flea": "Funkenfloh", "dust": "Staubflocke", "crack": "Knackser", "louse": "Paketlaus", "ping": "Ping",
-                  "hummer": "Brummer", "pixel": "Pixelfehler", "stripe": "Streifen"}
+
+
+def _aa_shots():
+    """Die acht Store-Bilder (Schlüssel 01–08) mit ihren Bildtexten aus store/store.json."""
+    import json
+    with open(os.path.join(AA_DIR, "store", "store.json"), encoding="utf-8") as f:
+        shots = json.load(f)["shots"]["de"]
+    return [("%02d" % (i + 1), title, sub) for i, (_, title, sub) in enumerate(shots)]
 
 
 def copy_amps_images():
-    """Bildschirmfotos und Rauschen aus dem Ordner Amps-and-Arcs daneben."""
+    """Store-Bilder und Rauschen aus dem Ordner Amps-and-Arcs daneben, verkleinert wie bei Bits & Bolts."""
     from PIL import Image
-    src = os.path.join(OUT, "..", "Amps-and-Arcs")
-    shots = os.environ.get("AA_SHOTS", "")
-    if shots and os.path.isdir(shots):
-        for key, _ in AA_SHOTS:
-            p = os.path.join(shots, "aa_" + key + ".png")
-            if os.path.exists(p):
-                Image.open(p).convert("RGB").resize((360, 780), Image.LANCZOS).save(os.path.join(IMG, "aa_" + key + ".jpg"), quality=82)
-    noise = os.path.join(src, "assets", "noise")
+    import aa_turm
+    src = os.path.join(AA_DIR, "store", "de", "screenshots")
+    for key, _, _ in _aa_shots():
+        p = os.path.join(src, key + ".png")
+        if os.path.exists(p):
+            Image.open(p).convert("RGB").resize((360, 720), Image.LANCZOS).save(os.path.join(IMG, "aa_" + key + ".jpg"), quality=82)
+    data = aa_turm.load()
+    noise = os.path.join(AA_DIR, "assets", "noise")
     os.makedirs(os.path.join(IMG, "aa_noise"), exist_ok=True)
-    for sec in AA_NOISE:
-        for kind in sec[2] + [sec[3]]:
-            p = os.path.join(noise, kind + ".png")
+    for _, kinds, boss, _ in AA_KARTEN:
+        for kind in kinds + [boss]:
+            sprite = data["enemies"][kind]["sprite"]
+            p = os.path.join(noise, sprite + ".png")
             if os.path.exists(p):
                 im = Image.open(p).convert("RGBA")
-                im.resize((im.width * 3, im.height * 3), Image.NEAREST).save(os.path.join(IMG, "aa_noise", kind + ".png"))
+                im.resize((im.width * 3, im.height * 3), Image.NEAREST).save(os.path.join(IMG, "aa_noise", sprite + ".png"))
+
+
+def _aa_bot(data, b, col, note):
+    t = data["bots"][b]
+    air = "" if t["air"] else " Trifft keine Flieger."
+    return (f'        <li class="babel-bot" style="--bc:#{col}">{bot_img(b)}<div><b>{b}</b> <span class="babel-tag">{t["ability"]}</span>'
+            f'<p>{t["role"]}.{air} Fähigkeit: {data["ability"].get(t["ability"], "")}.</p>'
+            f'<small>Als Anführer: {t["lead"]}{note}</small></div></li>')
 
 
 def amps_and_arcs():
-    shots = "\n".join(f'        <figure><img src="../img/aa_{k}.jpg" alt="{t}" width="180" height="390" loading="lazy"><figcaption>{t}</figcaption></figure>'
-                       for k, t in AA_SHOTS)
-    fams = ""
-    for name, col, trait, text, bots in AA_FAMILIES:
-        items = "\n".join(
-            f'        <li class="babel-bot" style="--bc:#{col}">{bot_img(b)}<div><b>{b}</b> <span class="babel-tag">{w} · {k}</span>'
-            f'<p>{t}</p></div></li>' for b, w, k, t in bots)
-        fams += f"""
-    <h3 style="color:#{col}">{name} · {trait}</h3>
-    <p>{text}</p>
-    <ul class="babel-bots">
-{items}
-    </ul>
-"""
+    import aa_turm
+    data = aa_turm.load()
+    shots = "\n".join(f'        <figure><img src="../img/aa_{k}.jpg" alt="{t}: {sub}" width="180" height="360" loading="lazy"><figcaption>{t}</figcaption></figure>'
+                      for k, t, sub in _aa_shots())
+    col = lambda b: SECRET_COLORS.get(b) or COLORS.get(b, "9AA5A0")
+    free = "\n".join(_aa_bot(data, b, col(b), "") for b in data["free"])
+    earn = "\n".join(_aa_bot(data, b, col(b), "<br>Frei: " + data["unlocks"][b])
+                     for b in data["order"] if b in data["unlocks"] and b != "REX")
+    guests = {"UNI": ("Bits &amp; Bolts", "er"), "LUNA": ("Echoes &amp; Encores", "sie"), "DUO": ("Lines &amp; Loads", "es"),
+              "LILY": ("Bots &amp; Buddies", "sie")}
+    secret = _aa_bot(data, "REX", col("REX"), "<br>Frei: aus dem Bernstein, der ab und zu auf der Startseite glimmt (dreimal erwischen), "
+                                                "oder mit einem Sieg auf Stufe 5.")
+    secret += "\n" + "\n".join(_aa_bot(data, b, col(b), f"<br>Gast aus {guests[b][0]}: kommt über die BABEL-Verbindung, sobald {guests[b][1]} dort frei ist.")
+                               for b in data["guests"])
     noise = ""
-    for name, col, kinds, boss, boss_name in AA_NOISE:
+    for (c, kinds, boss, label), karte in zip(AA_KARTEN, data["karten"]):
+        e = data["enemies"]
         items = "".join(
-            f'<li class="babel-foe" style="--bc:#{col}"><img class="pix" src="../img/aa_noise/{k}.png" alt="" loading="lazy"><div><b>{AA_NOISE_NAMES[k]}</b></div></li>'
-            for k in kinds)
-        items += f'<li class="babel-foe" style="--bc:#{col}"><img class="pix" src="../img/aa_noise/{boss}.png" alt="" loading="lazy"><div><b>{boss_name}</b> <span class="babel-tag">Torwächter</span></div></li>'
+            f'<li class="babel-foe" style="--bc:#{c}"><img class="pix" src="../img/aa_noise/{e[k]["sprite"]}.png" alt="" loading="lazy">'
+            f'<div><b>{e[k]["name"]}</b><p>{e[k]["text"].removeprefix(karte + ". ")}</p></div></li>' for k in kinds)
+        items += (f'<li class="babel-foe" style="--bc:#{c}"><img class="pix" src="../img/aa_noise/{e[boss]["sprite"]}.png" alt="" loading="lazy">'
+                  f'<div><b>{e[boss]["name"]}</b> <span class="babel-tag">{label}</span></div></li>')
         noise += f"""
-    <h3 style="color:#{col}">{name}</h3>
+    <h3 style="color:#{c}">{karte}</h3>
     <ul class="babel-bots">{items}</ul>
 """
+    parts = "; ".join(f'{p["name"]}: {p["text"]}' for p in data["parts"])
+    stufen = [[str(i), t, b] for i, (t, b) in enumerate(zip(data["stufen"], data["bahnen"]))]
+    stufen.append(["∞", "Endlos: nach Welle 12 geht es weiter, alles Rauschen kommt zusammen", data["bahn_endlos"]])
+    n = len(data["order"])
     return f"""
     <h2>Bilder</h2>
     <div class="babel-shots">
@@ -409,44 +403,49 @@ def amps_and_arcs():
 
     <h2>Ein Run im Detail</h2>
     <ul class="babel-list">
-      <li><b>Hinter dem Roboter:</b> Er läuft von selbst durch einen Gang aus Leiterbahnen, der Daumen steuert nur nach links und rechts. Gefeuert wird von selbst.</li>
-      <li><b>Ein Run</b> führt durch vier Abschnitte, je etwa zwei Minuten. Am Ende jedes Abschnitts wartet ein Torwächter, danach lädt der Akku etwas auf.</li>
-      <li><b>Schrott</b> aus entstörtem Rauschen füllt eine Leiste. Ist sie voll, wird eins aus drei Angeboten eingebaut.</li>
-      <li><b>Ausgefallen</b> ist der Roboter, wenn sein Akku leer ist. Die Rüstung macht jeden Treffer schwächer.</li>
+      <li><b>Das Brett:</b> eine Platine, schräg von vorn gesehen wie ein Spielbrett auf dem Tisch. Das Rauschen läuft über eine Bahn vom Anschluss zur CPU, was durchkommt, kostet Akku. Ist er leer, ist der Run vorbei.</li>
+      <li><b>Dein Anführer:</b> Der Roboter, den du am Anfang wählst, ist der erste Turm und bringt einen Vorteil für den ganzen Run mit.</li>
+      <li><b>Zwölf Wellen auf vier Steckkarten,</b> jede mit eigener Bahn und eigenem Rauschen. Beim Kartenwechsel bleibt die Aufstellung stehen, nur was jetzt auf der Bahn stünde, rückt daneben.</li>
+      <li><b>In der Welle</b> feuern die Roboter von selbst. Je Roboter gibt es einen Knopf für seine Fähigkeit, Funken auf dem Brett tippt man an. Pause und Tempo ×1, ×2, ×3.</li>
     </ul>
 
-    <h2>Die vier Abschnitte</h2>
-    <p>Jeder Abschnitt hat eigenes Rauschen, spätere mischen das ältere mit.</p>
+    <h2>Die vier Steckkarten</h2>
+    <p>Jede Karte bringt eigenes Rauschen dazu, das ältere kommt weiter mit. In Welle 3, 6 und 9 kommt ein Störherd, in Welle 12 der Wächter.</p>
 {noise}
 
-    <h2>Einbauen</h2>
+    <h2>Zwischen den Wellen</h2>
     <ul class="babel-list">
-      <li><b>Bauteile</b> wachsen von Stufe I bis V, höchstens fünf verschiedene pro Run: Kondensator, Spule, Lüfter, Widerstand, Diode, Quarz, Sicherung, Kühlkörper.</li>
-      <li><b>Familienbauteile</b> nur für die eigene Familie: Taktgeber, Rechenwerk, Schutzschaltung, Säure.</li>
-      <li><b>Schaltungen:</b> Zwei Bauteile auf höchster Stufe verschmelzen. Blitzring, Laser, Kühlkreislauf, Schmelzsicherung.</li>
-      <li><b>Überladungen:</b> Jede Waffe hat eine Endform, wenn sie auf Mk III ist und ihr Partner-Bauteil auf Stufe III, zum Beispiel die Salve des Blasters oder die Seuche von VIRUS.</li>
-      <li><b>Schrott ausgeben:</b> neu würfeln oder eine Karte für später sperren. Einmal pro Run kommt die Waffe eines anderen Roboters als Zweitwaffe dazu.</li>
+      <li><b>Der Laden</b> zeigt drei Angebote: neue Roboter (nur freigeschaltete), Upgrades und Bauteile. Bezahlt wird mit Funken. Ein Angebot lässt sich merken, neu mischen kostet etwas.</li>
+      <li><b>Gezielt aufwerten:</b> Einen gestellten Roboter antippen zeigt vorher und nachher, bis Stufe III.</li>
+      <li><b>Bauteile</b> stärken jeden Roboter rundherum. {parts}.</li>
+      <li><b>Umstellen:</b> Gestellte Roboter lassen sich umsetzen. Oben steht, was die nächste Welle bringt.</li>
     </ul>
 
-    <h2>Sechs Stufen</h2>
-    <p>Wie in Bits &amp; Bolts: Ein Sieg auf einer Stufe öffnet die nächste, mit jedem Roboter.</p>
-    {table(["Stufe", "Was dazukommt"], [
-        ["0", "Weniger und schwächeres Rauschen"],
-        ["1", "Normal"],
-        ["2", "Rauschen ist zäher"],
-        ["3", "Goldenes Elite-Rauschen: dreimal so zäh, dreimal so viel Schrott"],
-        ["4", "Dichter, und die Torwächter halten mehr aus"],
-        ["5", "Alles schneller, Berührungen schmerzen mehr"],
-    ])}
+    <h2>Sechs Stufen, sechs Bahnen</h2>
+    <p>Wie in Bits &amp; Bolts: Ein Sieg auf einer Stufe öffnet die nächste. Jede Stufe hat ihr eigenes Bahn-Material.</p>
+    {table(["Stufe", "Was dazukommt", "Bahn"], stufen)}
 
-    <h2>Die 22 Roboter in vier Familien</h2>
-    <p>Die Familien kommen aus Bots &amp; Buddies, jede bringt eine Eigenschaft mit. Jeder Roboter hat seine eigene Waffe, die Art (Nahkampf, Fernkampf oder Streuung) zeigt, wie sie trifft. BYTE ist von Anfang an da, alle anderen schaltet frei, was man spielt.</p>
-{fams}
+    <h2>Die {n} Roboter</h2>
+    <p>Jeder Roboter ist ein eigener Turm: Salven, Bremse, Gift, Ringe, Blitzketten, Minen, Einschläge, Strahlen, Funken, Stärkung oder Markierung. Dazu hat jeder eine Fähigkeit und einen Vorteil, wenn er die Mannschaft anführt.</p>
+    <h3>Von Anfang an frei</h3>
+    <ul class="babel-bots">
+{free}
+    </ul>
+    <h3>Freispielen</h3>
+    <ul class="babel-bots">
+{earn}
+    </ul>
+    <h3>Geheim und Gäste</h3>
+    <ul class="babel-bots">
+{secret}
+    </ul>
+
     <h2>Dazu</h2>
     <ul class="babel-list">
-      <li><b>19 Errungenschaften</b> und eine Statistik über alle Runs, ohne Konto.</li>
-      <li><b>Üben</b> einzelner Abschnitte, ein Archiv mit Robotern, Rauschen und allem, was man gebaut hat, und ein Verlauf.</li>
-      <li>Eine kurze Einführung im ersten Run, Töne im 8-Bit-Stil, Vibration, alles abschaltbar.</li>
+      <li><b>Endlos</b> nach dem ersten Sieg, mit Rangliste über Google Play Games: Gezählt wird die weiteste Welle.</li>
+      <li><b>{data["achievements"]} Errungenschaften</b> und eine Statistik über alle Runs, ohne Konto.</li>
+      <li><b>Üben</b> ab einer späteren Steckkarte, ein Archiv mit Robotern, Rauschen und Bauteilen, ein Verlauf.</li>
+      <li>Die Werkstatt mit Lacken, auch aus den anderen B.A.B.E.L.-Spielen. Alles ist ohne Ton zu verstehen, Töne und Vibration lassen sich abschalten.</li>
     </ul>
 """
 

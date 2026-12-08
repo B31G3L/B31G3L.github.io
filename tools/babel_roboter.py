@@ -9,6 +9,7 @@ import os
 import shutil
 import sys
 
+import aa_turm
 from archiv_data import ORDER
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -40,31 +41,33 @@ SECRET = [("UNI", "uni", "Bits &amp; Bolts", "Einhorn"), ("REX", "rex", "Amps &a
 SPIELE = [("bb", "Bots &amp; Buddies", "#3dff7a"), ("aa", "Amps &amp; Arcs", "#ff5252"), ("bnb", "Bits &amp; Bolts", "#ffb000"),
           ("ee", "Echoes &amp; Encores", "#ff5cf0"), ("ll", "Lines &amp; Loads", "#4de8ff")]
 BESUCH = "Kommt als Besucher mit Aufträgen."
+AA_TURM = "aa_turm"
 FEHLT = "Ist hier noch nicht dabei."
-# Was jeder Roboter heute in den Spielen tut: bb, aa, bnb, ee, ll
+# Was jeder Roboter heute in den Spielen tut: bb, aa, bnb, ee, ll. Die Spalte aa ist seit dem Tower Defense (08.12.2026)
+# nur ein Platzhalter: roles_html() holt Turm-Art, Fähigkeit und Anführer-Vorteil aus Amps-and-Arcs/core/turm.gd.
 ROLES = {
-    "BYTE": ["Werte 3/3/3/3, heilt 2 je Zug.", "Der Allrounder mit Grundwerten.", "Die Grundregel ohne Zusatz.", "Rätsel „Nullen &amp; Einsen“, +2 Tipps.", "Alles läuft 8 % schneller."],
-    "OKTA": ["Rundumschlag: trifft alle Gegner.", "8 statt 6 Werkzeugplätze.", "Hinweise als Oktalzahlen.", "Rätsel „Minensuche“ (jede Zahl zählt 8 Nachbarn), +1 Ladung.", "Verteiler teilen auf drei Seiten."],
-    "GATE": ["Tank: zieht Angriffe auf sich, Panzerung +2.", "Nur Nahkampf, Schutz wird zu Schaden.", "Zeichen = und × zwischen den Zellen.", "Rätsel „Bauteile“, +1 Ladung.", "Weichen, Verteiler, Prüfstände und Kreuzungen arbeiten 30 % schneller."],
-    "NULL": ["20 % Ausweichen.", "Nur Nahkampf, seine Aura wächst mit dem Akku („Nullfeld“).", "Zeigt, wo die erste 0 einer Linie steht.", "Rätsel „Kakurasu“, +1 Ladung.", "Schächte arbeiten 30 % schneller."],
-    "HEXA": ["+20 % Volltreffer.", "Jeder 16. Treffer zählt fünffach („Hexschuss“).", "Hinweise als Hexzahlen.", "Rätsel „Sterne“, +2 Tipps.", BESUCH],
-    "PARI": ["Nimmt die Hälfte des Schadens eines Teamkollegen.", "Je 4 Funken +1 % Schaden, die Werkbank kostet 20 % mehr.", "Blöcke mit gleich vielen Nullen und Einsen.", "Rätsel „Zahlenpaare“.", BESUCH],
-    "ASKI": ["+30 % Schrauben fürs Team.", "Bauteile wirken doppelt, die Werkbank zeigt nur 3 Angebote.", "Hinweise als ASCII-Zeichen.", "Rätsel „Lieferwege“, Belohnungen doppelt.", "Jede Schicht dauert 30 s länger."],
-    "QUBIT": ["30 % Ausweichen.", "Updates werden zufällig eine Güte besser oder schlechter.", "Verschränkte Paare.", "Rätsel „Licht an“, +1 Ladung.", BESUCH],
-    "CHROMA": ["Wechselt jede Runde die Farbe: Rot Angriff, Grün Abwehr, Blau Tempo.", "Wechselt jeden Takt zwischen Fern- und Nahkampf („Prisma“).", "Farbbalken als Hinweise.", "Rätsel „Fillomino“, +2 Tipps.", BESUCH],
-    "NIBBLE": ["Stromdieb 20 %, +15 % Schrauben.", "Nur 4 Werkzeugplätze, dafür zählen die Werkzeuge doppelt.", "Summen-Rahmen über 4 Zellen.", "Rätsel „Nurikabe“, der erste Fehler je Etage kostet nichts.", BESUCH],
-    "GLITCH": ["Schaden schwankt zufällig zwischen 50 und 200 %.", "Springt bei einem Treffer an eine freie Stelle.", "Zwei Pixelmuster, nur eines stimmt.", "Rätsel „Futoshiki“, der erste Fehler je Etage kostet nichts.", BESUCH],
-    "PATCH": ["Schild: blockt 2 Treffer.", "Ladeperlen zählen doppelt, Zerlegen bringt den vollen Preis.", "Der erste Kurzschluss je Rätsel kostet nichts.", "Rätsel „Flicken“, der erste Fehler je Etage kostet nichts.", "Beim Abreißen gehen die Teile nicht verloren."],
-    "LOOP": ["Jeder 3. Angriff wird wiederholt.", "Jeder 4. Einsatz wiederholt sich.", "Das Raster hat keinen Rand und läuft an den Seiten weiter.", "Rätsel „Stromkreis“, +1 Ladung.", BESUCH],
-    "XOR": ["Scharfschütze: zielt auf die hintere Reihe.", "Nur die stärkste Bauart zählt, dafür eine Stufe mehr.", "Zählt die Unterschiede zwischen Nachbarlinien.", "Rätsel „Unterschiede“, der erste Fehler je Etage kostet nichts.", "Aufrüster arbeiten 40 % schneller."],
-    "MIRA": ["Stacheln 3: wirft Schaden zurück.", "Schüsse gehen gespiegelt auch nach hinten, mit halbem Schaden.", "Verbindet Linien, die Spiegelbilder sind.", "Rätsel „Spiegellabyrinth“, Belohnungen doppelt.", "Die Lötstation baut jedes 4. Teil doppelt."],
-    "PIXA": ["Blendet: Gegner verfehlen 15 % öfter.", "Geschosse teilen sich beim Treffer.", "Pixelblöcke an Zeilen und Spalten.", "Rätsel „Nonogramm“, Belohnungen doppelt.", BESUCH],
-    "SHIFT": ["Ist als Erster dran, 10 % Ausweichen.", "In Fahrt +50 % Schaden, im Stand −25 %.", "Nachbarlinien sind um eine Stelle verschoben.", "Rätsel „Rohre“, der erste Fehler je Etage kostet nichts.", "Bänder laufen 30 % schneller."],
-    "ROOT": ["„Admin“: das ganze Team +10 % Angriff.", "Wächst mit jedem Update („Wurzelbeben“).", "Keine drei Gleichen auf den Diagonalen.", "Rätsel „Zelte“.", BESUCH],
-    "VIRUS": ["Getroffene rosten: 2 Schaden je Zug.", "Steckt an, aber das Rauschen kommt 10 % schneller.", "Ereignis: Ansteckung nach einem Kurzschluss.", "Rätsel „Ansteckung“, +1 Ladung.", BESUCH],
-    "ERROR": ["Unter halber Energie +50 % Schaden.", "Unter halbem Akku +50 % Schaden („Absturz“).", "Ereignis: Eine Vorgabe ist falsch.", "Rätsel „Hitori“, +2 Tipps.", BESUCH],
-    "DAEMON": ["Ein Hilfsprozess greift jede Runde mit an.", "2 Hilfsprozesse, später mehr („Hintergrunddienst“).", "Ereignis „Eile“: Aufträge mit Frist.", "Rätsel „Wolkenkratzer“, +2 Tipps.", BESUCH],
-    "MORSE": ["Angriffe abwechselnd kurz (60 %) und lang (160 %).", "Abwechselnd kurz (60 %) und lang (160 %).", "Ereignis „Nebel“.", "Rätsel „Strichcode“, +1 Ladung.", BESUCH],
+    "BYTE": ["Werte 3/3/3/3, heilt 2 je Zug.", AA_TURM, "Die Grundregel ohne Zusatz.", "Rätsel „Nullen &amp; Einsen“, +2 Tipps.", "Alles läuft 8 % schneller."],
+    "OKTA": ["Rundumschlag: trifft alle Gegner.", AA_TURM, "Hinweise als Oktalzahlen.", "Rätsel „Minensuche“ (jede Zahl zählt 8 Nachbarn), +1 Ladung.", "Verteiler teilen auf drei Seiten."],
+    "GATE": ["Tank: zieht Angriffe auf sich, Panzerung +2.", AA_TURM, "Zeichen = und × zwischen den Zellen.", "Rätsel „Bauteile“, +1 Ladung.", "Weichen, Verteiler, Prüfstände und Kreuzungen arbeiten 30 % schneller."],
+    "NULL": ["20 % Ausweichen.", AA_TURM, "Zeigt, wo die erste 0 einer Linie steht.", "Rätsel „Kakurasu“, +1 Ladung.", "Schächte arbeiten 30 % schneller."],
+    "HEXA": ["+20 % Volltreffer.", AA_TURM, "Hinweise als Hexzahlen.", "Rätsel „Sterne“, +2 Tipps.", BESUCH],
+    "PARI": ["Nimmt die Hälfte des Schadens eines Teamkollegen.", AA_TURM, "Blöcke mit gleich vielen Nullen und Einsen.", "Rätsel „Zahlenpaare“.", BESUCH],
+    "ASKI": ["+30 % Schrauben fürs Team.", AA_TURM, "Hinweise als ASCII-Zeichen.", "Rätsel „Lieferwege“, Belohnungen doppelt.", "Jede Schicht dauert 30 s länger."],
+    "QUBIT": ["30 % Ausweichen.", AA_TURM, "Verschränkte Paare.", "Rätsel „Licht an“, +1 Ladung.", BESUCH],
+    "CHROMA": ["Wechselt jede Runde die Farbe: Rot Angriff, Grün Abwehr, Blau Tempo.", AA_TURM, "Farbbalken als Hinweise.", "Rätsel „Fillomino“, +2 Tipps.", BESUCH],
+    "NIBBLE": ["Stromdieb 20 %, +15 % Schrauben.", AA_TURM, "Summen-Rahmen über 4 Zellen.", "Rätsel „Nurikabe“, der erste Fehler je Etage kostet nichts.", BESUCH],
+    "GLITCH": ["Schaden schwankt zufällig zwischen 50 und 200 %.", AA_TURM, "Zwei Pixelmuster, nur eines stimmt.", "Rätsel „Futoshiki“, der erste Fehler je Etage kostet nichts.", BESUCH],
+    "PATCH": ["Schild: blockt 2 Treffer.", AA_TURM, "Der erste Kurzschluss je Rätsel kostet nichts.", "Rätsel „Flicken“, der erste Fehler je Etage kostet nichts.", "Beim Abreißen gehen die Teile nicht verloren."],
+    "LOOP": ["Jeder 3. Angriff wird wiederholt.", AA_TURM, "Das Raster hat keinen Rand und läuft an den Seiten weiter.", "Rätsel „Stromkreis“, +1 Ladung.", BESUCH],
+    "XOR": ["Scharfschütze: zielt auf die hintere Reihe.", AA_TURM, "Zählt die Unterschiede zwischen Nachbarlinien.", "Rätsel „Unterschiede“, der erste Fehler je Etage kostet nichts.", "Aufrüster arbeiten 40 % schneller."],
+    "MIRA": ["Stacheln 3: wirft Schaden zurück.", AA_TURM, "Verbindet Linien, die Spiegelbilder sind.", "Rätsel „Spiegellabyrinth“, Belohnungen doppelt.", "Die Lötstation baut jedes 4. Teil doppelt."],
+    "PIXA": ["Blendet: Gegner verfehlen 15 % öfter.", AA_TURM, "Pixelblöcke an Zeilen und Spalten.", "Rätsel „Nonogramm“, Belohnungen doppelt.", BESUCH],
+    "SHIFT": ["Ist als Erster dran, 10 % Ausweichen.", AA_TURM, "Nachbarlinien sind um eine Stelle verschoben.", "Rätsel „Rohre“, der erste Fehler je Etage kostet nichts.", "Bänder laufen 30 % schneller."],
+    "ROOT": ["„Admin“: das ganze Team +10 % Angriff.", AA_TURM, "Keine drei Gleichen auf den Diagonalen.", "Rätsel „Zelte“.", BESUCH],
+    "VIRUS": ["Getroffene rosten: 2 Schaden je Zug.", AA_TURM, "Ereignis: Ansteckung nach einem Kurzschluss.", "Rätsel „Ansteckung“, +1 Ladung.", BESUCH],
+    "ERROR": ["Unter halber Energie +50 % Schaden.", AA_TURM, "Ereignis: Eine Vorgabe ist falsch.", "Rätsel „Hitori“, +2 Tipps.", BESUCH],
+    "DAEMON": ["Ein Hilfsprozess greift jede Runde mit an.", AA_TURM, "Ereignis „Eile“: Aufträge mit Frist.", "Rätsel „Wolkenkratzer“, +2 Tipps.", BESUCH],
+    "MORSE": ["Angriffe abwechselnd kurz (60 %) und lang (160 %).", AA_TURM, "Ereignis „Nebel“.", "Rätsel „Strichcode“, +1 Ladung.", BESUCH],
 }
 # Beschlossene Änderungen (docs/BABEL.md), noch nicht in den Spielen: Roboter -> {Spiel: neue Rolle}. Zurzeit alle gebaut.
 PLAN = {}
@@ -80,7 +83,7 @@ SECRET_INFO = {
     "UNI": ("Einhorn von der Seite, Regenbogenmähne und goldenes Horn", "bnb",
             "einen Sieg auf Stufe 5 ohne Kurzschluss", "Behält seine eigene Regel, den Joker."),
     "REX": ("Grüner Dino mit Rückenzacken und Bildschirm auf der Brust", "aa",
-            "einen Sieg auf Stufe 5", "Behält seine eigenen Werte."),
+            "einen Sieg auf Stufe 5", "Steht als eigener Turm auf dem Brett."),
     "ARA": ("Scharlachroter Papagei mit blau-gelben Flügeln, sitzt auf einer Stange", "ee",
             "einen Lauf auf Stufe 5 ohne einen einzigen Fehler", "Plappert nach wie ein Echo. Spielt das Rätsel von BYTE mit dessen Fähigkeit."),
     "DUO": ("Zwei Hummeln, die zusammen einen Roboter bilden", "ll",
@@ -89,8 +92,7 @@ SECRET_INFO = {
              "einen Sieg auf Stufe 5, ohne dass ein Roboter ausfällt", "Kämpft mit den Werten von BYTE."),
 }
 ALL = ORDER + [s[0] for s in SECRET]
-# Rückansichten gibt es in Amps & Arcs nur für diese Geheimen
-BACK_SECRET = {"UNI", "REX"}
+AA_DATA = aa_turm.load()
 TAPS = 7
 
 BB, AA, BUB, LL, EE = "Bits &amp; Bolts", "Amps &amp; Arcs", "Bots &amp; Buddies", "Lines &amp; Loads", "Echoes &amp; Encores"
@@ -133,9 +135,7 @@ SPARKS = 10
 
 
 def build_images():
-    """Roboterbilder aus Bits & Bolts übernehmen, Atlanten für Lacke und Glows schreiben und die Rückansichten
-    aus Amps & Arcs (Schritt a und b) als Atlanten zusammensetzen."""
-    from PIL import Image
+    """Roboterbilder aus Bits & Bolts übernehmen und Atlanten für Lacke und Glows schreiben."""
     sys.path.insert(0, os.path.join(BNB, "tools"))
     import lack_art
     for b in [b.lower() for b in ORDER]:
@@ -149,14 +149,6 @@ def build_images():
         if not os.path.exists(src):
             src = os.path.join(BNB, "assets", "robots", "planned", key + ".png")
         shutil.copy(src, os.path.join(lab, key + ".png"))
-    amps = os.path.join(OUT, "..", "Amps-and-Arcs", "assets", "robots")
-    for view in ("back_a", "back_b"):
-        atlas = Image.new("RGBA", (40 * len(bots), 48), (0, 0, 0, 0))
-        for i, b in enumerate(bots):
-            src = os.path.join(amps, f"{b}_{view}.png")
-            if os.path.exists(src):
-                atlas.paste(Image.open(src).convert("RGBA"), (i * 40, 0))
-        atlas.save(os.path.join(lab, f"{view}.png"), optimize=True)
 
 
 # Animationen: (Klasse, Titel, wo im Spiel)
@@ -165,7 +157,6 @@ ANIMS = [("steh", "Steht und wippt", "Startseite aller Spiele: die Gruppe wippt 
          ("hops", "Freut sich", "Hüpft bei einer gelösten Zeile oder einem Sieg."),
          ("schuett", "Schüttelt sich", "Bei einem Kurzschluss oder Fehler blinkt er rot und wackelt."),
          ("sig", "Seine eigene Aktion", "Antippen auf der Startseite."),
-         ("hinten", "Von hinten", "Amps &amp; Arcs: läuft durch den Schlauch, Schritt für Schritt."),
          ("kampf", "Im Kampf", "Bots &amp; Buddies: wippt in der Reihe und macht einen Ausfallschritt zum Angriff.")]
 SIG_KF = {
     "OKTA": "20%{transform:rotate(12deg)}40%{transform:rotate(-12deg)}55%{transform:rotate(9deg)}70%{transform:rotate(-9deg)}80%{transform:none}",
@@ -195,8 +186,6 @@ def css():
     sel, show = [], []
     for i, b in enumerate(ALL):
         k = b.lower()
-        if b in SECRET_INFO and b not in BACK_SECRET:
-            rules.append(f"#b-{k}:checked~.lab-body .ab-hinten{{display:none}}")
         rules.append(f"#b-{k}:checked~.lab-body{{--x:{i / (n - 1) * 100:.4f}%}}")
         sel.append(f"#b-{k}:checked~.lab-body label[for=b-{k}]")
         show.append(f"#b-{k}:checked~.lab-body .c-b-{k}")
@@ -226,7 +215,6 @@ def css():
     rules.append("#g-bluete:checked~.lab-body .lab-fx i{width:3%;height:2.5%;border-radius:50% 0;background:#ffd6e8;"
                  "animation-name:lab-schweben}")
     rules.append("#g-funkenregen:checked~.lab-body .lab-fx i{animation-name:lab-fallen}")
-    rules.append(".ab-step-a{background-image:url(../img/lab/back_a.png)}.ab-step-b{background-image:url(../img/lab/back_b.png)}")
     # Trick: 7× auf die Überschrift tippen. Jeder Schalter zeigt den nächsten, der siebte deckt die Geheimen auf.
     rules.append(".lab-tap label[for=t1]{display:block}")
     rules += [f"#t{k}:checked~.lab-head .lab-tap label[for=t{k + 1}]{{display:block}}" for k in range(1, TAPS)]
@@ -244,10 +232,14 @@ def roles_html(b):
         form, home, ach, own = SECRET_INFO[b]
         for gid, gname, col in SPIELE:
             txt = own if gid == home else "Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit."
+            if gid == "aa":
+                txt = aa_turm.role_text(AA_DATA, {"ARA": "LUNA"}.get(b, b))
             rows.append(f'<li style="--c:{col}"><b>{gname}</b><span>{txt}</span></li>')
         return "".join(rows)
     for gid, gname, col in SPIELE:
         now = ROLES[b][[s[0] for s in SPIELE].index(gid)]
+        if now == AA_TURM:
+            now = aa_turm.role_text(AA_DATA, b)
         plan = PLAN.get(b, {}).get(gid)
         extra = f'<span class="lab-plan">geplant: {plan}</span>' if plan else ""
         rows.append(f'<li style="--c:{col}"><b>{gname}</b><span>{now}{extra}</span></li>')
@@ -274,10 +266,7 @@ def about_html(b):
 
 
 def anim_html(cls, title, where, sig_cap):
-    if cls == "hinten":
-        sprite = '<div class="ab ab-step-a"></div><div class="ab ab-step-b"></div>'
-    else:
-        sprite = '<div class="ab ab-paint"></div>'
+    sprite = '<div class="ab ab-paint"></div>'
     note = f'<small class="lab-sigcap">{sig_cap}</small>' if cls == "sig" else ""
     return (f'          <figure class="lab-anim ab-{cls}">\n'
             f'            <div class="ab-box"><div class="ab-move">{sprite}</div></div>\n'
@@ -352,7 +341,7 @@ def body():
         </div>
 
         <h3 class="lab-h">Animationen</h3>
-        <p class="lab-note">So bewegt er sich in den Spielen, im gewählten Lack. Von hinten gibt es ihn bisher nur im Werkslack.</p>
+        <p class="lab-note">So bewegt er sich in den Spielen, im gewählten Lack.</p>
         <div class="lab-anims">
 {anims}
         </div>

@@ -1,8 +1,8 @@
 """Bilder für B.A.B.E.L.: Logos der fünf Spiele, ein Gruppenbild aller Roboter und ein Bild mit den Störungen aus dem Schacht.
 
 Wird von make_babel.py aufgerufen. Pixelgrafik: klein gezeichnet und ohne Glättung vergrößert, wie in den Spielen.
-Die vorhandenen Logos (Bits & Bolts, Bots & Buddies, Lines & Loads) kommen aus icons/ bzw. dem Spielordner daneben,
-die zwei Konzepte bekommen hier ein eigenes im selben Stil.
+Die vorhandenen Logos (Bits & Bolts, Bots & Buddies, Lines & Loads, Amps & Arcs) kommen aus icons/ bzw. dem Spielordner daneben,
+Echoes & Encores bekommt hier ein eigenes im selben Stil.
 """
 import os
 import random
@@ -30,19 +30,6 @@ def _frame(col):
     return im, d
 
 
-def _amps():
-    im, d = _frame("#FF5252")
-    # Blitz mit hellem Kern
-    bolt = [(27, 7), (13, 26), (22, 26), (18, 41), (35, 20), (26, 20), (31, 7)]
-    d.polygon(bolt, fill=_hex("#FF5252"))
-    inner = [(27, 10), (17, 24), (25, 24), (22, 35), (31, 22), (23, 22), (28, 10)]
-    d.polygon(inner, fill=_hex("#FFE9E0"))
-    # Funken
-    for x, y in [(10, 12), (37, 10), (39, 32), (9, 34), (34, 38), (12, 21)]:
-        d.rectangle((x, y, x + 1, y + 1), fill=_hex("#FFB000"))
-    return im
-
-
 def _echoes():
     im, d = _frame("#FF5CF0")
     pink = _hex("#FF5CF0")
@@ -57,12 +44,14 @@ def _echoes():
 
 def logos():
     os.makedirs(IMG, exist_ok=True)
-    for name, fn in (("logo_amps-and-arcs.png", _amps), ("logo_echoes-and-encores.png", _echoes)):
+    for name, fn in (("logo_echoes-and-encores.png", _echoes),):
         fn().resize((192, 192), Image.NEAREST).save(os.path.join(IMG, name))
     copies = [
         (os.path.join(OUT, "icons", "bits-and-bolts.png"), "logo_bits-and-bolts.png"),
         (os.path.join(OUT, "icons", "bolt-buddies.png"), "logo_bots-and-buddies.png"),
         (os.path.join(OUT, "..", "Lines-and-Loads", "assets", "icon", "icon_192.png"), "logo_lines-and-loads.png"),
+        # Seit dem Tower Defense (08.12.2026) das App-Icon: Kupferbahn mit Rauschen zur CPU
+        (os.path.join(OUT, "..", "Amps-and-Arcs", "assets", "icon", "icon_192.png"), "logo_amps-and-arcs.png"),
     ]
     for src, dst in copies:
         if os.path.exists(src):
