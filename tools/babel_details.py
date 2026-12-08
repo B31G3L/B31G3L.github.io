@@ -179,11 +179,10 @@ def bits_and_bolts():
     <p>Jeder Sieg öffnet die nächste Stufe. Die Stufe ändert nicht Ladung und Tipps, sie macht die Rätsel schwerer.</p>
     {table(["Stufe", "Was dazukommt"], levels)}
 
-    <h2>Endlos, Rangliste und Run der Woche</h2>
+    <h2>Endlos und Rangliste</h2>
     <ul class="babel-list">
       <li><b>Endlos</b> öffnet sich nach dem ersten Sieg: ein Rätsel nach dem anderen, Etage um Etage, jede etwas schwerer, ab Etage 91 so schwer wie es geht. Akku und Tipps bleiben, jede 10. Etage gibt Ladung oder einen Tipp. Eine Tabelle zeigt vorher, ab welcher Etage welche Stufe, welches Raster und wie viel Vorausdenken kommt, und markiert die eigene Bestmarke.</li>
       <li><b>Rangliste</b> über Google Play Games, mit Freunden oder allen. Nach jeder Etage steht der eigene Platz da, im Rätsel sogar live: wie viele Etagen bis zum nächsten Platz fehlen. Ohne Anmeldung zählt einfach die eigene Bestmarke.</li>
-      <li><b>Run der Woche:</b> jede Woche eine feste Karte mit festem Roboter und fester Stufe, so oft man mag. Es zählt das Beste der Woche.</li>
     </ul>
 
     <h2>Die 22 Roboter</h2>
