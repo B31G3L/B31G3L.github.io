@@ -53,15 +53,18 @@
       <h2>3. Lokal gespeicherte Daten</h2>
       <p>Folgende Daten werden ausschließlich lokal auf deinem Gerät gespeichert:</p>
       <ul>
-        <li>von dir angelegte Ereignisse mit Titel und Zieldatum,</li>
+        <li>von dir angelegte Ereignisse mit Titel, Zieldatum und Uhrzeit sowie Farbe, Symbol, Kategorie, Wiederholung,
+          Anzeigeformat und Erinnerungen,</li>
         <li>Einstellungen zu Anzeigeformat, Design und Sprache,</li>
         <li>die Konfiguration deiner Homescreen-Widgets,</li>
-        <li>wie oft die App geöffnet wurde und wann zuletzt nach einer Bewertung gefragt wurde.</li>
+        <li>wie oft die App geöffnet wurde, wie viele Countdowns du angelegt hast und wann zuletzt nach einer Bewertung gefragt
+          wurde (nur, um die Bewertungsbitte nicht zu früh oder zu oft zu zeigen).</li>
       </ul>
       <p>
         Diese Daten werden bei Deinstallation der App gelöscht. Hast du die Android-Gerätesicherung aktiviert, kann Android deine
-        Ereignisse und Einstellungen in die Sicherung deines Google-Kontos aufnehmen. Das steuerst du in deinen Geräteeinstellungen;
-        verarbeitet wird es von Google, ich habe keinen Zugriff darauf.
+        Ereignisse und Einstellungen in die Sicherung deines Google-Kontos aufnehmen. Ebenso können sie beim Einrichten eines neuen
+        Geräts direkt vom alten Gerät übertragen werden. Beides steuerst du in deinen Geräteeinstellungen; verarbeitet wird es von
+        Android bzw. Google, ich habe keinen Zugriff darauf. Die Zuordnung deiner Widgets wird dabei nicht übernommen.
       </p>
 
       <h2>4. Berechtigungen</h2>
@@ -85,8 +88,11 @@
 
       <h2>5. Teilen eines Countdowns</h2>
       <p>
-        Du kannst einen Countdown als Bild teilen. Das Bild wird auf deinem Gerät erzeugt und an die App übergeben, die du im
-        Teilen-Dialog von Android auswählst. Ab dann gelten die Datenschutzbestimmungen dieser App.
+        Du kannst einen Countdown als Bild teilen. Das Bild wird auf deinem Gerät erzeugt und zusammen mit einem kurzen Text an die
+        App übergeben, die du im Teilen-Dialog von Android auswählst. Der Text enthält den Titel, die verbleibenden bzw. vergangenen
+        Tage, das Datum und einen Link zu NexTime im Play Store. Der Link trägt den Zusatz „utm_source=share“, damit Google Play mir
+        in zusammengefassten Statistiken zeigt, wie viele Installationen über geteilte Countdowns kommen. Die App selbst überträgt
+        dabei nichts. Ab der Übergabe gelten die Datenschutzbestimmungen der gewählten App.
       </p>
 
       <h2>6. Sicherung exportieren und importieren</h2>
@@ -107,7 +113,9 @@
       <p>
         Die Knöpfe „Bewerten“ und „Ko-fi“ öffnen den Play Store bzw. die Ko-fi-Webseite (ko-fi.com/beigelapps) außerhalb der App.
         Ab dann gelten die Datenschutzbestimmungen des jeweiligen Anbieters. Schickst du mir über die App Feedback, öffnet sich dein
-        E-Mail-Programm; ich erhalte dann deine E-Mail-Adresse und den Inhalt deiner Nachricht und verwende beides nur, um dir zu antworten.
+        E-Mail-Programm. Bei einer Fehlermeldung ist die Nachricht mit App-Version, Android-Version und Gerätemodell vorausgefüllt;
+        du siehst diese Angaben vor dem Senden und kannst sie ändern oder löschen. Ich erhalte deine E-Mail-Adresse und den Inhalt
+        deiner Nachricht und verwende beides nur, um dir zu antworten und den Fehler zu beheben.
       </p>
 
       <h2>9. Weitergabe an Dritte</h2>
@@ -160,15 +168,18 @@
       <h2>3. Data stored on your device</h2>
       <p>The following data is stored only on your device:</p>
       <ul>
-        <li>events you create, with title and target date,</li>
+        <li>events you create, with title, target date and time, plus colour, icon, category, repetition, display format and
+          reminders,</li>
         <li>settings for display format, design and language,</li>
         <li>the configuration of your home screen widgets,</li>
-        <li>how often the app has been opened and when you were last asked for a rating.</li>
+        <li>how often the app has been opened, how many countdowns you have created and when you were last asked for a rating
+          (only so the rating request is not shown too early or too often).</li>
       </ul>
       <p>
         This data is deleted when you uninstall the app. If you have enabled Android device backup, Android may include your
-        events and settings in the backup of your Google account. You control this in your device settings; it is processed by
-        Google and I have no access to it.
+        events and settings in the backup of your Google account. They can also be transferred directly from your old device when
+        you set up a new one. You control both in your device settings; they are processed by Android or Google, and I have no
+        access to them. The assignment of your widgets is not transferred.
       </p>
 
       <h2>4. Permissions</h2>
@@ -192,8 +203,11 @@
 
       <h2>5. Sharing a countdown</h2>
       <p>
-        You can share a countdown as an image. The image is created on your device and handed to the app you pick in Android's
-        share dialog. From then on, that app's privacy policy applies.
+        You can share a countdown as an image. The image is created on your device and handed, together with a short text, to the
+        app you pick in Android's share dialog. The text contains the title, the days remaining or passed, the date and a link to
+        NexTime on the Play Store. The link carries the tag "utm_source=share" so that Google Play can show me, in aggregated
+        statistics, how many installs come from shared countdowns. The app itself sends nothing. From the handover on, the privacy
+        policy of the app you picked applies.
       </p>
 
       <h2>6. Exporting and importing a backup</h2>
@@ -213,8 +227,10 @@
       <h2>8. External links and feedback</h2>
       <p>
         The "Rate" and "Ko-fi" buttons open the Play Store or the Ko-fi website (ko-fi.com/beigelapps) outside the app. From then
-        on, the privacy policy of the respective provider applies. If you send me feedback from the app, your email app opens;
-        I then receive your email address and the content of your message and use both only to reply to you.
+        on, the privacy policy of the respective provider applies. If you send me feedback from the app, your email app opens.
+        For a bug report, the message is pre-filled with the app version, Android version and device model; you see these details
+        before sending and can change or remove them. I receive your email address and the content of your message and use both
+        only to reply to you and to fix the bug.
       </p>
 
       <h2>9. Disclosure to third parties</h2>
