@@ -24,7 +24,7 @@
     <a class="back-link" href="../">← Zur Übersicht</a>
     <p class="eyebrow">Housepot</p>
     <h1 class="page-title" id="de">Datenschutzerklärung</h1>
-    <p class="meta">Stand: 10.11.2026 <span class="lang-switch"><a href="#en">English ↓</a></span></p>
+    <p class="meta">Stand: 10.12.2026 <span class="lang-switch"><a href="#en">English ↓</a></span></p>
 
     <div class="summary">
       <h2>Kurz gesagt</h2>
@@ -78,6 +78,7 @@
         <li><strong>Anschaffungen:</strong> Titel, Preis, optionaler Link, wer den Eintrag angelegt hat sowie wann und von wem etwas gekauft wurde.</li>
         <li><strong>Monatsbudgets:</strong> der Betrag je Monat.</li>
         <li><strong>Ausgaben:</strong> Betrag, Zahlungsart (bar oder Karte), Kategorie, Datum, optionale Notiz und wer die Ausgabe erfasst hat.</li>
+        <li><strong>Wiederkehrende Ausgaben:</strong> Betrag, Zahlungsart, Kategorie, Notiz, Tag im Monat, zuletzt gebuchter Monat und wer sie angelegt hat. Daraus bucht die App jeden Monat eine Ausgabe.</li>
         <li><strong>Einladungen:</strong> ein sechsstelliger Code, der zugehörige Haushalt, wer ihn erstellt hat und das Ablaufdatum (7 Tage).</li>
       </ul>
       <p>
@@ -97,6 +98,11 @@
         Damit die App auch ohne Netz funktioniert, hält sie eine Kopie eurer Haushaltsdaten in einem Zwischenspeicher auf deinem Gerät.
         Änderungen, die du offline machst, werden übertragen, sobald wieder eine Verbindung besteht. Hast du die Android-Gerätesicherung
         aktiviert, kann Android App-Daten in die Sicherung deines Google-Kontos aufnehmen; das steuerst du in den Geräteeinstellungen.
+      </p>
+      <p>
+        Das <strong>Widget</strong> liest die Summen des aktuellen Monats aus demselben Zwischenspeicher bzw. aus Firebase und zeigt sie auf
+        deinem Startbildschirm – dort sieht sie jeder, der dein Gerät entsperrt in der Hand hat. Beim <strong>CSV-Export</strong> legt die App
+        eine Datei an dem Ort ab, den du auswählst; was danach mit der Datei geschieht, entscheidest du.
       </p>
 
       <h2>7. Empfänger und Drittlandübermittlung</h2>
@@ -134,11 +140,16 @@
         mit dem Betreff „Housepot Konto löschen“, und zwar von der Google-Adresse, mit der du dich angemeldet hast.
         Ich lösche dein Konto innerhalb von 30 Tagen und bestätige es dir per E-Mail.
       </p>
+      <p>
+        <strong>Gastkonto:</strong> Ein Gastkonto hat keine E-Mail-Adresse, über die ich es dir sicher zuordnen könnte. Lösch es deshalb bitte
+        direkt in der App. Hast du die App nicht mehr, schreib mir den Namen deines Haushalts und, falls vorhanden, einen Einladungscode –
+        ich prüfe dann, was sich zuordnen lässt.
+      </p>
       <h3>Was gelöscht wird</h3>
       <ul>
         <li>Dein Konto: Name, E-Mail-Adresse und Nutzer-ID.</li>
         <li>Deine Mitgliedschaft im Haushalt und Einladungscodes, die du erstellt hast.</li>
-        <li>Bist du das letzte Mitglied, wird der Haushalt mit allen Anschaffungen, Budgets und Ausgaben gelöscht.</li>
+        <li>Bist du das letzte Mitglied, wird der Haushalt mit allen Anschaffungen, Budgets, Ausgaben und wiederkehrenden Ausgaben gelöscht.</li>
       </ul>
       <h3>Was bleibt</h3>
       <p>
@@ -166,7 +177,7 @@
     <hr class="lang-divider">
 
     <h1 class="page-title" id="en" lang="en">Privacy Policy</h1>
-    <p class="meta" lang="en">Last updated: 10 Nov 2026 <span class="lang-switch"><a href="#de">Deutsch ↑</a></span></p>
+    <p class="meta" lang="en">Last updated: 10 Dec 2026 <span class="lang-switch"><a href="#de">Deutsch ↑</a></span></p>
 
     <article class="policy" lang="en">
       <h2>1. Controller</h2>
@@ -208,6 +219,7 @@
         <li><strong>Purchases:</strong> title, price, optional link, who created the entry, and when and by whom an item was bought.</li>
         <li><strong>Monthly budgets:</strong> the amount per month.</li>
         <li><strong>Expenses:</strong> amount, payment method (cash or card), category, date, optional note and who recorded it.</li>
+        <li><strong>Recurring expenses:</strong> amount, payment method, category, note, day of the month, the last month booked and who created them. The app books an expense from them every month.</li>
         <li><strong>Invitations:</strong> a six-character code, the household it belongs to, who created it and its expiry date (7 days).</li>
       </ul>
       <p>
@@ -227,6 +239,11 @@
         To work without a connection, the app keeps a cached copy of your household data on your device. Changes made offline are
         uploaded once you are back online. If you have enabled Android's device backup, Android may include app data in the backup
         stored in your Google account; this is controlled by your device settings.
+      </p>
+      <p>
+        The <strong>widget</strong> reads the current month's totals from the same cache or from Firebase and shows them on your home screen,
+        where anyone holding your unlocked device can see them. The <strong>CSV export</strong> writes a file to the location you choose;
+        what happens to it afterwards is up to you.
       </p>
 
       <h2>7. Recipients and international transfers</h2>
@@ -261,8 +278,12 @@
         "Housepot delete account" from the Google address you signed in with. I will delete your account within 30 days and confirm by email.
       </p>
       <p>
+        <strong>Guest accounts</strong> have no email address I could reliably match, so please delete them in the app. If you no longer
+        have the app, email me your household's name and, if you have one, an invitation code, and I will check what can be matched.
+      </p>
+      <p>
         <strong>What is deleted:</strong> your account (name, email address, user ID), your household membership and any invitation
-        codes you created. If you are the last member, the whole household is deleted with all purchases, budgets and expenses.
+        codes you created. If you are the last member, the whole household is deleted with all purchases, budgets, expenses and recurring expenses.
       </p>
       <p>
         <strong>What remains:</strong> if the household still has other members, its purchases and expenses remain for them, including
