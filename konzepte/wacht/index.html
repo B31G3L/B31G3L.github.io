@@ -1,0 +1,3645 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amps &amp; Arcs WACHT</title>
+
+
+<style>
+@font-face{font-family:VT323;src:url(/babel/fonts/VT323-Regular.woff2) format('woff2');font-display:swap}
+
+:root{color-scheme:dark;--bg:#0A0C10;--fl:#12161D;--fl2:#1B212B;--li:#2E3644;--tx:#ECE4D4;--dim:#9A948A;--am:#FFB000;--rot:#FF5A5A;--gr:#5BE37D;--cy:#5CD6FF;--lila:#B46CFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:VT323,monospace;font-weight:400;line-height:1.05}
+.hero{padding:clamp(28px,4vw,56px) max(5vw,16px);border-bottom:1px solid var(--li);background:linear-gradient(#0f1520,#0A0C10)}
+.in{max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(44px,7vw,76px);color:var(--am);margin:0}
+.hero .sub{font-family:VT323,monospace;font-size:28px;color:var(--cy);margin:4px 0 14px}
+.hero p{font-size:18px;max-width:70ch}
+.hero img{width:100%;height:auto;border:1px solid var(--li);margin-top:18px;display:block}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:18px}
+.kacheln div{background:var(--fl);border:1px solid var(--li);padding:10px 12px}
+.kacheln b{display:block;font-family:VT323,monospace;font-weight:400;font-size:34px;color:var(--am);line-height:1}
+.kacheln span{font-size:14px;color:var(--dim)}
+#doc{padding:10px max(5vw,16px) 60px}
+#doc h2{font-size:clamp(34px,4.5vw,46px);color:var(--am);border-top:1px solid var(--li);padding-top:26px;margin-top:40px}
+#doc h3{font-size:30px;color:var(--cy);margin-top:28px}
+#doc h4{font-size:24px;color:var(--tx)}
+#doc a{color:var(--cy)}
+#doc img{max-width:100%;height:auto;border:1px solid var(--li);display:block;margin:12px 0}
+#doc code{background:var(--fl2);padding:1px 5px;font-size:14px;overflow-wrap:anywhere}
+#doc pre{background:var(--fl);border:1px solid var(--li);padding:12px;overflow-x:auto;font-size:13px;line-height:1.3}
+#doc pre code{background:none;padding:0}
+#doc blockquote{border-left:4px solid var(--am);margin:12px 0;padding:4px 14px;color:var(--tx);background:var(--fl)}
+.tab{overflow-x:auto;margin:12px 0}
+#doc table{border-collapse:collapse;font-size:14px;min-width:100%}
+#doc th{background:var(--fl2);color:var(--am);text-align:left;font-weight:600}
+#doc th,#doc td{border:1px solid var(--li);padding:6px 9px;vertical-align:top}
+#doc tr:nth-child(even) td{background:#0e1117}
+#lade{color:var(--dim);padding:20px 0}
+</style></head><body>
+<nav style="padding:10px max(5vw,16px);font-family:VT323,monospace;font-size:22px"><a style="color:#5CD6FF" href="../">‹ Alle Konzepte</a></nav>
+<header class="hero"><div class="in">
+<h1>Amps &amp; Arcs: WACHT</h1>
+<div class="sub">Gesamtkonzept · Stand 24.12.2026</div>
+<p>Bau um den Kern deiner Steckkarte ein kleines Werk und eine Wacht. Werke bringen Schrott, Türme halten die Störungen auf, und jedes Gebäude macht seine Nachbarn stärker. Ein Roboter deiner Wahl unterstützt dich den ganzen Lauf, und alle fünf Wellen entscheidest du per BIOS-Meldung, welches Risiko du eingehst.</p>
+<div class="kacheln">
+<div><b>20</b><span>Wellen + Endlos</span></div><div><b>32</b><span>Gebäude in 4 Familien</span></div><div><b>24</b><span>Gegnerformen + 2 Bosse</span></div><div><b>12</b><span>Roboter</span></div><div><b>30</b><span>BIOS-Meldungen</span></div><div><b>34</b><span>Chips</span></div><div><b>3</b><span>Karten</span></div><div><b>0–5</b><span>Stufen</span></div>
+</div>
+<img src="bilder/wacht_entwurf_1_bau_welle_bios.jpg" alt="Bauphase mit Vorschau, Welle mit Roboter-Fähigkeit, BIOS-Meldung">
+</div></header>
+<main id="doc" class="in"><p>Dieses Dokument ist <strong>die eine Quelle</strong> für den Bau von WACHT. Es fasst <code>00_grundregeln.md</code> bis <code>05_balance.md</code>
+zusammen. Wo die Teile sich widersprachen, gilt hier die Entscheidung aus <code>05</code> (Abstimmung und Zahlen „alt → neu“) und für
+Bildschirme <code>04</code>. Alle Zahlen in diesem Dokument sind <strong>endgültig</strong> für den ersten Bau. Was noch nicht entschieden ist,
+steht nur in Abschnitt 8. Was gegenüber den Teil-Dateien vereinheitlicht wurde, steht in Anhang B.</p>
+<p>Wörter: <strong>Lauf</strong> = ein Spiel von Welle 1 bis 20 (plus Endlos). <strong>Welle</strong> = Kampf. <strong>Bauphase</strong> = Zeit vor jeder Welle.
+<strong>Feld</strong> = ein Sechseck. <strong>Wirkung</strong> = Hauptwert eines Gebäudes (Schaden bei Wachten, Ertrag bei Werken, Verstärkung bei
+Netzen, Leben bei Sperren).</p>
+<hr>
+<h2 id="inhalt">Inhalt</h2>
+<ol>
+<li><a href="#1-pitch-vision-s%C3%A4ulen-vorbilder">Pitch, Vision, Säulen, Vorbilder</a></li>
+<li><a href="#2-welt-ort-und-ton">Welt, Ort und Ton</a></li>
+<li><a href="#3-ablauf-eines-laufs">Ablauf eines Laufs</a></li>
+<li><a href="#4-alle-regeln">Alle Regeln</a></li>
+<li><a href="#5-tabellen-mit-allen-zahlen">Tabellen mit allen Zahlen</a></li>
+<li><a href="#6-bildschirme-und-bedienung">Bildschirme und Bedienung</a></li>
+<li><a href="#7-balance-ziele-stand-risiken">Balance: Ziele, Stand, Risiken</a></li>
+<li><a href="#8-offene-entscheidungen-f%C3%BCr-den-auftraggeber">Offene Entscheidungen für den Auftraggeber</a></li>
+<li><a href="#9-bauplan-f%C3%BCr-godot">Bauplan für Godot</a></li>
+</ol>
+<ul>
+<li><a href="#anhang-a-umbenennungen">Anhang A: Umbenennungen</a></li>
+<li><a href="#anhang-b-vereinheitlicht-gegen%C3%BCber-0105">Anhang B: Vereinheitlicht gegenüber 01–05</a></li>
+</ul>
+<hr>
+<h2 id="1-pitch-vision-säulen-vorbilder">1. Pitch, Vision, Säulen, Vorbilder</h2>
+<h3 id="11-pitch">1.1 Pitch</h3>
+<p>Bau um den Kern deiner Platine ein kleines Werk und eine Wacht. Werke bringen Schrott, Türme halten die Störungen auf,
+und jedes Gebäude macht seine Nachbarn stärker. Wähl einen Roboter, der dich den ganzen Lauf unterstützt, und entscheide
+alle fünf Wellen, welches Risiko du eingehst.</p>
+<h3 id="12-vision">1.2 Vision</h3>
+<p>WACHT ist ein ruhiges Aufbau-und-Abwehr-Spiel für eine Hand. Man sitzt mit einem Roboter im Kern einer Steckkarte des
+alten PCs BABEL. Vor jeder Welle hat man alle Zeit der Welt: Man sieht genau, welche Störungen aus welcher Spur kommen, und
+legt Gebäude auf ein kleines Sechseck-Brett. Beim Ziehen zeigt jedes Feld sofort, was es bringen würde: Linien zu den
+Nachbarn mit Zahlen, wie viele Türme ein Spurfeld erreichen, wie nah das nächste Viertel ist. Die Welle selbst läuft dann
+30–60 Sekunden von allein; man schaut zu, drückt höchstens einmal die Taste seines Roboters und freut sich, wenn die
+eigene Anordnung hält.</p>
+<p>Das Herz ist die <strong>Nachbarschaft</strong>: Ein freies Feld kann nur eine Sache. Werke wollen zusammen in Ruhe stehen, Türme an
+die Spur, Netze in die Mitte der Türme. Es gibt nie eine Anordnung, die alles gleichzeitig maximal macht. Am Lauf-Ende
+soll eine gute Anordnung etwa <strong>doppelt so stark</strong> sein wie eine zufällige – sichtbar, nachrechenbar (Rechenkarte), aber
+nicht so stark, dass ein Fehler den Lauf entscheidet.</p>
+<p>Ein Lauf dauert 20–25 Minuten. Alle fünf Wellen bietet das BIOS eine Abmachung mit Haken an, nach Bossen und
+Elite-Wellen gibt es Chips. Freischalten macht das Spiel bunter, nie stärker. Kein Ton nötig, keine Werbung, offline.</p>
+<h3 id="13-säulen">1.3 Säulen</h3>
+<ol>
+<li><strong>Nachbarschaft lesen, nicht raten.</strong> Jede Zahl wird vor dem Setzen gezeigt und lässt sich lange drückend nachrechnen.</li>
+<li><strong>Wirtschaft gegen Abwehr.</strong> Werke zahlen sich erst nach Wellen aus; wer nur Türme baut, verliert ab der Mitte.</li>
+<li><strong>Vorher wissen, dann bauen.</strong> Jede Welle wird angekündigt. In der Welle gibt es keinen Zufall außer Elite-Beute-Würfeln.</li>
+<li><strong>Ein Daumen, kein Ton.</strong> Hochkant, alles Bedienbare unten, jede Rückmeldung als Farbe + Bewegung + Text.</li>
+<li><strong>Ruhig, aber mit Biss.</strong> Keine Zeitnot beim Bauen; Risiko kommt über BIOS-Abmachungen und Stufen.</li>
+</ol>
+<h3 id="14-vorbilder">1.4 Vorbilder</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Vorbild</th>
+<th>Was WACHT davon nimmt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Nordhold</strong></td>
+<td>Wirtschaft gegen Abwehr auf einer Karte, General (= Roboter), Orakel (= BIOS-Meldung), Relikte (= Chips), Nachbarschaft von Gebäuden</td>
+</tr>
+<tr>
+<td><strong>Islanders / Dorfromantik</strong></td>
+<td>Punkte-Vorschau beim Setzen, Nachbar-Linien mit Zahlen</td>
+</tr>
+<tr>
+<td><strong>Thronefall</strong></td>
+<td>erst bauen, dann läuft die Welle</td>
+</tr>
+<tr>
+<td><strong>Rogue Tower</strong></td>
+<td>Karte wächst (Ringe), Spuren werden länger</td>
+</tr>
+<tr>
+<td><strong>Bloons TD 6</strong></td>
+<td>klare Rollen je Turm, Konter-Gegner (Panzer, Schatten)</td>
+</tr>
+<tr>
+<td><strong>Kingdom Rush</strong></td>
+<td>Sperren als Aufhalter, wenige gut lesbare Turmarten</td>
+</tr>
+</tbody></table></div>
+<h3 id="15-eckdaten">1.5 Eckdaten</h3>
+<ul>
+<li>Android hochkant <strong>1080 × 2340</strong>, Godot 4.7, ein Daumen, ohne Ton spielbar, offline, Kaufspiel ohne Werbung.</li>
+<li>Bestehende App <strong>com.beigel.ampsandarcs</strong> (Repo <code>C:\Dev\Amps-and-Arcs</code>), signiert mit dem gemeinsamen BABEL-Schlüssel.</li>
+<li>Look: BABEL <strong>„Lichtkasten“</strong> (dunkel, VT323, Glaskacheln mit LED-Leiste; Amber/Rot/Grün/Cyan/Lila).</li>
+<li>Sprachen Deutsch und Englisch.</li>
+</ul>
+<hr>
+<h2 id="2-welt-ort-und-ton">2. Welt, Ort und Ton</h2>
+<h3 id="21-ort-im-babel-pc-die-steckkarten">2.1 Ort im BABEL-PC: die Steckkarten</h3>
+<p>Amps &amp; Arcs spielt auf den <strong>Steckkarten</strong> des alten Tower-PCs BABEL (nicht auf dem Prozessor = Bits &amp; Bolts, nicht auf
+dem Boot-Weg = Bots &amp; Boots). Jede der <strong>3 Karten</strong> des Spiels ist ein Platinen-Abschnitt einer Steckkarte:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Karte</th>
+<th>Kern</th>
+<th>Störungen kommen durch …</th>
+<th>Farbe</th>
+<th>Thema</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 <strong>Soundkarte</strong></td>
+<td>Klangchip</td>
+<td>Klinkenbuchse, Endstufen-Anschluss, Mikrofon-Eingang</td>
+<td>Pink/Lila <code>FF5CF0</code></td>
+<td>Lern-Karte, ausgewogen</td>
+</tr>
+<tr>
+<td>2 <strong>Netzwerkkarte</strong></td>
+<td>Netzwerkchip</td>
+<td>Netzwerkbuchse, Status-LED-Kontakt</td>
+<td>Blau <code>4DA6FF</code></td>
+<td>Signale, Pakete, ein Stamm</td>
+</tr>
+<tr>
+<td>3 <strong>Grafikkarte</strong></td>
+<td>Grafikchip unter dem Lüfter</td>
+<td>Bildschirmanschlüsse, Stromzufuhr</td>
+<td>Cyan <code>4DE8FF</code></td>
+<td>Hitze, Panzer, wenig Platz</td>
+</tr>
+</tbody></table></div>
+<p>Der Kern ist der Haupt-Chip der Karte, die Spuren sind Leiterbahnen, die Eingänge Buchsen. Echoes &amp; Encores teilt sich
+die Soundkarte (A&amp;A hält sie frei, E&amp;E bringt die Stimme zurück).</p>
+<h3 id="22-geschichte-in-5-sätzen">2.2 Geschichte in 5 Sätzen</h3>
+<ol>
+<li>BABEL läuft wieder, aber durch die Buchsen der Steckkarten kriecht <strong>Rauschen</strong> herein: Störungen, die nichts wollen
+außer im Weg zu sein.</li>
+<li>Jede Steckkarte hat in der Mitte einen Chip, den <strong>Kern</strong>; fällt er aus, wird die Karte still.</li>
+<li>Die Roboter ziehen in den Kern und bauen drumherum, was sie finden: Werke für Schrott, Türme für die Wacht.</li>
+<li>Alle paar Wellen meldet sich das <strong>BIOS</strong> mit einer Abmachung, die immer gut klingt und immer einen Haken hat.</li>
+<li>Wenn alle drei Karten frei sind, klingt BABEL wieder, und keiner hat Danke gesagt, wie üblich.</li>
+</ol>
+<h3 id="23-ton-der-texte">2.3 Ton der Texte</h3>
+<ul>
+<li><strong>BABEL-Ton:</strong> trocken, spöttisch, nie verletzend. Spott trifft die Lage und die Störungen, nie ernsthaft den Spieler.</li>
+<li><strong>Kurz:</strong> Kartentexte höchstens 2 Zeilen à 30 Zeichen, Sprechblasen höchstens 40 Zeichen. Zahlen zuerst, Witz danach.
+Jede Regel ist auch ohne den Witz verständlich.</li>
+<li><strong>Großbuchstaben</strong> (VT323) für Bedienung und Kartentitel.</li>
+<li><strong>BIOS-Meldungen</strong> wie alte Startbildschirme: <code>BIOS 2.04 … ABMACHUNG GEFUNDEN: SCHROTTPRESSE</code> ·
+<code>[J] WERKE +30 %   [N] WACHTEN +2 SCHROTT</code> · Fußzeile wechselnd: „Kleingedrucktes gelesen? Nein. Gut.“ ·
+„Das BIOS haftet für nichts.“</li>
+<li><strong>Roboter-Sprüche</strong> kurz, bei Wellenstart, Boss, Sieg, Niederlage (bestehende Sprüche-Logik <code>core/sass.gd</code>), z. B.
+BYTE beim Verlieren: „Zusammen schaffen wir das. Nächstes Mal. Vielleicht.“ · GATE, wenn eine Sperre hält:
+„Genehmigt. Leider nicht für dich.“ · OKTA bei vollen Zinsen: „Blubb! Acht für nichts tun!“ · NULL bei Kern-Treffer:
+„…Das war einer von fünfzehn.“ · PATCH beim Verkaufen: „Kriegst alles zurück. Auch die Reue.“</li>
+<li><strong>Störungen</strong> werden nicht vermenschlicht. Bosse bekommen eine BIOS-Warnzeile: <code>WARNUNG: KONDENSATOR BLÄHT SICH</code> (W10),
+<code>WARNUNG: RAUSCHPEGEL STEIGT</code> (W20).</li>
+<li>Alle Texte auch auf Englisch, gleiche Länge anpeilen (VT323 ist breit).</li>
+</ul>
+<hr>
+<h2 id="3-ablauf-eines-laufs">3. Ablauf eines Laufs</h2>
+<h3 id="31-vor-dem-lauf">3.1 Vor dem Lauf</h3>
+<ol>
+<li>Startmenü → <strong>NEUER LAUF</strong> → ein Bildschirm mit <strong>Roboter · Karte · Stufe</strong> → <strong>LAUF STARTEN</strong>.</li>
+<li>Im allerersten Lauf entfällt die Wahl: BYTE, Soundkarte, Stufe 0 starten direkt nach dem Vorspann (Abschnitt 6.4).</li>
+</ol>
+<h3 id="32-schritt-für-schritt">3.2 Schritt für Schritt</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Schritt</th>
+<th>Was passiert</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Start</strong></td>
+<td>Kern 30 Leben (BYTE 35, NULL 15), <strong>30 Schrott</strong>. Ring 0–2 offen (19 Felder), Spuren A und B. Der Start-Bauplan des Roboters liegt als 5. Karte gratis im Laden.</td>
+</tr>
+<tr>
+<td><strong>Bauphase</strong></td>
+<td>Einkommens-Aufschlüsselung (ab Welle 2), Laden mit 4 Angeboten, Gebäude setzen/ausbauen/verkaufen/reparieren, Wellen-Vorschau lesen. Keine Zeitgrenze. Gespeichert wird zu Beginn jeder Bauphase.</td>
+</tr>
+<tr>
+<td><strong>Welle</strong></td>
+<td>Gegner laufen die Spuren entlang (Flieger gerade zum Kern). Türme schießen von selbst. Man kann Türme antippen (Werte, Ziel-Wahl), die Roboter-Fähigkeit 1× auslösen, Tempo 1×/2×/3× wählen, pausieren.</td>
+</tr>
+<tr>
+<td><strong>Wellen-Ende</strong></td>
+<td>Alle Gegner besiegt oder im Kern. „WELLE n GESCHAFFT“. Einkommen wird gebucht (Abschnitt 4.7).</td>
+</tr>
+<tr>
+<td><strong>Chip-Wahl</strong></td>
+<td>nach Welle <strong>7, 10, 13, 17</strong> und <strong>20</strong> (Elite- und Boss-Wellen): 1 von 3 Chips.</td>
+</tr>
+<tr>
+<td><strong>BIOS-Meldung</strong></td>
+<td>nach Welle <strong>4, 9, 14, 19</strong>: 1 von 3 Abmachungen für die nächsten 5 Wellen.</td>
+</tr>
+<tr>
+<td><strong>Ring öffnet</strong></td>
+<td>nach Welle <strong>5</strong> (Ring 3, +18 Felder) und <strong>10</strong> (Ring 4, +24 Felder, dazu Spur C). Spuren werden länger.</td>
+</tr>
+<tr>
+<td><strong>Bosse</strong></td>
+<td>Welle <strong>10</strong> Zwischenboss <strong>Blähkondensator</strong>, Welle <strong>20</strong> Endboss <strong>Das Rauschen</strong>.</td>
+</tr>
+<tr>
+<td><strong>Sieg</strong></td>
+<td>Welle 20 überstanden → „KERN GEHALTEN“, Freischaltungen, Wahl <strong>ENDLOS WEITER</strong> oder <strong>MENÜ</strong>.</td>
+</tr>
+<tr>
+<td><strong>Niederlage</strong></td>
+<td>Kern auf 0 → „KERN AUS · WELLE n“, Auswertung „WAS DICH GETROFFEN HAT“, <strong>NOCHMAL</strong> oder <strong>MENÜ</strong>.</td>
+</tr>
+<tr>
+<td><strong>Endlos</strong></td>
+<td>ab Welle 21, jede Welle härter, bis der Kern fällt. Zählt für Rangliste und Erfolge.</td>
+</tr>
+</tbody></table></div>
+<p>Sind nach einer Welle mehrere Dinge fällig, kommen sie in dieser Reihenfolge: <strong>Einkommen buchen → Chip-Wahl →
+BIOS-Meldung → Ring öffnet → Bauphase</strong> (Belohnung zuerst, dann die Abmachung, dann sieht man die neue Karte).</p>
+<h3 id="33-rhythmus-der-20-wellen">3.3 Rhythmus der 20 Wellen</h3>
+<ul>
+<li><strong>1–3 Lernen:</strong> Krabbler, dann Flitzer (Tempo), dann Staubflocken (Fläche lohnt).</li>
+<li><strong>4–5 Erste Fragen:</strong> Assel (Panzer), Staubknäuel (Teiler). Nach W4 erste BIOS-Meldung, nach W5 öffnet Ring 3.</li>
+<li><strong>6–9 Breite:</strong> Motten (Luft), Stromdieb (Wirtschaft), Kurzschluss (Sperren), Lötschnecke (Ziel-Wahl), Rostfleck
+(Viertel). <strong>Elite in W7.</strong> Nach W9 BIOS.</li>
+<li><strong>10 Zwischenboss</strong>, danach Ring 4 und Spur C.</li>
+<li><strong>11–14 Netz wird wichtig:</strong> Geisterbild (Sicht), Brummschleife, Funkenspringer, Isolator. <strong>Elite in W13.</strong></li>
+<li><strong>15–19 Alles zusammen</strong>, Dichte steigt. <strong>Elite in W17.</strong> Nach W14 und W19 BIOS.</li>
+<li><strong>20 Endboss.</strong></li>
+<li>Ein neuer Gegner kommt <strong>nie</strong> zum ersten Mal in einer Elite- oder Boss-Welle.</li>
+</ul>
+<hr>
+<h2 id="4-alle-regeln">4. Alle Regeln</h2>
+<h3 id="41-karte-und-felder">4.1 Karte und Felder</h3>
+<ul>
+<li><strong>Sechseck-Raster</strong>, Radius 4, Kern in der Mitte. Ringe: Ring 0 = Kern, Ring 1 = 6 Felder, Ring 2 = 12, Ring 3 = 18,
+Ring 4 = 24, zusammen <strong>61 Felder</strong>.</li>
+<li><strong>Start:</strong> Ring 0–2 offen (19 Felder). <strong>Ring 3</strong> öffnet nach Welle 5, <strong>Ring 4</strong> nach Welle 10. Felder außerhalb der
+offenen Ringe gibt es noch nicht (zählen wie Löcher).</li>
+<li><strong>Feldarten:</strong></li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>bebaubar</th>
+<th>zählt als Nachbar</th>
+<th>trennt Viertel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>leer, bebaubar</td>
+<td>Werk, Wacht, Netz</td>
+<td>als „freies Feld“ (nur für Regeln, die freie Felder zählen)</td>
+<td>ja (leer)</td>
+</tr>
+<tr>
+<td>Spurfeld</td>
+<td>nur Sperren</td>
+<td>nein (eine Sperre darauf schon)</td>
+<td>ja, außer zwischen Sperren</td>
+</tr>
+<tr>
+<td>bald Spur (gestrichelt rot)</td>
+<td>nein</td>
+<td>nein</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Loch</td>
+<td>nein</td>
+<td>nie</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Schrotthaufen</td>
+<td>nein</td>
+<td>als „Schrotthaufen“</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Kern</td>
+<td>nein</td>
+<td>als „Kern“ (z. B. Kernstecker, Puls)</td>
+<td>ja</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Jede Karte hat 3 Löcher (nie direkt am Kern) und 5–7 Schrotthaufen. Kommende Spurfelder (Verlängerungen, Spur C) sind
+von Anfang an als „bald Spur“ gestrichelt sichtbar und nicht bebaubar.</li>
+<li><strong>Umkreis N</strong> = alle Felder mit Sechseck-Abstand ≤ N. <strong>Reichweite N</strong> (Wachten) = ein Spurfeld ist erreichbar, wenn
+seine Mitte höchstens N Felder entfernt ist. Reichweite bleibt immer <strong>1–4</strong>.</li>
+</ul>
+<h3 id="42-spuren-und-bewegung">4.2 Spuren und Bewegung</h3>
+<ul>
+<li><strong>Spuren</strong> sind feste Wege vom Rand (Eingang, eine Buchse) zum Kern, vor dem Lauf sichtbar. Start: Spuren <strong>A und B</strong>.
+Nach Welle 10 kommt <strong>C</strong> dazu (Stufe 3: schon nach Welle 5). Öffnet ein Ring, beginnt die Spur am neuen Rand.</li>
+<li><strong>Einmündung:</strong> Eine Spur darf in eine andere münden (Karte 1: C in A; Karte 2: alle in einen Stamm; Karte 3: C in B).
+Ab dort laufen beide Ströme zusammen.</li>
+<li>Gegner laufen <strong>Feld für Feld</strong> zum Kern. Tempo in Feldern pro Sekunde. Gegner stoßen sich nicht, beliebig viele auf
+einem Feld, schnelle überholen langsame.</li>
+<li><strong>Ausschüttung:</strong> Die Gegner einer Spur kommen gleichmäßig über das <strong>Wellenfenster</strong>: 16 s (W1–5), 20 s (W6–10), 22 s
+(W11–15), 24 s (W16–20 und Endlos). Ausnahmen: Staubflocken als dichter <strong>Pulk</strong> (0,3 s Abstand); Karte 2 schickt alle
+Gegner in <strong>Paketen zu 3</strong> (0,5 s Abstand). Reihenfolge in einer Spur: wie in der Wellentabelle gelesen, gemischt im
+Rundlauf, Bosse zuletzt. Kein Zufall.</li>
+<li><strong>Tempo-Änderungen</strong> (BIOS G4/G6, Lüfter-Sog, Endlos, Elektrolyt-Pfützen) verändern das Grundtempo und werden
+malgenommen. <strong>Bremsen</strong> (Sperren, Bremsspule) sind davon getrennt (Abschnitt 4.12).</li>
+<li><strong>Kern erreicht:</strong> Der Gegner verschwindet, zieht seinen Kern-Schaden ab und gibt <strong>keine</strong> Beute.</li>
+</ul>
+<h3 id="43-flieger">4.3 Flieger</h3>
+<ul>
+<li>Flieger (Motte, Mottenmutter) nutzen keine Spur. Sie starten am <strong>Lufteinlass</strong> (festes Randfeld je Karte) und fliegen
+gerade zum Kern; die Fluglinie ist in der Vorschau gestrichelt.</li>
+<li>Sie überfliegen Gebäude, Löcher und Sperren; Sperren wirken nie auf sie.</li>
+<li><strong>Alle Wachten treffen Flieger</strong>, außer den „nur Boden“-Wachten <strong>Stampfer</strong> und <strong>Bohrer</strong>. <strong>„Luft ×2“</strong> (doppelter
+Schaden an Fliegern): <strong>Lufthaken</strong> und <strong>Puls</strong>. Der Lufthaken macht dafür gegen Bodengegner nur halben Schaden.</li>
+</ul>
+<h3 id="44-sperren-und-stau">4.4 Sperren und Stau</h3>
+<ul>
+<li>Sperren stehen <strong>nur auf Spurfeldern</strong>. Sie wirken nie gegen Flieger.</li>
+<li><strong>Betreten:</strong> Jeder Gegner, der eine Sperre betritt, zieht ihr <strong>2 × seinen Kern-Schaden</strong> an Leben ab.</li>
+<li><strong>Halter</strong> (nur das <strong>Schott</strong>): Gegner bleiben davor stehen und <strong>nagen</strong>: jeder wartende Gegner macht <strong>2 × seinen
+Kern-Schaden je Sekunde</strong>. So entsteht Stau (gut für Fläche und Kette). Geht das Schott kaputt, laufen alle weiter.</li>
+<li><strong>Bosse</strong> werden nicht gestoppt, sie <strong>schieben</strong>: Die Sperre unter ihnen verliert <strong>10 Leben je Sekunde</strong>, der Boss
+läuft dort mit halbem Tempo.</li>
+<li><strong>Kurzschluss</strong> rennt zur ersten Sperre seiner Spur und sprengt sie: <strong>−40 Leben</strong>, er selbst verschwindet ohne Beute.
+Eine Mine löst er ohne Wirkung aus. Ohne Sperre läuft er normal zum Kern.</li>
+<li><strong>Funkenspringer</strong> springt über Sperren, <strong>Geisterbild</strong> geht durch sie hindurch (beide ohne Wirkung der Sperre).</li>
+<li><strong>Beschädigt:</strong> Zu Beginn jeder Welle hat jede nicht zerstörte Sperre wieder volle Leben.</li>
+<li><strong>Zerstört:</strong> wird zu <strong>Trümmern</strong> (keine Wirkung, kein Nachbar, trennt Sperren-Viertel, Gegner laufen frei drüber).
+Reparatur in der Bauphase siehe 4.9.</li>
+</ul>
+<h3 id="45-ziele-der-türme">4.5 Ziele der Türme</h3>
+<ul>
+<li>Jeder Einzelziel-Turm hat ein <strong>Ziel-Menü mit 3 Tasten</strong>, erreichbar durch Antippen (auch in der Welle):
+<strong>Erster</strong> (dem Kern am nächsten) · <strong>Stärkster</strong> (meiste Leben) · <strong>Nächster</strong> (dem Turm am nächsten).</li>
+<li>Türme mit eigener Zielregel zeigen diese als <strong>erste</strong> Taste statt „Erster“ und starten damit:
+<strong>Bohrer</strong> „Panzer“ (meister Panzer) · <strong>Lufthaken</strong> „Flieger“ (Flieger zuerst, sonst Erster) · <strong>Lanze</strong> startet auf
+„Stärkster“.</li>
+<li><strong>Ohne Menü:</strong> Stampfer (Spurfeld mit den meisten Gegnern in Reichweite), Puls (alle in Reichweite), Entlader (alle im
+Umkreis), Markierer (immer der Gegner mit den meisten Leben).</li>
+<li>Die Wahl bleibt am Turm gespeichert.</li>
+</ul>
+<h3 id="46-treffer-schaden-panzer">4.6 Treffer, Schaden, Panzer</h3>
+<p>Ein Treffer wird immer in dieser Reihenfolge gerechnet:</p>
+<ol>
+<li><strong>Schussschaden</strong> = Schadenswert des Turms aus der Rechenkarte (4.11).</li>
+<li><strong>× Treffer-Faktoren des Turms:</strong> HEXA-Zähler ×5, Chip Spannungsspitze ×3 (fallen beide auf denselben Schuss: ×15),
+Kettensprung der Bogenspule −25 % je Sprung, Nachhall-Zweitziel ×0,5.</li>
+<li><strong>Schild</strong> (Isolator) schluckt zuerst.</li>
+<li><strong>− Panzer</strong> des Ziels. Panzer vorher verringert durch Scheinwerfer, Chip Warnlampe, NULL „Auf Null“, erhöht durch BIOS
+ZEITLUPE und Endlos; nie unter 0. Der Bohrer ignoriert 50/75/100 % des Panzers. Ergebnis <strong>mindestens 1</strong>.</li>
+<li><strong>× Ziel-Faktoren</strong> (alle malgenommen): Lufthaken gegen Flieger ×2 / gegen Boden ×0,5, Puls gegen Flieger ×2,
+XOR „Ausschluss“ ×2, Chip Frühwarnung gegen Flieger ×1,5, Geisterbild ohne Sicht ×0,5. Kaufmännisch runden, mindestens 1.</li>
+<li><strong>+ Zusätze nach Panzer:</strong> Markierer-Marke (+2/+3/+5), GATE (+2 auf Sperre), Chip Haftstrom (+3 auf Sperre).</li>
+</ol>
+<ul>
+<li><strong>Dauerschaden</strong> (Stachelmatte, REX) wirkt je Sekunde als ein Treffer mit diesen Regeln.</li>
+<li><strong>Sicht:</strong> Jedes <strong>Netz</strong> gibt <strong>Sicht im Umkreis 1</strong> auf Spurfelder, der <strong>Scheinwerfer im Umkreis 2</strong>. Felder mit Sicht
+zeigen in der Bauphase ein feines Cyan-Raster. Ein <strong>Geisterbild</strong> auf einem Feld <strong>ohne</strong> Sicht nimmt nur 50 % Schaden
+(NULL: immer voll).</li>
+</ul>
+<h3 id="47-schrott-einkommen-zinsen-beute">4.7 Schrott, Einkommen, Zinsen, Beute</h3>
+<ul>
+<li><strong>Eine Währung: Schrott</strong> (Symbol Zahnrad-Mutter). Start <strong>30</strong>.</li>
+<li><strong>Einkommen nach jeder Welle</strong> (in dieser Reihenfolge gebucht und in der Bauphase Zeile für Zeile gezeigt):</li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Zeile</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Zinsen</strong></td>
+<td>zuerst, aus dem Schrott-Stand am Ende der Welle (vor dem Einkommen): <strong>1 je 10 Schrott, höchstens 5</strong> (volle Zinsen ab 50).</td>
+</tr>
+<tr>
+<td><strong>Grundeinkommen</strong></td>
+<td><strong>6</strong> (NULL 10).</td>
+</tr>
+<tr>
+<td><strong>Werke</strong></td>
+<td>Summe aller Werk-Erträge dieser Welle (4.11; gerostete Werke und gestohlener Ertrag fehlen).</td>
+</tr>
+<tr>
+<td><strong>Beute</strong></td>
+<td><strong>40 % der Roh-Beute</strong> aller in dieser Welle besiegten Gegner, × BIOS-Faktor, <strong>einmal je Welle abgerundet</strong>.</td>
+</tr>
+<tr>
+<td><strong>Abmachung</strong></td>
+<td>Plus/Minus der aktiven BIOS-Meldung (z. B. −3, +12, −7). Schrott fällt nie unter 0.</td>
+</tr>
+<tr>
+<td>Roboter</td>
+<td>NULL: +4, wenn die Welle ohne Kern-Schaden endete.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Roh-Beute</strong> je Gegner steht in der Gegner-Tabelle. Elite: ×3 + Würfel 1–3 (der einzige Zufall der Welle, als Zahl
+sichtbar). Staubflocken geben einzeln nichts; ein <strong>ganz besiegter Pulk</strong> gibt 1 je 2 Flocken (abgerundet). Die
+Beute-Muttern fliegen beim Besiegen sichtbar zum Kern.</li>
+<li>Beute-Boni aus Chips (Schrottmagnet) und Roboter (OKTA „Acht Arme“) sind <strong>kein</strong> Teil der Roh-Beute: Sie zählen voll und
+gehen direkt in die Beute-Zeile.</li>
+<li>Die Abmachung, die <strong>in</strong> einer Welle aktiv war, gilt auch für das Einkommen <strong>nach</strong> dieser Welle.</li>
+</ul>
+<h3 id="48-laden">4.8 Laden</h3>
+<ul>
+<li><strong>4 Angebote</strong> je Bauphase (BIOS SCHWARZMARKT oder Chip Lagerhalle: 5; beide zusammen stapeln nicht, höchstens 5).
+Preise im Laden = Kaufpreis Stufe I (mit BIOS-/Chip-Rabatten, kaufmännisch gerundet, mindestens 1).</li>
+<li><strong>Würfeln je Karte:</strong> erst die <strong>Seltenheit</strong> (Tabelle 5.1.6), dann ein Gebäude dieser Seltenheit aus dem freien Pool.
+Fehlt eine Seltenheit im Pool, rutscht die Karte eine Stufe tiefer.</li>
+<li><strong>Kein Gebäude doppelt</strong> in einem Angebot. Gebaute Gebäude dürfen wieder kommen, außer „einmalig“ (solange es steht).</li>
+<li><strong>Welle 1:</strong> ein <strong>Bolzer</strong> liegt sicher im Angebot.</li>
+<li><strong>Wellen 1–5:</strong> mindestens 1 Wacht und mindestens 1 Werk im Angebot.</li>
+<li><strong>Lücken-Hilfe:</strong> Hat eine Spur der nächsten Welle ein Feld mit Abdeckung 0 und ist keine Wacht im Angebot, wird die
+letzte Karte eine gewöhnliche Wacht. Kündigt die Welle Flieger an und steht nichts auf der Karte, das Flieger gut trifft
+(Lufthaken, Puls), wird die letzte Karte Lufthaken oder Puls.</li>
+<li><strong>Sicht-Hilfe:</strong> Kündigt die Welle Geisterbilder an und hat kein Feld ihrer Spur Sicht, wird die letzte Karte ein Netz
+(bevorzugt Scheinwerfer).</li>
+<li><strong>Episch-Garantie:</strong> ab Welle 6 kommt nach 6 Angeboten ohne epische Karte (Neu-Würfeln zählt mit) sicher eine.</li>
+<li><strong>NEU (Neu würfeln):</strong> 2 Schrott, jedes weitere Mal in derselben Bauphase +1. BYTE: das erste je Bauphase gratis;
+Chip Würfelbecher: eines mehr gratis.</li>
+<li><strong>Sperren eines Angebots:</strong> lange drücken; die Karte bleibt fürs nächste Angebot liegen (höchstens 1 gesperrte Karte).</li>
+<li><strong>Start-Bauplan</strong> des Roboters: in der ersten Bauphase als <strong>5. Karte, Preis 0</strong>, verschwindet nach Welle 1. Er liegt
+dort auch, wenn das Gebäude noch nicht freigeschaltet ist.</li>
+<li>Hilfen werden in der Reihenfolge Welle-1-Bolzer → Lücken-Hilfe → Sicht-Hilfe angewendet; jede ersetzt höchstens eine
+Karte, von hinten nach vorne, nie eine gesperrte.</li>
+</ul>
+<h3 id="49-bauen-zurücknehmen-ausbauen-verkaufen-reparieren">4.9 Bauen, Zurücknehmen, Ausbauen, Verkaufen, Reparieren</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Setzen</strong></td>
+<td>Laden-Karte auf ein passendes freies Feld ziehen (Werk/Wacht/Netz auf bebaubare Felder, Sperren auf freie Spurfelder). Schrott wird abgezogen.</td>
+</tr>
+<tr>
+<td><strong>Zurücknehmen</strong></td>
+<td>Alles, was in <strong>dieser</strong> Bauphase gebaut oder ausgebaut wurde, gibt es bis zum Wellenstart zu <strong>100 %</strong> zurück.</td>
+</tr>
+<tr>
+<td><strong>Ausbauen</strong></td>
+<td>Gebäude antippen → Stufe II, dann III (Preise in Tabelle). Stufe I → II → III, nie überspringen. Gleiche Gebäude werden <strong>nicht</strong> verschmolzen.</td>
+</tr>
+<tr>
+<td><strong>Verkaufen</strong></td>
+<td><strong>50 %</strong> von allem, was im Gebäude steckt (Kauf + Ausbauten), abgerundet. PATCH 100 %, Chip Ersatzteil 75 %. 3 s lang „RÜCKGÄNGIG“ (zum gleichen Preis).</td>
+</tr>
+<tr>
+<td><strong>Reparieren</strong></td>
+<td>Trümmer antippen: <strong>50 % des Kaufpreises Stufe I, aufgerundet</strong>; die Stufe bleibt. Bei 2+ Trümmern gibt es die Taste „ALLE REPARIEREN · n“. Wartung repariert in ihrem Umkreis kostenlos, PATCH alle nach jeder Welle.</td>
+</tr>
+<tr>
+<td><strong>Trümmer verkaufen</strong></td>
+<td>25 % statt 50 %.</td>
+</tr>
+<tr>
+<td><strong>Verschieben</strong></td>
+<td><strong>verboten</strong>. Nur SHIFT darf in der Bauphase kostenlos verschieben (und mit der Fähigkeit in der Welle).</td>
+</tr>
+</tbody></table></div>
+<p>Reparaturpreise: Klebefeld 3 · Stachelmatte 4 · Schott 5 · Mine 4 · Rückstoß 6 · Erdung 6.</p>
+<h3 id="410-nachbarn-viertel-abdeckung">4.10 Nachbarn, Viertel, Abdeckung</h3>
+<ul>
+<li><strong>Nachbar:</strong> die bis zu 6 angrenzenden Felder. Nachbar-Regeln zählen nur Gebäude und die genannten Dinge (Schrotthaufen,
+Kern, freies Feld). Ein Loch ist nie Nachbar. Sperren auf Spurfeldern sind normale Nachbarn der Gebäude am Spurrand.</li>
+<li><strong>Viertel:</strong> zusammenhängende Gruppe <strong>gleicher Familie</strong> (Nachbar an Nachbar). Größe <strong>3 / 5 / 7 → Viertel I / II /
+III</strong> (CLUMP 2/4/6; Chip Leiterbahn je −1, nie unter 2 für I). Sperren bilden Viertel nur mit Sperren (auf der Spur
+hintereinander oder auf zwei benachbarten Spuren). Jedes Gebäude gehört zu genau einem Viertel oder keinem. Mehr als 7
+gibt keinen weiteren Bonus.</li>
+<li><strong>Familienbonus der Viertel:</strong></li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Familie</th>
+<th>I (3)</th>
+<th>II (5)</th>
+<th>III (7)</th>
+<th>wie gerechnet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Werk</td>
+<td>+10 %</td>
+<td>+20 %</td>
+<td>+35 %</td>
+<td>auf die <strong>Summe</strong> der Erträge des Viertels, einmal gerundet</td>
+</tr>
+<tr>
+<td>Wacht</td>
+<td>+1</td>
+<td>+2</td>
+<td>+4</td>
+<td>flacher Schaden je Treffer für jede Wacht im Viertel</td>
+</tr>
+<tr>
+<td>Netz</td>
+<td>+25 %</td>
+<td>+50 %</td>
+<td>+100 %</td>
+<td>auf die Prozent-Wirkung jedes Netzes im Viertel (Kühler 25 % → 31/38/50 %); ganzzahlige Wirkungen (Reichweite, Panzer-Abzug) erst bei III +1</td>
+</tr>
+<tr>
+<td>Sperre</td>
+<td>+2</td>
+<td>+4</td>
+<td>+8</td>
+<td>Leben je Sperre im Viertel</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Abdeckung:</strong> In der Bauphase steht auf jedem Spurfeld, <strong>wie viele Wachten es erreichen</strong>: 0 = rot (Lücke), 1 = amber,
+2+ = grün. Tippen auf ein Spurfeld zeigt Schaden/s dort (gegen Panzer 0 und klein „gegen Panzer 3“). Unter jeder Spur
+steht <strong>„Schaden auf der ganzen Spur“</strong> = Schaden/s × Sekunden, die ein Krabbler (Tempo 1) dort verbringt. Fluglinien
+bekommen dieselben Zahlen, gezählt werden alle Wachten außer „nur Boden“.</li>
+<li><strong>Netze</strong> zeigen statt Abdeckung beim Setzen Linien zu jedem Gebäude, das sie verstärken, mit Zahl („+25 %“).</li>
+</ul>
+<h3 id="411-rechenreihenfolge-und-runden-für-jeden-wert-gleich">4.11 Rechenreihenfolge und Runden (für jeden Wert gleich)</h3>
+<p>Gilt für Schaden, Takt, Ertrag, Leben, Bremse. Die <strong>Rechenkarte</strong> (lange drücken) zeigt genau diese Zeilen.</p>
+<ol>
+<li><strong>Grundwert</strong> der Stufe I/II/III.</li>
+<li><strong>+ flache Plus</strong>, alle zusammengezählt: eigene Nachbar-Regel, Nachbar-Regeln anderer Gebäude (z. B. Bremsspule),
+Viertel-Bonus (Wacht, Sperre), flache Boni von Roboter, Chips, BIOS.</li>
+<li><strong>× (1 + Summe aller Prozente):</strong> Netze, Werk-Viertel, Prozent-Boni von Roboter, Chips, BIOS, Brummschleife. Prozente
+werden <strong>zusammengezählt</strong>, nicht malgenommen. Nachteile ziehen in derselben Summe ab; die Summe fällt nie unter −50 %.</li>
+<li><strong>Runden:</strong> kaufmännisch (0,5 → auf), Schaden und Ertrag mindestens 1 (außer der Grundwert ist 0). Takt wird nicht
+gerundet, nur mit 2 Stellen gezeigt.</li>
+<li>Im Treffer weiter wie 4.6.</li>
+</ol>
+<p><strong>Netz-Prozente</strong> selbst: Grund-Wirkung des Netzes × (1 + Netz-Viertel + VOLT 50 % + Chip Kabelbinder 15 % + BIOS
+BREITBAND 50 % − STAHLBETON 50 %), auf ganze Prozent gerundet. Dieser Wert geht dann in die Summe des Ziels. Die Lanze
+zählt Netz-Wirkungen doppelt.</p>
+<p><strong>Sonderfälle der Rechnung:</strong> VOLT „Überspannung“ und MIRA „Spiegelbild“ wirken außerhalb der Summe (Takt ×2 bzw. jeder
+Schuss doppelt). BIOS VERSTÄRKERFELD verdoppelt das Endergebnis des Gebäudes auf dem Feld. XOR-Prozente und CLUMP-Haken
+gehen in die Summe.</p>
+<p><strong>Rechenbeispiel (Stufe I):</strong> Drei Bolzer nebeneinander am Kühler (Viertel I). Mittlerer Bolzer: (6 Grund + 2 Nachbarn</p>
+<ul>
+<li>1 Viertel) × Takt 1 × (1 + 25 %) = 9 × 1,25 = <strong>11,25 Schaden/s</strong>. Verstreut wären es 6/s. Gegen Panzer 2 wächst der
+Abstand weiter, weil flache Plus vor dem Panzer zählen.</li>
+</ul>
+<h3 id="412-stapelregeln">4.12 Stapelregeln</h3>
+<ul>
+<li><strong>Gleiche Netz-Art stapelt nicht:</strong> Erreichen zwei Kühler dieselbe Wacht, zählt nur der stärkere (Stufe und Viertel
+eingerechnet). Die Vorschau zeigt den schwächeren grau mit „WIRKT SCHON“.</li>
+<li><strong>Verschiedene Netz-Arten stapeln</strong> (Kühler + Verstärker + Linse auf einer Wacht ist gewollt).</li>
+<li><strong>Relais</strong> gibt fremde Netz-Wirkungen weiter; dieselbe Art zählt je Ziel trotzdem nur einmal.</li>
+<li><strong>Bremsen stapeln nicht:</strong> Ein Gegner hat nur die stärkste Bremse (Klebefeld 50 % + Bremsspule 30 % → 50 %). Höchstens
+<strong>70 %</strong>, Bosse höchstens <strong>40 %</strong>. Bremsen auf verschiedenen Feldern wirken nacheinander.</li>
+<li><strong>Störfelder</strong> (Brummschleife, Rückkopplung) zählen nicht doppelt; das stärkste gilt.</li>
+<li><strong>Nachbar-Regeln stapeln</strong>, jede nennt ihre Obergrenze.</li>
+<li><strong>Roboter-Fähigkeit + Chips:</strong> Langer Atem und Kondensator addieren ihre Prozente (+50 % + 40 % = +90 % Dauer).</li>
+<li><strong>Chips</strong> sind je Lauf einzigartig, also nie doppelt.</li>
+</ul>
+<h3 id="413-sonderfälle">4.13 Sonderfälle</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Fall</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gebäude am Rand</td>
+<td>hat weniger Nachbarn; öffnet der Ring, ändern sich die Zahlen sofort (das Ring-Ereignis zeigt es).</td>
+</tr>
+<tr>
+<td>Ring öffnet, Spur wird länger</td>
+<td>Gebäude bleiben. Neue Spurfelder sind leer. Abdeckung wird neu gezeigt.</td>
+</tr>
+<tr>
+<td><strong>Rost</strong></td>
+<td>Ein gerostetes Gebäude wirkt für den <strong>Rest dieser Welle</strong> nicht (schießt nicht, verstärkt nicht, bremst nicht); ein Werk bringt nach dieser Welle <strong>keinen</strong> Ertrag. Es <strong>zählt weiter</strong> als Nachbar und fürs Viertel. Grau mit Rost-Zeichen. Zur nächsten Welle ist es wieder heil (kein Entrosten nötig). Wartung II/III macht ihren Umkreis 1 immun, Erdung hält Rostflecke darauf ab.</td>
+</tr>
+<tr>
+<td>Rost-Ziel</td>
+<td>Rostfleck: alle 5 s das Gebäude mit den <strong>meisten Nachbarn</strong> im Umkreis 1 seines Feldes, höchstens 2 je Rostfleck. Rostblüte: Umkreis 2, höchstens 3. Gleichstand: das älteste Gebäude.</td>
+</tr>
+<tr>
+<td>Stromdieb</td>
+<td>zapft jedes Werk an, an dem er vorbeiläuft (Umkreis 1): −1 Ertrag dieser Welle, höchstens −3 je Werk. Am Kern klaut er 10 % des Schrotts (höchstens 10).</td>
+</tr>
+<tr>
+<td>Sicherung</td>
+<td>Ertrag hoch nur, wenn die Welle <strong>ohne</strong> Kern-Schaden endet; blinkt rot beim ersten Kern-Treffer.</td>
+</tr>
+<tr>
+<td>Einmalig</td>
+<td>Tresor, Relais, Kondensator, Entlader dürfen nur einmal auf der Karte stehen.</td>
+</tr>
+<tr>
+<td>Boss-Phasenwechsel</td>
+<td>Schaden über die Phasengrenze verfällt nicht, er wird auf die nächste Phase übertragen (beim Rauschen auf LINKS).</td>
+</tr>
+<tr>
+<td>Gegner auf Rückstoß</td>
+<td>Elite und Bosse werden nicht zurückgeschoben.</td>
+</tr>
+<tr>
+<td>Erdung</td>
+<td>wirkt nicht auf Boss-Eigenschaften.</td>
+</tr>
+<tr>
+<td>Wellen-Ende</td>
+<td>Erste 150 ms danach ist Tippen gesperrt.</td>
+</tr>
+<tr>
+<td>Pause / App im Hintergrund</td>
+<td>Welle hält an. Beendet man die App in der Welle, beginnt man wieder in der Bauphase vor dieser Welle.</td>
+</tr>
+</tbody></table></div>
+<h3 id="414-roboter-gemeinsame-regeln">4.14 Roboter: gemeinsame Regeln</h3>
+<ul>
+<li>Genau <strong>ein Roboter</strong> je Lauf. Er wohnt im Kern, ist <strong>keine</strong> Figur auf der Karte und zieht in kein Gebäude.</li>
+<li><strong>Vorteil:</strong> gilt den ganzen Lauf und steht auf jeder Rechenkarte, auf die er wirkt.</li>
+<li><strong>Fähigkeit:</strong> eine große Taste, nur <strong>in der Welle</strong>, <strong>höchstens 1× je Welle</strong>. <strong>Aufladung in Wellen</strong>: „1“ = nächste
+Welle wieder bereit, „2“ = eine Welle Pause. Nicht benutzt verfällt nichts. Braucht sie ein Ziel (Spur, Gegnerart,
+Gebäude), tippt man erst die Taste, dann das Ziel; solange läuft das Spiel mit ¼ Tempo. Taste nochmal = abbrechen.</li>
+<li><strong>Start-Bauplan:</strong> siehe 4.8.</li>
+<li>Drei Roboter haben einen <strong>Haken</strong> (NULL, XOR, CLUMP) und sind darum Profi-Roboter.</li>
+</ul>
+<h3 id="415-bios-meldungen-regeln">4.15 BIOS-Meldungen: Regeln</h3>
+<ul>
+<li><strong>Wann:</strong> nach Welle 4, 9, 14, 19; im Endlos weiter nach 24, 29, 34 …</li>
+<li><strong>3 Karten</strong> (MIRA 4), jede aus einer <strong>anderen Gruppe</strong> (Wirtschaft, Abwehr, Risiko, Gegner, Karte). Eine <strong>muss</strong>
+genommen werden. <strong>Neu würfeln: 1× je Meldung für 5 Schrott</strong>, tauscht alle Karten.</li>
+<li><strong>Dauer: genau 5 Wellen</strong> (5–9, 10–14, 15–19, 20–24 …) plus die Bauphasen dazwischen. Immer höchstens eine Abmachung.</li>
+<li><strong>Sofort-Wirkungen</strong> (z. B. „+40 Schrott“, „ein Feld wird Loch“) passieren beim Wählen; „dauerhaft“ bleibt auch danach.</li>
+<li>Dieselbe Meldung kommt höchstens einmal je Lauf.</li>
+<li>„Gegner +X % Leben“ gilt auch für Bosse. „Beute ×“ gilt nur für Gegner-Beute, nicht für Werke und Zinsen.</li>
+</ul>
+<h3 id="416-chips-regeln">4.16 Chips: Regeln</h3>
+<ul>
+<li><strong>Woher:</strong> nach Welle <strong>7, 10, 13, 17</strong> (also <strong>4 Chips bis zum Endboss</strong>) und <strong>20</strong>; im Endlos nach jeder Elite- und
+Boss-Welle (25, 30, 35 …); dazu über die BIOS-Meldungen WETTE und ELITE-RUF.</li>
+<li><strong>1 von 3</strong> (MIRA 1 von 4). Ablehnen ist erlaubt und gibt <strong>5 Schrott</strong>.</li>
+<li><strong>Plätze: 6</strong> (MIRA 7). Ist alles voll, ersetzt der neue einen alten (man tippt den alten an; er ist weg).</li>
+<li>Jeder Chip höchstens einmal je Lauf, gilt nur für diesen Lauf.</li>
+<li><strong>Seltenheit je Karte:</strong> Elite-Welle 65 / 30 / 5 % (gewöhnlich / selten / episch) · Zwischenboss 35 / 45 / 20 % ·
+Endboss und Endlos 0 / 50 / 50 %.</li>
+</ul>
+<h3 id="417-kern-sieg-niederlage-endlos-speichern">4.17 Kern, Sieg, Niederlage, Endlos, Speichern</h3>
+<ul>
+<li><strong>Kern: 30 Leben</strong> (BYTE 35, NULL 15). Kein Nachwachsen von selbst; heilen nur über Chips, BIOS oder Roboter.</li>
+<li><strong>Niederlage:</strong> Kern auf 0 (außer Chip „Zweiter Kern“ rettet einmal). <strong>Sieg:</strong> Welle 20 überstanden.</li>
+<li><strong>Endlos:</strong> nach dem ersten Sieg freigeschaltet; nach jedem Sieg auf Wunsch weiter. Regeln in 5.3.3.</li>
+<li><strong>Speichern:</strong> zu Beginn jeder Bauphase und beim Gang ins Menü; „WEITER“ setzt dort fort. Erfolge und Zähler werden
+sofort geschrieben (SafeSave).</li>
+</ul>
+<hr>
+<h2 id="5-tabellen-mit-allen-zahlen">5. Tabellen mit allen Zahlen</h2>
+<h3 id="51-gebäude-32">5.1 Gebäude (32)</h3>
+<p><strong>Lesen:</strong> Kosten = Kaufpreis / Ausbau auf II / Ausbau auf III. <strong>Takt</strong> = Schuss je Sekunde, <strong>R</strong> = Reichweite in
+Feldern, <strong>U</strong> = Umkreis. <strong>Selt.</strong>: G gewöhnlich, S selten, E episch. <strong>Pool</strong>: „Start“ = von Anfang an im Laden, sonst
+die Freischalt-Bedingung (global, gilt für alle Roboter und Karten). <strong>Symbol</strong> = Rollen-Zeichen (Farbe = Familie).</p>
+<h4 id="511-werke-8--amber-nur-auf-bebaubaren-feldern">5.1.1 Werke (8) – Amber, nur auf bebaubaren Feldern</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Kosten</th>
+<th>Ertrag je Welle I/II/III</th>
+<th>Nachbar-Regel / Bedingung</th>
+<th>Besonderheit</th>
+<th>Symbol</th>
+<th>Selt.</th>
+<th>Pool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Schrottsammler</strong></td>
+<td>8/12/18</td>
+<td><strong>4/6/9</strong></td>
+<td>+1 je angrenzendem Schrotthaufen (III: +2 je Haufen; Karte 2: Haufen zählen doppelt)</td>
+<td>das sichere Start-Werk</td>
+<td>Mutter</td>
+<td>G</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Presse</strong></td>
+<td>10/14/20</td>
+<td><strong>2/3/4</strong></td>
+<td>+1 je Werk-Nachbar (III: +2 je)</td>
+<td>wächst mit dem Werk-Viertel</td>
+<td>Mutter</td>
+<td>G</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Sicherung</strong></td>
+<td>9/13/19</td>
+<td>5/8/12, sonst 1/1/2</td>
+<td>volle Zahl nur, wenn die Welle ohne Kern-Schaden endet</td>
+<td>Wette auf die eigene Wacht</td>
+<td>Mutter</td>
+<td>G</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Kernstecker</strong></td>
+<td>10/14/20</td>
+<td>am Kern 5/7/10, sonst <strong>3/4/5</strong></td>
+<td>höherer Ertrag, wenn er den Kern berührt</td>
+<td>knappster Platz der Karte</td>
+<td>Mutter</td>
+<td>S</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Magnet</strong></td>
+<td>10/14/20</td>
+<td>0 + Beute</td>
+<td>Gegner, die in U 1/1/2 sterben, geben +1 Schrott (höchstens 10/15/25 je Welle)</td>
+<td>muss an einer Spur stehen; zählt voll (nicht ×0,4)</td>
+<td>Magnet</td>
+<td>S</td>
+<td>Welle 10 auf einer Karte erreichen</td>
+</tr>
+<tr>
+<td><strong>Dynamo</strong></td>
+<td>11/15/22</td>
+<td>1/2/3</td>
+<td>+1 je Wacht-Nachbar, der in dieser Welle geschossen hat (III: +2 je)</td>
+<td>bricht Werk-Viertel</td>
+<td>Mutter</td>
+<td>S</td>
+<td>einen Lauf mit 6 Wachten gleichzeitig beenden</td>
+</tr>
+<tr>
+<td><strong>Akku</strong></td>
+<td>12/17/24</td>
+<td>Start 1, +1 je 2 überstandene Wellen seit Bau, höchstens 5/8/12</td>
+<td>keine</td>
+<td>Zähler sichtbar, Ausbau behält ihn</td>
+<td>Stapel</td>
+<td>S</td>
+<td>ersten Lauf gewinnen</td>
+</tr>
+<tr>
+<td><strong>Tresor</strong> (einmalig)</td>
+<td>14/20/28</td>
+<td>0</td>
+<td>Zins-Grenze +3/+5/+8 (also 8/10/13)</td>
+<td>nur gut, wenn man wirklich spart</td>
+<td>Stapel</td>
+<td>E</td>
+<td>Stufe 1 gewinnen</td>
+</tr>
+</tbody></table></div>
+<h4 id="512-wachten-10--rot-nur-auf-bebaubaren-feldern">5.1.2 Wachten (10) – Rot, nur auf bebaubaren Feldern</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Kosten</th>
+<th>Schaden I/II/III</th>
+<th>Takt</th>
+<th>R</th>
+<th>Nachbar-Regel</th>
+<th>Besonderheit</th>
+<th>Symbol</th>
+<th>Selt.</th>
+<th>Pool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bolzer</strong></td>
+<td>10/14/20</td>
+<td>6/9/13</td>
+<td>1/1/1,25</td>
+<td>2</td>
+<td>+1 Schaden je Wacht-Nachbar (höchstens 3)</td>
+<td>1 Ziel, Ziel-Menü</td>
+<td>Fadenkreuz</td>
+<td>G</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Bremsspule</strong></td>
+<td>12/17/24</td>
+<td>2/3/4</td>
+<td>1</td>
+<td>2</td>
+<td><strong>gibt</strong> Wacht-Nachbarn +2 Schaden gegen gebremste Gegner (III: +3)</td>
+<td>Treffer bremst 30/40/50 % für 2 s</td>
+<td>Wellen</td>
+<td>G</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Puls</strong></td>
+<td>12/17/24</td>
+<td>3/5/8 an <strong>alle</strong> in Reichweite</td>
+<td>1</td>
+<td>1</td>
+<td>am Kern: R 2</td>
+<td><strong>Luft ×2</strong></td>
+<td>Strahlenkranz</td>
+<td>G</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Bogenspule</strong></td>
+<td>14/20/28</td>
+<td>5/7/10</td>
+<td>0,8</td>
+<td>2</td>
+<td>+1 Sprung je Netz-Nachbar (höchstens +2)</td>
+<td>springt auf 2/3/4 weitere Gegner (1 Feld weit), −25 % je Sprung, nicht auf Geschirmte</td>
+<td>Zickzack</td>
+<td>S</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Stampfer</strong></td>
+<td>16/22/32</td>
+<td>8/12/18 an alle auf dem Zielfeld</td>
+<td>0,5/0,5/0,6</td>
+<td>3</td>
+<td>+3 Schaden je angrenzende Sperre</td>
+<td>Spurfeld mit den meisten Gegnern; <strong>nur Boden</strong></td>
+<td>Strahlenkranz</td>
+<td>S</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Bohrer</strong></td>
+<td>15/21/30</td>
+<td>14/20/30</td>
+<td>0,5</td>
+<td>2</td>
+<td>+2 Schaden je Werk-Nachbar</td>
+<td>ignoriert 50/75/100 % Panzer; Ziel „Panzer“; <strong>nur Boden</strong></td>
+<td>Bohrspitze</td>
+<td>S</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Lufthaken</strong></td>
+<td>12/17/24</td>
+<td>4/6/9</td>
+<td>1,5</td>
+<td>3</td>
+<td>+1 Schaden je freiem Nachbarfeld</td>
+<td>Ziel „Flieger“; <strong>Luft ×2</strong>, gegen Boden ×0,5</td>
+<td>Doppel-Winkel</td>
+<td>S</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Markierer</strong></td>
+<td>10/14/20</td>
+<td>1/2/3</td>
+<td>1</td>
+<td>3</td>
+<td>keine</td>
+<td>markiert den Gegner mit den meisten Leben 4 s: jeder Treffer auf ihn +2/+3/+5 (nach Panzer)</td>
+<td>Zielmarke</td>
+<td>S</td>
+<td>3 Bosse besiegen (zusammen)</td>
+</tr>
+<tr>
+<td><strong>Lanze</strong></td>
+<td>18/25/36</td>
+<td>16/24/36</td>
+<td>0,4/0,4/0,5</td>
+<td>4</td>
+<td>Netz-Wirkung auf die Lanze zählt <strong>doppelt</strong></td>
+<td>startet auf „Stärkster“; Linse nutzlos (R schon 4)</td>
+<td>Langpfeil</td>
+<td>E</td>
+<td>ersten Lauf gewinnen</td>
+</tr>
+<tr>
+<td><strong>Entlader</strong> (einmalig)</td>
+<td>20/28/40</td>
+<td>40/60/90 an alle im U 2</td>
+<td>Ladung</td>
+<td>3 / 2</td>
+<td>+5 Entlade-Schaden je Wacht-Nachbar</td>
+<td>+1 Ladung je Gegner, der in R 3 stirbt (Boss +5); entlädt bei 12/10/8 Ladungen; Takt-Boni wirken nicht</td>
+<td>Blitz</td>
+<td>E</td>
+<td>Stufe 2 gewinnen</td>
+</tr>
+</tbody></table></div>
+<p>Schaden/s Stufe I (1 Ziel, Panzer 0 / 4): Bolzer 6/2 · Bremsspule 2/1 · Puls 3/1 · Bogenspule 4/1 (3 Gegner 9,6) ·
+Stampfer 4/2 (3 auf einem Feld 12) · Bohrer 7/5 · Lufthaken 3 am Boden (Flieger 12) · Lanze 6,4/4,8 · Markierer 1.</p>
+<h4 id="513-netze-8--cyan-nur-auf-bebaubaren-feldern-jedes-netz-gibt-sicht-im-umkreis-1">5.1.3 Netze (8) – Cyan, nur auf bebaubaren Feldern; jedes Netz gibt Sicht im Umkreis 1</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Kosten</th>
+<th>Wirkung I/II/III</th>
+<th>U</th>
+<th>Besonderheit</th>
+<th>Symbol</th>
+<th>Selt.</th>
+<th>Pool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Kühler</strong></td>
+<td>12/17/24</td>
+<td>Wachten Takt +25/35/50 %</td>
+<td>1</td>
+<td>stapelt nicht mit zweitem Kühler</td>
+<td>Doppelpfeil</td>
+<td>G</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Verteiler</strong></td>
+<td>12/17/24</td>
+<td>Werke Ertrag +30/45/65 %</td>
+<td>1</td>
+<td>addiert sich mit dem Werk-Viertel</td>
+<td>Mutter</td>
+<td>G</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Linse</strong></td>
+<td>14/20/28</td>
+<td>Wachten Reichweite +1; III zusätzlich Schaden +15 %</td>
+<td>1</td>
+<td>Reichweite höchstens 4</td>
+<td>Ringe</td>
+<td>S</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Scheinwerfer</strong></td>
+<td>12/17/24</td>
+<td><strong>Sicht</strong> auf Spurfeldern im U 2; Gegner dort Panzer −1/−2/−3</td>
+<td>2</td>
+<td>wirkt auf Spurfelder, nicht auf Gebäude</td>
+<td>Auge</td>
+<td>S</td>
+<td><strong>Start</strong></td>
+</tr>
+<tr>
+<td><strong>Verstärker</strong></td>
+<td>14/20/28</td>
+<td>Wachten Schaden +20/30/45 %</td>
+<td>1</td>
+<td>besser gegen Panzer als der Kühler</td>
+<td>Plus</td>
+<td>S</td>
+<td>einen Lauf mit Netz-Viertel I beenden</td>
+</tr>
+<tr>
+<td><strong>Wartung</strong></td>
+<td>12/17/24</td>
+<td>Sperren Leben +30/50/80 % und kostenlose Reparatur; ab II Gebäude im U 1 immun gegen Rost</td>
+<td>2 / 1</td>
+<td>–</td>
+<td>Schlüssel</td>
+<td>S</td>
+<td>20 Sperren reparieren (zusammen, PATCH zählt mit)</td>
+</tr>
+<tr>
+<td><strong>Relais</strong> (einmalig)</td>
+<td>15/21/30</td>
+<td>gibt die Wirkung aller angrenzenden Netze an Gebäude im eigenen U 1 weiter, mit 50/75/100 %</td>
+<td>1</td>
+<td>gibt kein Relais weiter</td>
+<td>Gabel</td>
+<td>E</td>
+<td>Stufe 1 gewinnen</td>
+</tr>
+<tr>
+<td><strong>Kondensator</strong> (einmalig)</td>
+<td>16/22/32</td>
+<td>Roboter-Fähigkeit wirkt 15/25/40 % länger (Sofort-Fähigkeiten: stärker); Gebäude im U 1 zusätzlich +50 % länger</td>
+<td>1</td>
+<td>einziges Gebäude, das mit dem Roboter spielt</td>
+<td>Roboterkopf</td>
+<td>E</td>
+<td>3 verschiedene Roboter je einmal Welle 10 erreichen</td>
+</tr>
+</tbody></table></div>
+<h4 id="514-sperren-6--grau-nur-auf-freien-spurfeldern">5.1.4 Sperren (6) – Grau, nur auf freien Spurfeldern</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Kosten</th>
+<th>Leben I/II/III</th>
+<th>Wirkung I/II/III</th>
+<th>Nachbar-Regel</th>
+<th>Besonderheit</th>
+<th>Symbol</th>
+<th>Selt.</th>
+<th>Pool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Klebefeld</strong></td>
+<td>6/9/12</td>
+<td>20/35/55</td>
+<td>Gegner darauf 50/55/60 % langsamer</td>
+<td>+5 Leben je Sperre-Nachbar</td>
+<td>Bremse stapelt nicht</td>
+<td>Wellen</td>
+<td>G</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Stachelmatte</strong></td>
+<td>8/11/16</td>
+<td>30/45/70</td>
+<td>3/5/8 Schaden/s an jedem Gegner darauf</td>
+<td>+1 Schaden je Sperre-Nachbar</td>
+<td>Panzer wirkt normal</td>
+<td>Zacken</td>
+<td>G</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Schott</strong></td>
+<td>10/14/20</td>
+<td>50/90/150</td>
+<td><strong>hält Gegner auf</strong> (Halter, 4.4)</td>
+<td>+10 Leben je Wacht-Nachbar</td>
+<td>Stau für Fläche; Bosse schieben</td>
+<td>Mauer</td>
+<td>S</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Mine</strong></td>
+<td>7/10/14</td>
+<td>–</td>
+<td>beim ersten Gegner 30/50/80 Schaden an alle auf dem Feld und angrenzenden Spurfeldern, dann Trümmer</td>
+<td>keine</td>
+<td>III zündet 2× je Welle; Kurzschluss löst ohne Wirkung aus</td>
+<td>Falle</td>
+<td>S</td>
+<td>500 Gegner besiegen (zusammen)</td>
+</tr>
+<tr>
+<td><strong>Rückstoß</strong></td>
+<td>12/17/24</td>
+<td>24/40/60</td>
+<td>jeder Gegner wird beim ersten Betreten 1 Feld zurückgeschoben (nicht Elite/Boss)</td>
+<td>keine</td>
+<td>jeder Stoß kostet 3 Leben extra</td>
+<td>Pfeil zurück</td>
+<td>E</td>
+<td>Stufe 2 freischalten (= Stufe 1 gewinnen)</td>
+</tr>
+<tr>
+<td><strong>Erdung</strong></td>
+<td>11/15/22</td>
+<td>30/45/70</td>
+<td>Gegner darauf und 1/2/3 s danach ohne Eigenschaft (Heiler heilt nicht, Rost rostet nicht, Teiler zerfällt nicht, Schild aus)</td>
+<td>keine</td>
+<td>nicht gegen Boss-Eigenschaften</td>
+<td>Erdungszeichen</td>
+<td>E</td>
+<td>einen Lauf auf Karte 2 gewinnen</td>
+</tr>
+</tbody></table></div>
+<h4 id="515-pool">5.1.5 Pool</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th>gewöhnlich</th>
+<th>selten</th>
+<th>episch</th>
+<th>zusammen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Startpool (erster Lauf)</td>
+<td>10</td>
+<td>8</td>
+<td>0</td>
+<td><strong>18</strong></td>
+</tr>
+<tr>
+<td>alle freigeschaltet</td>
+<td>10</td>
+<td>15</td>
+<td>7</td>
+<td><strong>32</strong></td>
+</tr>
+</tbody></table></div>
+<p>Startpool: Werke Schrottsammler, Presse, Sicherung, Kernstecker · Wachten Bolzer, Bremsspule, Puls, Bogenspule, Stampfer,
+Bohrer, Lufthaken · Netze Kühler, Verteiler, Linse, Scheinwerfer · Sperren Klebefeld, Stachelmatte, Schott.
+14 Gebäude werden freigeschaltet; jede Freischaltung bringt eine neue Idee, keine reine Zahlen-Verbesserung.</p>
+<h4 id="516-laden-wahrscheinlichkeiten-je-karte">5.1.6 Laden-Wahrscheinlichkeiten je Karte</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Wellen</th>
+<th>gewöhnlich</th>
+<th>selten</th>
+<th>episch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1–4</td>
+<td>80 %</td>
+<td>20 %</td>
+<td>0 %</td>
+</tr>
+<tr>
+<td>5–9</td>
+<td>65 %</td>
+<td>30 %</td>
+<td>5 %</td>
+</tr>
+<tr>
+<td>10–14</td>
+<td>50 %</td>
+<td>38 %</td>
+<td>12 %</td>
+</tr>
+<tr>
+<td>15–20</td>
+<td>40 %</td>
+<td>42 %</td>
+<td>18 %</td>
+</tr>
+<tr>
+<td>Endlos</td>
+<td>35 %</td>
+<td>45 %</td>
+<td>20 %</td>
+</tr>
+</tbody></table></div>
+<h3 id="52-gegner-störungen">5.2 Gegner („Störungen“)</h3>
+<p>Farben: Rot = Boden, Lila = Sonder, Cyan-Umriss = Flieger, Gold = Elite. Eigenschafts-Zeichen (32 px) über dem Gegner:
+Schild mit Zahl (Panzer), Flügel (Flieger), Bombe (Sprenger), Kreuz (Heiler), geteiltes Rechteck (Teiler),
+durchgestrichener Kreis (Rost), Auge (Schatten). Normale Läufer ohne Zeichen.</p>
+<h4 id="521-grundtypen-14">5.2.1 Grundtypen (14)</h4>
+<p>Leben auf Stufe 0 vor dem Wellen-Faktor (5.3). Beute = Roh-Beute (davon kommen 40 % an, 4.7).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Art</th>
+<th>Leben</th>
+<th>Tempo</th>
+<th>Panzer</th>
+<th>Kern-Sch.</th>
+<th>Beute</th>
+<th>ab Welle</th>
+<th>Eigenschaft (Satz im Spiel)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Krabbler</strong></td>
+<td>Läufer</td>
+<td>20</td>
+<td>1,0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>Keine. Der Maßstab für alles.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Flitzer</strong></td>
+<td>schnell</td>
+<td>12</td>
+<td>2,0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>Doppelt so schnell, überholt alle.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Staubflocke</strong></td>
+<td>Schwärmer</td>
+<td>6</td>
+<td>1,2</td>
+<td>0</td>
+<td>1</td>
+<td>½ (Pulk)</td>
+<td>3</td>
+<td>Kommt als dichter Pulk (6–12).</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Assel</strong></td>
+<td>Panzer</td>
+<td>60</td>
+<td>0,7</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+<td>Panzer 3.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Staubknäuel</strong></td>
+<td>Teiler</td>
+<td>40 (+3×6)</td>
+<td>0,9</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>5</td>
+<td>Zerfällt beim Tod in 3 Staubflocken.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Motte</strong></td>
+<td>Flieger</td>
+<td>18</td>
+<td>1,3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>6</td>
+<td>Fliegt gerade vom Lufteinlass zum Kern.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Stromdieb</strong></td>
+<td>Dieb</td>
+<td>30</td>
+<td>1,4</td>
+<td>0</td>
+<td>1 + Klau</td>
+<td>2</td>
+<td>6</td>
+<td>Zapft Werke an (−1, höchstens −3 je Werk); am Kern klaut er 10 % deines Schrotts (höchstens 10).</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Kurzschluss</strong></td>
+<td>Sprenger</td>
+<td>25</td>
+<td>1,6</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>7</td>
+<td>Sprengt die erste Sperre seiner Spur (−40 Leben).</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Lötschnecke</strong></td>
+<td>Heiler</td>
+<td>50</td>
+<td>0,6</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>8</td>
+<td>Heilt andere im Umkreis 1 um 3 Leben/s (nicht sich selbst).</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Rostfleck</strong></td>
+<td>Rost</td>
+<td>45</td>
+<td>0,8</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>9</td>
+<td>Rostet alle 5 s ein Gebäude im Umkreis 1 (das mit den meisten Nachbarn, höchstens 2).</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Geisterbild</strong></td>
+<td>Schatten</td>
+<td>35</td>
+<td>1,2</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>11</td>
+<td>Ohne Sicht nur 50 % Schaden. Geht durch Sperren.</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Brummschleife</strong></td>
+<td>Störer</td>
+<td>70</td>
+<td>0,8</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>12</td>
+<td>Störfeld U 1: Wachten darin −30 % Takt.</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Funkenspringer</strong></td>
+<td>Springer</td>
+<td>30</td>
+<td>1,1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>13</td>
+<td>Springt alle 3 s 2 Felder vor, auch über Sperren.</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Isolator</strong></td>
+<td>Schildgeber</td>
+<td>80</td>
+<td>0,7</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>14</td>
+<td>Schild 15 für alle im U 1 (auch sich), erneuert alle 6 s; Kette springt nicht auf Geschirmte.</td>
+</tr>
+</tbody></table></div>
+<h4 id="522-elite-formen-8">5.2.2 Elite-Formen (8)</h4>
+<p>Grundregel: <strong>Leben ×3, Panzer +1, Kern-Schaden ×2, Beute ×3 + Würfel 1–3</strong>, goldene LED-Leiste, dazu eine eigene
+Eigenschaft. Elite-Wellen: 7, 13, 17 (dazu Stufe 1, Stufe 4, BIOS ELITE-RUF, Endlos).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Elite</th>
+<th>von</th>
+<th>Leben</th>
+<th>Panzer</th>
+<th>Kern-Sch.</th>
+<th>Beute</th>
+<th>Zusatz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Großkrabbler</strong></td>
+<td>Krabbler</td>
+<td>60</td>
+<td>1</td>
+<td>2</td>
+<td>3+W</td>
+<td>zerfällt beim Tod in 2 Krabbler</td>
+</tr>
+<tr>
+<td><strong>Blitzfisch</strong></td>
+<td>Flitzer</td>
+<td>36</td>
+<td>1</td>
+<td>2</td>
+<td>3+W</td>
+<td>Tempo 3; die ersten 2 s nach dem Eingang unverwundbar</td>
+</tr>
+<tr>
+<td><strong>Stahlassel</strong></td>
+<td>Assel</td>
+<td>180</td>
+<td><strong>6</strong> (Ausnahme)</td>
+<td>4</td>
+<td>6+W</td>
+<td>Bolzer I macht nur noch 1</td>
+</tr>
+<tr>
+<td><strong>Mottenmutter</strong></td>
+<td>Motte</td>
+<td>54</td>
+<td>1</td>
+<td>2</td>
+<td>3+W</td>
+<td>fliegt, legt alle 4 s eine Motte ab (höchstens 4)</td>
+</tr>
+<tr>
+<td><strong>Heilkolben</strong></td>
+<td>Lötschnecke</td>
+<td>150</td>
+<td>2</td>
+<td>4</td>
+<td>6+W</td>
+<td>heilt 6/s im U 1, auch sich selbst</td>
+</tr>
+<tr>
+<td><strong>Rostblüte</strong></td>
+<td>Rostfleck</td>
+<td>135</td>
+<td>2</td>
+<td>4</td>
+<td>6+W</td>
+<td>rostet im U 2, höchstens 3 Gebäude</td>
+</tr>
+<tr>
+<td><strong>Rückkopplung</strong></td>
+<td>Brummschleife</td>
+<td>210</td>
+<td>1</td>
+<td>4</td>
+<td>6+W</td>
+<td>Störfeld U 2, Wachten −50 % Takt</td>
+</tr>
+<tr>
+<td><strong>Hochisolator</strong></td>
+<td>Isolator</td>
+<td>240</td>
+<td>3</td>
+<td>6</td>
+<td>6+W</td>
+<td>Schild 30 im U 2, erneuert alle 5 s</td>
+</tr>
+</tbody></table></div>
+<p>Blitzfisch, Rostblüte und Rückkopplung kommen in Welle 1–20 nur ab Stufe 1 und im Endlos vor.</p>
+<h4 id="523-bosse">5.2.3 Bosse</h4>
+<p>Bosse kommen als Letzte ihrer Spur, sind auf allen Karten gleich und bekommen den Leben-Faktor der Stufe.</p>
+<p><strong>Zwischenboss W10: Der Blähkondensator</strong> (aufgeblähter alter Kondensator; Spur A)</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Wert</th>
+<th>Phase 1 „Prall“ (600–301)</th>
+<th>Phase 2 „Geplatzt“ (300–0)</th>
+<th>Phase 3 „Nachladen“ (nur Stufe 4+, bei 20 %)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Leben</td>
+<td><strong>600</strong> gesamt</td>
+<td>Rest</td>
+<td>Rest</td>
+</tr>
+<tr>
+<td>Tempo</td>
+<td>0,4</td>
+<td>0,5</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td>Panzer</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Kern-Schaden</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Beute</td>
+<td>15 + Chip-Wahl</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Besonderes</td>
+<td>schiebt Sperren</td>
+<td>beim Wechsel: 6 Staubflocken springen heraus; verlassene Felder werden 5 s <strong>Elektrolyt-Pfützen</strong> (andere Gegner darauf +50 % Tempo)</td>
+<td>Schild 150 für 5 s, ruft 2 Assel</td>
+</tr>
+</tbody></table></div>
+<p>Gesamtleben mit Flocken: 636. Prüft: Panzer-Schaden, dann Fläche und Nachsetzen.</p>
+<p><strong>Endboss W20: Das Rauschen</strong> (flimmernde graue Wolke mit zwei Lautsprecher-Augen; Spur C auf Karte 1 und 3, Stamm auf Karte 2)</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Wert</th>
+<th>Phase 1 „Grundrauschen“</th>
+<th>Phase 2 „Stereo“ (je Hälfte)</th>
+<th>Stufe 4+: „Echo“</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Leben</td>
+<td><strong>3 600</strong>; bei 1 800 Rest Teilung</td>
+<td><strong>LINKS 1 200 + RECHTS 1 200</strong></td>
+<td>300 je Echo</td>
+</tr>
+<tr>
+<td>Tempo</td>
+<td>0,35</td>
+<td>0,5</td>
+<td>1,0</td>
+</tr>
+<tr>
+<td>Panzer</td>
+<td>4</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Kern-Schaden</td>
+<td>20</td>
+<td>10 je Hälfte</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Beute</td>
+<td>40 (am Ende) + Chip-Wahl</td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Besonderes</td>
+<td>Netze im U 1 um sein Feld verstummen (ihre Verstärkung fällt weg); schiebt Sperren</td>
+<td>LINKS läuft weiter, RECHTS springt auf die nächste andere Spur (gleicher Abstand zum Kern), Sprung vorher als gestrichelter Bogen</td>
+<td>jede Hälfte hinterlässt bei 25 % ihrer Leben ein Echo</td>
+</tr>
+</tbody></table></div>
+<p>Wirksames Leben: 1 800 + 2 × 1 200 = <strong>4 200</strong>. Endlos: 3 600 × 1,14^(W−20), Hälften je ein Drittel davon.</p>
+<h4 id="524-welche-frage-stellt-welcher-gegner">5.2.4 Welche Frage stellt welcher Gegner?</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Gegner</th>
+<th>Frage an den Bau</th>
+<th>Antwort</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rostfleck / Rostblüte</td>
+<td>trifft das Gebäude mit den meisten Nachbarn</td>
+<td>Herzstück 2 Felder von der Spur, Reichweite ≥ 2, Wartung II</td>
+</tr>
+<tr>
+<td>Brummschleife / Rückkopplung</td>
+<td>Türme direkt an der Spur werden langsam</td>
+<td>Türme mit R 3–4 weiter hinten, Kühler gleicht aus</td>
+</tr>
+<tr>
+<td>Stromdieb</td>
+<td>Werke an der Spur verlieren Ertrag, Sparer Schrott</td>
+<td>Werke hinter einer Turm-Reihe, Turm am Spuranfang</td>
+</tr>
+<tr>
+<td>Geisterbild</td>
+<td>ohne Netz an der Spur nur halber Schaden</td>
+<td>Netz zwischen den Türmen, Scheinwerfer von hinten</td>
+</tr>
+<tr>
+<td>Isolator</td>
+<td>Fläche und Kette kratzen am Schild</td>
+<td>ein großer Einzelschaden-Turm auf „Stärkster“</td>
+</tr>
+<tr>
+<td>Staubflocke / Knäuel</td>
+<td>Einzelziel verschwendet Schüsse</td>
+<td>Fläche oder Kette hinter dem Einzelziel</td>
+</tr>
+<tr>
+<td>Assel / Stahlassel</td>
+<td>billige Treffer machen 1–3</td>
+<td>Bohrer, Ausbau, Wacht-Viertel</td>
+</tr>
+<tr>
+<td>Lötschnecke / Heilkolben</td>
+<td>„Erster“ schießt die Geheilten</td>
+<td>ein Turm auf „Nächster“ oder „Stärkster“</td>
+</tr>
+<tr>
+<td>Kurzschluss</td>
+<td>sprengt die erste Sperre</td>
+<td>billiges Klebefeld vorne als Köder, Schott hinten</td>
+</tr>
+<tr>
+<td>Funkenspringer</td>
+<td>springt aus Abdeckungs-Inseln</td>
+<td>Abdeckung ohne Lücken, Kette</td>
+</tr>
+<tr>
+<td>Motte / Mottenmutter</td>
+<td>fliegt über das Werk-Viertel</td>
+<td>Lufthaken oder Puls im Werk-Viertel bzw. am Kern</td>
+</tr>
+<tr>
+<td>Blähkondensator</td>
+<td>erst Panzer, dann Pulk und Tempo</td>
+<td>Bohrer für Phase 1, Fläche für Phase 2</td>
+</tr>
+<tr>
+<td>Das Rauschen</td>
+<td>schaltet Netze ab, teilt sich auf zwei Spuren</td>
+<td>Netze nicht nur an seiner Spur, innerer Ring deckt zwei Spuren, Fähigkeit aufheben</td>
+</tr>
+</tbody></table></div>
+<p>Leitgedanke: Die beste Nachbarschaft ist <strong>breit und doppelt</strong>. Wer alles auf ein Super-Viertel an einer Spur setzt,
+wird von Rost, Brummen und Rauschen bestraft; wer gar nicht verknüpft, hat gegen Panzer und Endboss zu wenig Schaden.</p>
+<h3 id="53-wellenplan">5.3 Wellenplan</h3>
+<h4 id="531-welle-120-karte-1-stufe-0-ohne-bios">5.3.1 Welle 1–20 (Karte 1, Stufe 0, ohne BIOS)</h4>
+<p><strong>E</strong> = Elite-Welle, <strong>B</strong> = Boss-Welle (danach Chip-Wahl), Elite fett. Leben-Faktor gilt für jeden Gegner der Welle
+(kaufmännisch gerundet), nicht für Bosse. Staubknäuel zählt mit seinen Flocken 58. Beute roh = Richtwert ohne
+Flocken-Pulks und Elite-Würfel; die Beute-Zeile zählt das Spiel selbst (40 %, abgerundet).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>W</th>
+<th>Spur A</th>
+<th>Spur B</th>
+<th>Spur C</th>
+<th>Luft</th>
+<th>Zahl</th>
+<th>Faktor</th>
+<th>Leben ohne Boss</th>
+<th>Boss</th>
+<th>Gesamtleben</th>
+<th>Fenster</th>
+<th>Beute roh → Zeile</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>4 Krabbler</td>
+<td>4 Krabbler</td>
+<td>–</td>
+<td>–</td>
+<td>8</td>
+<td>1</td>
+<td>160</td>
+<td>–</td>
+<td><strong>160</strong></td>
+<td>16 s</td>
+<td>8 → 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4 Krabbler · 1 Flitzer</td>
+<td>4 Krabbler · 1 Flitzer</td>
+<td>–</td>
+<td>–</td>
+<td>10</td>
+<td>1</td>
+<td>184</td>
+<td>–</td>
+<td><strong>184</strong></td>
+<td>16 s</td>
+<td>10 → 4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3 Krabbler · 6 Staubflocke</td>
+<td>4 Krabbler · 2 Flitzer</td>
+<td>–</td>
+<td>–</td>
+<td>15</td>
+<td>1</td>
+<td>200</td>
+<td>–</td>
+<td><strong>200</strong></td>
+<td>16 s</td>
+<td>9 → 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3 Krabbler · 1 Assel</td>
+<td>3 Krabbler · 2 Flitzer · 6 Staubflocke</td>
+<td>–</td>
+<td>–</td>
+<td>15</td>
+<td>1</td>
+<td>240</td>
+<td>–</td>
+<td><strong>240</strong></td>
+<td>16 s</td>
+<td>10 → 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3 Krabbler · 1 Knäuel · 2 Flitzer</td>
+<td>4 Krabbler · 1 Assel</td>
+<td>–</td>
+<td>–</td>
+<td>11</td>
+<td>1</td>
+<td>282</td>
+<td>–</td>
+<td><strong>282</strong></td>
+<td>16 s</td>
+<td>12 → 4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4 Krabbler · 1 Assel</td>
+<td>3 Krabbler · 1 Knäuel · 1 Stromdieb</td>
+<td>–</td>
+<td>3 Motte</td>
+<td>13</td>
+<td>1</td>
+<td>342</td>
+<td>–</td>
+<td><strong>342</strong></td>
+<td>20 s</td>
+<td>15 → 6</td>
+</tr>
+<tr>
+<td><strong>7 E</strong></td>
+<td>4 Krabbler · 1 Kurzschluss · 6 Staubflocke · <strong>1 Stahlassel</strong></td>
+<td>4 Krabbler · 1 Knäuel · 2 Flitzer</td>
+<td>–</td>
+<td>2 Motte</td>
+<td>21</td>
+<td>1</td>
+<td>519</td>
+<td>–</td>
+<td><strong>519</strong></td>
+<td>20 s</td>
+<td>19 → 7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>5 Krabbler · 1 Assel · 1 Lötschnecke</td>
+<td>5 Krabbler · 2 Kurzschluss · 1 Stromdieb</td>
+<td>–</td>
+<td>4 Motte</td>
+<td>19</td>
+<td>1</td>
+<td>462</td>
+<td>–</td>
+<td><strong>462</strong></td>
+<td>20 s</td>
+<td>20 → 8</td>
+</tr>
+<tr>
+<td>9</td>
+<td>5 Krabbler · 2 Assel · 1 Rostfleck</td>
+<td>5 Krabbler · 2 Knäuel · 8 Staubflocke</td>
+<td>–</td>
+<td>3 Motte</td>
+<td>26</td>
+<td>1</td>
+<td>583</td>
+<td>–</td>
+<td><strong>583</strong></td>
+<td>20 s</td>
+<td>21 → 8</td>
+</tr>
+<tr>
+<td><strong>10 B</strong></td>
+<td>5 Krabbler · 6 Staubflocke</td>
+<td>5 Krabbler · 3 Flitzer</td>
+<td>–</td>
+<td>–</td>
+<td>20</td>
+<td>1</td>
+<td>272</td>
+<td><strong>Blähkondensator</strong> 600 (+36 Flocken)</td>
+<td><strong>908</strong></td>
+<td>20 s</td>
+<td>28 → 11</td>
+</tr>
+<tr>
+<td>11</td>
+<td>4 Krabbler · 2 Assel</td>
+<td>4 Krabbler · 2 Knäuel · 1 Kurzschluss</td>
+<td>4 Krabbler · 2 Geisterbild</td>
+<td>4 Motte</td>
+<td>23</td>
+<td>1,1</td>
+<td>707</td>
+<td>–</td>
+<td><strong>707</strong></td>
+<td>22 s</td>
+<td>24 → 9</td>
+</tr>
+<tr>
+<td>12</td>
+<td>4 Krabbler · 2 Assel · 1 Brummschleife</td>
+<td>4 Krabbler · 2 Knäuel · 1 Rostfleck</td>
+<td>4 Krabbler · 2 Geisterbild · 3 Flitzer</td>
+<td>4 Motte</td>
+<td>27</td>
+<td>1,2</td>
+<td>923</td>
+<td>–</td>
+<td><strong>923</strong></td>
+<td>22 s</td>
+<td>31 → 12</td>
+</tr>
+<tr>
+<td><strong>13 E</strong></td>
+<td>5 Krabbler · 2 Assel · 1 Lötschnecke</td>
+<td>5 Krabbler · 2 Knäuel · 2 Funkenspringer · <strong>2 Großkrabbler</strong></td>
+<td>5 Krabbler · 2 Geisterbild · 2 Kurzschluss</td>
+<td>4 Motte · <strong>1 Mottenmutter</strong></td>
+<td>33</td>
+<td>1,3</td>
+<td>1 316</td>
+<td>–</td>
+<td><strong>1 316</strong></td>
+<td>22 s</td>
+<td>40 → 16</td>
+</tr>
+<tr>
+<td>14</td>
+<td>5 Krabbler · 3 Assel · 1 Isolator</td>
+<td>5 Krabbler · 2 Knäuel · 1 Brummschleife · 2 Funkenspringer</td>
+<td>5 Krabbler · 3 Geisterbild · 1 Rostfleck · 8 Staubflocke</td>
+<td>5 Motte</td>
+<td>41</td>
+<td>1,4</td>
+<td>1 532</td>
+<td>–</td>
+<td><strong>1 532</strong></td>
+<td>22 s</td>
+<td>39 → 15</td>
+</tr>
+<tr>
+<td>15</td>
+<td>6 Krabbler · 3 Assel · 1 Isolator · 1 Lötschnecke</td>
+<td>6 Krabbler · 3 Knäuel · 1 Brummschleife · 2 Funkenspringer</td>
+<td>6 Krabbler · 3 Geisterbild · 1 Rostfleck · 2 Kurzschluss</td>
+<td>6 Motte</td>
+<td>41</td>
+<td>1,5</td>
+<td>1 923</td>
+<td>–</td>
+<td><strong>1 923</strong></td>
+<td>22 s</td>
+<td>46 → 18</td>
+</tr>
+<tr>
+<td>16</td>
+<td>6 Krabbler · 4 Assel · 1 Isolator · 1 Rostfleck</td>
+<td>6 Krabbler · 3 Knäuel · 2 Brummschleife · 2 Funkenspringer · 1 Stromdieb</td>
+<td>6 Krabbler · 4 Geisterbild · 1 Lötschnecke · 2 Kurzschluss · 10 Staubflocke</td>
+<td>6 Motte</td>
+<td>55</td>
+<td>1,6</td>
+<td>2 459</td>
+<td>–</td>
+<td><strong>2 459</strong></td>
+<td>24 s</td>
+<td>53 → 21</td>
+</tr>
+<tr>
+<td><strong>17 E</strong></td>
+<td>6 Krabbler · 4 Assel · 1 Isolator · <strong>1 Stahlassel</strong></td>
+<td>6 Krabbler · 3 Knäuel · 1 Brummschleife · 2 Funkenspringer · <strong>1 Heilkolben</strong></td>
+<td>6 Krabbler · 4 Geisterbild · 1 Rostfleck · 1 Kurzschluss · <strong>1 Hochisolator</strong></td>
+<td>6 Motte</td>
+<td>44</td>
+<td>1,45</td>
+<td>2 714</td>
+<td>–</td>
+<td><strong>2 714</strong></td>
+<td>24 s</td>
+<td>65 → 26</td>
+</tr>
+<tr>
+<td>18</td>
+<td>7 Krabbler · 5 Assel · 2 Isolator · 1 Lötschnecke</td>
+<td>7 Krabbler · 4 Knäuel · 2 Brummschleife · 3 Funkenspringer · 1 Stromdieb</td>
+<td>7 Krabbler · 5 Geisterbild · 2 Rostfleck · 2 Kurzschluss</td>
+<td>8 Motte</td>
+<td>56</td>
+<td>1,8</td>
+<td>3 386</td>
+<td>–</td>
+<td><strong>3 386</strong></td>
+<td>24 s</td>
+<td>67 → 26</td>
+</tr>
+<tr>
+<td>19</td>
+<td>8 Krabbler · 5 Assel · 2 Isolator · 1 Lötschnecke</td>
+<td>8 Krabbler · 4 Knäuel · 2 Brummschleife · 3 Funkenspringer · 1 Stromdieb</td>
+<td>8 Krabbler · 5 Geisterbild · 2 Rostfleck · 2 Kurzschluss · 10 Staubflocke</td>
+<td>8 Motte</td>
+<td>69</td>
+<td>1,9</td>
+<td>3 802</td>
+<td>–</td>
+<td><strong>3 802</strong></td>
+<td>24 s</td>
+<td>70 → 28</td>
+</tr>
+<tr>
+<td><strong>20 B</strong></td>
+<td>6 Krabbler · 2 Assel</td>
+<td>6 Krabbler · 2 Knäuel</td>
+<td>6 Krabbler · 2 Geisterbild</td>
+<td>4 Motte</td>
+<td>29</td>
+<td>1</td>
+<td>738</td>
+<td><strong>Das Rauschen</strong> 3 600 (wirksam 4 200)</td>
+<td><strong>4 338</strong> (wirksam 4 938)</td>
+<td>24 s</td>
+<td>70 → 28</td>
+</tr>
+</tbody></table></div>
+<p>Kurve: W1 → W10 etwa +14,5 % je Welle, W10 → W19 etwa +20 % je Welle. Elite-Wellen liegen über dem Trend, die Welle
+danach etwas darunter (Luft holen). Boss-Wellen haben wenig Begleitung.</p>
+<h4 id="532-karten-2-und-3-tauschregeln">5.3.2 Karten 2 und 3: Tauschregeln</h4>
+<p>Spur A/B/C der Tabelle = Spur A/B/C der Karte. Ersetzt wird bei gleichem Gesamtleben ±5 %; Bosse sind gleich.</p>
+<ul>
+<li><strong>Karte 2 (Signale):</strong> jede 2. Assel → 2 Funkenspringer · jedes 2. Knäuel → 2 Stromdiebe · Geisterbilder schon ab W9
+(statt Rostfleck). Alle Gegner kommen in Paketen zu 3.</li>
+<li><strong>Karte 3 (Hitze und Panzer):</strong> jedes 2. Knäuel → 1 Assel · ab W12 jede Welle mit Brummschleife bekommt eine zweite
+dazu · Rostfleck schon ab W7 (statt einem Krabbler-Paar in Spur A) · Motten +50 % Anzahl (aufgerundet).
+<strong>Lüfter-Sog:</strong> Bodengegner −20 % Tempo, Flieger +20 %.</li>
+</ul>
+<h4 id="533-endlos-ab-welle-21">5.3.3 Endlos ab Welle 21</h4>
+<ul>
+<li><strong>Mischung</strong> = Welle 19 (alle drei Spuren + Luft; Karten 2/3 mit ihren Tauschregeln).</li>
+<li><strong>Leben</strong> jedes Gegners = Leben in W19 (also schon ×1,9) × <strong>1,14^(W − 19)</strong>. Gesamtleben ohne Boss: W21 ≈ 4 940,
+W25 ≈ 8 350, W30 ≈ 16 070, W40 ≈ 59 600.</li>
+<li><strong>Jede 5. Welle</strong> (25, 35, 45 …): Elite-Welle; je Spur wird ein Gegner des stärksten Typs mit Elite-Form zur Elite.</li>
+<li><strong>Jede 10. Welle</strong> (30, 40, 50 …): Das Rauschen kehrt zurück, Leben 3 600 × 1,14^(W − 20) (W30 ≈ 13 350).</li>
+<li><strong>Panzer +1</strong> für alle Gegner ab W30, nochmals ab W40, W50 …</li>
+<li><strong>Tempo +2 % je Welle</strong> über 20, höchstens +40 %.</li>
+<li><strong>Beute</strong> wächst nicht mehr (Werte wie W19). So kippt die Wirtschaft sicher, und jeder Lauf endet.</li>
+<li>Chips nach jeder Elite- und Boss-Welle, BIOS nach 24, 29, 34 …; Fenster 24 s.</li>
+</ul>
+<h3 id="54-die-3-karten">5.4 Die 3 Karten</h3>
+<p><strong>Zeichen:</strong> <code>K</code> Kern · <code>A/B/C</code> Spurfelder (C ab Welle 11) · <code>T</code> gemeinsamer Stamm · <code>O</code> Loch · <code>S</code> Schrotthaufen ·
+<code>.</code> bebaubar. Radius 4 (61 Felder). Ring 0–2 = Start, Ring 3 nach W5, Ring 4 nach W10. Die Skizzen sind geprüft (Spuren
+zusammenhängend, kein Feld doppelt).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th>Karte 1 Soundkarte</th>
+<th>Karte 2 Netzwerkkarte</th>
+<th>Karte 3 Grafikkarte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>frei</td>
+<td>von Anfang an</td>
+<td>Welle 10 auf Karte 1 erreichen</td>
+<td>Sieg auf Karte 2</td>
+</tr>
+<tr>
+<td>Spurlängen Start / nach W5 / nach W10</td>
+<td>A 5/7/8 · B 3/4/6 · C –/–/3+7 (mündet in A; Stufe 3: 2+7 nach W5)</td>
+<td>A 2/4/6 · B 2/4/5 · C –/1/3 (+ Rest von B) · dazu immer Stamm T</td>
+<td>A 2/3/4 · B 2/3/4 · C –/1/3 (+ Rest von B)</td>
+</tr>
+<tr>
+<td>bebaubar Start / Ring 3 / Ring 4</td>
+<td>8 / 17 / 34</td>
+<td>10 / 21 / 37</td>
+<td>9 / 22 / 39</td>
+</tr>
+<tr>
+<td>Schrotthaufen / Löcher</td>
+<td>6 (2 innen) / 3 außen</td>
+<td>5 (je <strong>+2</strong> statt +1) / 3</td>
+<td><strong>7</strong> / 3 (Lüfter innen)</td>
+</tr>
+<tr>
+<td>Lufteinlass</td>
+<td>oben rechts (Lüftungsschlitz)</td>
+<td>unten links</td>
+<td>oben (Lüfter saugt)</td>
+</tr>
+<tr>
+<td>Eigenheit</td>
+<td>keine – Lern-Karte</td>
+<td><strong>Pakete</strong> zu 3; alle Spuren münden in T (1 Feld vor dem Kern)</td>
+<td><strong>Lüfter-Sog</strong> (Boden −20 %, Flieger +20 % Tempo); schwerste Karte</td>
+</tr>
+</tbody></table></div>
+<pre><code>Karte 1 Soundkarte            Karte 2 Netzwerkkarte         Karte 3 Grafikkarte
+    . . O . .                     . S . . .                     . . C C .
+   . . S . . .                   . . . . B B                   . . S . C .
+  . . A A . S O                 O . . B B B .                 S . . . . B B
+ . A A A A . . .               . . A T . . C C               . . S . . B . .
+. A . S K . B B .             . A A . K S . . C             . . . A K B S . .
+ A C . . B B . B               . A . S . . O .               . . A . O . . S
+  . C . . S . B                 A . . O . . .                 A A . O O S .
+   C S . O . .                   A . . . S .                   . . . . . .
+    . . . S .                     . S . . .                     . S . . .
+</code></pre>
+<ul>
+<li><strong>Karte 1:</strong> Spur A von der Klinkenbuchse (lange Lern-Spur), Spur B vom Endstufen-Anschluss (kurz, drückt), Spur C vom
+Mikrofon-Eingang, mündet in A. Wer A und C an der Einmündung abdeckt, steht gut gegen den Endboss.</li>
+<li><strong>Karte 2:</strong> A von der Netzwerkbuchse, B vom Status-LED-Kontakt, C mündet in B. Der Stamm lädt zu Schott + Fläche ein,
+Funkenspringer und Geisterbilder strafen genau das.</li>
+<li><strong>Karte 3:</strong> A von den Monitor-Buchsen, B von der Stromzufuhr, C von oben in B. Kaum Platz zwischen Spur und Kern; Rost
+und Brummen treffen fast immer ein Viertel.</li>
+</ul>
+<h3 id="55-roboter">5.5 Roboter</h3>
+<h4 id="551-die-12-roboter">5.5.1 Die 12 Roboter</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Roboter</th>
+<th>Stil</th>
+<th>Vorteil (ganzer Lauf)</th>
+<th>Fähigkeit (1× je Welle)</th>
+<th>Aufl.</th>
+<th>Start-Bauplan</th>
+<th>frei durch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>BYTE</strong> „Hallo!“</td>
+<td>Allrounder, Einstieg</td>
+<td>Kern <strong>35</strong>; erstes Neu-Würfeln je Bauphase gratis</td>
+<td><strong>Notstrom:</strong> 5 s lang macht kein Gegner Kern-Schaden (Ankommende verschwinden ohne Beute); <strong>Bosse ausgenommen</strong></td>
+<td>2</td>
+<td>Bolzer</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>PATCH</strong> „Hält schon!“</td>
+<td>Umbauen, verzeiht</td>
+<td>Verkaufen 100 %; zerstörte Sperren stehen nach jeder Welle kostenlos voll wieder</td>
+<td><strong>Notflicken:</strong> alle Sperren sofort voll, zerstörte stehen mit halben Leben auf; 6 s kein Schaden an Sperren</td>
+<td>1</td>
+<td>Klebefeld</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>LOOP</strong> „Und nochmal!“</td>
+<td>schnelle Türme</td>
+<td>jeder 3. Schuss jeder Wacht wird sofort wiederholt</td>
+<td><strong>Zurückspulen:</strong> Spur wählen, alle Gegner dort 2 Felder zurück (Bosse 1, Flieger 1 nach außen)</td>
+<td>1</td>
+<td>Lufthaken</td>
+<td>3 Läufe beendet (egal wie)</td>
+</tr>
+<tr>
+<td><strong>OKTA</strong> „Blubb!“</td>
+<td>Sparen</td>
+<td>Zinsen 1 je <strong>8</strong>, höchstens <strong>8</strong> (voll ab 64)</td>
+<td><strong>Acht Arme:</strong> 8 s lang +2 Schrott je besiegtem Gegner (zählt voll)</td>
+<td>1</td>
+<td>Schrottsammler</td>
+<td>nach einer Welle 50 Schrott auf einmal gespart</td>
+</tr>
+<tr>
+<td><strong>VOLT</strong> „Plus und Minus!“</td>
+<td>Netze</td>
+<td>Netze +50 % Wirkung</td>
+<td><strong>Überspannung:</strong> 5 s alle Wachten doppelter Takt</td>
+<td>1</td>
+<td>Kühler</td>
+<td>4 Netze gleichzeitig in einem Lauf</td>
+</tr>
+<tr>
+<td><strong>GATE</strong> „Zutritt!“</td>
+<td>Sperren</td>
+<td>Sperren +50 % Leben; Gegner auf einer Sperre +2 Schaden je Treffer (nach Panzer)</td>
+<td><strong>Zutritt verweigert:</strong> Spur wählen, Bodengegner dort 4 s Stopp (Bosse 2 s)</td>
+<td>1</td>
+<td>Schott</td>
+<td>5 Sperren gleichzeitig in einem Lauf</td>
+</tr>
+<tr>
+<td><strong>CLUMP</strong> „Kuschelig!“</td>
+<td>Viertel, Werke</td>
+<td>Viertel schon bei 2/4/6. <strong>Haken:</strong> Gebäude ohne Gebäude- oder Kern-Nachbarn −25 % Wirkung</td>
+<td><strong>Kuscheln:</strong> größtes Viertel 8 s lang Bonus der nächsten Stufe (III: doppelt); Werke zählen, wenn es am Wellen-Ende aktiv ist</td>
+<td>1</td>
+<td>Presse</td>
+<td>ein Viertel III erreicht</td>
+</tr>
+<tr>
+<td><strong>SHIFT</strong> „Zack!“</td>
+<td>beweglich</td>
+<td>in der Bauphase Gebäude kostenlos verschieben (Stufe bleibt)</td>
+<td><strong>Versetzen:</strong> in der Welle ein Gebäude antippen, dann ein freies passendes Feld</td>
+<td>1</td>
+<td>Puls</td>
+<td>100 Flieger besiegt (zusammen)</td>
+</tr>
+<tr>
+<td><strong>HEXA</strong> „0x48!“</td>
+<td>große Treffer</td>
+<td>jeder 16. Treffer jeder Wacht ×5 (Zähler mit 4 LEDs)</td>
+<td><strong>0xF:</strong> alle Zähler auf 15 – nächster Treffer jeder Wacht ×5</td>
+<td>1</td>
+<td>Bohrer</td>
+<td>Zwischenboss besiegt</td>
+</tr>
+<tr>
+<td><strong>XOR</strong> „Entweder–oder!“</td>
+<td>Mischung</td>
+<td>+15 % Wirkung je fremder Familie unter den Nachbarn (höchstens +45 %). <strong>Haken:</strong> Familienbonus halbiert (Wacht +1/+1/+2, Werk +5/+10/+18 %, Netz +13/+25/+50 %, Sperre +1/+2/+4)</td>
+<td><strong>Ausschluss:</strong> Gegnerart antippen, sie nimmt 6 s doppelten Schaden</td>
+<td>1</td>
+<td>Verteiler</td>
+<td>ein Gebäude stand neben allen drei anderen Familien</td>
+</tr>
+<tr>
+<td><strong>MIRA</strong> „Spieglein!“</td>
+<td>Chips, BIOS</td>
+<td>4 statt 3 Karten bei Chip und BIOS; 7 Chip-Plätze</td>
+<td><strong>Spiegelbild:</strong> Wacht mit dem höchsten Schaden/s 6 s lang: jeder Schuss doppelt (anderes Ziel, wenn möglich)</td>
+<td>1</td>
+<td>zufällig aus dem freien Pool</td>
+<td>3 Chips gleichzeitig in einem Lauf</td>
+</tr>
+<tr>
+<td><strong>NULL</strong> „…Buh.“</td>
+<td>Risiko</td>
+<td>Grundeinkommen <strong>10</strong>; jede Welle ohne Kern-Schaden +4; Wachten treffen Geisterbilder immer voll. <strong>Haken:</strong> Kern <strong>15</strong></td>
+<td><strong>Auf Null:</strong> Gegner mit den meisten Leben verliert sofort 50 % Leben und den ganzen Panzer (Bosse 15 %, Panzer halbiert)</td>
+<td>2</td>
+<td>Lanze</td>
+<td>ersten Lauf gewonnen</td>
+</tr>
+</tbody></table></div>
+<p>Ton-Zeilen (Roboterwahl): BYTE „Schauen wir nach. Was soll schon schiefgehen. Alles.“ · PATCH „Zeig mal, wo es wackelt.
+Ach, überall.“ · LOOP „Ich war schon mal hier. Du hast denselben Fehler gemacht.“ · OKTA „Blubb, acht Schrott! Und du
+wolltest das ausgeben?“ · VOLT „Plus und Minus, alles im Gleichgewicht. Bis ich komme.“ · GATE „Hier kommt keiner durch.
+Du fast auch nicht.“ · CLUMP „Einsen gehören zusammen. Du auch. Rück mal.“ · SHIFT „Ich bin schnell durch, hab nur kurz
+was verschoben.“ · HEXA „0xC0FFEE. Hab ich verdient.“ · XOR „Entweder so oder so. Bei mir nie beides.“ · MIRA „Zwei Wege.
+Beide sehen schlecht aus. Du nimmst trotzdem einen.“ · NULL „Ich war die ganze Zeit schon da. Du hast nur nicht hingesehen.“</p>
+<h4 id="552-geheim-und-gäste-zusätzlich">5.5.2 Geheim und Gäste (zusätzlich)</h4>
+<ul>
+<li><strong>REX</strong> (Geheim-Roboter, 13. spielbarer): frei durch <strong>Logo 7× antippen</strong> oder <strong>Sieg auf Stufe 5</strong>. Vorteil „Urzeit“:
+Gegner auf einer Sperre nehmen 3 Schaden/s. Fähigkeit „Stampfen“: alle Bodengegner 2 s Stopp, Flieger sinken 1 s (dann
+treffen auch Stampfer und Bohrer). Aufladung 2. Start-Bauplan Klebefeld. Bringt Urzeitlack + Lavaglut.</li>
+<li><strong>Gäste UNI, LUNA, DUO, LILY</strong> (über die BABEL-Verbindung aus den anderen Spielen): spielen mit den Werten von BYTE,
+bringen nur ihr Aussehen mit. Zählen nicht zu den 12 und nicht für „Volle Werkstatt“.</li>
+</ul>
+<h3 id="56-die-30-bios-meldungen">5.6 Die 30 BIOS-Meldungen</h3>
+<p><strong>S</strong> = von Anfang an im Pool (19), sonst freigeschaltet durch den genannten Erfolg (11).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Nr</th>
+<th>Name</th>
+<th>Vorteil (grün)</th>
+<th>Nachteil (rot)</th>
+<th>frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Wirtschaft</strong> (Mutter, Amber)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W1</td>
+<td>SCHROTTPRESSE</td>
+<td>Werke +30 % Ertrag</td>
+<td>Wachten kosten +2 Schrott (Bau und Ausbau)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>SPARBUCH</td>
+<td>Zins-Grenze 5 → 10</td>
+<td>Grundeinkommen −4 (6 → 2)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>AUSVERKAUF</td>
+<td>alle Baupläne −25 %</td>
+<td>Verkaufen gibt nur 25 %</td>
+<td>S</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>SCHWARZMARKT</td>
+<td>Laden zeigt 5 Angebote</td>
+<td>Ausbauen kostet +3 Schrott</td>
+<td>S</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>VORSCHUSS</td>
+<td>sofort +40 Schrott</td>
+<td>nach jeder der 5 Wellen −7 Schrott</td>
+<td>Schrottberg</td>
+</tr>
+<tr>
+<td>W6</td>
+<td>KOPFGELD</td>
+<td>Beute <strong>×1,5</strong></td>
+<td>Grundeinkommen −4</td>
+<td>S</td>
+</tr>
+<tr>
+<td><strong>Abwehr</strong> (Schild, Rot)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A1</td>
+<td>ÜBERTAKTEN</td>
+<td>Wachten Takt +25 %</td>
+<td>Werke −25 % Ertrag</td>
+<td>S</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>FERNROHR</td>
+<td>Wachten Reichweite +1 (höchstens 4)</td>
+<td>Wachten Schaden −2 (mindestens 1)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>PANZERGLAS</td>
+<td>Kern sofort +8 (auch über das Maximum)</td>
+<td>Einkommen −3 je Welle</td>
+<td>S</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>STAHLBETON</td>
+<td>Sperren +100 % Leben</td>
+<td>Netze −50 % Wirkung</td>
+<td>S</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>BREITBAND</td>
+<td>Netze +50 % Wirkung</td>
+<td>Netz-Baupläne +4 Schrott</td>
+<td>Vollnetz</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>GROSSKALIBER</td>
+<td>Wachten +4 Schaden</td>
+<td>Wachten Takt −20 %</td>
+<td>S</td>
+</tr>
+<tr>
+<td><strong>Risiko</strong> (Würfel, Lila)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>R1</td>
+<td>ALLES ODER NICHTS</td>
+<td>Beute <strong>×2</strong></td>
+<td>Kern-Schaden aller Gegner ×2</td>
+<td>S</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>GLASKANONE</td>
+<td>Wachten +50 % Schaden</td>
+<td>Kern-Maximum −5 (Leben werden gekappt, mindestens 1)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>WETTE</td>
+<td>5 Wellen ohne Kern-Schaden: 1 Chip (aus 3) + 30 Schrott</td>
+<td>jeder Kern-Treffer kostet zusätzlich 3 Schrott</td>
+<td>Makellos</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>KEIN NETZ, KEIN BODEN</td>
+<td>Einkommen +12 je Welle</td>
+<td>kein Verkaufen, kein Neu-Würfeln, kein Zurücknehmen</td>
+<td>Ohne Rückweg</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>BLINDFLUG</td>
+<td>alle Baupläne −3 Schrott (mindestens 1)</td>
+<td>Wellen-Vorschau zeigt nur die Gesamtzahl</td>
+<td>Lückenlos</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>DOPPELT ODER NIX</td>
+<td>Zinsen ×2 (auch über die Grenze)</td>
+<td>Welle mit Kern-Schaden: 0 Zinsen</td>
+<td>Zinskönig</td>
+</tr>
+<tr>
+<td><strong>Gegner</strong> (Blitz, Grün)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>G1</td>
+<td>RAUSCHTEPPICH</td>
+<td>Beute <strong>×1,5</strong></td>
+<td>Gegner +30 % Leben</td>
+<td>S</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>RUHIGE LEITUNG</td>
+<td>Gegner −15 % Leben</td>
+<td>Beute 0</td>
+<td>S</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>GEDRÄNGE</td>
+<td>Gegner −30 % Leben, jeder Gegner +1 Roh-Beute</td>
+<td>50 % mehr Gegner (aufgerundet je Art und Spur)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>ZEITLUPE</td>
+<td>Gegner Tempo −20 %</td>
+<td>Gegner Panzer +2</td>
+<td>S</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>ELITE-RUF</td>
+<td>nach der 5. Welle 1 Chip (aus 3)</td>
+<td>jede der 5 Wellen bringt eine zusätzliche Elite</td>
+<td>Elitefilter</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>FLUGVERBOT</td>
+<td>keine Flieger (werden Krabbler)</td>
+<td>Bodengegner Tempo +20 %</td>
+<td>Luftabwehr</td>
+</tr>
+<tr>
+<td><strong>Karte</strong> (Sechseck, Cyan)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>K1</td>
+<td>SCHROTTFUND</td>
+<td>3 neue Schrotthaufen auf freien Feldern (dauerhaft)</td>
+<td>1 freies Feld wird Loch (dauerhaft)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>BAULAND</td>
+<td>alle Löcher werden bebaubar (dauerhaft)</td>
+<td>Gegner +10 % Leben</td>
+<td>S</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>ENGPASS</td>
+<td>Sperren −50 % (aufgerundet)</td>
+<td>keine neuen Werke in den 5 Wellen</td>
+<td>Sperrstunde</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>VERSTÄRKERFELD</td>
+<td>1 gezeigtes Feld: Gebäude darauf hat doppelte Wirkung</td>
+<td>2 andere freie Felder 5 Wellen gesperrt</td>
+<td>Volles Haus</td>
+</tr>
+<tr>
+<td>K5</td>
+<td>NEBENLEITUNG</td>
+<td>Einkommen +6 je Welle, Beute auf der neuen Spur ×3</td>
+<td>eine zusätzliche Spur 5 Wellen offen (vor W10: Spur C früher; ab W10: eine 4. Spur)</td>
+<td>Dreispurig</td>
+</tr>
+<tr>
+<td>K6</td>
+<td>NEBEL</td>
+<td>Werke im äußersten offenen Ring +3 Ertrag</td>
+<td>Wachten im äußersten offenen Ring Reichweite −1 (mindestens 1)</td>
+<td>S</td>
+</tr>
+</tbody></table></div>
+<h3 id="57-die-34-chips">5.7 Die 34 Chips</h3>
+<p><strong>S</strong> = von Anfang an im Pool (24: alle 14 gewöhnlichen, S1–S8, E1–E2), sonst durch den Erfolg (10).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Nr</th>
+<th>Name</th>
+<th>Wirkung</th>
+<th>frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Gewöhnlich (14, grün)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Kupferspule</td>
+<td>alle Wachten +1 Schaden</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Lüfterflügel</td>
+<td>alle Wachten Takt +10 %</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Fernglas</td>
+<td>Wachten mit Reichweite 1 bekommen +1</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Schrottmagnet</td>
+<td>jeder 5. besiegte Gegner gibt +2 Schrott (zählt voll)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Sparschwein</td>
+<td>Zins-Grenze +2</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Ölkanne</td>
+<td>Ausbauen kostet 2 Schrott weniger (mindestens 1)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Würfelbecher</td>
+<td>1 Neu-Würfeln je Bauphase gratis (zusätzlich zu BYTE)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Klebstofftube</td>
+<td>Sperren +10 Leben (flach)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C9</td>
+<td><strong>Pufferzelle</strong></td>
+<td>Kern-Maximum +5, sofort aufgefüllt</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>Steckerleiste</td>
+<td>Werke direkt am Kern +2 Ertrag</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>Kabelbinder</td>
+<td>Netze +15 % Wirkung</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>Schrottsieb</td>
+<td>jeder Schrotthaufen zählt doppelt für angrenzende Werke</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C13</td>
+<td>Ersatzteil</td>
+<td>Verkaufen gibt 75 % (bei PATCH ohne Wirkung)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>C14</td>
+<td>Warnlampe</td>
+<td>Panzer aller Gegner −1</td>
+<td>S</td>
+</tr>
+<tr>
+<td><strong>Selten (12, cyan)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Leiterbahn</td>
+<td>Viertel brauchen je Stufe 1 Gebäude weniger (nie unter 2 für I)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Spannungsspitze</td>
+<td>jeder 10. Schuss jeder Wacht ×3</td>
+<td>S</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Zinseszins</td>
+<td>Zinsen: 1 je 8 statt 10 (OKTA: je 6)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>Haftstrom</strong></td>
+<td>Gegner auf einer Sperre nehmen +3 Schaden je Treffer (nach Panzer)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Langer Atem</td>
+<td>Roboter-Fähigkeit wirkt 50 % länger (Sofort-Fähigkeiten +50 % Stärke)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Schnelllader</td>
+<td>Roboter-Aufladung −1 Welle (mindestens 1)</td>
+<td>S</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Familienfoto</td>
+<td>Familienbonus aller Viertel +50 %</td>
+<td>S</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Kettenreaktion</td>
+<td>besiegte Gegner machen 5 Schaden an allen Gegnern auf demselben Feld</td>
+<td>S</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>Frühwarnung</td>
+<td>Flieger nehmen +50 % Schaden</td>
+<td>Luftabwehr</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Lagerhalle</td>
+<td>Laden zeigt 5 Angebote</td>
+<td>Volle Werkstatt I</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Querverbindung</td>
+<td>Netze zählen für Nachbar-Regeln anderer Gebäude als jede Familie</td>
+<td>Bunter Hund</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>Schrottrecycling</td>
+<td>zerstörte Sperren geben 6 Schrott</td>
+<td>Sperrstunde</td>
+</tr>
+<tr>
+<td><strong>Episch (8, lila)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E1</td>
+<td>Zweiter Kern</td>
+<td>1× je Lauf: fällt der Kern auf 0, steht er mit 10 Leben wieder auf; dann zerbricht der Chip</td>
+<td>S</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Überlast</td>
+<td>Wachten der Stufe III +50 % Schaden</td>
+<td>S</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Goldader</td>
+<td>Werke +40 % Ertrag</td>
+<td>Fließband</td>
+</tr>
+<tr>
+<td>E4</td>
+<td><strong>Nachhall</strong></td>
+<td>jeder Schuss trifft zusätzlich ein zweites Ziel in Reichweite mit 50 % Schaden</td>
+<td>Entstört</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Resonanz</td>
+<td>jedes Viertel III gibt allen Gebäuden der Karte +10 % Wirkung</td>
+<td>Großfamilie</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>Spiegelsplitter</td>
+<td>Vorteile von BIOS-Abmachungen wirken 50 % stärker (Nachteile bleiben)</td>
+<td>Paktsammler</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>Zeitschleife</td>
+<td>Roboter-Fähigkeit 2× je Welle nutzbar (Aufladung danach normal)</td>
+<td>Stufe 3</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>Nullpunkt</td>
+<td>Gegner machen am Kern höchstens 1 Schaden (Bosse ausgenommen)</td>
+<td>Auf Reserve</td>
+</tr>
+</tbody></table></div>
+<p>Gewollte Kombis (Beispiele): HEXA + Spannungsspitze + Überlast (Boss-Killer, ×15 möglich) · OKTA + Zinseszins + Sparschwein</p>
+<ul>
+<li>SPARBUCH · CLUMP + Leiterbahn + Familienfoto (+ Resonanz) · GATE + Haftstrom + Klebstofftube · VOLT + Langer Atem +
+Schnelllader + Zeitschleife · MIRA + Spiegelsplitter + GLASKANONE · NULL + Nullpunkt + Pufferzelle · LOOP + Lüfterflügel +
+Nachhall · XOR + Querverbindung. Gewollte Anti-Kombis: PATCH + Ersatzteil, CLUMP-Haken + XOR-Spielweise.</li>
+</ul>
+<h3 id="58-stufen-05">5.8 Stufen 0–5</h3>
+<p>Freischaltung <strong>global</strong>: Ein Sieg auf Stufe n (beliebiger Roboter, beliebige Karte) öffnet Stufe n+1 für alle. Jede
+Stufe gilt zusammen mit allen darunter. Der Leben-Faktor gilt für alle Gegner und Bosse (zusätzlich zum Wellen-Faktor).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Name</th>
+<th>Neue Idee</th>
+<th>Leben-Faktor</th>
+<th>fordert</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td><strong>Einschalten</strong></td>
+<td>Grundspiel.</td>
+<td>×1,00</td>
+<td>–</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>Vorhut</strong></td>
+<td>In jeder normalen Welle (nicht Elite/Boss) führt eine Elite die Spur A an: <strong>W3–10 ein Großkrabbler</strong>, ab W11 die Elite des stärksten Typs dieser Spur. Angekündigt.</td>
+<td>×1,06</td>
+<td>Einzelschaden</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Wackelkontakt</strong></td>
+<td>In jeder geraden Welle wackelt das Gebäude mit den meisten Nachbar-Verbindungen (Gleichstand: das älteste): seine Nachbar-Regeln geben und bekommen in dieser Welle nichts. Blinkt schon in der Bauphase gelb.</td>
+<td>×1,12</td>
+<td>breite Nachbarschaft</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Dritte Spur früh</strong></td>
+<td>Spur C öffnet schon nach W5 (mit Ring 3). W6–10 bekommen auf C zusätzlich je 4 Krabbler + 1 Flitzer.</td>
+<td>×1,18</td>
+<td>Platz und Planung</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Wütende Bosse</strong></td>
+<td>Bosse bekommen eine 3. Phase (Blähkondensator „Nachladen“, Rauschen „Echo“, siehe 5.2.3). <strong>Vorboten</strong> in <strong>W8 und W15</strong>: eine Elite mit doppeltem Elite-Leben am Ende der Welle.</td>
+<td>×1,24</td>
+<td>Boss-Reserve</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Wiederkehr</strong></td>
+<td>Wer den Kern erreicht, zieht Schaden ab <strong>und läuft noch einmal</strong> mit halbem Leben von seinem Eingang los (einmal; Bosse nicht). Eigene Rangliste.</td>
+<td>×1,30</td>
+<td>null Lecks</td>
+</tr>
+</tbody></table></div>
+<p>Jeder Roboter trägt ein <strong>Abzeichen</strong> mit der höchsten Stufe, die man mit ihm gewonnen hat (LED-Zahl 0–5 in der
+Roboterwahl). Sieg auf Stufe 5 mit einem Roboter = sein <strong>Meisterlack</strong>.</p>
+<h3 id="59-erfolge-30-auch-als-google-play-erfolge">5.9 Erfolge (30, auch als Google-Play-Erfolge)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Nr</th>
+<th>Name</th>
+<th>Bedingung</th>
+<th>schaltet frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Eingeschaltet</td>
+<td>einen Lauf beenden</td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Halbzeit</td>
+<td>Welle 10 erreichen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Druck raus</strong></td>
+<td>den Zwischenboss besiegen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Entstört</td>
+<td>einen Lauf gewinnen</td>
+<td>Chip E4 Nachhall</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Netzwerkkarte entstört</td>
+<td>auf Karte 2 gewinnen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Grafikkarte entstört</td>
+<td>auf Karte 3 gewinnen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Stufe 3</td>
+<td>auf Stufe 3 gewinnen</td>
+<td>Chip E7 Zeitschleife</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Stufe 4</td>
+<td>auf Stufe 4 gewinnen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Stufe 5</td>
+<td>auf Stufe 5 gewinnen</td>
+<td>REX</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Rauschfilter</td>
+<td>insgesamt 1 000 Störungen besiegen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Störungsfrei</td>
+<td>insgesamt 10 000 Störungen besiegen</td>
+<td>Blitzglut</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Auf Reserve</td>
+<td>einen Lauf mit 1 oder 2 Kern-Leben gewinnen</td>
+<td>Chromlack, Chip E8 Nullpunkt</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Makellos</td>
+<td>einen Lauf ohne Kern-Treffer gewinnen</td>
+<td>BIOS R3 WETTE</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Schrottberg</td>
+<td>150 Schrott auf einmal haben</td>
+<td>BIOS W5 VORSCHUSS</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Zinskönig</td>
+<td>5 Wellen hintereinander volle Zinsen</td>
+<td>BIOS R6 DOPPELT ODER NIX</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Fließband</td>
+<td>8 Werke gleichzeitig in einem Lauf</td>
+<td>Chip E3 Goldader</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Großfamilie</td>
+<td>2 Viertel III gleichzeitig</td>
+<td>Chip E5 Resonanz</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Vollnetz</td>
+<td>ein Netz-Viertel III</td>
+<td>BIOS A5 BREITBAND</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Sperrstunde</td>
+<td>einen Boss mit Sperren 5 s am Stück aufhalten (Schieben zählt)</td>
+<td>BIOS K3 ENGPASS, Chip S12 Schrottrecycling</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Luftabwehr</td>
+<td>30 Flieger in einem Lauf besiegen</td>
+<td>BIOS G6 FLUGVERBOT, Chip S9 Frühwarnung</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Elitefilter</td>
+<td>eine Elite-Welle ohne Kern-Treffer halten</td>
+<td>BIOS G5 ELITE-RUF</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Lückenlos</td>
+<td>eine Welle ab W10, in der kein Spurfeld Abdeckung 0 hatte</td>
+<td>BIOS R5 BLINDFLUG</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Ohne Rückweg</td>
+<td>einen Lauf gewinnen, ohne je zu verkaufen</td>
+<td>BIOS R4 KEIN NETZ, KEIN BODEN</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Bunter Hund</td>
+<td>ein Gebäude der Stufe III mit allen 3 fremden Familien als Nachbarn</td>
+<td>Chip S11 Querverbindung</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Volles Haus</td>
+<td>Karte voll: jedes der 61 Felder ist belegt, Loch, Haufen, Kern oder Spur</td>
+<td>BIOS K4 VERSTÄRKERFELD</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Paktsammler</td>
+<td>alle 30 BIOS-Meldungen je einmal genommen (über alle Läufe)</td>
+<td>Chip E6 Spiegelsplitter</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Dreispurig</td>
+<td>Welle 15 erreichen, ohne dass eine Spur je ganz ungedeckt war</td>
+<td>BIOS K5 NEBENLEITUNG</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Volle Werkstatt I</td>
+<td>6 Roboter frei</td>
+<td>Chip S10 Lagerhalle</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Volle Werkstatt</td>
+<td>alle 12 Roboter frei</td>
+<td>–</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Dauerbetrieb</td>
+<td>im Endlos Welle 30 erreichen</td>
+<td>–</td>
+</tr>
+</tbody></table></div>
+<p>Optional als 31–33 (Meisterlack-Sammlung): Meisterstück (1 Meisterlack), Lackiererei (6), Meisterwerkstatt (12).</p>
+<h3 id="510-freischaltungen-überblick">5.10 Freischaltungen (Überblick)</h3>
+<p>Grundsatz: Freischalten <strong>erweitert die Auswahl, macht nichts stärker</strong>. Keine Punkte, keine dauerhaften Werte. Neues
+zeigt der Ergebnis-Bildschirm als Kachel „NEU IM POOL“; das Archiv zeigt Gesperrtes als Umriss mit Bedingung.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Was</th>
+<th>am Anfang</th>
+<th>wodurch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Roboter</td>
+<td>BYTE, PATCH</td>
+<td>Aufgabe je Roboter (5.5.1); REX geheim</td>
+</tr>
+<tr>
+<td>Gebäude</td>
+<td>18 (Startpool)</td>
+<td>14 Einzel-Bedingungen (5.1)</td>
+</tr>
+<tr>
+<td>Karten</td>
+<td>Soundkarte</td>
+<td>Netzwerkkarte: W10 auf Karte 1 · Grafikkarte: Sieg auf Karte 2</td>
+</tr>
+<tr>
+<td>Stufen 1–5</td>
+<td>Stufe 0</td>
+<td>Sieg auf der Stufe darunter (global)</td>
+</tr>
+<tr>
+<td>BIOS-Meldungen</td>
+<td>19</td>
+<td>11 über Erfolge</td>
+</tr>
+<tr>
+<td>Chips</td>
+<td>24</td>
+<td>10 über Erfolge</td>
+</tr>
+<tr>
+<td>Endlos</td>
+<td>–</td>
+<td>nach dem ersten Sieg</td>
+</tr>
+<tr>
+<td>Lacke/Glows</td>
+<td>–</td>
+<td>5.12</td>
+</tr>
+</tbody></table></div>
+<h3 id="511-rangliste-google-play">5.11 Rangliste (Google Play)</h3>
+<ul>
+<li><strong>6 Bestenlisten:</strong> höchste Endlos-Welle je Karte (3) und dasselbe nur auf Stufe 5 (3).</li>
+<li><strong>Wert = erreichte Welle × 100 + Kern-Leben zu Beginn der letzten Welle</strong> (bei Gleichstand gewinnt, wer sicherer war).</li>
+<li>Hochgeladen am Ende eines Laufs, der Roboter wird mitgespeichert („mit VOLT“). Offline wartet der Wert bis zur nächsten
+Verbindung.</li>
+</ul>
+<h3 id="512-lacke-und-glows-nur-aussehen-babel-verbindung">5.12 Lacke und Glows (nur Aussehen, BABEL-Verbindung)</h3>
+<ul>
+<li><strong>Meisterlack + Rotglut:</strong> je Roboter mit einem Sieg auf Stufe 5 mit genau diesem Roboter; geteilt über
+<code>addons/babel_link</code> mit allen BABEL-Spielen auf dem Gerät.</li>
+<li><strong>Chromlack</strong> (Erfolg Auf Reserve), <strong>Blitzglut</strong> (Erfolg Störungsfrei), <strong>Urzeitlack + Lavaglut</strong> (mit REX): für alle
+Roboter. <strong>BABEL-Glut</strong> wie in allen Spielen.</li>
+<li><strong>Abzeichen auf dem BABEL-Lageplan:</strong> Soundkarte „entstört“ nach dem ersten Sieg, Netzwerk- und Grafikkarte nach dem
+Sieg auf ihrer Karte. <strong>„A&amp;A läuft wieder“ = alle 3 Karten gewonnen.</strong></li>
+</ul>
+<hr>
+<h2 id="6-bildschirme-und-bedienung">6. Bildschirme und Bedienung</h2>
+<p>Kurzfassung von <code>04_bildschirme.md</code>. Die Entwürfe sind halbe Größe (540 × 1170); alle Maße hier sind echte Pixel
+(1080 × 2340). Zahlen in den Bildern sind Beispiele aus einer älteren Zahlenrunde – es gelten die Tabellen in Abschnitt 5.
+Quellen der Bilder (HTML + <code>kit.js</code>) liegen in <code>bilder/quelle/</code>.</p>
+<p><img src="bilder/wacht_entwurf_1_bau_welle_bios.jpg" alt="Entwurf 1: Bauphase mit Vorschau, Welle mit VOLT-Fähigkeit, BIOS-Meldung"></p>
+<p><img src="bilder/wacht_entwurf_2_roboter_chip_rechnung.jpg" alt="Entwurf 2: Neuer Lauf, Chip-Wahl, Rechenkarte"></p>
+<p><img src="bilder/wacht_legende_zeichen.jpg" alt="Legende: Farben je Familie, Symbole je Rolle und Gegner-Eigenschaft"></p>
+<h3 id="61-raster-und-größen">6.1 Raster und Größen</h3>
+<pre><code> y=0     Statusleiste (frei)                    ~90
+ y=90    KOPFLEISTE  Welle · Kern · Schrott     144
+ y=234   HINWEIS-STREIFEN                        88   (Vorschau / Viertel / Fähigkeit)
+ y=330   KARTE (immer ganz sichtbar)           ~880   nur tippen und ablegen
+ y=1250  INFO-KARTE                            ~256
+ y=1500  LADEN / STEUERUNG                     ~470   Daumenzone
+ y=2010  HAUPTTASTE                             192   Daumenzone
+ y=2300  Gestenleiste (frei)                     40
+</code></pre>
+<ul>
+<li><strong>Daumenzone</strong> = untere 40 %: Laden, Haupttaste, Fähigkeit, Tempo, Pause, Ausbauen/Verkaufen.</li>
+<li>Schrift: kleinste 32, Werte 40–48, wichtige Zahlen 60–64, Titel 72–104. Tasten ≥ 132 hoch, Haupttaste 1016 × 192,
+Laden-Karte 236 × 412, Fähigkeit-Kreis Ø 304 rechts unten (Linkshänder spiegelt).</li>
+<li>Feld-Größe: Sechseck-Radius 74 (Ring 0–2) → 68 (Ring 3) → 62 (Ring 4, ≈ 7 mm); die Karte schrumpft nur im Ring-Ereignis.</li>
+<li><strong>Glaskacheln:</strong> Fläche <code>#1B212B</code>, Linie <code>#2E3644</code>, oben LED-Leiste 10 px in Familien- bzw. Aktionsfarbe.</li>
+<li><strong>Farben (eine Bedeutung je Farbe):</strong> Grund <code>#0A0C10</code> · Text/Gegner <code>#ECE4D4</code> · <strong>Amber <code>#FFB000</code> Werk</strong>, Schrott,
+Ausbauen · <strong>Rot <code>#FF5A5A</code> Wacht</strong>, Spuren, Lücke, Nachteile · <strong>Cyan <code>#5CD6FF</code> Netz</strong>, Fähigkeit · <strong>Grau <code>#9AA5A0</code>
+Sperre</strong>, Verkaufen · <strong>Grün <code>#5BE37D</code></strong> Vorteile, Kern-Leben, BIOS · <strong>Lila <code>#B46CFF</code></strong> Boss, Elite, Endlos, Schatten.
+Familie hängt nie nur an der Farbe: jedes Gebäude hat ein Rollen-Symbol (selbst gezeichnet, keine Emoji).</li>
+</ul>
+<h3 id="62-bildschirm-fluss">6.2 Bildschirm-Fluss</h3>
+<pre><code>START ─┬─ WEITER ───────────────────────────────────────────┐
+       ├─ NEUER LAUF ─&gt; ROBOTER · KARTE · STUFE ─&gt; STARTEN ─┤
+       ├─ ARCHIV                                            v
+       └─ EINSTELLUNGEN               ┌──── BAUPHASE &lt;───────────┐
+                                      v                          │
+                                    WELLE ── PAUSE-MENÜ          │
+                          Kern 0 ─&gt; NIEDERLAGE                   │
+                                      │ geschafft                │
+                 Chip-Wahl (7/10/13/17/20) → BIOS (4/9/14/19) →  │
+                 Ring öffnet (5/10) ─────────────────────────────┘
+                 nach 20: SIEG ─&gt; ENDLOS (optional) ─&gt; ENDE ENDLOS
+</code></pre>
+<p>Android-Zurück: in Bauphase/Welle = Pause-Menü; in BIOS/Chip = nichts (Wahl ist Pflicht); in Menüs eine Ebene zurück.</p>
+<h3 id="63-die-bildschirme-kurzfassung">6.3 Die Bildschirme (Kurzfassung)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Bildschirm</th>
+<th>Das Wichtigste</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Start</strong></td>
+<td>Logo „AMPS &amp; ARCS · WACHT“, Karte des letzten Laufs als ruhiges Bild; unten <strong>WEITER</strong> (grün, „WELLE 7 · VOLT · SOUNDKARTE“), <strong>NEUER LAUF</strong>, <strong>ARCHIV</strong>, <strong>EINSTELLUNGEN</strong>. BABEL-Vorspann davor (überspringbar).</td>
+</tr>
+<tr>
+<td><strong>Neuer Lauf</strong> (Entwurf d)</td>
+<td>ein Bildschirm: Roboter-Kachel (Bild, Vorteil, Fähigkeit, Start-Bauplan), Crew-Raster 6 × 2 (gesperrt = Silhouette + „FREI DURCH …“), 3 Karten-Kacheln, 6 Stufen-Felder mit Regel-Zeile, <strong>LAUF STARTEN</strong>. Merkt sich die letzte Wahl.</td>
+</tr>
+<tr>
+<td><strong>Bauphase</strong></td>
+<td>Kopfleiste „WELLE 3/20“ + „BAUPHASE“ bzw. aktive Abmachung, Kern (Herz, unter 6 rot), Schrott (Mutter). Hinweis-Streifen = Wellen-Vorschau je Spur (Tippen = Gegner-Werte). Abdeckungszahlen immer sichtbar, „bald Spur“ gestrichelt. Info-Karte zeigt das Einkommen Zeile für Zeile (<code>ZINSEN 3 · GRUNDEINKOMMEN 6 · WERKE 7 · BEUTE 4 = +20</code>). Laden mit 4 Karten + NEU; Haupttaste „WELLE 4 STARTEN“ (kleines rotes „1 LÜCKE“, wenn ein Spurfeld 0 hat – nur Hinweis).</td>
+</tr>
+<tr>
+<td><strong>Ziehen mit Vorschau</strong> (Entwurf a)</td>
+<td>Geist-Gebäude 1,3 Felder über dem Finger; Nachbar-Linien mit Zahlen in der Farbe des Gebers; Viertel-Fortschritt im Streifen („2/3 · NOCH 1: +1 SCHADEN“); Reichweitenkreis; Abdeckung nach dem Setzen (0 wird grüne 1); Info-Karte mit Werten und Änderung; Laden wird Abbruch-Zone. Ungültig = rot schraffiert + Grund.</td>
+</tr>
+<tr>
+<td><strong>Gebäude antippen</strong></td>
+<td>Aktions-Karte mit <strong>AUSBAUEN II/III</strong> (Halten zeigt die nächste Stufe) und <strong>VERKAUFEN</strong> bzw. <strong>ZURÜCKNEHMEN</strong>; bei Trümmern <strong>REPARIEREN</strong>; bei Einzelziel-Türmen die 3 Ziel-Tasten. Verkaufen ohne Rückfrage, 3 s „RÜCKGÄNGIG“.</td>
+</tr>
+<tr>
+<td><strong>Rechenkarte</strong> (Entwurf f)</td>
+<td>lange drücken 0,4 s (Bauphase und Welle): Karte gedimmt, Quellen mit Buchstaben-Markern; je Wert Zeilen Grundwert · Nachbarn · Viertel · Netz · Chip · Roboter · BIOS, Plus grün, Minus rot; Schlusszeile „DECKT 4 SPURFELDER“ / „ERTRAG NÄCHSTE WELLE 7“.</td>
+</tr>
+<tr>
+<td><strong>Welle</strong> (Entwurf b)</td>
+<td>Kopf „NOCH 21 STÖRUNGEN“; Spur-Zähler; angetippter Turm (Werte, Ziel-Tasten); Abmachungs-Kachel; Pause, Tempo 1×/2×/3×, Fähigkeit-Kreis mit LED-Punkten der Aufladung (BEREIT / AKTIV / NÄCHSTE WELLE / IN 2 WELLEN). Ziel-Fähigkeiten: ¼ Tempo, gültige Ziele leuchten. Kern-Treffer: Rand rot 0,3 s.</td>
+</tr>
+<tr>
+<td><strong>BIOS-Meldung</strong> (Entwurf c)</td>
+<td>grüner Terminal-Rahmen, „ABMACHUNG FÜR WELLE 5–9“, 3 Karten (Vorteil grün, Nachteil rot; lange drücken = Details), NEU WÜRFELN · 5, Haupttaste „<name> ANNEHMEN“ erst nach Wahl.</name></td>
+</tr>
+<tr>
+<td><strong>Chip-Wahl</strong> (Entwurf e)</td>
+<td>lila Kopf (Boss) bzw. amber (Elite), 3 Chip-Karten, „DEINE CHIPS 1/6“, bei vollen Plätzen alten antippen; ABLEHNEN +5; Haupttaste „<name> NEHMEN“.</name></td>
+</tr>
+<tr>
+<td><strong>Ring öffnet</strong></td>
+<td>2,5 s, überspringbar: Karte zoomt heraus, Ring leuchtet auf, Spuren wachsen, nach W10 Spur C; „RING 3 OFFEN · 18 NEUE FELDER“.</td>
+</tr>
+<tr>
+<td><strong>Sieg / Niederlage</strong></td>
+<td>„KERN GEHALTEN“ bzw. „KERN AUS · WELLE 13“; Zeit, Stufe, stärkstes Gebäude, bester Werk-Ertrag, Chips, Freischalt-Kacheln; bei Niederlage „WAS DICH GETROFFEN HAT“ (Gegnerart mit dem meisten Kern-Schaden, Spur mit der größten Lücke). Tasten ENDLOS WEITER / NOCHMAL / MENÜ.</td>
+</tr>
+<tr>
+<td><strong>Endlos</strong></td>
+<td>gleiche Bildschirme, Kopf lila „WELLE 27 · ENDLOS“, „REKORD 31“; Ende mit Rangliste-Zeile.</td>
+</tr>
+<tr>
+<td><strong>Archiv</strong></td>
+<td>Reiter GEBÄUDE · GEGNER · ROBOTER · CHIPS · BIOS · ERFOLGE; Kacheln mit Zähler „23/34“; Lacke und Abzeichen unten.</td>
+</tr>
+<tr>
+<td><strong>Einstellungen</strong></td>
+<td>Sprache, Vibration (aus / nur Fehler / alles), Linkshänder, Schadenszahlen (alle / nur große / aus), Ruhige Effekte, Rechenkarte pausiert Welle, Standard-Tempo, Hinweise zurücksetzen, Google Play, Version.</td>
+</tr>
+<tr>
+<td><strong>Pause</strong></td>
+<td>WEITER, LAUF AUFGEBEN (1 s halten), EINSTELLUNGEN, MENÜ.</td>
+</tr>
+</tbody></table></div>
+<h3 id="64-gesten-und-rückmeldung">6.4 Gesten und Rückmeldung</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Geste</th>
+<th>Bauphase</th>
+<th>Welle</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tippen Laden-Karte</td>
+<td>Werte zeigen (ohne Kauf)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Ziehen Laden-Karte → Feld</td>
+<td>Vorschau, loslassen = bauen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Tippen Gebäude</td>
+<td>Aktions-Karte</td>
+<td>Werte, Reichweite, Ziel-Tasten</td>
+</tr>
+<tr>
+<td>Lange drücken Gebäude</td>
+<td>Rechenkarte</td>
+<td>Rechenkarte</td>
+</tr>
+<tr>
+<td>Lange drücken Laden-Karte</td>
+<td>Angebot sperren/entsperren</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Tippen Spurfeld</td>
+<td>welche Türme hier treffen</td>
+<td>dito</td>
+</tr>
+<tr>
+<td>Tippen Vorschau/Gegner</td>
+<td>Gegner-Karte</td>
+<td>Gegner-Karte</td>
+</tr>
+<tr>
+<td>Tippen Fähigkeit</td>
+<td>–</td>
+<td>auslösen</td>
+</tr>
+</tbody></table></div>
+<p>Kein Ziehen auf der Karte (außer SHIFT), kein Zoomen, kein Scrollen. Ablegen rastet am Feld unter dem Geist ein
+(Wechsel erst bei 60 % Überlappung). Jede Rückmeldung hat <strong>Farbe + Bewegung + Text</strong>; Vibration ist Zusatz (Standard
+„nur Fehler“): zu wenig Schrott = Preis rot, Karte wackelt · ungültiges Feld = rot schraffiert, Grund in der Info-Karte ·
+Fähigkeit nicht bereit = „NÄCHSTE WELLE“ blinkt · Kern getroffen = roter Rand · Sperre zerstört = Schraubenschlüssel.
+Volle Wellen bleiben lesbar: Pulks als „×6“, Lebensbalken nur bei Beschädigten/Elite/Boss, höchstens eine Schadenszahl
+je Turm und 0,5 s, Warnpfeil am Kern 3 s vor einem Leck, ab 5 Gegnern je Feld eine Zahl-Plakette.</p>
+<h3 id="65-die-ersten-10-minuten-nur-im-allerersten-lauf">6.5 Die ersten 10 Minuten (nur im allerersten Lauf)</h3>
+<p>Erklären durch <strong>Begrenzen</strong> und <strong>Zeigen</strong>, nicht durch Text. Hinweise sind Sprechblasen des Roboters (≤ 40 Zeichen, 4 s,
+blockieren nichts), jeder höchstens 3× und nur, bis man die Sache selbst getan hat.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Zeit</th>
+<th>Welle</th>
+<th>Was passiert</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0:00</td>
+<td>–</td>
+<td>Vorspann. Karte Ring 0–2, BYTE im Kern. Spuren laufen als roter Puls zum Kern: „STÖRUNGEN KOMMEN ÜBER DIE ROTEN SPUREN.“</td>
+</tr>
+<tr>
+<td>0:10</td>
+<td>Bau 1</td>
+<td><strong>Laden mit 3 Plätzen:</strong> Bolzer (gratis, Start-Bauplan), Bolzer, Schrottsammler. Kein NEU, kein Sperren. Geist-Hand zieht den Gratis-Bolzer neben eine Spur; Abdeckung erscheint beim ersten Ziehen (0 → grüne 1). Danach mit 30 Schrott die erste Wahl: zweiter Turm (10) oder erstes Werk (8) – oder beides (18).</td>
+</tr>
+<tr>
+<td>0:40</td>
+<td>Bau 1</td>
+<td>Steht 1 Wacht, pulsiert „WELLE 1 STARTEN“. Tempo und Fähigkeit noch versteckt.</td>
+</tr>
+<tr>
+<td>0:45</td>
+<td>Welle 1</td>
+<td>8 Krabbler, 1×. Schadenszahlen und Beute-Muttern zeigen das Prinzip.</td>
+</tr>
+<tr>
+<td>1:30</td>
+<td>Bau 2</td>
+<td>Einkommen läuft ein (Grund 6 + Werk 4 + Beute 3). <strong>4 Plätze</strong>, sicher dabei: <strong>Klebefeld</strong> – beim Anheben leuchten nur Spurfelder. Tempo-Taste erscheint.</td>
+</tr>
+<tr>
+<td>2:30</td>
+<td>Welle 2</td>
+<td><strong>Fähigkeit</strong> gleitet ein: „TIPP MICH, WENN'S ENG WIRD.“</td>
+</tr>
+<tr>
+<td>3:30</td>
+<td>Bau 3</td>
+<td>Sicher im Laden: <strong>Kühler</strong>; erste Nachbar-Linie „+25 %“. NEU und Sperren werden frei.</td>
+</tr>
+<tr>
+<td>4:30</td>
+<td>Welle 3</td>
+<td>„Turm antippen“-Hinweis nur, wenn noch nie getippt.</td>
+</tr>
+<tr>
+<td>5:30</td>
+<td>Bau 4</td>
+<td>Viertel-Streifen beim dritten gleichen Gebäude; Laden bevorzugt einen passenden Bauplan. Zinsen-Zeile ab 10 gespartem Schrott.</td>
+</tr>
+<tr>
+<td>6:30</td>
+<td>Welle 4</td>
+<td>erste gemischte Welle (Assel, Staubflocken).</td>
+</tr>
+<tr>
+<td>7:30</td>
+<td>nach 4</td>
+<td><strong>Erste BIOS-Meldung:</strong> „DAS BIOS BIETET DIR EINEN HANDEL FÜR 5 WELLEN.“</td>
+</tr>
+<tr>
+<td>8:00</td>
+<td>Bau 5</td>
+<td>Rechenkarte-Hinweis, sobald ein Gebäude ≥ 2 Boni hat: „LANGE DRÜCKEN = RECHNUNG“.</td>
+</tr>
+<tr>
+<td>9:30</td>
+<td>nach 5</td>
+<td><strong>Ring 3 öffnet.</strong> Alles Grundlegende ist gezeigt; Boss und Chip-Wahl erklären sich selbst.</td>
+</tr>
+</tbody></table></div>
+<p>Ab dem 2. Lauf: Wahl-Bildschirm (BYTE und PATCH frei), alles offen, keine Hinweise, Laden zufällig.</p>
+<h3 id="66-text-schlüssel-auswahl-de--en">6.6 Text-Schlüssel (Auswahl, DE / EN)</h3>
+<p><code>WEITER/CONTINUE</code> · <code>NEUER LAUF/NEW RUN</code> · <code>LAUF STARTEN/START RUN</code> · <code>WELLE %d/20 / WAVE %d/20</code> · <code>BAUPHASE/BUILD PHASE</code> ·
+<code>NOCH %d STÖRUNGEN / %d GLITCHES LEFT</code> · <code>LADEN/SHOP</code> · <code>NEU/REROLL</code> · <code>WELLE %d STARTEN / START WAVE %d</code> ·
+<code>HIER LOSLASSEN = ABBRECHEN / DROP HERE TO CANCEL</code> · <code>WERKE NICHT AUF DIE SPUR / NO WORKS ON A LANE</code> ·
+<code>SPERREN NUR AUF DIE SPUR / BARRIERS GO ON LANES</code> · <code>ZU WENIG SCHROTT / NOT ENOUGH SCRAP</code> · <code>AUSBAUEN/UPGRADE</code> ·
+<code>VERKAUFEN/SELL</code> · <code>ZURÜCKNEHMEN/TAKE BACK</code> · <code>REPARIEREN/REPAIR</code> · <code>RECHENKARTE/BREAKDOWN</code> · <code>BEREIT/READY</code> ·
+<code>AKTIV/ACTIVE</code> · <code>NÄCHSTE WELLE/NEXT WAVE</code> · <code>BIOS-MELDUNG/BIOS MESSAGE</code> · <code>ABMACHUNG FÜR WELLE %d–%d / DEAL FOR WAVES %d–%d</code> ·
+<code>WÄHLE 1 VON 3 CHIPS / PICK 1 OF 3 CHIPS</code> · <code>RING %d OFFEN · %d NEUE FELDER / RING %d OPEN · %d NEW TILES</code> ·
+<code>KERN GEHALTEN/CORE HELD</code> · <code>KERN AUS · WELLE %d / CORE DOWN · WAVE %d</code> · <code>WAS DICH GETROFFEN HAT / WHAT HIT YOU</code> ·
+<code>ENDLOS WEITER/GO ENDLESS</code> · <code>NOCHMAL/AGAIN</code>. Vollständige Liste: <code>04_bildschirme.md</code> §6 (dort <code>GRUNDEINKOMMEN 8</code> → 6).</p>
+<hr>
+<h2 id="7-balance-ziele-stand-risiken">7. Balance: Ziele, Stand, Risiken</h2>
+<h3 id="71-ziele-und-ergebnis-der-simulation">7.1 Ziele und Ergebnis der Simulation</h3>
+<p>Simulation in <code>docs/wacht/sim/</code> (Python, deterministisch je Seed; 60 Seeds je Feld, BYTE, Karte 1, Startpool +
+Scheinwerfer). Strategien: <strong>zufall</strong> (untere Grenze), <strong>anfaenger</strong> (folgt nur sichtbaren Hinweisen), <strong>solide</strong> (rechnet
+die nächste Welle durch, kennt keine Nachbar-Regeln), <strong>profi</strong> (alles), <strong>ohnewerk</strong> (solide ohne Werke).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Soll</th>
+<th>Stand (endgültige Zahlen)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Anfänger Stufe 0</td>
+<td>50–65 % Siege</td>
+<td><strong>23 %</strong> (mit Erster-Lauf-Hilfe 31–35 %) – <strong>verfehlt</strong></td>
+</tr>
+<tr>
+<td>solide Stufe 0</td>
+<td>85–95 %</td>
+<td><strong>98 %</strong></td>
+</tr>
+<tr>
+<td>Profi Stufe 5</td>
+<td>25–40 %</td>
+<td><strong>25 %</strong></td>
+</tr>
+<tr>
+<td>ohne Werke</td>
+<td>verliert ab ≈ W14</td>
+<td><strong>37 % Siege</strong>, Scheitern ab W10, Median W16</td>
+</tr>
+<tr>
+<td>gute ÷ zufällige Anordnung</td>
+<td>1,5–2,5×</td>
+<td>optimiert <strong>2,0×</strong> (Stufe 0) / <strong>2,35×</strong> (Stufe 5); Profi-KI 1,3× / 1,7×</td>
+</tr>
+<tr>
+<td>Endlos Profi Stufe 0</td>
+<td>Welle 28–35</td>
+<td><strong>Median 32</strong></td>
+</tr>
+</tbody></table></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Siegquote (BYTE)</th>
+<th>St. 0</th>
+<th>St. 1</th>
+<th>St. 2</th>
+<th>St. 3</th>
+<th>St. 4</th>
+<th>St. 5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>zufall</td>
+<td>10 %</td>
+<td>2 %</td>
+<td>2 %</td>
+<td>0 %</td>
+<td>0 %</td>
+<td>0 %</td>
+</tr>
+<tr>
+<td>anfaenger</td>
+<td>23 %</td>
+<td>3 %</td>
+<td>2 %</td>
+<td>0 %</td>
+<td>0 %</td>
+<td>0 %</td>
+</tr>
+<tr>
+<td>solide</td>
+<td>98 %</td>
+<td>85 %</td>
+<td>50 %</td>
+<td>30 %</td>
+<td>15 %</td>
+<td>25 %</td>
+</tr>
+<tr>
+<td>profi</td>
+<td>100 %</td>
+<td>93 %</td>
+<td>83 %</td>
+<td>65 %</td>
+<td>38 %</td>
+<td>25 %</td>
+</tr>
+<tr>
+<td>ohnewerk</td>
+<td>37 %</td>
+<td>15 %</td>
+<td>7 %</td>
+<td>8 %</td>
+<td>2 %</td>
+<td>2 %</td>
+</tr>
+</tbody></table></div>
+<p>PATCH (gleiches Modell): solide St. 0 73 %, Profi St. 0 77 %, Profi St. 5 2 %.</p>
+<p><strong>Wirtschaft (solide, Stufe 0):</strong> Werke 5 (W1) → 25 (W4) → 77 (W9) → 110 (ab W12) Schrott je Welle; Beute 3–4 (W1–4),
+15 (W10), 43 (W19). Ein Schrottsammler am Haufen zahlt sich nach 2 Wellen aus; Werke überholen die reine Abwehr ab ≈ W9.
+Kern-Schaden solide ≈ 0, Spitzen in W5, W10, W20. Anfänger-Todeswellen: W6–8, W10, vor allem W11–16, W17–20.</p>
+<h3 id="72-bekannte-risiken">7.2 Bekannte Risiken</h3>
+<ol>
+<li><strong>Anfänger-Siegquote</strong> zu niedrig (23 %). Im Modell schließen sich „Anfänger 50–65 %“ und „ohne Werke verliert ab
+W14“ aus. Lesbarkeit (Abdeckung, Sicht, Boss-Spur) muss den Rest leisten; echte Anfänger liegen vermutlich zwischen
+„anfaenger“ und „solide“. → Entscheidung 8.1.</li>
+<li><strong>Platz statt Geld ab W16:</strong> Die Soundkarte (34 Felder) ist voll, solide/Profi haben 150–320 Schrott übrig. → 8.2.</li>
+<li><strong>PATCH wirkt schwächer als BYTE</strong> – die KI nutzt seinen Umbau-Vorteil nicht; BYTEs Notstrom ist im Modell sehr stark.
+→ 8.3.</li>
+<li><strong>Nicht simuliert:</strong> Karten 2/3, die 14 freischaltbaren Gebäude, 10 Roboter, 12 BIOS-Meldungen, 10 Chips. Besonders
+prüfen: <strong>Tresor</strong> (+8 Zins-Grenze) und OKTA nach Beute ×0,4, <strong>Akku</strong> (spät fast wertlos), <strong>Magnet</strong>-Grenzen.</li>
+<li><strong>Modell vereinfacht</strong> (keine Ziel-Wahl, Rauschen-Stummschaltung grob, keine Elektrolyt-Pfützen). Solide gewinnt
+vermutlich zu sicher (rechnet exakt vor).</li>
+<li><strong>Lesbarkeit am Handy:</strong> bis zu 6 Linien beim Setzen, Pulks von 12 auf einem Feld, Radius 62 bei Ring 4.</li>
+<li><strong>Stufe 2 Wackelkontakt</strong> könnte zu hart sein (Ausweich-Idee: nur in Elite-/Boss-Wellen).</li>
+<li><strong>Endlos</strong> endet früh, weil Prozente addiert werden – gewollt für eine ehrliche Rangliste.</li>
+</ol>
+<hr>
+<h2 id="8-offene-entscheidungen-für-den-auftraggeber">8. Offene Entscheidungen für den Auftraggeber</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Frage</th>
+<th>Empfehlung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8.1</td>
+<td><strong>Erster-Lauf-Hilfe?</strong> Bis zum ersten Sieg Kern +10 (40 / BYTE 45 / NULL 25) als „NOTFALL-PUFFER“ auf der Kern-Kachel. Hebt Anfänger von 23 % auf ≈ 33 %.</td>
+<td><strong>Ja.</strong> Kostet nichts an Tiefe, Stufen bleiben unberührt; zusätzlich im ersten echten Test messen.</td>
+</tr>
+<tr>
+<td>8.2</td>
+<td><strong>Schrott-Überschuss im späten Spiel</strong> (Brett ab W16 voll, 150–320 Schrott übrig).</td>
+<td><strong>„Kern flicken“</strong> in der Bauphase: 20 Schrott = +2 Kern bis zum Maximum. Einfach, ab der Mitte nützlich, ändert Bestwerte kaum. Stufe IV erst prüfen, wenn das nicht reicht.</td>
+</tr>
+<tr>
+<td>8.3</td>
+<td><strong>PATCH schwächer als BYTE?</strong></td>
+<td>Erst im echten Test vergleichen (die KI nutzt Umbauen nicht). Fällt PATCH wirklich ab: Notflicken gibt zusätzlich <strong>+3 Kern</strong>.</td>
+</tr>
+<tr>
+<td>8.4</td>
+<td><strong>Alte A&amp;A-Errungenschaften</strong> (Turm-/Wachposten-Version, nur im Spiel, nicht bei Google Play).</td>
+<td>Gleichnamige mit gleicher Bedeutung beim Umzug als erfüllt übernehmen (Eingeschaltet, Stufe 3/4/5, Rauschfilter, Störungsfrei, Elitefilter, Auf Reserve, Volle Werkstatt); der Rest bleibt im Archiv als Reiter „ALT“. Lacke und Glows bleiben immer.</td>
+</tr>
+<tr>
+<td>8.5</td>
+<td><strong>Namensdubletten</strong></td>
+<td>Entschieden in diesem Dokument (Anhang A); nur bestätigen.</td>
+</tr>
+<tr>
+<td>8.6</td>
+<td><strong>Rangliste:</strong> 6 neue Bestenlisten anlegen; was wird aus der alten Endlos-Liste?</td>
+<td>Alte Liste in der Play Console ausblenden, 6 neue anlegen, 30 Erfolge anlegen (IDs in <code>data/play_games.json</code>).</td>
+</tr>
+<tr>
+<td>8.7</td>
+<td><strong>Akku spät im Laden</strong> (ab W13 kaum noch wert).</td>
+<td>Ab W13 nicht mehr anbieten.</td>
+</tr>
+<tr>
+<td>8.8</td>
+<td><strong>Ziel-Menü in der Welle</strong> (3 Tasten je Turm) – mehr Bedienung als „ruhig zuschauen“.</td>
+<td>Behalten, aber nur auf Antippen sichtbar; Standard reicht in 90 % der Fälle.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="9-bauplan-für-godot">9. Bauplan für Godot</h2>
+<h3 id="91-was-im-repo-schon-da-ist-branch-wachposten-app-0211">9.1 Was im Repo schon da ist (Branch <code>wachposten</code>, App 0.21.1)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Datei(en)</th>
+<th>Für WACHT</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sprache (DE als Schlüssel, EN-Tabelle)</td>
+<td><code>autoload/loc.gd</code>, <code>i18n/en.gd</code></td>
+<td>direkt weiter nutzen</td>
+</tr>
+<tr>
+<td>Spielstand sicher schreiben</td>
+<td><code>core/safe_save.gd</code>, Muster <code>core/wache_speicher.gd</code>, <code>autoload/game.gd</code></td>
+<td>neue Datei <code>user://wacht.json</code>; alte Stände nur für Lacke/Einstellungen/alte Erfolge lesen</td>
+</tr>
+<tr>
+<td>Fortschritt/Erfolge als reine Logik</td>
+<td><code>core/progress.gd</code></td>
+<td>Muster für Zähler, Freischaltungen, 30 Erfolge</td>
+</tr>
+<tr>
+<td>Google Play (Rangliste, Anmeldung)</td>
+<td><code>core/play_games.gd</code>, <code>data/play_games.json</code>, <code>addons/GodotPlayGameServices</code></td>
+<td>auf 6 Bestenlisten + Erfolge erweitern (has_method-Falle bei Java-Plugins beachten, wie in B&amp;B 1.2.6 gelöst)</td>
+</tr>
+<tr>
+<td>BABEL-Verbindung</td>
+<td><code>addons/babel_link</code>, <code>core/liveries.gd</code></td>
+<td>Lacke, Meisterlack, Gäste unverändert</td>
+</tr>
+<tr>
+<td>Welt, Lageplan, Vorspann</td>
+<td><code>core/babel.gd</code>, <code>ui/babel_map.gd</code>, <code>ui/babel_intro.gd</code></td>
+<td>Vorspann vor dem Start, Lageplan-Abzeichen je Karte</td>
+</tr>
+<tr>
+<td>Roboter-Sprüche</td>
+<td><code>core/sass.gd</code></td>
+<td>Anlässe Wellenstart/Boss/Sieg/Niederlage/Sperre hält …</td>
+</tr>
+<tr>
+<td>Bewertungs-Abfrage</td>
+<td><code>core/store_review.gd</code></td>
+<td>nach dem ersten Sieg</td>
+</tr>
+<tr>
+<td>Pixelbilder der Roboter, Schrift VT323</td>
+<td><code>assets/robots/</code>, <code>assets/fonts/</code></td>
+<td>Roboterwahl, Kern, Archiv</td>
+</tr>
+<tr>
+<td>Lichtkasten-Look</td>
+<td><strong>nicht im Repo</strong>: Quelle <code>Bits-and-Bolts/addons/babel_look/</code> (<code>BabelLook.thema/glas/taste/led</code>, <code>Gehaeuse</code>)</td>
+<td>als Kopie übernehmen (wie babel_link); ersetzt <code>ui/style.gd</code> für WACHT</td>
+</tr>
+<tr>
+<td>Reine Logik mit Stand-Dictionary, Zurücknehmen über Verlauf</td>
+<td><code>core/wache.gd</code>, <code>core/wache_spiel.gd</code></td>
+<td>gleiches Muster für die WACHT-Logik (Vorschau = Logik auf Kopie rechnen)</td>
+</tr>
+<tr>
+<td>Kopflose Tests</td>
+<td><code>tests/run_tests.gd</code> (+ <code>wache_tests.gd</code>)</td>
+<td>Muster für <code>tests/wacht_tests.gd</code></td>
+</tr>
+<tr>
+<td>Bildschirmfotos</td>
+<td><code>tools/store_shots.gd</code>, <code>tools/babel_shots.gd</code></td>
+<td>später für Store und Vergleich</td>
+</tr>
+<tr>
+<td>Balance-Modell</td>
+<td><code>docs/wacht/sim/</code></td>
+<td>Zahlen-Quelle und Gegenprobe für die Godot-Logik</td>
+</tr>
+</tbody></table></div>
+<p><code>project.godot</code> steht auf 1080 × 1920 mit „expand“; für WACHT auf das 1080 × 2340-Raster aus 6.1 umstellen (oben/unten
+sichere Zonen). App-ID, Signatur (gemeinsamer BABEL-Schlüssel) und Export bleiben.</p>
+<h3 id="92-prototyp-zuerst-ziel-spielbarer-lauf-120-auf-dem-pixel">9.2 Prototyp zuerst (Ziel: spielbarer Lauf 1–20 auf dem Pixel)</h3>
+<p><strong>Umfang:</strong> Karte 1 mit Ringen und 3 Spuren · Wellen 1–20 nach 5.3.1 · die <strong>18 Startpool-Gebäude</strong> · BYTE und PATCH ·
+Laden mit allen Regeln aus 4.8 · Rechenkarte (zuerst als Textliste) · Abdeckungszahlen · Ausbauen/Verkaufen/Reparieren ·
+die <strong>19 Start-BIOS-Meldungen</strong> · die <strong>24 Start-Chips</strong> · beide Bosse · Stufe 0 · Speichern je Bauphase.
+<strong>Nicht im Prototyp:</strong> Meta, Archiv, Google Play, Endlos, Karten 2/3, Stufen 1–5, Vorspann, Hinweise; Grafik als einfache
+Sechsecke mit Symbol und Zahl.</p>
+<h3 id="93-reihenfolge-der-schritte">9.3 Reihenfolge der Schritte</h3>
+<ol>
+<li><strong>Branch</strong> <code>wacht</code> von <code>wachposten</code>. Ordner <code>core/wacht/</code>, <code>ui/wacht/</code>, <code>tests/wacht_tests.gd</code>.</li>
+<li><strong>Daten als Konstanten</strong> (<code>core/wacht/daten.gd</code>): Gebäude, Gegner, Elite, Bosse, Wellen, Karten, BIOS, Chips, Stufen
+– genau die Tabellen aus Abschnitt 5. Ein Test prüft die Summen (Wellen-Leben, Pool-Größen 18/32, 30 BIOS, 34 Chips).</li>
+<li><strong>Brett-Logik</strong> (<code>core/wacht/brett.gd</code>): axiale Sechseck-Koordinaten, Ringe, Spuren, Nachbarn, Viertel (Flutfüllung),
+Abdeckung, Sicht. Reine Funktionen, Tests mit den Skizzen.</li>
+<li><strong>Werte-Rechnung</strong> (<code>core/wacht/rechnung.gd</code>): 4.11 als eine Funktion, die die Zeilen der Rechenkarte zurückgibt (der
+Bildschirm zeigt genau diese Zeilen). Tests mit den Beispielen aus 4.11 und <code>01</code> §3.</li>
+<li><strong>Wellen-Kampf</strong> (<code>core/wacht/welle.gd</code>): fester Schritt (0,1 s Logik, Darstellung interpoliert), Ausschüttung,
+Bewegung, Treffer 4.6, Sperren 4.4, Eigenschaften, Bosse; deterministisch je Seed. Gegenprobe: dieselben Bauten wie in
+<code>sim/</code> liefern ähnliche Lecks.</li>
+<li><strong>Lauf-Ablauf</strong> (<code>core/wacht/lauf.gd</code>): Einkommen, Laden, BIOS, Chips, Ringe, Sieg/Niederlage, Speichern.</li>
+<li><strong>Prototyp-Bildschirm</strong>: Karte zeichnen (<code>_draw</code>), Ziehen mit Vorschau, Aktions-Karte, Welle mit Tempo und
+Fähigkeit, BIOS- und Chip-Wahl, Ergebnis. → <strong>erster Test auf dem Pixel</strong> (nur auf Zuruf bauen).</li>
+<li><strong>Lichtkasten-Look</strong> (babel_look kopieren), Rollen-Symbole und Gegner-Pixelbilder, Ring-Ereignis, Lesbarkeit 6.4.</li>
+<li><strong>Restliche 10 Roboter</strong>, dann die 14 freischaltbaren Gebäude, 11 BIOS, 10 Chips.</li>
+<li><strong>Meta:</strong> Fortschritt, Freischaltungen, Archiv, Erfolge, Roboterwahl-Bildschirm, Lacke/Gäste (babel_link).</li>
+<li><strong>Karten 2 und 3</strong>, <strong>Stufen 1–5</strong>, <strong>Endlos</strong>, <strong>Google Play</strong> (6 Bestenlisten, 30 Erfolge).</li>
+<li><strong>Erste 10 Minuten</strong> (Skript-Laden, Sprechblasen), Vorspann, Einstellungen.</li>
+<li><strong>Englische Texte</strong>, Store-Texte und -Bilder, Tests für alle Bildschirme, README; Simulation mit den Godot-Daten
+nachziehen (Abschnitt 7.2 Punkt 4).</li>
+</ol>
+<hr>
+<h2 id="anhang-a-umbenennungen">Anhang A: Umbenennungen</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Vorher (Datei)</th>
+<th>Problem</th>
+<th>Neu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chip C9 „Kondensator“ (03)</td>
+<td>gleich wie Netz Kondensator (01)</td>
+<td><strong>Pufferzelle</strong></td>
+</tr>
+<tr>
+<td>Chip S4 „Rückkopplung“ (03)</td>
+<td>gleich wie Elite Rückkopplung (02)</td>
+<td><strong>Haftstrom</strong></td>
+</tr>
+<tr>
+<td>Stufe 5 „Rückkopplung“ (02)</td>
+<td>gleich wie Elite Rückkopplung</td>
+<td><strong>Wiederkehr</strong></td>
+</tr>
+<tr>
+<td>BIOS K4 „VERSTÄRKER“ (03)</td>
+<td>gleich wie Netz Verstärker (01)</td>
+<td><strong>VERSTÄRKERFELD</strong></td>
+</tr>
+<tr>
+<td>Chip E4 „Echo“ (03)</td>
+<td>gleich wie das Stufe-4-„Echo“ des Rauschens (02)</td>
+<td><strong>Nachhall</strong></td>
+</tr>
+<tr>
+<td>Erfolg 3 „Brummen weg“ (03)</td>
+<td>klingt nach Brummschleife, meint aber den Blähkondensator</td>
+<td><strong>Druck raus</strong></td>
+</tr>
+<tr>
+<td>Spur-B-Eingang „Verstärker“ auf Karte 1 (02)</td>
+<td>Ortsname gleich wie Netz Verstärker</td>
+<td><strong>Endstufen-Anschluss</strong></td>
+</tr>
+<tr>
+<td>„Ortung“ (02, Vorschlag)</td>
+<td>eigenes Sicht-Gebäude</td>
+<td>entfällt, ist der <strong>Scheinwerfer</strong></td>
+</tr>
+<tr>
+<td>„Abschnitt 1“ (04)</td>
+<td>alter Begriff</td>
+<td><strong>Soundkarte</strong></td>
+</tr>
+<tr>
+<td>Boss-Warnung „RÜCKKOPPLUNG IM ANMARSCH“ (03)</td>
+<td>Elite-Name</td>
+<td><code>WARNUNG: KONDENSATOR BLÄHT SICH</code> / <code>WARNUNG: RAUSCHPEGEL STEIGT</code></td>
+</tr>
+</tbody></table></div>
+<p>Bleiben, weil eindeutig: Netz <strong>Kondensator</strong>, Netz <strong>Verstärker</strong>, Elite <strong>Rückkopplung</strong>, Rauschen-<strong>Echo</strong> (Stufe 4),
+Boss <strong>Blähkondensator</strong>.</p>
+<h2 id="anhang-b-vereinheitlicht-gegenüber-0105">Anhang B: Vereinheitlicht gegenüber 01–05</h2>
+<p><strong>Aus 05 übernommen (Abstimmung):</strong> Elite-Wellen 7/13/17, Chips nach 7/10/13/17/20 · Reparatur 50 % Kaufpreis I
+aufgerundet, Trümmer 25 % · Betreten 2× Kern-Schaden, Nagen 2× Kern-Schaden/s (statt 4×) · Bosse schieben (statt ×10) ·
+Kurzschluss −40 (statt sofort zerstört) · Verschieben nur mit SHIFT · jedes Netz Sicht U 1, Scheinwerfer = Ortung (Sicht
+U 2, Panzer −1/−2/−3, ohne +1 Schaden) und im Startpool (Startpool 18, nicht 17 oder „ca. 20“) · nur Boden: Stampfer,
+Bohrer; Luft ×2: Lufthaken, Puls (Puls „trifft auch Flieger“ ersetzt) · Start-Baupläne fest benannt · Stufen-Ideen aus 02
+(Vorschlag aus 03 §4.2 gestrichen) · Welle-1-Abstände über das Fenster (nicht 2,5 s) · Rost: Wirkung nach 01, Zielwahl
+nach 02, kein Entrosten · Runden nach 01 (03-Satz „Prozente abgerundet“ gestrichen) · Karte 2 frei mit W10 auf Karte 1,
+Karte 3 mit Sieg auf Karte 2 · Gebäude-Freischaltung nach 01 (keine Bauplan-Pakete aus 03) · Laden-Hilfen W1-Bolzer und
+Sicht-Hilfe · BYTE-Notstrom ohne Bosse.</p>
+<p><strong>Aus 05 übernommen (Zahlen):</strong> Kern 30 (BYTE 35, NULL 15) · Grundeinkommen 6 · Beute 40 % · KOPFGELD ×1,5,
+ALLES ODER NICHTS ×2, RAUSCHTEPPICH ×1,5 · Schrottsammler 4/6/9 · Presse 2/3/4 · Kernstecker fern 3/4/5 · Leben W11–19
+×1,1 … ×1,9 · Geisterbild ohne Sicht 50 % · Elite-Kernschaden ×2 · Stufe 1 bis W10 Großkrabbler · Stufe 4 Vorboten W8/W15 ·
+Blähkondensator 600 · Rauschen 3 600 / Hälften 1 200 (Endlos 3 600 × 1,14^(W−20)) · Endlos rechnet ab der neuen W19.</p>
+<p><strong>Von mir festgelegt (in 01–05 offen oder widersprüchlich):</strong></p>
+<ol>
+<li>NULL Grundeinkommen <strong>10</strong> (alt 12 bei Grund 8; gleicher Abstand +4).</li>
+<li>SPARBUCH „Grundeinkommen −4“ (also 6 → 2) und KOPFGELD −4 wie in der Simulation.</li>
+<li>BIOS-Start-Pool <strong>19 + 11</strong> (die Tabelle in 03 hat 19 „S“, der Text sagte 20 + 10).</li>
+<li>Wellen-Gesamtleben W10 <strong>908</strong>, W20 <strong>4 338</strong> (wirksam 4 938) mit den neuen Boss-Zahlen; W20-Begleiter ohne Faktor.</li>
+<li>Kernstecker: steht überall, am Kern höherer Ertrag (01 nannte zugleich „muss den Kern berühren“).</li>
+<li>Ziel-Menü: 3 Tasten (02) plus feste Zielregeln der Türme aus 01 als erste Taste.</li>
+<li>Treffer-Reihenfolge 4.6 (Faktoren vor/nach Panzer) zusammengeführt aus 01 §1.4, 02 §1.5 und den Robotern/Chips.</li>
+<li>Netz <strong>Kondensator</strong> wirkt auf die <strong>Dauer</strong> der Fähigkeit (01 sagte „lädt schneller“, aber die Aufladung zählt in
+Wellen nach 03); entsprechend zeigt die Fähigkeit-Taste „NÄCHSTE WELLE“ statt „NOCH 12 S“ (04).</li>
+<li>Chips im Endlos nach jeder Elite- und Boss-Welle (25, 30, 35 …) statt „alle 10 Wellen“.</li>
+<li>Zinsen werden vor dem Einkommen gebucht, aus dem Stand am Wellen-Ende; Abmachung einer Welle gilt für ihr Einkommen.</li>
+<li>Magnet, Schrottmagnet und OKTA „Acht Arme“ zählen voll (nicht unter die 40-%-Regel).</li>
+<li>SCHWARZMARKT und Lagerhalle stapeln nicht (höchstens 5 Angebote).</li>
+<li>Rauschen-Echo: Panzer 0, Kern-Schaden 5, Beute 0 (02 nannte nur Leben und Tempo).</li>
+<li>Rückstoß frei mit „Stufe 2 freischalten“ (= Stufe 1 gewinnen); Wartung zählt PATCHs Gratis-Reparaturen mit.</li>
+<li>Boss-Phasenwechsel überträgt überschüssigen Schaden.</li>
+<li>Karte 1 Spur C nach W5 „2+7“ nur auf Stufe 3 (sonst erst nach W10).</li>
+<li>Einkommens-Beispiele in 04 auf Grund 6 angepasst; NULL-Spruch „einer von fünfzehn“.</li>
+<li>Endlos-Gesamtleben neu ausgerechnet (02 rechnete von der alten W19).</li>
+<li>XOR-Haken als konkrete halbe Zahlen ausgeschrieben.</li>
+<li>Zurücknehmen gilt auch für Ausbauten derselben Bauphase.</li>
+<li>Karte 3: „Rostfleck ab W7“ ersetzt dort ein Krabbler-Paar in Spur A, „jede 2. Brummschleife zusätzlich“ heißt: jede
+Welle ab W12 mit Brummschleife bekommt eine zweite (beides Auslegung von 02 §4.3, gleiches Leben ±5 %).</li>
+<li>Archiv bekommt einen Reiter <strong>BIOS</strong> (04 hatte 5 Reiter; die 30 Meldungen brauchen einen Ort für „gesperrt + Bedingung“).</li>
+<li>Erfolg „Sperrstunde“: Schieben eines Bosses zählt als Aufhalten (sonst wäre er nach der Boss-Regel unerreichbar).</li>
+</ol>
+</main>
+
+
+</body></html>

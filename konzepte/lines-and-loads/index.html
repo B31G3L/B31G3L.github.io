@@ -1,0 +1,4909 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lines &amp; Loads Werk</title>
+
+
+<style>
+@font-face{font-family:VT323;src:url(/babel/fonts/VT323-Regular.woff2) format('woff2');font-display:swap}
+
+:root{color-scheme:dark;--bg:#0A0C10;--fl:#12161D;--fl2:#1B212B;--li:#2E3644;--tx:#ECE4D4;--dim:#9A948A;--am:#FFB000;--rot:#FF5A5A;--gr:#5BE37D;--cy:#5CD6FF;--lila:#B46CFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:VT323,monospace;font-weight:400;line-height:1.05}
+.hero{padding:clamp(28px,4vw,56px) max(5vw,16px);border-bottom:1px solid var(--li);background:linear-gradient(#0f1520,#0A0C10)}
+.in{max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(44px,7vw,76px);color:var(--am);margin:0}
+.hero .sub{font-family:VT323,monospace;font-size:28px;color:var(--cy);margin:4px 0 14px}
+.hero p{font-size:18px;max-width:70ch}
+.hero img{width:100%;height:auto;border:1px solid var(--li);margin-top:18px;display:block}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:18px}
+.kacheln div{background:var(--fl);border:1px solid var(--li);padding:10px 12px}
+.kacheln b{display:block;font-family:VT323,monospace;font-weight:400;font-size:34px;color:var(--am);line-height:1}
+.kacheln span{font-size:14px;color:var(--dim)}
+#doc{padding:10px max(5vw,16px) 60px}
+#doc h2{font-size:clamp(34px,4.5vw,46px);color:var(--am);border-top:1px solid var(--li);padding-top:26px;margin-top:40px}
+#doc h3{font-size:30px;color:var(--cy);margin-top:28px}
+#doc h4{font-size:24px;color:var(--tx)}
+#doc a{color:var(--cy)}
+#doc img{max-width:100%;height:auto;border:1px solid var(--li);display:block;margin:12px 0}
+#doc code{background:var(--fl2);padding:1px 5px;font-size:14px;overflow-wrap:anywhere}
+#doc pre{background:var(--fl);border:1px solid var(--li);padding:12px;overflow-x:auto;font-size:13px;line-height:1.3}
+#doc pre code{background:none;padding:0}
+#doc blockquote{border-left:4px solid var(--am);margin:12px 0;padding:4px 14px;color:var(--tx);background:var(--fl)}
+.tab{overflow-x:auto;margin:12px 0}
+#doc table{border-collapse:collapse;font-size:14px;min-width:100%}
+#doc th{background:var(--fl2);color:var(--am);text-align:left;font-weight:600}
+#doc th,#doc td{border:1px solid var(--li);padding:6px 9px;vertical-align:top}
+#doc tr:nth-child(even) td{background:#0e1117}
+#lade{color:var(--dim);padding:20px 0}
+</style></head><body>
+<nav style="padding:10px max(5vw,16px);font-family:VT323,monospace;font-size:22px"><a style="color:#5CD6FF" href="../">‹ Alle Konzepte</a></nav>
+<header class="hero"><div class="in">
+<h1>Lines &amp; Loads</h1>
+<div class="sub">Gesamtkonzept · Stand 24.12.2026</div>
+<p>Programmiere kleine Roboter mit Bausteinen, damit sie Rohstoffe abbauen, verarbeiten und liefern, und repariere so den alten PC BABEL Bauteil für Bauteil. Am Anfang trägst du jedes Stück selbst, am Ende läuft eine Roboter-Werkstatt, die sich selbst versorgt und neue Roboter baut. Lines sind deine Programmzeilen, Loads die Ladungen deiner Bits.</p>
+<div class="kacheln">
+<div><b>38</b><span>Bausteine in 6 Familien</span></div><div><b>32</b><span>Lieferziele in 4 Laufwerken</span></div><div><b>30</b><span>Rezepte</span></div><div><b>11</b><span>Maschinen</span></div><div><b>30</b><span>Herausforderungen</span></div><div><b>30</b><span>Erfolge</span></div><div><b>~14 h</b><span>Kampagne</span></div><div><b>0</b><span>Uhr, kein Verlieren</span></div>
+</div>
+<img src="bilder/entwurf_01.jpg" alt="Karte mit Bits, Block-Editor, Schritt-Modus">
+</div></header>
+<main id="doc" class="in"><p>Ein Dokument, nach dem man das Spiel bauen kann. Es fasst <code>00_grundregeln.md</code> bis <code>05_simulation_abstimmung.md</code> in
+<code>docs/werk/</code> zusammen. Wo die Teile sich widersprachen, gilt hier <strong>eine</strong> Regel: die Entscheidungen aus 05 vor 01–03,
+04 für Bildschirme. Was ich dabei vereinheitlicht oder genauer gefasst habe, steht im <strong>Anhang A</strong>. Die Teil-Dateien
+bleiben als Herleitung liegen; nötig sind sie zum Bauen nicht mehr.</p>
+<p>Zeiteinheit überall: <strong>1 Takt = 0,5 s bei Tempo 1×</strong>, also <strong>120 Takte je Minute</strong>. 2× und 4× machen den Takt kürzer.</p>
+<hr>
+<h2 id="inhalt">Inhalt</h2>
+<ol>
+<li><a href="#1-pitch-vision-s%C3%A4ulen-vorbilder">Pitch, Vision, Säulen, Vorbilder</a></li>
+<li><a href="#2-welt-und-ort-ton-byte-und-die-crew">Welt und Ort, Ton, BYTE und die Crew</a></li>
+<li><a href="#3-spielablauf">Spielablauf</a></li>
+<li><a href="#4-alle-regeln">Alle Regeln</a></li>
+<li><a href="#5-die-sprache-der-bits">Die Sprache der Bits</a></li>
+<li><a href="#6-tabellen-mit-endg%C3%BCltigen-zahlen">Tabellen mit endgültigen Zahlen</a></li>
+<li><a href="#7-bildschirme-und-block-editor">Bildschirme und Block-Editor</a></li>
+<li><a href="#8-simulation-balance-ziele-risiken">Simulation, Balance-Ziele, Risiken</a></li>
+<li><a href="#9-offene-entscheidungen-f%C3%BCr-den-auftraggeber">Offene Entscheidungen für den Auftraggeber</a></li>
+<li><a href="#10-bauplan-f%C3%BCr-godot">Bauplan für Godot</a></li>
+</ol>
+<ul>
+<li><a href="#anhang-a-was-gegen%C3%BCber-0105-vereinheitlicht-wurde">Anhang A: Was gegenüber 01–05 vereinheitlicht wurde</a></li>
+<li><a href="#anhang-b-quellen">Anhang B: Quellen</a></li>
+</ul>
+<hr>
+<h2 id="1-pitch-vision-säulen-vorbilder">1. Pitch, Vision, Säulen, Vorbilder</h2>
+<h3 id="11-pitch">1.1 Pitch</h3>
+<p>Programmiere kleine Roboter mit Bausteinen, damit sie Rohstoffe abbauen, verarbeiten und liefern, und repariere so den
+alten PC BABEL Bauteil für Bauteil. Am Anfang trägst du jedes Stück selbst; am Ende läuft eine Roboter-Werkstatt, die
+sich selbst mit Strom versorgt und neue Roboter baut. <strong>Lines</strong> sind deine Programmzeilen, <strong>Loads</strong> die Ladungen, die
+deine Roboter tragen.</p>
+<h3 id="12-vision-halbe-seite">1.2 Vision (halbe Seite)</h3>
+<p>Lines &amp; Loads ist ein ruhiges Tüftelspiel für das Handy im Hochformat. Es gibt keine Uhr, keine Läufe und kein
+Verlieren. Man steht mit dem Roboter BYTE vor einem kaputten Laufwerk im Inneren eines alten PCs, trägt ein paar
+Schrottstücke von Hand und baut daraus den ersten <strong>Bit</strong>: einen kleinen Würfel auf Raupen, der nichts kann, außer
+genau das zu tun, was in seinem Programm steht. Das erste Programm hat vier Zeilen und wiederholt sich von selbst. Schon
+das ist eine kleine Fabrik.</p>
+<p>Von dort wächst alles: mehr Bits, mehr Maschinen, längere Ketten vom Rohstoff zum Bauteil. Jedes Lieferziel repariert
+ein Stück am Laufwerk und bringt etwas Neues: einen Baustein, eine Maschine, eine größere Karte, mehr Bits. Die
+Bausteine kommen in der Reihenfolge, in der man Programmieren lernt: erst Reihenfolge, dann Schleife, dann Bedingung,
+dann Variable, dann eigene Bausteine, dann Listen und Signale. Bits brauchen Strom, aber gnädig: Ein leerer Bit bleibt
+nur stehen, Warten und Denken kosten nichts, und es gibt immer einen Ausweg.</p>
+<p>Wer nur die Werkstatt wachsen sehen will, kommt mit einfachen Programmen durch die ganze Kampagne. Wer elegant lösen
+will, findet 30 Herausforderungen mit fester Karte, gewertet nach Bausteinen, Takten und Bits, mit Histogramm und
+Rangliste. Am Ende rastet der Einschaltknopf von BABEL ein, und die Bits arbeiten weiter: in freien Abschnitten aus
+Seeds, in der Wochenaufgabe und in Programmen, die man über Disketten-Codes teilt.</p>
+<h3 id="13-säulen">1.3 Säulen</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Säule</th>
+<th>Bedeutet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ruhig tüfteln</strong></td>
+<td>keine Uhr, kein Zeitdruck, kein Verlieren; ein Fehler kostet nur Zeit</td>
+</tr>
+<tr>
+<td><strong>Lieferziele führen</strong></td>
+<td>immer genau ein Ziel offen; jedes repariert ein Bauteil und schaltet Neues frei (wie Satisfactory)</td>
+</tr>
+<tr>
+<td><strong>Programme sind das Herz</strong></td>
+<td>Automatik gibt es nur über Bits; keine Förderbänder, keine Rutschen</td>
+</tr>
+<tr>
+<td><strong>Reicher, nicht nur größer</strong></td>
+<td>jede Freischaltung bringt eine neue Art zu lösen</td>
+</tr>
+<tr>
+<td><strong>Ehrlich sichtbar</strong></td>
+<td>jeder Zustand im Klartext und ohne Ton erkennbar; Engpässe sieht man</td>
+</tr>
+<tr>
+<td><strong>Keine Boni</strong></td>
+<td>keine Prozent-Boni, keine Währung; Rohstoffe und Teile sind alles</td>
+</tr>
+<tr>
+<td><strong>Leicht zu lernen, schwer zu meistern</strong></td>
+<td>erstes Bit nach etwa 5 Minuten; Tiefe in Herausforderungen</td>
+</tr>
+</tbody></table></div>
+<p>Rahmen: Android hochkant (1080×2340), Godot 4.7, ein Daumen wo möglich, <strong>ohne Ton spielbar</strong>, offline, Kaufspiel
+ohne Werbung. Look: BABEL „Lichtkasten“ (dunkel, VT323, Glaskacheln mit LED-Leiste). App: <code>com.beigel.loads</code>.</p>
+<h3 id="14-vorbilder">1.4 Vorbilder</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Spiel</th>
+<th>Was es gut macht</th>
+<th>Was wir übernehmen</th>
+<th>Was wir anders machen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Craftomation 101</strong></td>
+<td>Visuelles Programmieren kleiner Roboter, die Wärme, Energie und Rohstoffe sammeln; Roboter bauen Roboter; Seeds</td>
+<td>Bits mit Programmen, Strom als Automatisierungsaufgabe, Roboter bauen Roboter, Seed-Karten</td>
+<td>Spieler bemängeln knappe Zeitgeber, zu schnell leere Vorräte und Kleinverwaltung von Brennstoff. Darum: Warten kostet keinen Akku, großer Akku, leerer Bit steht nur, Notstrom und BYTE ohne Strom verhindern jede Abwärtsspirale</td>
+</tr>
+<tr>
+<td><strong>Human Resource Machine</strong></td>
+<td>wenige Befehle, langsam mehr; Wertung nach Größe und Tempo</td>
+<td>kleine Start-Palette (4 Bausteine), zwei Wertungen + Bits</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>7 Billion Humans</strong></td>
+<td>viele Arbeiter mit einem Programm, „nächste …“, warten auf Nachricht</td>
+<td>geteilte Programme, Ort-Wähler „nächste …“, Glocken</td>
+<td>eine Glocke darf einen Wert tragen</td>
+</tr>
+<tr>
+<td><strong>Scratch / ScratchJr</strong></td>
+<td>die Form zeigt, wo ein Baustein passt</td>
+<td>fünf Formen (Befehl, Klammer, Sechseck, Pille, Kopf)</td>
+<td>feste Zeilenliste statt freier Fläche</td>
+</tr>
+<tr>
+<td><strong>Lightbot</strong></td>
+<td>wenig Platz zwingt zu Prozeduren</td>
+<td>begrenzter Speicher, eigener Baustein zählt 1 Zeile</td>
+<td>Hinweise statt Raten</td>
+</tr>
+<tr>
+<td><strong>Satisfactory</strong></td>
+<td>Meilensteine führen der Reihe nach</td>
+<td>Lieferziele, Teilebaum an der Tafel</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>Factorio</strong></td>
+<td>Engpässe sichtbar</td>
+<td>Auslastung, Wege-Ansicht, „Was hakt?“</td>
+<td>keine Bänder</td>
+</tr>
+<tr>
+<td><strong>Opus Magnum</strong></td>
+<td>Lösung vergleichen, Histogramm</td>
+<td>Wertung ▤ ⧗ ◆ (+ ϟ), Histogramm, getrennte Bestmarken</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>Autonauts</strong></td>
+<td>nachwachsende Ressourcen</td>
+<td>Staub wächst nach</td>
+<td>–</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="2-welt-und-ort-ton-byte-und-die-crew">2. Welt und Ort, Ton, BYTE und die Crew</h2>
+<h3 id="21-der-ort-die-laufwerksschächte-im-babel-pc">2.1 Der Ort: die Laufwerksschächte im BABEL-PC</h3>
+<p>BABEL-Thema von Lines &amp; Loads ist „Körper“: Ersatzteile bauen, Bauteile reparieren. Laut <code>Bits-and-Bolts/docs/BABEL.md</code>
+liegt die <strong>Werkplatine in den Laufwerken</strong>. Vorne oben im Gehäuse sitzen die Laufwerksschächte übereinander. Vor jedem
+Laufwerk liegt ein Stück Werkplatine: das ist ein <strong>Abschnitt</strong> (eine Karte). Das kaputte Laufwerk steht am Kartenrand
+und nimmt Lieferungen an: das <strong>Ziel</strong>.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Abschnitt</th>
+<th>Was kaputt ist</th>
+<th>Wenn repariert</th>
+<th>Was die Reparatur dem Spiel gibt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Festplatte</strong></td>
+<td>Lesekopf hängt, Spindel steht, Scheiben zerkratzt</td>
+<td>Scheibe dreht, Kopf tickt</td>
+<td><strong>Programm-Bibliothek</strong>: Programme gelten in allen Abschnitten</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>CD-Laufwerk</strong></td>
+<td>Schublade klemmt, Zahnräder ausgebrochen, Laser blind</td>
+<td>Schublade fährt, Laser glimmt rot</td>
+<td><strong>Blaupausen</strong>: Gebäudegruppe markieren und als Ganzes kopieren</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Diskettenlaufwerk</strong></td>
+<td>Diskette steckt, Magnetkopf verbogen, Federn lahm, Kabel zerfranst</td>
+<td>Diskette springt heraus, Lampe blinkt grün</td>
+<td><strong>Disketten</strong>: Programme und Seeds als kurzen Text-Code teilen</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Frontblende</strong></td>
+<td>Tasten eingedrückt, LEDs dunkel, Einschaltknopf ohne Kontakt</td>
+<td>alle LEDs leuchten, Knopf rastet ein, Abspann</td>
+<td><strong>Statuslichter</strong>: Übersicht aller Abschnitte</td>
+</tr>
+<tr>
+<td>–</td>
+<td><strong>Leere Buchten</strong></td>
+<td>nichts (leere 5¼-Zoll-Schächte)</td>
+<td>–</td>
+<td>freie Abschnitte aus Seeds; hier steht laut Lageplan die Werkstatt der Roboter</td>
+</tr>
+</tbody></table></div>
+<h3 id="22-die-geschichte-in-fünf-sätzen">2.2 Die Geschichte in fünf Sätzen</h3>
+<ol>
+<li>BABEL ist wieder an, aber vorne in den Laufwerken rührt sich nichts: Staub, Schrott, zerrissene Kabel.</li>
+<li>BYTE findet dort eine alte Werkplatine mit einer Montage, die noch geht, und baut daraus den ersten Helfer, ein Bit.</li>
+<li>Weil BYTE nicht alles allein tragen will, bringt er den Bits das Arbeiten bei: Zeile für Zeile, Ladung für Ladung.</li>
+<li>Schacht für Schacht laufen die Laufwerke wieder, und jedes repariert BYTEs Werkzeugkasten gleich mit.</li>
+<li>Am Ende rastet der Einschaltknopf ein, und die Bits arbeiten weiter, auch wenn keiner zuschaut.</li>
+</ol>
+<h3 id="23-ton">2.3 Ton</h3>
+<ul>
+<li><strong>Trocken, kurz, nie verletzend</strong> (BABEL-Ton). Höchstens <strong>zwei Zeilen</strong> je Meldung, keine Textwände.</li>
+<li>Ziele heißen nach dem, was kaputt ist („Lesekopf hängt“). Mengen stehen als Icons daneben.</li>
+<li>Systemtexte sind sachlich und im Klartext: „Schmelze B voll – Bit 3 wartet.“ Spott kommt nur von Robotern.</li>
+<li>Einfache Wörter: Akku, Ladung, Kiste, Ziel. Kein Fachwort ohne Bild.</li>
+<li>Alles ist ohne Ton verständlich (Handys sind stumm). Vibration ist nur eine Zusatz-Option.</li>
+</ul>
+<h3 id="24-byte-die-figur">2.4 BYTE, die Figur</h3>
+<p>Grüner Kastenroboter mit Antenne, herzlich im Ton, trocken im Inhalt. BYTE ist die <strong>Hand des Spielers</strong> und
+<strong>nicht programmierbar</strong>.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Wert</th>
+<th>BYTE</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Steuerung</td>
+<td>Tippen: gehen, abbauen, tragen, in Gebäude legen, aus Gebäuden nehmen, Bauplätze füllen, leere Bits zum Laden tragen, Werkzeuge/Upgrades einbauen</td>
+</tr>
+<tr>
+<td>Tragkraft</td>
+<td>4 (eine Sorte)</td>
+</tr>
+<tr>
+<td>Tempo</td>
+<td>3 Felder je 2 Takte</td>
+</tr>
+<tr>
+<td>Abbauen</td>
+<td>1 Takt je Stück</td>
+</tr>
+<tr>
+<td>Strom</td>
+<td><strong>braucht keinen</strong> (hängt am Netzteil des Laufwerks)</td>
+</tr>
+<tr>
+<td>In Herausforderungen</td>
+<td>nicht dabei</td>
+</tr>
+</tbody></table></div>
+<p>Sprüche (Beispiele): „Ein Bit. Klein, dumm, fleißig. Wie ich früher.“ · „Akku leer. Er schläft. Beneidenswert.“ ·
+„Das Ziel will 30 Schrauben. Es hätte auch ‚bitte‘ sagen können.“ · „Läuft. Fass nichts an.“ ·
+Umzug: „Ich hab gepackt. Also, ihr.“</p>
+<p>Andere Figuren: <strong>DUO</strong> (Geheim-Roboter, siehe 6.14) und Gast-Roboter aus anderen BABEL-Spielen (UNI, REX, LUNA, LILY
+über die BABEL-Verbindung) sind als Figur wählbar, mit den Werten von BYTE. DUO hat zusätzlich „Zwei in einem“: Er
+kann zwei Aufträge per Hand gleichzeitig ausführen (zwei Taps hintereinander), nur in der Kampagne.</p>
+<h3 id="25-die-crew-lehrer-und-besucher">2.5 Die Crew: Lehrer und Besucher</h3>
+<p>Jede neue Baustein-Familie bringt ein Roboter mit: ein kurzer Besuch, ein Satz, ein Beispielprogramm zum Ansehen, eine
+Übungsaufgabe (1–2 Minuten, überspringbar).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Familie</th>
+<th>Roboter</th>
+<th>Bild</th>
+<th>Kommt bei</th>
+<th>Satz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Reihenfolge (Tun)</td>
+<td><strong>BYTE</strong></td>
+<td>der Erste</td>
+<td>F1</td>
+<td>„Erst hin, dann nehmen, dann zurück. Revolutionär.“</td>
+</tr>
+<tr>
+<td>Schleife</td>
+<td><strong>LOOP</strong></td>
+<td>grüne Kugel im Metallring</td>
+<td>F2</td>
+<td>„Wiederhole es. Es wird wieder genauso. Diesmal mit Absicht.“</td>
+</tr>
+<tr>
+<td>Wenn / Wissen</td>
+<td><strong>GATE</strong></td>
+<td>UND-Gatter auf Beinen</td>
+<td>F4 (Wenn) und C1 (Sensoren)</td>
+<td>„Wenn voll, dann warten. Sonst: genehmigt. Leider.“</td>
+</tr>
+<tr>
+<td>Variable</td>
+<td><strong>OKTA</strong></td>
+<td>Krake, acht Arme</td>
+<td>D1</td>
+<td>„Blubb! Ich zähl mit. Bis acht. Dann wird's schwierig.“</td>
+</tr>
+<tr>
+<td>Eigene Bausteine</td>
+<td><strong>PATCH</strong></td>
+<td>blau, mit Pflastern (bleibt Anleitung)</td>
+<td>D4</td>
+<td>„Einmal geflickt, überall drin. Hält schon.“</td>
+</tr>
+<tr>
+<td>Liste</td>
+<td><strong>ASKI</strong></td>
+<td>Terminal</td>
+<td>B1</td>
+<td>„Eine Liste. Oben anfangen. Unten aufhören. Ich erklär's nicht nochmal.“</td>
+</tr>
+<tr>
+<td>Signal</td>
+<td><strong>MORSE</strong></td>
+<td>Funkantenne</td>
+<td>B2</td>
+<td>„Kurz, kurz, lang. Heißt: ‚Komm her.‘ Oder ‚Hilfe‘. Egal.“</td>
+</tr>
+</tbody></table></div>
+<p><strong>Besucher mit Aufträgen</strong> in den Leeren Buchten: <strong>VIRUS, ERROR, DAEMON</strong> (laut BABEL-Überarbeitung).
+<strong>DUO</strong>, zwei Hummeln, die zusammen ein Roboter sind: Geheim-Roboter, passt zum Thema „Bits koordinieren“.</p>
+<hr>
+<h2 id="3-spielablauf">3. Spielablauf</h2>
+<h3 id="31-die-ersten-30-minuten">3.1 Die ersten 30 Minuten</h3>
+<p>Grundsatz: <strong>ein neues Ding je Schritt, zeigen statt erklären.</strong> Höchstens ein Satz Text auf einmal, immer mit Bild.
+Ein pulsierender Finger oder ein leuchtender Rahmen zeigt, wo man tippt. Wer schneller ist, überspringt Hinweise,
+indem er es einfach tut. Die Zeiten folgen der Messung in 05 (F1 + erstes Bit ≈ 8 min, F2 fertig ≈ 18 min, F3 fertig
+≈ 37 min).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Zeit</th>
+<th>Was passiert</th>
+<th>Was gezeigt wird</th>
+<th>Neu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0:00</td>
+<td>BABEL-Intro (gemeinsame BabelWelt, überspringbar). Kamera fährt in den Festplatten-Schacht.</td>
+<td>–</td>
+<td>Ort</td>
+</tr>
+<tr>
+<td>0:30</td>
+<td>BYTE steht vor der Festplatte. Finger auf ein Feld.</td>
+<td>„Tipp, wo BYTE hin soll.“</td>
+<td>Gehen</td>
+</tr>
+<tr>
+<td>1:00</td>
+<td>Tipp auf die Schrott-Ader: BYTE baut ab und trägt (Stapel über dem Kopf). Kachel oben: <strong>F1 „Staub im Gehäuse“ · Schrott 0/6</strong>. Tipp aufs Ziel: abgeben.</td>
+<td>Lieferziel-Kachel</td>
+<td>Abbauen, Tragen, Liefern</td>
+</tr>
+<tr>
+<td>2:30</td>
+<td>F1 erfüllt, die Festplatte klackt. Frei: Bauplan <strong>Bit</strong>, Tun-Bausteine, 1 Adresse.</td>
+<td>ruhige Feier: LEDs laufen einmal durch</td>
+<td>Lieferziel</td>
+</tr>
+<tr>
+<td>3:00</td>
+<td>Die Montage zeigt die Kosten: <strong>3 Blech + 4 Draht</strong>. BYTE legt Schrott in die Schmelze (2 → 1 Blech) und Kupfer in die Ziehbank (1 → 2 Draht).</td>
+<td>Maschinen-LED-Leiste läuft</td>
+<td>Maschinen</td>
+</tr>
+<tr>
+<td>5:00</td>
+<td>BYTE legt die Teile in die Montage, tippt <strong>BAUEN</strong>. Bit 1 rollt heraus und blinkt fragend.</td>
+<td>–</td>
+<td>Bits</td>
+</tr>
+<tr>
+<td>5:30</td>
+<td>Tipp auf das Bit: Editor halb hoch, Karte bleibt sichtbar. Zeile 1 „gehe zu Schrott S“ ist vorgegeben. Unten liegen genau drei Kacheln: <strong>baue ab, gehe zu, lege ab</strong>. Ort wählen = Schmelze auf der Karte antippen.</td>
+<td>je Baustein ein Satz + Mini-Animation</td>
+<td><strong>erstes Programm</strong></td>
+</tr>
+<tr>
+<td>6:30</td>
+<td><strong>TESTEN</strong>: Das Bit läuft, die Zeile leuchtet, am Ende springt ein Pfeil nach oben. Tempo-Leiste 1×/2×/4× erscheint.</td>
+<td>„Am Ende fängt es wieder oben an.“</td>
+<td>Endlosschleife</td>
+</tr>
+<tr>
+<td>7:00</td>
+<td><strong>F2 „Erstes Blech“ · 10 Blech.</strong> Das Bit bringt Schrott, BYTE trägt Blech zum Ziel.</td>
+<td>Kachel mit Zahl</td>
+<td>parallel arbeiten</td>
+</tr>
+<tr>
+<td>8:00</td>
+<td>Kachel „Herausforderung #01 offen“ am Rand (nicht aufdrängen).</td>
+<td>–</td>
+<td>Herausforderungen</td>
+</tr>
+<tr>
+<td>10:00</td>
+<td>Das Bit soll Blech selbst bringen: <strong>nimm</strong>, gehe zu Ziel, lege ab. Es wartet an der Schmelze: gelb „Schmelze B hat noch kein Blech – warte“. Das Fach zeigt: 1 von 2 Schrott.</td>
+<td>erster Warte-Zustand, ruhig, ohne Ton</td>
+<td>Warten lesen</td>
+</tr>
+<tr>
+<td>12:00</td>
+<td>Zweites „baue ab“ (Tragkraft 2). Jetzt läuft die Kette: 8 Zeilen.</td>
+<td>Ertrag je Minute am Bit</td>
+<td>Verhältnis 2:1</td>
+</tr>
+<tr>
+<td>18:00</td>
+<td>F2 erfüllt. <strong>LOOP</strong> besucht. Frei: <strong>wiederhole n-mal</strong>, warte n Takte, Kiste, Markierungen, Schritt, 3 Adressen. Herausforderungen Gruppe 2.</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>19:00</td>
+<td>Erste Schleife: „wiederhole 2-mal: baue ab“ statt zwei Zeilen. Zeilenzähler 8 → 7.</td>
+<td>Klammer umschließt sichtbar</td>
+<td><strong>Schleife</strong></td>
+</tr>
+<tr>
+<td>21:00</td>
+<td><strong>F3 „Kabel für den Kopf“ · 10 Blech + 20 Draht.</strong> Bit 2 bauen, in der Montage „Programm übernehmen“ von Bit 1, dann den Ort ändern (Kupfer, Ziehbank).</td>
+<td>Knopf leuchtet einmal</td>
+<td>Kopieren</td>
+</tr>
+<tr>
+<td>24:00</td>
+<td>Kiste A als Zwischenlager. Sie wird voll (20): gelb „Kiste A voll – warte“, nach 60 Takten orange.</td>
+<td>Hinweis „Zweite Kiste?“</td>
+<td>Zustände lesen</td>
+</tr>
+<tr>
+<td>26:00</td>
+<td>Markierung: Kiste lange drücken → Farbe. <strong>Schritt</strong>-Knopf im Test.</td>
+<td>„Schritt für Schritt: ⏭“</td>
+<td>Markierungen, Schritt</td>
+</tr>
+<tr>
+<td>28:00</td>
+<td>Bit 3: Arbeit teilen (einer gräbt, einer trägt).</td>
+<td>–</td>
+<td>Arbeitsteilung</td>
+</tr>
+<tr>
+<td>30:00</td>
+<td>F3 läuft; die Tafel zeigt, was kommt (Presse, Schaber). F3 ist bei ≈ 37 min fertig.</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody></table></div>
+<p><strong>Nicht</strong> in den ersten 30 Minuten: Akku und Strom (ab F4, ≈ 52 min), Wenn (F4), Variablen, eigene Bausteine, Listen,
+Signale, Seeds, Ranglisten, Lacke. Vor F4 verbrauchen Bits keinen Akku; die Akku-Anzeige erscheint erst mit F4.</p>
+<h3 id="32-ein-typischer-spielabschnitt-ein-lieferziel-beispiel-f7-lesekopf-hängt">3.2 Ein typischer Spielabschnitt (ein Lieferziel, Beispiel F7 „Lesekopf hängt“)</h3>
+<ol>
+<li><strong>Tafel lesen</strong> (Tipp auf das Ziel): 4 Leseköpfe + 4 Motoren, Teilebaum mit fehlenden Teilen, was das Ziel freischaltet.</li>
+<li><strong>Planen:</strong> Lesekopf = 1 Spule + 1 Feder + 2 Draht an der Lötstation; Motor = 2 Spulen + 1 Blech + 2 Schrauben am Wickler.
+Wo stehen Ziehbank, Presse, Wickler? Wie viele Adressen sind frei (7)?</li>
+<li><strong>Bauen:</strong> Bauplätze setzen (Geist auf der Karte, „HIER BAUEN“), BYTE oder Bits füllen sie.</li>
+<li><strong>Programmieren:</strong> neue Bits bauen oder alte umstellen; Programme aus der Bibliothek kopieren und anpassen.</li>
+<li><strong>Testen:</strong> Schritt-Modus, Zeile leuchtet; Fehler im Klartext beheben.</li>
+<li><strong>Laufen lassen und verbessern:</strong> Engpass-Ansicht zeigt die volle Lötstation; ein Bit wartet mit Draht, weil die Spule
+fehlt → mit <code>wenn ist fertig</code> (F6) lösen. Die reine Wartezeit liegt bei etwa 2–5 Minuten.</li>
+<li><strong>Ziel erfüllt:</strong> Animation am Laufwerk, Freischaltungen als Kacheln, ein Satz. Nebenher ist eine Herausforderung offen.</li>
+</ol>
+<p>Faustregel (gemessen): <strong>≈ 4/5 der Zeit bauen, programmieren, verbessern; ≈ 1/5 warten.</strong> Eine Sitzung kann 5 Minuten
+dauern: Beim Wiedereinstieg steht die Werkstatt genau dort, wo man aufgehört hat, und die Ziel-Kachel sagt, was fehlt.</p>
+<h3 id="33-wie-die-kampagne-führt">3.3 Wie die Kampagne führt</h3>
+<ul>
+<li><strong>Immer genau ein Lieferziel offen</strong>, der Reihe nach (32 Ziele in 4 Abschnitten).</li>
+<li>Jedes Ziel schaltet frei: Bausteine, Maschinen, Rezepte, Upgrades, Adressen (mehr Bits), Kartenstufen.</li>
+<li><strong>Lehrplan:</strong> Reihenfolge (F1) → Schleife (F2) → Wenn mit Strom (F4) und sonst/fertig (F6) → Wissen (C1–C5) → Variable
+(D1–D2) → eigene Bausteine (D4–D5) → Liste (B1) → Signal (B2) → Bits versorgen und bauen Bits (B3–B4).</li>
+<li>Neue Familie = Lehrer-Besuch + Übungsaufgabe. Neue Kartenstufe = weitere Wege, Fundstücke, besondere Felder.</li>
+<li><strong>Dauerziele</strong> (D4, B5): eine Rate halten, ein Balken füllt sich (siehe 4.10).</li>
+<li>Herausforderungen öffnen sich nebenher, nie Pflicht. Jedes Ziel ist mit einfachen Programmen schaffbar (viele Bits,
+wenig Eleganz).</li>
+<li>Nach der Kampagne: Leere Buchten (Seeds), Herausforderungen, Wochenaufgabe.</li>
+</ul>
+<hr>
+<h2 id="4-alle-regeln">4. Alle Regeln</h2>
+<h3 id="41-karte-und-felder">4.1 Karte und Felder</h3>
+<ul>
+<li><strong>Raster aus Quadraten.</strong> Bits und BYTE gehen nur waagerecht und senkrecht, kürzester Weg (Breitensuche).</li>
+<li>Jeder Abschnitt wächst in <strong>drei Kartenstufen</strong> (6.6). Wischen = verschieben, zwei Finger = zoomen (60/90/140 px je
+Feld), Übersicht-Knopf zeigt alles.</li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Feldart</th>
+<th>begehbar</th>
+<th>Verhalten</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Boden</strong></td>
+<td>ja</td>
+<td>darauf darf man bauen und Ware ablegen (Stapel bis <strong>10 Stück einer Sorte</strong>, kein Verfall)</td>
+</tr>
+<tr>
+<td><strong>Ader</strong> (Schrott, Kupfer, Silizium, Kunststoff)</td>
+<td>nein</td>
+<td>erschöpft sich <strong>nie</strong>; je Ader-Feld baut <strong>nur ein Bit gleichzeitig</strong> ab („Ader besetzt – warte“); Gruppen von 2–6 Feldern</td>
+</tr>
+<tr>
+<td><strong>Staubflusen</strong></td>
+<td>nein</td>
+<td>Vorrat höchstens <strong>5 Staub</strong>; wächst <strong>1 Staub je 40 Takte</strong> nach (3 je Minute); leer → gelb „keine Flusen – warte“</td>
+</tr>
+<tr>
+<td><strong>Hindernis</strong></td>
+<td>nein</td>
+<td>einmalig: Staubhaufen (20 Staub), Schraubenhaufen (12 Schrott), Kabelknäuel (erst 6 Kupfer, dann 4 Kunststoff; braucht Schaber); danach Boden</td>
+</tr>
+<tr>
+<td><strong>Lüftergitter</strong></td>
+<td>ja</td>
+<td>kein Abbau; nur hier steht ein <strong>Staubsammler</strong></td>
+</tr>
+<tr>
+<td><strong>Lichtfeld</strong></td>
+<td>ja</td>
+<td>kein Abbau; eine <strong>Lichtzelle</strong> liefert hier doppelt</td>
+</tr>
+<tr>
+<td><strong>Engstelle</strong> (Tür, Kreuzung, Gang)</td>
+<td>ja, <strong>ein Bit zur Zeit</strong></td>
+<td>nur in Herausforderungen und Wochenaufgaben; wer wartet, steht an („Engstelle besetzt – stehe an“)</td>
+</tr>
+<tr>
+<td><strong>Ziel</strong> (Laufwerk)</td>
+<td>nein</td>
+<td>nimmt Lieferungen an (4.9)</td>
+</tr>
+<tr>
+<td><strong>Notstrom-Buchse</strong></td>
+<td>nein</td>
+<td>fest am Ziel, 1×1 (4.7)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Gebäude belegen 1×1 oder 2×2 Felder und sind nicht begehbar. <strong>Keine Förderbänder, keine Rutschen, keine Schienen.</strong>
+Einziger Transport ohne Bit ist der Auswurf von Maschinen Stufe III (ein Feld weit).</li>
+<li><strong>Bits überlappen:</strong> Beliebig viele Bits dürfen auf einem Feld stehen und durcheinander hindurchgehen. Nur drei Dinge
+fassen einen Bit: <strong>Ader-Feld</strong> (Abbau), <strong>Ladeplatz/Notstrom-Buchse</strong> (Laden) und <strong>Engstelle</strong> (Durchgang).</li>
+<li><strong>Andockplatz</strong> = begehbares Feld direkt neben einem Gebäude, Vorkommen oder Ziel (oben, unten, links, rechts).
+1×1 hat bis 4, 2×2 bis 8. Keine Reservierung an Maschinen und Kisten; beliebig viele Bits arbeiten gleichzeitig dort.</li>
+</ul>
+<h3 id="42-gebäude-bauplätze-lager">4.2 Gebäude, Bauplätze, Lager</h3>
+<ul>
+<li><strong>Bauen:</strong> Gebäude im BAUEN-Blatt wählen, Geist auf der Karte platzieren, „HIER BAUEN“. Es entsteht ein <strong>Bauplatz</strong>
+(Gerüst). Sobald die Bau-Kosten hineingelegt sind (von BYTE oder von Bits mit <code>lege ab</code>), steht das Gebäude sofort.
+Bits können ab B4 selbst Bauplätze setzen (<code>baue Gebäude</code>).</li>
+<li><strong>Abriss:</strong> Tipp → Abreißen gibt alle Bau-Kosten zurück (Ware liegt danach auf dem Bauplatz-Feld bzw. Nachbarfeldern).</li>
+<li><strong>Schilder:</strong> Jedes Gebäude bekommt beim Bau automatisch ein Schild: Art + Buchstabe, fortlaufend im Abschnitt
+(„Kiste A“, „Schmelze B“, … Z, AA, AB). Ader-Gruppen bekommen ein Schild, sobald ein Programm sie nennt. Ein
+Buchstabe wird nicht neu vergeben, solange ein Programm ihn nennt.</li>
+<li><strong>Kiste</strong> (1×1): <strong>20 Stück einer Sorte</strong>. Die erste Sorte bestimmt sie; leer ist sie wieder frei.</li>
+<li><strong>Großkiste</strong> (2×2): <strong>4 Fächer × 25</strong>, je Fach eine Sorte (das einzige gemischte Lager).</li>
+<li><strong>Lift</strong> (1×1): eine Lift-Kiste (30, eine Sorte), die <strong>in allen Abschnitten dieselbe</strong> ist.</li>
+<li><strong>Boden:</strong> Was abgelegt wird, bleibt liegen (10 Stück einer Sorte je Feld).</li>
+<li>Alle Bau-Kosten stehen in 6.4/6.5.</li>
+</ul>
+<h3 id="43-bits">4.3 Bits</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Bit</strong> (ab F1)</th>
+<th><strong>Lastbit</strong> (ab D3)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aussehen</td>
+<td>kleiner Würfel auf Raupen, LED-Auge</td>
+<td>flacher Wagen mit Ladefläche</td>
+</tr>
+<tr>
+<td>Tragkraft</td>
+<td><strong>2 → 4 → 8</strong></td>
+<td>16 (fest)</td>
+</tr>
+<tr>
+<td>Tempo</td>
+<td><strong>1 Feld je Takt → 1,5 → 2</strong></td>
+<td>1 Feld je 2 Takte</td>
+</tr>
+<tr>
+<td>Akku</td>
+<td><strong>600 → 1200 → 2400</strong></td>
+<td>2400</td>
+</tr>
+<tr>
+<td>Speicher (Zeilen)</td>
+<td><strong>24 → 48 → 96</strong></td>
+<td>48</td>
+</tr>
+<tr>
+<td>Werkzeug</td>
+<td>Kralle (immer) oder Schaber oder Sauger</td>
+<td>keins, <strong>kann nicht abbauen</strong></td>
+</tr>
+<tr>
+<td>Kosten</td>
+<td>3 Blech + 4 Draht, 20 Takte</td>
+<td>6 Blech + 2 Motoren + 1 Steuerplatine, 40 Takte</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Hände:</strong> immer <strong>eine Sorte</strong>, höchstens Tragkraft Stück.</li>
+<li><strong>Werkzeug:</strong> Ein eingebautes Werkzeug ersetzt die Kralle. Kralle baut alles ab (2 Takte je Stück); <strong>Schaber</strong> nur
+Adern und Kabelknäuel (1 Takt); <strong>Sauger</strong> nur Staub (Flusen, Staubhaufen), 1 Takt, nimmt <strong>2 Staub</strong> auf einmal.
+Ausbauen per Tipp (BYTE); das Werkzeug liegt dann am Boden, der Bit hat wieder die Kralle.</li>
+<li><strong>Upgrades</strong> (Tragkraft, Tempo, Akku, Speicher je II und III) entstehen als Teil an der Montage und werden <strong>einzeln</strong>
+eingebaut: BYTE per Tipp oder ein Bit mit <code>lege ab in [Bit]</code> (Ziel-Bit steht auf einem Andockplatz oder demselben
+Feld). Stufe III setzt II voraus. Stufen zeigen sich als Punkte auf der LED-Leiste. Schneller kostet <strong>nicht</strong> mehr
+Akku je Feld.</li>
+<li><strong>Adressen:</strong> Jedes Bit braucht eine Adresse im Steuerchip des Abschnitts (Höchstzahl, 6.6). Ein Lastbit belegt eine
+wie ein Bit. Bits bleiben in ihrem Abschnitt.</li>
+<li><strong>Kennfarbe + Nummer:</strong> 6 Kennfarben, Nummer eindeutig („Bit 4“). Ring in Kennfarbe, Zahlschild, Ladung als Quadrat
+in Rohstofffarbe.</li>
+<li><strong>Neuer Abschnitt:</strong> Umzugspaket mit 4 Bits (Grundwerte), 20 Blech, 20 Draht.</li>
+</ul>
+<h3 id="44-speicher">4.4 Speicher</h3>
+<ul>
+<li>Ein Bit fasst so viele <strong>Zeilen</strong>, wie sein Speicher erlaubt (24/48/96).</li>
+<li>Zählweise: jeder Baustein in der Liste = 1 Zeile; eine Klammer = 1 Zeile, ihr Inhalt extra; „sonst“ zählt nicht extra;
+Bedingungen und Werte in Lücken zählen nicht; ein <strong>eigener Baustein = 1 Zeile</strong>, egal wie lang.</li>
+<li>Zu langes Programm: Zeilenzähler im Kopf rot („27 / 24 ZEILEN“), Bit startet nicht.</li>
+<li>Begründung: Das längste nötige Programm in Abschnitt 1 hat 24 Zeilen (gemessen); Speicher II gibt es erst ab C6,
+eigene Bausteine ab D4. Danach wird der Speicher zum sanften Druck hin zu eigenen Bausteinen.</li>
+</ul>
+<h3 id="45-ausführungsmodell">4.5 Ausführungsmodell</h3>
+<p><strong>Ablauf eines Takts</strong> (immer gleich, ohne Zufall – jeder Ablauf ist wiederholbar):</p>
+<ol>
+<li><strong>Maschinen</strong> arbeiten einen Takt weiter (fertige Stücke landen im Ausgang; Auswurf Stufe III).</li>
+<li><strong>Staub</strong> wächst nach.</li>
+<li><strong>Bits</strong> kommen dran: wer schon länger wartet zuerst, bei Gleichstand die kleinere Nummer. Jeder Bit tut genau eines:<ul>
+<li>mitten in einer Tun-Aktion → einen Takt weiter;</li>
+<li>frei → liest Denk-Bausteine ohne Zeit, bis er auf einen Tun-Baustein oder ein <code>warte</code> trifft, und beginnt ihn.
+<strong>Denkgrenze: höchstens 20 Denk-Bausteine je Takt</strong>, danach endet sein Zug („denkt …“). Dreht er sich 3 Runden
+ohne Tun, kommt der Hinweis „Dieser Bit denkt im Kreis und tut nichts.“ (kein Fehler).</li>
+</ul>
+</li>
+<li><strong>Generatoren und Lichtzellen</strong> füllen ihren Speicher.</li>
+</ol>
+<p><strong>Wirkung am Ende:</strong> Eine Tun-Aktion wirkt in ihrem letzten Takt (Ware wechselt erst dann die Hand).</p>
+<p><strong>Dauer und Akku je Aktion</strong> (Akku: <strong>1 Ladung je aktivem Takt</strong>, Gehen <strong>1 je Feld</strong>, Denken und Warten <strong>0</strong>):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Dauer</th>
+<th>Akku</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>gehe zu</td>
+<td>Felder ÷ Tempo, aufgerundet (Grund 1 Takt je Feld) · 0, wenn schon da</td>
+<td>1 je Feld</td>
+</tr>
+<tr>
+<td>baue ab</td>
+<td>Kralle 2 Takte, Schaber/Sauger 1 Takt; <strong>1 Stück</strong> (Sauger 2 Staub)</td>
+<td>2 bzw. 1</td>
+</tr>
+<tr>
+<td>nimm / lege ab</td>
+<td>1 Takt je Übergabe (egal wie viele Stück)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>lade auf</td>
+<td>so lange wie nötig (30 Ladung je Takt)</td>
+<td>gewinnt Ladung</td>
+</tr>
+<tr>
+<td>stelle Rezept ein</td>
+<td>2 Takte</td>
+<td>2</td>
+</tr>
+<tr>
+<td>lade Bit auf</td>
+<td>2 Takte</td>
+<td>2</td>
+</tr>
+<tr>
+<td>gib Programm</td>
+<td>2 Takte</td>
+<td>2</td>
+</tr>
+<tr>
+<td>baue Gebäude</td>
+<td>10 Takte</td>
+<td>10</td>
+</tr>
+<tr>
+<td>warte n Takte</td>
+<td>n Takte</td>
+<td>0</td>
+</tr>
+<tr>
+<td>warte bis / warte auf / nimm erstes (leer)</td>
+<td>bis es so weit ist</td>
+<td>0</td>
+</tr>
+<tr>
+<td>alle anderen Bausteine</td>
+<td>0 Takte</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Tragen macht nicht langsamer und kostet nicht mehr.</li>
+<li>Der Akku wird <strong>beim Beginn</strong> einer Aktion bezahlt (beim Gehen der ganze Weg). Reicht er nicht, beginnt der Bit sie
+nicht und bleibt stehen: grau, Blitz, „Akku leer“. Er denkt weiter und darf <code>lade auf</code> ausführen, wenn er an einem
+Ladeplatz steht.</li>
+<li><strong>Woran ein Bit arbeitet:</strong> <code>nimm</code>, <code>lege ab</code>, <code>baue ab</code>, <code>stelle Rezept ein</code>, <code>lade auf</code> wirken auf den <strong>Merk-Ort</strong>
+(das, wohin er zuletzt gegangen ist), außer man gibt einen Ort an (<code>nimm aus Kiste A</code>); dann muss er dort andocken.</li>
+<li><strong>Endlosschleife:</strong> Am Programmende springt der Bit ohne Zeit nach oben. Leeres Programm: steht („kein Programm“).</li>
+<li><strong>Spieler-Stopp:</strong> Bit antippen → Anhalten/Weiter; eine laufende Tun-Aktion wird zu Ende gebracht.</li>
+<li><strong>Programm ändern:</strong> Öffnet man den Editor eines laufenden Bits, pausiert er. Nach der Änderung beginnt er oben; die
+Hände behalten ihre Ware; <strong>lokale Zettel werden auf 0 gesetzt</strong>, gemeinsame bleiben.</li>
+</ul>
+<h3 id="46-warten-gelb-und-fehler-rot">4.6 Warten (gelb) und Fehler (rot)</h3>
+<p>Grundregel: <strong>Warten</strong>, wenn die Welt das Problem von selbst lösen kann. <strong>Fehler (Bit hält an)</strong>, wenn nur das Programm
+es lösen kann.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Lage</th>
+<th>Was passiert</th>
+<th>Anzeige</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kiste/Fach voll bei <code>lege ab</code></td>
+<td>wartet, bis alles abgelegt ist</td>
+<td>gelb „Kiste A voll – warte“</td>
+</tr>
+<tr>
+<td>nichts da bei <code>nimm</code></td>
+<td>wartet, bis ≥ 1 Stück (bzw. genau n) in der Hand ist</td>
+<td>gelb „Schmelze B hat noch kein Blech – warte“</td>
+</tr>
+<tr>
+<td>Ader besetzt / Flusen leer</td>
+<td>wartet</td>
+<td>gelb „Ader besetzt – warte“</td>
+</tr>
+<tr>
+<td>Ladeplatz besetzt</td>
+<td>wartet</td>
+<td>gelb „Ladeplatz C besetzt – stehe an“</td>
+</tr>
+<tr>
+<td>Engstelle besetzt</td>
+<td>steht an</td>
+<td>gelb „Engstelle besetzt – stehe an“</td>
+</tr>
+<tr>
+<td>Ziel will diese Sorte gerade nicht (Menge voll, D6 falsche Reihenfolge)</td>
+<td>wartet</td>
+<td>gelb „Ziel braucht kein Blech mehr“ / „Spur 7 will einen Motor“</td>
+</tr>
+<tr>
+<td>Ladeplatz ohne Strom bei <code>lade auf</code></td>
+<td><strong>lade auf endet sofort</strong>, Bit fährt weiter</td>
+<td>gelber Hinweis „Station ohne Strom“ (2 s)</td>
+</tr>
+<tr>
+<td>Akku reicht nicht</td>
+<td>bleibt stehen</td>
+<td>grau mit Blitz „Akku leer“</td>
+</tr>
+<tr>
+<td>Hände voll mit anderer Sorte bei <code>nimm</code>/<code>baue ab</code></td>
+<td>hält an</td>
+<td>rot „Ich trage schon Kupfer“</td>
+</tr>
+<tr>
+<td>Maschine nutzt die Sorte in <strong>keinem</strong> ihrer freien Rezepte</td>
+<td>hält an</td>
+<td>rot „Ziehbank nimmt kein Schrott“</td>
+</tr>
+<tr>
+<td>Ziel will die Sorte im ganzen offenen Ziel nicht</td>
+<td>hält an</td>
+<td>rot „Ziel will kein Kupfer“</td>
+</tr>
+<tr>
+<td>Ort gibt es nicht / Auswahl findet nichts</td>
+<td>hält an</td>
+<td>rot „Keine Kiste mit Draht gefunden“</td>
+</tr>
+<tr>
+<td>Ort unerreichbar</td>
+<td>hält an</td>
+<td>rot „Kein Weg zu Fahne B“</td>
+</tr>
+<tr>
+<td><code>nimm</code>/<code>baue ab</code>/<code>lege ab</code> ohne anzudocken</td>
+<td>hält an</td>
+<td>rot „Ich stehe an nichts – erst ‚gehe zu‘“</td>
+</tr>
+<tr>
+<td>falsches Werkzeug</td>
+<td>hält an</td>
+<td>rot „Schaber kann keinen Staub“</td>
+</tr>
+<tr>
+<td><code>lege ab</code> mit leeren Händen</td>
+<td>tut nichts (0 Takte)</td>
+<td>grauer Eintrag im Verlauf „nichts zum Ablegen“</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Wer <strong>länger als 60 Takte</strong> gelb wartet, wird <strong>orange</strong> („wartet schon lange“).</li>
+<li>„Auswahl findet nichts“ ist ein Fehler, damit kein Bit still wartet. Wer warten will, schreibt <code>warte bis gibt es […]</code>.</li>
+<li>Rot heißt „hier steht etwas“, nicht „verloren“. Fehler kosten nur Zeit.</li>
+</ul>
+<h3 id="47-energie">4.7 Energie</h3>
+<p>Gilt in der Kampagne <strong>ab F4</strong> (vorher kein Verbrauch) und in den Leeren Buchten immer. In Herausforderungen sind Akkus
+unendlich, außer in Gruppe 8.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Akku</strong></td>
+<td>600 / 1200 / 2400 (Lastbit 2400). Verbrauch: 1 je aktivem Takt, 1 je Feld; Denken und Warten 0</td>
+</tr>
+<tr>
+<td><strong>lade auf</strong></td>
+<td>Bit steht an einem <strong>Ladeplatz</strong> (oder an der Notstrom-Buchse) und führt <code>lade auf [bis voll / bis n %]</code> aus. Lädt <strong>30 Ladung je Takt</strong> aus dem Netz, nur das Fehlende; danach volle Akkupacks in seinen Händen. Ein Ladeplatz lädt <strong>einen Bit zur Zeit</strong>. <strong>Kein Strom → endet sofort</strong>, gelber Hinweis</td>
+</tr>
+<tr>
+<td><strong>Netz</strong></td>
+<td>Ein Ladeplatz zieht aus allen <strong>Generatoren und Lichtzellen im Umkreis von 5 Feldern</strong> (Abstand waagerecht + senkrecht, Leitung als Leuchtspur gezeichnet, kein Kabelbau)</td>
+</tr>
+<tr>
+<td><strong>Generator</strong> (2×2)</td>
+<td>Fach 20 (Staub oder Brikett, mit <code>lege ab</code>). Nimmt ein Stück Brennstoff (Brikett zuerst), sobald die Glut leer ist: <strong>Staub = 60 Ladung, Brikett = 240</strong>. Gibt höchstens <strong>10 Ladung je Takt</strong> (Stufe II: 20) in seinen <strong>Speicher (2000)</strong>, nur solange dort Platz ist</td>
+</tr>
+<tr>
+<td><strong>Lichtzelle</strong> (1×1)</td>
+<td>1 Ladung je Takt (auf Lichtfeld 2) in einen eigenen Speicher (500), ohne Brennstoff</td>
+</tr>
+<tr>
+<td><strong>Notstrom-Buchse</strong></td>
+<td>fest am Ziel jedes Abschnitts, <strong>unendlich</strong>, aber nur <strong>3 Ladung je Takt</strong> und ein Platz. Am Anfang einzige Quelle. Kein Festsitzen möglich</td>
+</tr>
+<tr>
+<td><strong>Leerer Bit</strong></td>
+<td>bleibt stehen, verliert nichts, trägt weiter. BYTE trägt ihn per Tipp zum nächsten Ladeplatz; dort lädt er von selbst bis voll und läuft an derselben Zeile weiter. Ab B4 kann ein anderer Bit ihn mit <code>lade Bit auf</code> wecken</td>
+</tr>
+<tr>
+<td><strong>Akkupack</strong></td>
+<td>Ware (Bauplan B3), trägt 500 Ladung; wird mit <code>lade auf</code> gefüllt, mit <code>lade Bit auf</code> geleert</td>
+</tr>
+<tr>
+<td><strong>Strom brauchen nicht</strong></td>
+<td>BYTE, Maschinen, Kisten</td>
+</tr>
+</tbody></table></div>
+<p>Merkzahlen: Ein fleißiger Bit verbraucht im Dauerlauf bis 117 Ladung/min, in einer echten Fabrik <strong>≈ 48/min</strong>
+(gemessen) → <strong>≈ 12 Minuten je Akku I</strong>. Ein Staub-Bit (Kralle) schafft ≈ 8 Staub/min. Laden von leer auf voll
+(Akku I): 20 Takte. Mit „laden bei Akku unter 30 %“ arbeiten <strong>14–20 %</strong> der Bit-Zeit für Strom (Ziel 10–20 %).</p>
+<p>Warum ohne Uhr spaßig: Mehr Bits → mehr Staub. Das ist ein Lieferketten-Rätsel wie jedes andere, das den eigenen Bits
+dient. Es gibt <code>wenn mein Akku unter n %</code> und <code>warte bis</code> einen Grund. Kein Verlieren, keine Abwärtsspirale.</p>
+<h3 id="48-maschinen-und-rezepte">4.8 Maschinen und Rezepte</h3>
+<ul>
+<li>Jede Maschine hat <strong>je Zutat ein Fach (10)</strong> und <strong>einen Ausgang (10)</strong>. Sie arbeitet, wenn alle Zutaten des
+eingestellten Rezepts da sind und der Ausgang Platz hat. <strong>Keine Maschine braucht Strom.</strong></li>
+<li><strong>Rezept wählen:</strong> Tipp auf die Maschine; ab D2 auch mit <code>stelle Rezept ein</code>. Eine Maschine mit nur einem freien
+Rezept stellt es selbst ein. Beim Umstellen wird das laufende Stück fertig.</li>
+<li><strong>Annehmen:</strong> Eine Maschine nimmt <strong>jede Sorte, die in einem ihrer freien Rezepte vorkommt</strong>. Was nicht zum
+eingestellten Rezept passt, wartet im Fach (und darf mit <code>nimm [Sorte]</code> zurückgenommen werden). Rot nur, wenn kein
+Rezept der Maschine die Sorte nutzt.</li>
+<li><code>nimm</code> an einer Maschine nimmt aus dem <strong>Ausgang</strong>; <code>lege ab</code> legt ins passende <strong>Fach</strong>.</li>
+<li><strong>Stufen</strong> (gleiche Größe, ganze Schritte, keine Prozent):</li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Wirkung</th>
+<th>Kosten (Einbau mit <code>lege ab</code> oder Tipp)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>I</td>
+<td>wie in der Tabelle</td>
+<td>–</td>
+</tr>
+<tr>
+<td>II</td>
+<td><strong>halbe Dauer</strong>; Generator 20 statt 10 je Takt</td>
+<td>1 Getriebesatz (ab C7)</td>
+</tr>
+<tr>
+<td>III</td>
+<td>Fächer und Ausgang fassen 30; <strong>Auswurf:</strong> fertige Teile gehen von selbst in eine angrenzende Kiste oder ins passende Fach einer angrenzenden Maschine (ein Feld weit)</td>
+<td>1 Auswurfsatz (ab D5)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Montage:</strong> Fächer 4 → 1, baut nach <strong>Bauplänen</strong> (6.4). Teile-Baupläne (Werkzeuge, Upgrades, Sätze, Baugruppen,
+Akkupack) laufen wie ein Rezept, solange Teile da sind. <strong>Bits und Lastbits</strong> baut sie je Auftrag (Knopf BAUEN) und
+nur, wenn eine Adresse frei ist (sonst gelb „keine Adresse frei“). Ab B3 gibt es den <strong>Dauerauftrag</strong>: „Baue Bits,
+solange Adressen frei sind“ mit einer <strong>Programm-Vorlage</strong> aus der Bibliothek; jedes neue Bit startet damit an einer
+markierten Stelle. Ein neues Bit erscheint auf einem freien Andockplatz der Montage.</li>
+<li><strong>Staubsammler</strong> (1×1, nur auf Lüftergitter): fängt 1 Staub je 20 Takte (6/min), fasst 10; Bits nehmen mit <code>nimm</code>.</li>
+</ul>
+<h3 id="49-lieferziele">4.9 Lieferziele</h3>
+<ul>
+<li>Das Ziel (Laufwerk) zeigt eine <strong>Tafel</strong>: verlangte Mengen, Teilebaum mit fehlenden Teilen, Freischaltungen.</li>
+<li>Geliefert wird mit <code>lege ab</code> am Ziel (BYTE per Tipp oder Bits). Gelieferte Teile werden verbraucht.</li>
+<li>Das Ziel nimmt nur, was das offene Ziel <strong>noch braucht</strong>. Überzähliges einer verlangten Sorte: Bit wartet gelb. Eine
+Sorte, die das offene Ziel gar nicht verlangt: rot.</li>
+<li>Erfüllt: Reparatur-Animation, Freischaltungen als Kacheln, ein Satz. Das nächste Ziel öffnet sofort.</li>
+<li><strong>D6 „Der Reihe nach“:</strong> Das Laufwerk nimmt nur das jeweils nächste Teil der Spur an; sonst gelb „Spur 7 will einen Motor“.</li>
+<li><strong>Dauerziele (D4, B5):</strong> Der Balken (10 Kästchen) prüft jede Minute (120 Takte), wie viel je verlangter Sorte in
+dieser Minute geliefert wurde. Er wächst um <strong>2 Kästchen × Erfüllung der langsamsten Sorte</strong> (höchstens 100 %). Bei
+voller Rate ist er nach 5 Minuten voll. Er fällt nie zurück. Keine Sekunden-Anzeige.</li>
+<li>B4 „Selbst gebaut“ zählt Bits, die die Montage ohne Tipp von BYTE baut und die in die Frontblende einziehen
+(ein Bit gilt als eingezogen, wenn er das Ziel erreicht und dort andockt).</li>
+</ul>
+<h3 id="410-was-die-welt-anzeigt">4.10 Was die Welt anzeigt</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ding</th>
+<th>Grün</th>
+<th>Gelb</th>
+<th>Orange</th>
+<th>Rot</th>
+<th>Grau</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bit</td>
+<td>arbeitet</td>
+<td>wartet (Grund im Klartext)</td>
+<td>wartet &gt; 60 Takte</td>
+<td>Fehler, Zeile rot</td>
+<td>ruht / kein Programm / Akku leer (Blitz)</td>
+</tr>
+<tr>
+<td>Maschine</td>
+<td>arbeitet</td>
+<td>wartet auf Zutat (Bild der Zutat) oder Ausgang voll</td>
+<td>wartet &gt; 60 Takte</td>
+<td>–</td>
+<td>kein Rezept</td>
+</tr>
+<tr>
+<td>Kiste</td>
+<td>Platz frei</td>
+<td>voll</td>
+<td>–</td>
+<td>–</td>
+<td>leer</td>
+</tr>
+<tr>
+<td>Generator</td>
+<td>Strom fließt</td>
+<td>Brennstoff unter 5</td>
+<td>–</td>
+<td>–</td>
+<td>leer</td>
+</tr>
+</tbody></table></div>
+<p>In der Engpass-Ansicht bekommen die drei größten Engpässe zusätzlich einen <strong>roten Rahmen mit „!“</strong> (7.6). Rot ist
+sonst nur für Fehler da.</p>
+<h3 id="411-offline-verhalten-und-speichern">4.11 Offline-Verhalten und Speichern</h3>
+<ul>
+<li><strong>Die Werkstatt läuft nur, solange die App offen ist</strong>, und <strong>nur der offene Abschnitt</strong> läuft. Beim Wiedereinstieg
+steht alles genau dort, wo man aufgehört hat. Keine Nachrechnung, keine Uhr. Der Lift verbindet die Abschnitte trotzdem.</li>
+<li>Gespeichert wird beim Pausieren, beim Wechsel in den Hintergrund und alle 30 Sekunden.</li>
+<li>Je Bit: Nummer, Position, Blickrichtung, Akku, Hände, Werkzeug, Upgrades, Programm-Name, aktuelle Zeile mit
+Aufrufstapel, laufende Aktion mit Rest-Takten, Merk-Ort, beanspruchtes Ader-Feld, Warte-Grund, lokale Zettel und
+Listen, Verlauf (50 Zeilen). Je Abschnitt: Karte, Gebäude mit Inhalt und Stufe, Bauplätze, Markierungen, gemeinsame
+Zettel und Listen, Ziel-Stand, Takt-Zähler. Global: Bibliothek, Freischaltungen, Herausforderungen (3 Lösungsplätze
+je Aufgabe), Wochen-Archiv, Erfolge, Lacke, Einstellungen.</li>
+</ul>
+<hr>
+<h2 id="5-die-sprache-der-bits">5. Die Sprache der Bits</h2>
+<h3 id="51-formen-und-farben">5.1 Formen und Farben</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Aussehen</th>
+<th>Passt wohin</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Befehl</strong></td>
+<td>breite Kachel</td>
+<td>in die Liste</td>
+</tr>
+<tr>
+<td><strong>Klammer</strong></td>
+<td>Kachel mit Bauch (Seitenleiste + kurzer Fuß, keine End-Zeile)</td>
+<td>in die Liste; umschließt Zeilen</td>
+</tr>
+<tr>
+<td><strong>Bedingung</strong></td>
+<td>Sechseck, ja/nein</td>
+<td>in Sechseck-Lücken (wenn, solange, warte bis)</td>
+</tr>
+<tr>
+<td><strong>Wert</strong></td>
+<td>Pille, liefert Zahl, Sorte, Ort, Bit oder Liste</td>
+<td>in runde Lücken</td>
+</tr>
+<tr>
+<td><strong>Kopf</strong></td>
+<td>Kachel mit gewölbtem Dach</td>
+<td>nur oben auf der Seite eines eigenen Bausteins</td>
+</tr>
+</tbody></table></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Familie</th>
+<th>Farbe</th>
+<th>Reiter</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tun</td>
+<td>Amber #FFB000</td>
+<td>TUN</td>
+</tr>
+<tr>
+<td>Steuern</td>
+<td>Lila #B46CFF</td>
+<td>STEUERN</td>
+</tr>
+<tr>
+<td>Wissen</td>
+<td>Cyan #5CD6FF</td>
+<td>WISSEN</td>
+</tr>
+<tr>
+<td>Daten (Zettel, Listen)</td>
+<td>Grün #5BE37D</td>
+<td>DATEN</td>
+</tr>
+<tr>
+<td>Funktionen (eigene Bausteine)</td>
+<td>Weiß #ECE4D4</td>
+<td>EIGENE</td>
+</tr>
+<tr>
+<td>Signale</td>
+<td>Rosa #FF8FCF (offen, 9.)</td>
+<td>SIGNALE</td>
+</tr>
+</tbody></table></div>
+<p>Nie nur Farbe: jede Familie hat ihre Form, der Reiter das Wort, die Farbhilfe einen Buchstaben (T/S/W/D/E/G).</p>
+<h3 id="52-alle-38-bausteine">5.2 Alle 38 Bausteine</h3>
+<p>Schreibweise: <code>[Lücke]</code> = Parameter, den man antippt und auf einem Blatt wählt. „Frei“ = Lieferziel, das ihn freischaltet.</p>
+<p><strong>Tun (8) – kosten Takte und Akku</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Form</th>
+<th>Parameter</th>
+<th>Wirkung</th>
+<th>Randfälle</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T1</td>
+<td><strong>gehe zu</strong></td>
+<td>Befehl</td>
+<td><code>[Ort]</code></td>
+<td>Geht zum Ort (Andockplatz; bei Fahne oder Ware am Boden auf das Feld). Merkt ihn als Merk-Ort. Bei einer Ader-Gruppe: nächstes Feld der Gruppe, das kein anderer Bit beansprucht (sonst das nächste); das Feld ist dann beansprucht, bis der Bit woandershin geht</td>
+<td>schon da → 0 Takte; Ort verschwindet unterwegs → sucht einmal neu, sonst rot</td>
+<td>F1</td>
+</tr>
+<tr>
+<td>T2</td>
+<td><strong>baue ab</strong></td>
+<td>Befehl</td>
+<td>– (optional <code>[Ort]</code>)</td>
+<td>Baut <strong>1 Stück</strong> am Vorkommen/Hindernis ab, in die Hände (Sauger: 2 Staub)</td>
+<td>andere Sorte/Hände voll → rot; Ader besetzt, Flusen leer → gelb</td>
+<td>F1</td>
+</tr>
+<tr>
+<td>T3</td>
+<td><strong>nimm</strong></td>
+<td>Befehl</td>
+<td><code>[alles was geht / genau n]</code> <code>[Sorte / irgendwas]</code> (opt. <code>aus [Ort]</code>)</td>
+<td>Nimmt aus Kiste, Boden, Lift, Staubsammler oder Maschinen-Ausgang. „alles was geht“: wartet bis ≥ 1, nimmt, was passt. „genau n“: wartet, bis n in der Hand sind</td>
+<td>andere Sorte → rot; n &gt; Tragkraft → Editor rot</td>
+<td>F1 (genau n: F3)</td>
+</tr>
+<tr>
+<td>T4</td>
+<td><strong>lege ab</strong></td>
+<td>Befehl</td>
+<td><code>[alles / n]</code> (opt. <code>in [Ort]</code>)</td>
+<td>Legt in Kiste, Fach, Generator, Bauplatz, Ziel, Bit (Upgrade/Werkzeug) oder auf den Boden. Wartet, bis alles (bzw. n) abgelegt ist</td>
+<td>leere Hände → nichts; siehe 4.6</td>
+<td>F1 (n: F3)</td>
+</tr>
+<tr>
+<td>T5</td>
+<td><strong>lade auf</strong></td>
+<td>Befehl</td>
+<td><code>[bis voll / bis n %]</code></td>
+<td>Am Ladeplatz: lädt den Bit, danach Akkupacks in der Hand</td>
+<td>kein Ladeplatz am Merk-Ort → rot; kein Strom → endet sofort (gelber Hinweis)</td>
+<td>F4</td>
+</tr>
+<tr>
+<td>T6</td>
+<td><strong>stelle Rezept ein</strong></td>
+<td>Befehl</td>
+<td><code>[Maschine]</code> <code>[Rezept]</code></td>
+<td>Stellt um; laufendes Stück wird fertig</td>
+<td>Rezept nicht frei → nicht wählbar</td>
+<td>D2</td>
+</tr>
+<tr>
+<td>T7</td>
+<td><strong>lade Bit auf</strong></td>
+<td>Befehl</td>
+<td><code>[Bit]</code></td>
+<td>Gibt einem Bit daneben (oder auf demselben Feld) die Ladung eines vollen Akkupacks (500). Weckt leere Bits</td>
+<td>kein voller Akkupack → rot; Bit nicht daneben → rot</td>
+<td>B4</td>
+</tr>
+<tr>
+<td>T8</td>
+<td><strong>baue Gebäude</strong></td>
+<td>Befehl</td>
+<td><code>[Gebäude]</code> <code>auf [Fahne/Feld]</code></td>
+<td>Setzt einen Bauplatz auf ein Nachbarfeld; das Schild ist das nächste freie. Gefüllt wird er mit <code>lege ab</code></td>
+<td>Feld belegt → gelb; Gebäude nicht frei → nicht wählbar</td>
+<td>B4</td>
+</tr>
+</tbody></table></div>
+<p><strong>Steuern (7) – keine Zeit (außer warte)</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Form</th>
+<th>Parameter</th>
+<th>Wirkung</th>
+<th>Randfälle</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1</td>
+<td><strong>wiederhole n-mal</strong></td>
+<td>Klammer</td>
+<td><code>[Zahl/Wert]</code></td>
+<td>Inhalt n-mal; n wird am Anfang einmal gelesen</td>
+<td>n ≤ 0 → übersprungen</td>
+<td>F2</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><strong>wenn … sonst</strong></td>
+<td>Klammer (1 oder 2 Bäuche)</td>
+<td><code>[Bedingung]</code></td>
+<td>erster Bauch bei ja, sonst zweiter; „sonst“ per Tipp auf „wenn“ zuschalten</td>
+<td>leere Lücke → Editor rot</td>
+<td>F4 (sonst: F6)</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><strong>warte</strong></td>
+<td>Befehl</td>
+<td><code>[n Takte]</code> oder <code>bis [Bedingung]</code></td>
+<td>wartet; „bis“ prüft jeden Takt; kostet keinen Akku</td>
+<td>„bis“ schon wahr → 0 Takte</td>
+<td>F2 (Takte), C2 (bis)</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><strong>solange</strong></td>
+<td>Klammer</td>
+<td><code>[Bedingung]</code></td>
+<td>prüft vor jeder Runde</td>
+<td>nie nein → läuft für immer (erlaubt)</td>
+<td>C3</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><strong>raus aus Schleife</strong></td>
+<td>Befehl</td>
+<td>–</td>
+<td>verlässt die innerste Schleife</td>
+<td>außerhalb einer Schleife nicht ablegbar</td>
+<td>C5</td>
+</tr>
+<tr>
+<td>S6</td>
+<td><strong>von vorn</strong></td>
+<td>Befehl</td>
+<td>–</td>
+<td>springt an den Programmanfang (auch aus eigenen Bausteinen); Zettel bleiben</td>
+<td>–</td>
+<td>C5</td>
+</tr>
+<tr>
+<td>S7</td>
+<td><strong>stopp</strong></td>
+<td>Befehl</td>
+<td>–</td>
+<td>Bit ruht (Schlafsymbol); Tipp → „Neu starten“</td>
+<td>Zeilen danach grau</td>
+<td>C5</td>
+</tr>
+</tbody></table></div>
+<p><strong>Wissen (9) – Bedingungen und Werte über die Welt</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Form</th>
+<th>Parameter</th>
+<th>Wirkung</th>
+<th>Randfälle</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>W1</td>
+<td><strong>Ort</strong></td>
+<td>Wert</td>
+<td>siehe 5.3</td>
+<td>ein benanntes Ding oder „nächste …“ mit Filtern</td>
+<td>nichts passt → „nichts“; <code>gehe zu nichts</code> → rot</td>
+<td>F1 (Namen), C1 (nächste/Filter), C5 (Zonen)</td>
+</tr>
+<tr>
+<td>W2</td>
+<td><strong>trage ich</strong></td>
+<td>Bedingung</td>
+<td><code>[Sorte / etwas]</code></td>
+<td>ja, wenn die Hände das tragen</td>
+<td>–</td>
+<td>F6</td>
+</tr>
+<tr>
+<td>W3</td>
+<td><strong>ist voll</strong></td>
+<td>Bedingung</td>
+<td><code>[Ort]</code> (opt. <code>für [Sorte]</code>)</td>
+<td>Kiste: kein Platz; Maschine: Fach voll; Ziel: erfüllt; Bit: Akku 100 %</td>
+<td>Ort nichts → nein</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>W4</td>
+<td><strong>Anzahl</strong></td>
+<td>Wert</td>
+<td><code>[Sorte/alles/Wert]</code> <code>[in / fehlt in]</code> <code>[Ort/Liste]</code> oder <code>[Ort-Auswahl]</code></td>
+<td>Stückzahl; „fehlt in“ am Ziel = was noch fehlt; in Liste = wie oft; Ort-Auswahl = wie viele Dinge passen</td>
+<td>Ort nichts → 0</td>
+<td>C1 (Liste, Auswahl: B1)</td>
+</tr>
+<tr>
+<td>W5</td>
+<td><strong>ist fertig</strong></td>
+<td>Bedingung</td>
+<td><code>[Maschine]</code></td>
+<td>ja, wenn im Ausgang ≥ 1 liegt</td>
+<td>–</td>
+<td>F6</td>
+</tr>
+<tr>
+<td>W6</td>
+<td><strong>gibt es</strong></td>
+<td>Bedingung</td>
+<td><code>[Ort-Auswahl]</code></td>
+<td>ja, wenn die Auswahl etwas findet</td>
+<td>–</td>
+<td>C5</td>
+</tr>
+<tr>
+<td>W7</td>
+<td><strong>mein …</strong></td>
+<td>Wert (Akku auch als Bedingung)</td>
+<td><code>[Akku % / Ware / Feld / Name / Platz in Händen]</code></td>
+<td>Werte über den Bit selbst; ab F4 als Sechseck <strong>„mein Akku unter [n] %“</strong></td>
+<td>leere Hände → Ware = nichts</td>
+<td>F4 (Akku), D1 (Ware, Feld, Platz), B2 (Name)</td>
+</tr>
+<tr>
+<td>W8</td>
+<td><strong>vergleiche</strong></td>
+<td>Bedingung</td>
+<td><code>[Wert] [= ≠ &lt; &gt;] [Wert]</code></td>
+<td>Zahlen; Sorten/Orte/Bits nur = und ≠</td>
+<td>verschiedene Arten → nein, Editor warnt</td>
+<td>C3</td>
+</tr>
+<tr>
+<td>W9</td>
+<td><strong>nicht / und / oder</strong></td>
+<td>Bedingung</td>
+<td><code>[Bedingung]</code> (<code>[Bedingung]</code>)</td>
+<td>umkehren, verknüpfen</td>
+<td>–</td>
+<td>C5</td>
+</tr>
+</tbody></table></div>
+<p><strong>Daten (7) – sich etwas merken</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Form</th>
+<th>Parameter</th>
+<th>Wirkung</th>
+<th>Randfälle</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D1</td>
+<td><strong>merke</strong></td>
+<td>Befehl</td>
+<td><code>[Zettel] = [Wert]</code></td>
+<td>speichert</td>
+<td>–</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>D2</td>
+<td><strong>ändere</strong></td>
+<td>Befehl</td>
+<td><code>[Zettel] um [± Zahl]</code></td>
+<td>zählt hoch/runter</td>
+<td>keine Zahl → rot</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>D3</td>
+<td><strong>Zettel</strong> (Variable)</td>
+<td>Wert</td>
+<td>–</td>
+<td>liefert den Wert; jedes neue Kärtchen erscheint in der Palette</td>
+<td>nie gemerkt → 0 bzw. nichts</td>
+<td>D1 (gemeinsame: D2)</td>
+</tr>
+<tr>
+<td>D4</td>
+<td><strong>rechne</strong></td>
+<td>Wert</td>
+<td><code>[Wert] [+ − × ÷] [Wert]</code></td>
+<td>ganze Zahlen, ÷ rundet ab</td>
+<td>÷ 0 → 0 + Hinweis</td>
+<td>D2</td>
+</tr>
+<tr>
+<td>D5</td>
+<td><strong>füge hinzu</strong></td>
+<td>Befehl</td>
+<td><code>[Wert] zu [Liste]</code></td>
+<td>hängt hinten an</td>
+<td>Liste voll (32) → gelb</td>
+<td>B1</td>
+</tr>
+<tr>
+<td>D6</td>
+<td><strong>nimm erstes</strong></td>
+<td>Befehl</td>
+<td><code>aus [Liste] in [Zettel]</code></td>
+<td>nimmt den ersten Eintrag heraus</td>
+<td>leer → gelb, wartet; lokale Liste: „Nur dieser Bit kann die Liste füllen – er wartet für immer.“</td>
+<td>B1</td>
+</tr>
+<tr>
+<td>D7</td>
+<td><strong>für jedes</strong></td>
+<td>Klammer</td>
+<td><code>[Zettel] in [Liste]</code></td>
+<td>geht alle Einträge durch (Kopie vom Anfang)</td>
+<td>leer → übersprungen</td>
+<td>B1</td>
+</tr>
+</tbody></table></div>
+<p>Listen-Werte tippt man direkt in die Lücke (Chips nebeneinander: <code>[Draht][Blech][Schrauben]</code>).</p>
+<p><strong>Funktionen (3) – eigene Bausteine</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Form</th>
+<th>Parameter</th>
+<th>Wirkung</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F1</td>
+<td><strong>neuer Baustein</strong></td>
+<td>Kopf</td>
+<td><code>[Name]</code> <code>[Symbol]</code></td>
+<td>eigene Seite; darunter die Zeilen; der Baustein erscheint im Reiter EIGENE</td>
+<td>D4</td>
+</tr>
+<tr>
+<td>F2</td>
+<td><strong>Eingang</strong></td>
+<td>Wert</td>
+<td>bis 3 je Baustein (Zahl, Sorte oder Ort)</td>
+<td>Wert, den der Aufrufer in die Lücke steckt</td>
+<td>D5</td>
+</tr>
+<tr>
+<td>F3</td>
+<td><strong>gib zurück</strong></td>
+<td>Befehl</td>
+<td><code>[Wert]</code></td>
+<td>beendet den Baustein und liefert den Wert; macht ihn zur Pille bzw. bei ja/nein zum Sechseck</td>
+<td>D5</td>
+</tr>
+</tbody></table></div>
+<p><strong>Signale (4) – Bits sprechen miteinander</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Form</th>
+<th>Parameter</th>
+<th>Wirkung</th>
+<th>Randfälle</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G1</td>
+<td><strong>sende</strong></td>
+<td>Befehl</td>
+<td><code>[Glocke]</code> (opt. <code>mit [Wert]</code>)</td>
+<td>läutet eine von <strong>8 farbigen Glocken</strong>; alle Bits, die <strong>gerade</strong> warten, laufen weiter</td>
+<td>keiner wartet → weg (Glocken merken nichts)</td>
+<td>B2</td>
+</tr>
+<tr>
+<td>G2</td>
+<td><strong>warte auf</strong></td>
+<td>Befehl</td>
+<td><code>[Glocke]</code> (opt. <code>→ [Zettel]</code>)</td>
+<td>wartet aufs Läuten, legt den Wert in den Zettel</td>
+<td>–</td>
+<td>B2</td>
+</tr>
+<tr>
+<td>G3</td>
+<td><strong>zeige</strong></td>
+<td>Befehl</td>
+<td><code>[Symbol / Wert]</code></td>
+<td>Sprechblase über dem Bit (bis zur nächsten <code>zeige</code> oder 8 Takte)</td>
+<td>–</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>G4</td>
+<td><strong>gib Programm</strong></td>
+<td>Befehl</td>
+<td><code>[Programm]</code> <code>an [Bit]</code></td>
+<td>steckt einem Bit daneben ein Programm aus der Bibliothek ein; er beginnt oben</td>
+<td>zu groß für seinen Speicher → rot</td>
+<td>B3</td>
+</tr>
+</tbody></table></div>
+<p>Zählung: Tun 8 · Steuern 7 · Wissen 9 · Daten 7 · Funktionen 3 · Signale 4 = <strong>38</strong>.</p>
+<p><strong>Lehrplan auf einen Blick</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Neu</th>
+<th>Was man lernt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F1</td>
+<td>gehe zu, baue ab, nimm, lege ab, Ort (Namen)</td>
+<td>Reihenfolge (Endlosschleife gratis)</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>wiederhole n-mal, warte n Takte, Markierungen, Kiste, Schritt</td>
+<td>Schleife</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>„genau n“</td>
+<td>Mengen</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>lade auf, wenn (ein Bauch), mein Akku unter n %</td>
+<td>Bedingung + Strom</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>sonst, ist fertig, trage ich</td>
+<td>Maschinen bedienen, ohne zu verklemmen</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>ist voll, Anzahl, Ort „nächste … mit …“, Haltepunkt</td>
+<td>Wissen über die Welt</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>warte bis</td>
+<td>warten statt laufen</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>solange, vergleiche</td>
+<td>Bedingungen in Schleifen</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>gibt es, nicht/und/oder, raus aus Schleife, von vorn, stopp, Zonen</td>
+<td>Bedingungen kombinieren</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>merke, ändere, Zettel, zeige, mein Ware/Feld/Platz</td>
+<td>Variable (lokal)</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>rechne, gemeinsame Zettel, stelle Rezept ein</td>
+<td>Bits teilen Wissen</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>neuer Baustein</td>
+<td>eigene Bausteine</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Eingang, gib zurück</td>
+<td>eigene Werte und Bedingungen</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>füge hinzu, nimm erstes, für jedes, Anzahl in Liste</td>
+<td>Liste (Aufträge verteilen)</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>sende, warte auf, mein Name</td>
+<td>Signal</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>gib Programm (+ Dauerauftrag der Montage)</td>
+<td>Bits bauen Bits</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>lade Bit auf, baue Gebäude</td>
+<td>Bits versorgen und bauen</td>
+</tr>
+</tbody></table></div>
+<h3 id="53-markierungen-und-der-ort-wähler">5.3 Markierungen und der Ort-Wähler</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Markierung</th>
+<th>Für</th>
+<th>Aussehen</th>
+<th>Setzen</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Schild</strong></td>
+<td>Gebäude, Vorkommen</td>
+<td>„Kiste A“</td>
+<td>automatisch</td>
+<td>F1</td>
+</tr>
+<tr>
+<td><strong>Farbe</strong></td>
+<td>Gruppe</td>
+<td>eine von 8 Farben (LED am Schild)</td>
+<td>Gebäude lange drücken → Farbe</td>
+<td>F2</td>
+</tr>
+<tr>
+<td><strong>Fahne</strong></td>
+<td>Bodenfeld</td>
+<td>Fähnchen mit Buchstabe</td>
+<td>Feld lange drücken → „Fahne setzen“</td>
+<td>F2</td>
+</tr>
+<tr>
+<td><strong>Zone</strong></td>
+<td>Rechteck</td>
+<td>Symbol ◆ ▲ ● ■ ★ ✚ ⬟ ⬢, dünner Rahmen</td>
+<td>Knopf „Zone“ → zwei Ecken</td>
+<td>C5</td>
+</tr>
+</tbody></table></div>
+<p>Optional kann ein Schild ein kurzes Wort tragen (offen, 9.).</p>
+<p><strong>Ort-Wähler</strong> (Tipp auf eine <code>[Ort]</code>-Lücke): Zielwahl direkt auf der Karte (7.4) oder ein Blatt mit drei Reihen:</p>
+<ol>
+<li><strong>Direkt:</strong> alle Schilder und Fahnen, nach Art gruppiert.</li>
+<li><strong>Nächste:</strong> <code>nächste [Art]</code> – Kiste, Großkiste, Schmelze, … (jede Maschine), Maschine, Vorkommen [Sorte], Ladeplatz
+(schließt die Notstrom-Buchse ein), Generator, Ziel, Bit, Ware am Boden, Fahne.</li>
+<li><strong>Filter</strong> (kombinierbar): Farbe (<code>rote</code>) · <code>mit [Sorte]</code> · <code>mit Platz für [Sorte]</code> · <code>leer</code> · <code>fertig</code> (Maschine) ·
+<code>die [Sorte] herstellt</code> (Maschine, eingestelltes Rezept) · <code>mit Akku unter [n] %</code> (Bit) · <code>mit Programm [Name]</code> (Bit) ·
+<code>ohne Programm</code> (Bit) · <code>in Zone [Symbol]</code> · <code>nicht in Zone [Symbol]</code>.</li>
+</ol>
+<p>„Nächste“ = kürzester Weg vom Bit (nicht Luftlinie), bei Gleichstand der kleinere Buchstabe. Ausgewertet wird, wenn der
+Baustein beginnt. Ein angetippter Bit zeigt einen dünnen Strich zu dem, was er gerade gewählt hat.</p>
+<h3 id="54-zettel-variablen">5.4 Zettel (Variablen)</h3>
+<ul>
+<li>„Ein Zettel mit einem Namen.“ Neu: „+ Zettel“ → Name (Buchstabe, Symbol oder kurzes Wort).</li>
+<li><strong>Lokal</strong> (Standard): jeder Bit hat seinen eigenen Zettel. <strong>Gemeinsam</strong> (ab D2): ein Zettel an der Werkstatt-Wand,
+Pinnnadel-Symbol, gilt <strong>je Abschnitt</strong>.</li>
+<li>Trägt Zahl, Sorte, Ort, Bit oder Liste. Startwert 0 bzw. nichts. Bleibt über die Endlosschleife erhalten; wird nur
+beim Ändern des Programms gelöscht. Antippen eines Bits zeigt seine Zettel live; in Pause von Hand änderbar.</li>
+</ul>
+<h3 id="55-eigene-bausteine">5.5 Eigene Bausteine</h3>
+<ul>
+<li>Anlegen: Zeilen wählen → „ALS EIGENER BAUSTEIN“ (oder „+ Baustein“). Name, Symbol (5 zur Wahl), ab D5 bis 3 Eingänge.
+Kommt in den Zeilen ein Ort vor, fragt das Spiel: „Ort fest lassen oder beim Aufruf wählen?“</li>
+<li>Liegt in der <strong>Bibliothek</strong>, alle Bits dürfen ihn benutzen; im Speicher eines Bits <strong>1 Zeile</strong>.</li>
+<li>Sieht die Zettel des aufrufenden Bits (keine eigenen außer Eingängen). Darf andere eigene Bausteine und sich selbst
+aufrufen, bis 8 Ebenen tief (dann rot „zu tief“).</li>
+<li>Ändern ändert alle Stellen; alle Bits, die ihn nutzen, beginnen oben neu. Hinweis „Benutzt von: Bit 2, Bit 3“.</li>
+</ul>
+<h3 id="56-listen">5.6 Listen</h3>
+<ul>
+<li>„Eine Schlange von Zetteln“, lokal oder gemeinsam, bis 32 Einträge. Hinten anstellen, vorne herausnehmen, alle
+durchgehen, Anzahl.</li>
+<li><strong>Der Trick:</strong> <code>nimm erstes</code> aus einer gemeinsamen leeren Liste wartet. Eine gemeinsame Liste ist damit ein
+<strong>Auftrags-Brett</strong>: ein Bit hängt aus, viele holen je einen ab, nichts wird doppelt erledigt.</li>
+</ul>
+<h3 id="57-signale">5.7 Signale</h3>
+<ul>
+<li>8 Glocken in Farben. <code>sende</code> läutet, wer gerade <code>warte auf</code> wartet, läuft los. Glocken merken sich nichts; wer
+aufheben will, nimmt eine gemeinsame Liste. Ein Signal kann einen Wert mitnehmen („jetzt Schrott“).</li>
+<li>Auf der Karte blinkt die Glocke über dem Sender, eine Linie führt zu jedem Empfänger (ohne Ton erkennbar). Der Verlauf
+des Senders zeigt „sende Rot → 0 Empfänger“.</li>
+</ul>
+<h3 id="58-programme-bibliothek-vorlagen">5.8 Programme, Bibliothek, Vorlagen</h3>
+<ul>
+<li>Programme haben Symbol + Name. <strong>Ein Programm kann von vielen Bits benutzt werden</strong> (geteiltes Programm); Ändern
+wirkt auf alle („wird von 4 Bits benutzt“).</li>
+<li>Bibliothek: bis F8 je Abschnitt (Kopieren geht immer), <strong>ab F8 (Festplatte repariert) in allen Abschnitten</strong>.</li>
+<li><strong>Vorlagen-Regal</strong> (nur Kampagne): „Sammler“ (F1: hole → liefere), „Pendel“ (F1: A → B), „Maschinen-Bediener“
+(F6: lege ab → wenn fertig → nimm), „Lade-Pause“ (F4: wenn Akku unter 30 % → lade auf). Einsetzen und nur die Orte ändern.</li>
+<li>Eigene Programme kann man ins Regal legen. In Herausforderungen nur eigene Vorlagen.</li>
+</ul>
+<h3 id="59-fehlersuche">5.9 Fehlersuche</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Werkzeug</th>
+<th>Wie</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tempo 1× / 2× / 4× / Pause</td>
+<td>Leiste</td>
+<td>mit dem ersten Programm (F1)</td>
+</tr>
+<tr>
+<td><strong>Spur</strong></td>
+<td>gewählter Bit zeigt seine letzten 30 Felder</td>
+<td>F1</td>
+</tr>
+<tr>
+<td><strong>Schritt</strong></td>
+<td>in Pause: 1 Takt weiter</td>
+<td>F2</td>
+</tr>
+<tr>
+<td><strong>Zeile</strong></td>
+<td>in Pause, Bit gewählt: bis zu seiner nächsten Zeile</td>
+<td>F2</td>
+</tr>
+<tr>
+<td><strong>Verlauf</strong></td>
+<td>letzte 50 Zeilen mit Takt und Ergebnis („nimm → 3 Kupfer“, „wenn → nein“)</td>
+<td>F2</td>
+</tr>
+<tr>
+<td><strong>Haltepunkt</strong></td>
+<td>Zeile im Test lang drücken → roter Punkt; die Welt pausiert dort</td>
+<td>C1</td>
+</tr>
+<tr>
+<td><strong>Zettel-Anzeige</strong></td>
+<td>live beim Antippen, in Pause änderbar</td>
+<td>D1</td>
+</tr>
+<tr>
+<td><strong>Probe-Lauf</strong></td>
+<td>nur Herausforderungen: Zurückspulen an jeden Takt</td>
+<td>Herausforderungen</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>In der Kampagne gibt es <strong>kein Zurückspulen</strong>; „Zurück auf Anfang“ setzt nur den Programmzeiger auf Zeile 1.</li>
+<li>Editor prüft vor dem Start: leere Lücken pulsieren, gelöschte Orte rot („Kiste D gibt es nicht mehr“), Zeilen nach
+<code>stopp</code> grau, <code>nimm genau 6</code> bei Tragkraft 4 rot, zu langes Programm → Zeilenzähler rot. Testen bleibt erlaubt.</li>
+</ul>
+<p><strong>Typische Anfängerfehler und die Hilfe</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Fehler</th>
+<th>Was passiert</th>
+<th>Hilfe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>nimm</code> ohne <code>gehe zu</code></td>
+<td>rot „Ich stehe an nichts“</td>
+<td>Vorschlag „gehe zu davor?“</td>
+</tr>
+<tr>
+<td>trägt noch etwas</td>
+<td>rot „Ich trage schon …“</td>
+<td>Vorschlag „lege ab davor?“</td>
+</tr>
+<tr>
+<td>nur 1 Schrott an der 2:1-Schmelze</td>
+<td>gelb, wartet für immer</td>
+<td>Fach zeigt 1/2; Hinweis „Schmelze will 2 Schrott“</td>
+</tr>
+<tr>
+<td>Kiste voll</td>
+<td>gelb, nach 60 Takten orange</td>
+<td>„Zweite Kiste oder ‚nächste Kiste mit Platz‘?“</td>
+</tr>
+<tr>
+<td>Bit wartet an der Maschine</td>
+<td>wenig Ertrag</td>
+<td>Ertrag je Bit (Stück/min), „wartete 60 % der Zeit“</td>
+</tr>
+<tr>
+<td>Akku vergessen</td>
+<td>grau „Akku leer“</td>
+<td>BYTE trägt ihn; Hinweis auf „wenn mein Akku unter …“</td>
+</tr>
+<tr>
+<td><code>solange</code> ohne Tun</td>
+<td>„denkt im Kreis“</td>
+<td>Hinweis nach 3 Runden</td>
+</tr>
+<tr>
+<td>Signal ins Leere</td>
+<td>Empfänger wartet</td>
+<td>Verlauf „→ 0 Empfänger“</td>
+</tr>
+</tbody></table></div>
+<h3 id="510-beispielprogramme-korrigiert-nach-05">5.10 Beispielprogramme (korrigiert nach 05)</h3>
+<p>Schreibweise: <code>┃</code> = im Bauch einer Klammer. Zahlen: Grund-Bit (1 Takt/Feld, Kralle 2 Takte), Tempo 1×.
+„gemessen“ = Simulation 05, sonst gerechnet.</p>
+<p><strong>Beispiel 1 – Der erste Bit (F1).</strong> Kupfer K ist 5 Felder von Kiste A.</p>
+<pre><code>1  gehe zu   [Kupfer K]
+2  baue ab
+3  gehe zu   [Kiste A]
+4  lege ab
+</code></pre>
+<p>5 + 2 + 5 + 1 = 13 Takte je Runde → <strong>9,2 Kupfer/min</strong> (gemessen).</p>
+<p><strong>Beispiel 2 – Volle Hände (F2, Schleife).</strong> Gleiche Karte.</p>
+<pre><code>1  gehe zu   [Kupfer K]
+2  wiederhole 2-mal
+   ┃ baue ab
+3  gehe zu   [Kiste A]
+4  lege ab   [alles]
+</code></pre>
+<p>Tragkraft 2: 15 Takte für 2 → <strong>16 Kupfer/min</strong>. Mit Tragkraft II und „wiederhole 4-mal“: <strong>25,4/min</strong> (gemessen).</p>
+<p><strong>Beispiel 3 – Nie leer stehen (F4).</strong> Ladeplatz L liegt 3 Felder neben dem Weg.</p>
+<pre><code>1  wenn  ⟨ mein Akku unter [30] % ⟩
+   ┃ gehe zu   [nächster Ladeplatz]
+   ┃ lade auf  [bis voll]
+2  gehe zu   [Kupfer K]
+3  wiederhole 4-mal
+   ┃ baue ab
+4  gehe zu   [Kiste A]
+5  lege ab   [alles]
+</code></pre>
+<p>Tragkraft 4: <strong>24,2 Kupfer/min</strong>, Dauerarbeit 117 Ladung/min → alle ≈ 5 min laden (gemessen). Läuft unbegrenzt.</p>
+<p><strong>Beispiel 4 – Anfänger gegen Profi: Draht ins Ziel.</strong> K → Ziehbank D: 4 Felder · D → Ziel F: 4 · F → K: 6. Tragkraft 4.
+Ziehbank: 1 Kupfer → 2 Draht, 6 Takte.</p>
+<p>4a Anfänger (F1) – tut alles der Reihe nach, <code>nimm</code> wartet von selbst:</p>
+<pre><code>1  gehe zu   [Kupfer K]
+2  baue ab
+3  gehe zu   [Ziehbank D]
+4  lege ab
+5  nimm
+6  gehe zu   [Ziel F]
+7  lege ab
+</code></pre>
+<p>4b Profi (F6) – lässt die Maschine arbeiten, während er unterwegs ist, und nimmt den Draht <strong>der letzten Runde</strong> mit.
+<strong>Wichtig:</strong> Bei 1 Kupfer → 2 Draht nur <strong>halb so viel abbauen, wie er trägt</strong>, sonst läuft der Ausgang voll und alles steht.</p>
+<pre><code>1  gehe zu   [Kupfer K]
+2  wiederhole 2-mal
+   ┃ baue ab
+3  gehe zu   [Ziehbank D]
+4  lege ab   [alles]
+5  wenn  ⟨ ist fertig [Ziehbank D] ⟩
+   ┃ nimm  [alles was geht] [Draht]
+6  gehe zu   [Ziel F]
+7  lege ab   [alles]
+</code></pre>
+<p>4c Profi, zwei Bits (F2):</p>
+<pre><code>Bit „Gräber“                     Bit „Träger“
+1  gehe zu  [Kupfer K]           1  gehe zu  [Ziehbank D]
+2  wiederhole 2-mal              2  nimm     [alles was geht] [Draht]
+   ┃ baue ab                     3  gehe zu  [Ziel F]
+3  gehe zu  [Ziehbank D]         4  lege ab
+4  lege ab  [alles]
+</code></pre>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Lösung</th>
+<th>Zeilen</th>
+<th>Bits</th>
+<th>Draht/min (gemessen)</th>
+<th>30 Draht</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4a Anfänger</td>
+<td>7</td>
+<td>1</td>
+<td>9,8</td>
+<td>369 Takte</td>
+</tr>
+<tr>
+<td>4b Profi</td>
+<td>8</td>
+<td>1</td>
+<td>19,9</td>
+<td>181 Takte</td>
+</tr>
+<tr>
+<td>4c Profi ×2</td>
+<td>9</td>
+<td>2</td>
+<td>31,3</td>
+<td>115 Takte</td>
+</tr>
+</tbody></table></div>
+<p><strong>Beispiel 5 – Verteiler mit Zettel (D2).</strong> Bit holt Schrott aus Kiste S (3 Felder zu jeder Schmelze), verteilt
+abwechselnd auf Schmelze A und B; ein zweiter Bit holt das Blech ab.</p>
+<pre><code>1  gehe zu   [Kiste S]
+2  nimm      [alles was geht] [Schrott]
+3  wenn  ⟨ vergleiche [dran] = [0] ⟩
+   ┃ gehe zu  [Schmelze A]
+   sonst
+   ┃ gehe zu  [Schmelze B]
+4  lege ab   [alles]
+5  merke     [dran] = ( rechne [1] − [dran] )
+</code></pre>
+<p><strong>24,0 Blech/min</strong> (gemessen, Tragkraft 4); eine Schmelze allein schafft 15.</p>
+<p><strong>Beispiel 6 – Aufräumer (C5–D1).</strong> Räumt alles in Zone ▲ in passende Kisten; kostet 0 Akku, wenn nichts liegt.</p>
+<pre><code>1  solange ⟨ gibt es [nächste Ware am Boden in Zone ▲] ⟩
+   ┃ gehe zu  [nächste Ware am Boden in Zone ▲]
+   ┃ nimm     [alles was geht] [irgendwas]
+   ┃ gehe zu  [nächste Kiste mit Platz für (mein Ware)]
+   ┃ lege ab  [alles]
+2  warte     [20 Takte]
+</code></pre>
+<p>(ungemessen)</p>
+<p><strong>Beispiel 7 – Kabel mit eigenen Bausteinen (D5).</strong> Wickler W: 2 Draht + 1 Kunststoff → 1 Kabel.</p>
+<pre><code>⌂ neuer Baustein  „bringe“  mit (n: Zahl) (s: Sorte) (von: Ort) (nach: Ort)
+1  gehe zu   (von)
+2  nimm      [genau (n)] (s)
+3  gehe zu   (nach)
+4  lege ab   [alles]
+
+⌂ neuer Baustein  „sicher“
+1  wenn  ⟨ mein Akku unter [25] % ⟩
+   ┃ gehe zu   [nächster Ladeplatz]
+   ┃ lade auf  [bis voll]
+
+Hauptprogramm (5 Zeilen)
+1  sicher
+2  bringe  2  Draht       [Kiste D]  [Wickler W]
+3  bringe  1  Kunststoff  [Kiste P]  [Wickler W]
+4  wenn  ⟨ ist fertig [Wickler W] ⟩
+   ┃ bringe  1  Kabel  [Wickler W]  [Ziel F]
+</code></pre>
+<p>Gemessen mit einem Rezept gleicher Form (1 + 2 → 1, 12 Takte): <strong>5,9 Stück/min</strong>, mit doppelten Mengen 9,5/min. Ohne
+eigene Bausteine bräuchte das Programm 16 Zeilen statt 5 (mit Aufrufen 12 Zeilen nach Wertung ▤).</p>
+<p><strong>Beispiel 8 – Auftrags-Brett (B1, gemeinsame Liste).</strong> Meister hängt Aufträge aus, drei Arbeiter holen je einen.
+Lager A ist eine <strong>Großkiste</strong> (eine Kiste fasst nur eine Sorte).</p>
+<pre><code>Meister (steht an Großkiste A)
+1  für jedes  [s] in [Draht][Blech][Schrauben]
+   ┃ wenn ⟨ und ⟨ vergleiche (Anzahl [s] in [Großkiste A]) &lt; [6] ⟩
+   ┃            ⟨ vergleiche (Anzahl [s] in [Aufträge]) = [0] ⟩ ⟩
+   ┃ ┃ füge hinzu  [s] zu [Aufträge]
+2  warte  [20 Takte]
+
+Arbeiter (3 Bits, ein geteiltes Programm)
+1  nimm erstes  aus [Aufträge] in [auftrag]
+2  gehe zu   [nächste Maschine, die (auftrag) herstellt]
+3  nimm      [alles was geht] (auftrag)
+4  gehe zu   [Großkiste A]
+5  lege ab   [alles]
+</code></pre>
+<p><strong>≈ 30 Stück/min</strong> zusammen (gemessen mit Platzhalter-Teilen); ist das Lager voll, warten alle am Brett und verbrauchen
+<strong>keinen Akku</strong>.</p>
+<p><strong>Beispiel 9 – Eine Schmelze für zwei Rezepte (B2, Signal + Rezept).</strong> Chef stellt Schmelze S im Wechsel um (Blech:
+2 Schrott → 1; Glas: 2 Silizium → 1) und ruft die Lieferer.</p>
+<pre><code>Chef (steht an Schmelze S)
+1  stelle Rezept ein  [Schmelze S]  [rezept]
+2  sende     [Gelb]  mit (sorte)
+3  warte     [50 Takte]
+4  wenn ⟨ vergleiche [rezept] = [Blech] ⟩
+   ┃ merke [rezept] = [Glas]
+   ┃ merke [sorte]  = [Silizium]
+   sonst
+   ┃ merke [rezept] = [Blech]
+   ┃ merke [sorte]  = [Schrott]
+
+Lieferer (2 Bits)                       Abholer (1 Bit)
+1  warte auf  [Gelb] → [ware]           1  gehe zu  [Schmelze S]
+2  gehe zu    [nächste Kiste mit (ware)] 2  nimm     [alles was geht] [irgendwas]
+3  nimm       [genau 4] (ware)           3  gehe zu  [nächste Kiste mit Platz für (mein Ware)]
+4  gehe zu    [Schmelze S]               4  lege ab  [alles]
+5  lege ab    [alles]
+</code></pre>
+<p>Gemessen (mit „genau 3“): <strong>3,5 Blech + 3,5 Glas je min</strong>, mit Resten; mit „genau 4“ passt das 2:1-Rezept ohne Reste.
+Läuft nur, weil eine Maschine jede Sorte ihrer Rezepte annimmt (4.8). Lehre: Signale sparen Maschinen, kosten Ertrag.</p>
+<p><strong>Beispiel 10 – Der Hausmeister (B4): versorgt Akkus und baut Bits.</strong> Gemeinsame Liste <code>Akku-Rufe</code>. Jeder Arbeiter hat
+als erste Zeile „melde Akku“:</p>
+<pre><code>⌂ neuer Baustein  „melde Akku“
+1  wenn ⟨ mein Akku unter [15] % ⟩
+   ┃ füge hinzu  (mein Name) zu [Akku-Rufe]
+   ┃ warte bis   ⟨ vergleiche [mein Akku %] &gt; [50] ⟩
+
+⌂ neuer Baustein  „versorge“ mit (kunde: Bit)
+1  gehe zu       [Ladeplatz L]
+2  lade auf      [bis voll]          (lädt ihn selbst und den Akkupack in der Hand)
+3  gehe zu       (kunde)
+4  lade Bit auf  (kunde)
+
+⌂ neuer Baustein  „baue Bit“
+1  bringe  3  Blech  [Großkiste A]  [Montage M]
+2  bringe  4  Draht  [Großkiste A]  [Montage M]
+3  warte bis  ⟨ gibt es [nächste Bit ohne Programm] ⟩
+4  gehe zu    [nächste Bit ohne Programm]
+5  gib Programm  [Sammler]  an  [nächste Bit ohne Programm]
+
+Hauptprogramm Hausmeister
+1  sicher
+2  wenn ⟨ vergleiche (Anzahl [Akku-Rufe]) &gt; [0] ⟩
+   ┃ nimm erstes  aus [Akku-Rufe] in [kunde]
+   ┃ versorge  (kunde)
+   ┃ von vorn
+3  wenn ⟨ vergleiche (Anzahl [Bits mit Programm Sammler]) &lt; [6] ⟩
+   ┃ baue Bit
+4  warte  [10 Takte]
+</code></pre>
+<p>(ungemessen) Das ist das Zielbild: eine Werkstatt, die sich selbst versorgt und neue Roboter baut. Ab B3 kann statt
+„baue Bit“ auch der Dauerauftrag der Montage die Bits bauen.</p>
+<hr>
+<h2 id="6-tabellen-mit-endgültigen-zahlen">6. Tabellen mit endgültigen Zahlen</h2>
+<h3 id="61-rohstoffe">6.1 Rohstoffe</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Rohstoff</th>
+<th>Feld</th>
+<th>Woher im PC</th>
+<th>Wofür vor allem</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Schrott</strong></td>
+<td>graue Ader</td>
+<td>Bruchstücke von Blechen und Schrauben</td>
+<td>Blech → fast alles</td>
+</tr>
+<tr>
+<td><strong>Kupfer</strong></td>
+<td>kupferfarbene Ader</td>
+<td>Kabelreste, Lötstellen</td>
+<td>Draht, Leiterplatten, Kontakte</td>
+</tr>
+<tr>
+<td><strong>Silizium</strong></td>
+<td>glitzernde Ader</td>
+<td>zerbrochene Chips</td>
+<td>Glas, Wafer → Chips, LEDs</td>
+</tr>
+<tr>
+<td><strong>Kunststoff</strong></td>
+<td>bunte Splitter</td>
+<td>Gehäusesplitter, Tastenreste</td>
+<td>Platten, Zahnräder, Gehäuse</td>
+</tr>
+<tr>
+<td><strong>Staub</strong></td>
+<td>Staubflusen</td>
+<td>was sich in 30 Jahren sammelt</td>
+<td><strong>Strom</strong> (Generator), Briketts</td>
+</tr>
+</tbody></table></div>
+<h3 id="62-teile-35--4-baugruppen">6.2 Teile (35 + 4 Baugruppen)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Tiefe</th>
+<th>Teile</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Schrott, Kupfer, Silizium, Kunststoff, Staub</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Blech, Draht, Glas, Kunststoffplatte, Brikett, Tastenkappe, Gehäuseteil</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Schraube, Feder, Zahnrad, Rahmen, Spule, Kabel, Leiterplatte, Kontakt, Wafer, Linse, Plattenscheibe</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Motor, Magnetkopf, Lesekopf, Chip, LED, Lichtfolie, Stecker, Tastenfeld</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Steuerplatine, Laser, LED-Leiste, Getriebe</td>
+</tr>
+<tr>
+<td>Baugruppen</td>
+<td>Spindel, Lasereinheit, Laufwerksmechanik, Frontmodul</td>
+</tr>
+</tbody></table></div>
+<p>Dazu die Ware <strong>Akkupack</strong> (Bauplan) und die Upgrade-/Werkzeug-Teile aus der Montage. Jedes Teil hat ein 8×8-Pixelbild
+und eine Farbe.</p>
+<h3 id="63-die-30-rezepte">6.3 Die 30 Rezepte</h3>
+<p>Dauer in Takten bei Stufe I (Stufe II halbiert). „/min“ = Ausstoß einer Maschine Stufe I bei 1×.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Maschine</th>
+<th>Zutaten</th>
+<th>Ergebnis</th>
+<th>Dauer</th>
+<th>/min</th>
+<th>Tiefe</th>
+<th>frei bei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R01</td>
+<td>Schmelze</td>
+<td>2 Schrott</td>
+<td>1 Blech</td>
+<td>8</td>
+<td>15</td>
+<td>1</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>Schmelze</td>
+<td>2 Silizium</td>
+<td>1 Glas</td>
+<td>8</td>
+<td>15</td>
+<td>1</td>
+<td>F7</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>Ziehbank</td>
+<td>1 Kupfer</td>
+<td>2 Draht</td>
+<td>6</td>
+<td>40</td>
+<td>1</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>Presse</td>
+<td>3 Staub</td>
+<td>1 Brikett</td>
+<td>6</td>
+<td>20</td>
+<td>1</td>
+<td>F4</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>Formbank</td>
+<td>2 Kunststoff</td>
+<td>1 Kunststoffplatte</td>
+<td>8</td>
+<td>15</td>
+<td>1</td>
+<td>Start Abschnitt 2</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>Formbank</td>
+<td>1 Kunststoff</td>
+<td>2 Tastenkappen</td>
+<td>6</td>
+<td>40</td>
+<td>1</td>
+<td>B1</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>Formbank</td>
+<td>4 Kunststoff</td>
+<td>1 Gehäuseteil</td>
+<td>12</td>
+<td>10</td>
+<td>1</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>Presse</td>
+<td>1 Blech</td>
+<td>3 Schrauben</td>
+<td>4</td>
+<td>90</td>
+<td>2</td>
+<td>F3</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>Ziehbank</td>
+<td>1 Blech</td>
+<td>2 Federn</td>
+<td>6</td>
+<td>40</td>
+<td>2</td>
+<td>F4</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Presse</td>
+<td>1 Kunststoffplatte</td>
+<td>2 Zahnräder</td>
+<td>6</td>
+<td>40</td>
+<td>2</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Wickler</td>
+<td>4 Draht</td>
+<td>1 Spule</td>
+<td>8</td>
+<td>15</td>
+<td>2</td>
+<td>F5</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Wickler</td>
+<td>2 Draht + 1 Kunststoff</td>
+<td>1 Kabel</td>
+<td>6</td>
+<td>20</td>
+<td>2</td>
+<td>Start Abschnitt 3</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>Ätzbad</td>
+<td>1 Kunststoffplatte + 2 Kupfer</td>
+<td>1 Leiterplatte</td>
+<td>12</td>
+<td>10</td>
+<td>2</td>
+<td>C3</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>Ätzbad</td>
+<td>1 Blech + 1 Kupfer</td>
+<td>2 Kontakte</td>
+<td>8</td>
+<td>30</td>
+<td>2</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>Kristallofen</td>
+<td>3 Silizium + 1 Brikett</td>
+<td>1 Wafer</td>
+<td>16</td>
+<td>7,5</td>
+<td>2</td>
+<td>C4</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>Kristallofen</td>
+<td>2 Glas + 1 Brikett</td>
+<td>1 Linse</td>
+<td>12</td>
+<td>10</td>
+<td>2</td>
+<td>C4</td>
+</tr>
+<tr>
+<td>R17</td>
+<td>Kristallofen</td>
+<td>1 Glas + 1 Blech + 1 Brikett</td>
+<td>1 Plattenscheibe</td>
+<td>16</td>
+<td>7,5</td>
+<td>2</td>
+<td>F7</td>
+</tr>
+<tr>
+<td>R18</td>
+<td>Presse</td>
+<td>3 Blech</td>
+<td>1 Rahmen</td>
+<td>8</td>
+<td>15</td>
+<td>2</td>
+<td>F7</td>
+</tr>
+<tr>
+<td>R19</td>
+<td>Wickler</td>
+<td>2 Spulen + 1 Blech + 2 Schrauben</td>
+<td>1 Motor</td>
+<td>16</td>
+<td>7,5</td>
+<td>3</td>
+<td>F6</td>
+</tr>
+<tr>
+<td>R20</td>
+<td>Wickler</td>
+<td>1 Spule + 2 Federn</td>
+<td>1 Magnetkopf</td>
+<td>12</td>
+<td>10</td>
+<td>3</td>
+<td>D2</td>
+</tr>
+<tr>
+<td>R21</td>
+<td>Belichter</td>
+<td>1 Wafer + 2 Draht</td>
+<td>2 Chips</td>
+<td>16</td>
+<td>15</td>
+<td>3</td>
+<td>C5</td>
+</tr>
+<tr>
+<td>R22</td>
+<td>Belichter</td>
+<td>1 Wafer + 1 Glas</td>
+<td>4 LEDs</td>
+<td>12</td>
+<td>40</td>
+<td>3</td>
+<td>Start Abschnitt 4</td>
+</tr>
+<tr>
+<td>R23</td>
+<td>Belichter</td>
+<td>1 Wafer + 1 Kunststoffplatte</td>
+<td>1 Lichtfolie</td>
+<td>16</td>
+<td>7,5</td>
+<td>3</td>
+<td>D3</td>
+</tr>
+<tr>
+<td>R24</td>
+<td>Lötstation</td>
+<td>1 Spule + 1 Feder + 2 Draht</td>
+<td>1 Lesekopf</td>
+<td>12</td>
+<td>10</td>
+<td>3</td>
+<td>F6</td>
+</tr>
+<tr>
+<td>R25</td>
+<td>Lötstation</td>
+<td>2 Kontakte + 1 Kabel</td>
+<td>1 Stecker</td>
+<td>8</td>
+<td>15</td>
+<td>3</td>
+<td>D2</td>
+</tr>
+<tr>
+<td>R26</td>
+<td>Lötstation</td>
+<td>1 Leiterplatte + 2 Chips + 2 Draht</td>
+<td>1 Steuerplatine</td>
+<td>16</td>
+<td>7,5</td>
+<td>4</td>
+<td>C6</td>
+</tr>
+<tr>
+<td>R27</td>
+<td>Lötstation</td>
+<td>1 Chip + 1 Linse + 1 Draht</td>
+<td>1 Laser</td>
+<td>12</td>
+<td>10</td>
+<td>4</td>
+<td>C6</td>
+</tr>
+<tr>
+<td>R28</td>
+<td>Lötstation</td>
+<td>1 Leiterplatte + 4 LEDs</td>
+<td>1 LED-Leiste</td>
+<td>12</td>
+<td>10</td>
+<td>4</td>
+<td>B2</td>
+</tr>
+<tr>
+<td>R29</td>
+<td>Lötstation</td>
+<td>1 Leiterplatte + 4 Tastenkappen + 2 Kontakte</td>
+<td>1 Tastenfeld</td>
+<td>16</td>
+<td>7,5</td>
+<td>3</td>
+<td>B2</td>
+</tr>
+<tr>
+<td>R30</td>
+<td>Wickler</td>
+<td>1 Motor + 2 Zahnräder</td>
+<td>1 Getriebe</td>
+<td>12</td>
+<td>10</td>
+<td>4</td>
+<td>C7</td>
+</tr>
+</tbody></table></div>
+<p>Saubere Verhältnisse: 1 Kristallofen (Wafer) : 1 Belichter (Chips) : 1 Lötstation (Steuerplatine) = <strong>1 : 1 : 1</strong> ·
+<strong>2 Wickler (Spulen) : 3 Ziehbänke</strong> · 1 Schmelze braucht 30 Schrott/min (≈ 2 Bits mit Schaber an naher Ader) ·
+1 Presse (Brikett) frisst 60 Staub/min, also nur so viele Briketts pressen wie nötig.</p>
+<h3 id="64-baupläne-der-montage-19">6.4 Baupläne der Montage (19)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Bauplan</th>
+<th>Kosten</th>
+<th>Dauer</th>
+<th>frei bei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bit</td>
+<td><strong>Bit</strong></td>
+<td>3 Blech + 4 Draht</td>
+<td>20</td>
+<td>F1</td>
+</tr>
+<tr>
+<td>Bit</td>
+<td><strong>Lastbit</strong></td>
+<td>6 Blech + 2 Motoren + 1 Steuerplatine</td>
+<td>40</td>
+<td>D3</td>
+</tr>
+<tr>
+<td>Werkzeug</td>
+<td><strong>Schaber</strong></td>
+<td>2 Blech + 3 Schrauben</td>
+<td>10</td>
+<td>F3</td>
+</tr>
+<tr>
+<td>Werkzeug</td>
+<td><strong>Sauger</strong></td>
+<td>1 Motor + 1 Gehäuseteil</td>
+<td>16</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>Upgrade</td>
+<td>Tragkraft II (4)</td>
+<td>2 Federn + 2 Schrauben</td>
+<td>10</td>
+<td>F5</td>
+</tr>
+<tr>
+<td>Upgrade</td>
+<td>Tragkraft III (8)</td>
+<td>1 Getriebe + 2 Federn</td>
+<td>16</td>
+<td>C8</td>
+</tr>
+<tr>
+<td>Upgrade</td>
+<td>Tempo II (1,5)</td>
+<td>1 Motor + 2 Zahnräder</td>
+<td>16</td>
+<td>C5</td>
+</tr>
+<tr>
+<td>Upgrade</td>
+<td>Tempo III (2)</td>
+<td>1 Getriebe + 1 Steuerplatine</td>
+<td>20</td>
+<td>D6</td>
+</tr>
+<tr>
+<td>Upgrade</td>
+<td>Akku II (1200)</td>
+<td>2 Spulen + 1 Gehäuseteil</td>
+<td>12</td>
+<td>C3</td>
+</tr>
+<tr>
+<td>Upgrade</td>
+<td>Akku III (2400)</td>
+<td>4 Spulen + 1 Steuerplatine</td>
+<td>20</td>
+<td>D4</td>
+</tr>
+<tr>
+<td>Upgrade</td>
+<td>Speicher II (48)</td>
+<td>1 Chip + 2 Draht</td>
+<td>12</td>
+<td>C6</td>
+</tr>
+<tr>
+<td>Upgrade</td>
+<td>Speicher III (96)</td>
+<td>1 Steuerplatine + 2 Chips</td>
+<td>20</td>
+<td>D6</td>
+</tr>
+<tr>
+<td>Maschinen-Satz</td>
+<td><strong>Getriebesatz</strong> (→ Stufe II)</td>
+<td>1 Motor + 4 Schrauben</td>
+<td>16</td>
+<td>C7</td>
+</tr>
+<tr>
+<td>Maschinen-Satz</td>
+<td><strong>Auswurfsatz</strong> (→ Stufe III)</td>
+<td>1 Getriebe + 1 Steuerplatine</td>
+<td>20</td>
+<td>D5</td>
+</tr>
+<tr>
+<td>Ware</td>
+<td><strong>Akkupack</strong> (500 Ladung)</td>
+<td>1 Spule + 1 Blech + 2 Draht</td>
+<td>12</td>
+<td>B3</td>
+</tr>
+<tr>
+<td>Baugruppe</td>
+<td><strong>Spindel</strong></td>
+<td>1 Motor + 2 Plattenscheiben + 1 Rahmen</td>
+<td>24</td>
+<td>F7</td>
+</tr>
+<tr>
+<td>Baugruppe</td>
+<td><strong>Lasereinheit</strong></td>
+<td>1 Laser + 1 Getriebe + 1 Gehäuseteil</td>
+<td>24</td>
+<td>C8</td>
+</tr>
+<tr>
+<td>Baugruppe</td>
+<td><strong>Laufwerksmechanik</strong></td>
+<td>1 Magnetkopf + 1 Motor + 1 Steuerplatine + 2 Stecker</td>
+<td>32</td>
+<td>D6</td>
+</tr>
+<tr>
+<td>Baugruppe</td>
+<td><strong>Frontmodul</strong></td>
+<td>1 Tastenfeld + 1 LED-Leiste + 1 Steuerplatine + 1 Gehäuseteil</td>
+<td>32</td>
+<td>B5</td>
+</tr>
+</tbody></table></div>
+<h3 id="65-maschinen-11-und-hilfsbauten-6">6.5 Maschinen (11) und Hilfsbauten (6)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Maschine</th>
+<th>Größe</th>
+<th>Fächer → Ausgang</th>
+<th>Rezepte</th>
+<th>Bau-Kosten</th>
+<th>frei bei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Montage</strong></td>
+<td>2×2</td>
+<td>4 → 1</td>
+<td>19 Baupläne</td>
+<td>8 Blech + 2 Motoren + 4 Schrauben (die erste steht)</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Schmelze</strong></td>
+<td>2×2</td>
+<td>1 → 1</td>
+<td>R01, R02</td>
+<td>10 Schrott + 4 Kupfer (die erste steht)</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Ziehbank</strong></td>
+<td>1×1</td>
+<td>1 → 1</td>
+<td>R03, R09</td>
+<td>4 Blech (die erste steht)</td>
+<td>Start</td>
+</tr>
+<tr>
+<td><strong>Presse</strong></td>
+<td>1×1</td>
+<td>1 → 1</td>
+<td>R04, R08, R10, R18</td>
+<td>4 Blech + 2 Draht</td>
+<td>F3</td>
+</tr>
+<tr>
+<td><strong>Generator</strong></td>
+<td>2×2</td>
+<td>Fach 20 → Strom</td>
+<td>–</td>
+<td><strong>6 Blech + 6 Draht</strong></td>
+<td>F4</td>
+</tr>
+<tr>
+<td><strong>Wickler</strong></td>
+<td>1×1</td>
+<td>3 → 1</td>
+<td>R11, R12, R19, R20, R30</td>
+<td>4 Blech + 6 Draht</td>
+<td>F5</td>
+</tr>
+<tr>
+<td><strong>Lötstation</strong></td>
+<td>1×1</td>
+<td>3 → 1</td>
+<td>R24–R29</td>
+<td>4 Blech + 2 Spulen + 4 Draht</td>
+<td>F6</td>
+</tr>
+<tr>
+<td><strong>Kristallofen</strong></td>
+<td>2×2</td>
+<td>3 → 1</td>
+<td>R15, R16, R17</td>
+<td>10 Blech + 6 Glas + 4 Schrauben</td>
+<td>F7</td>
+</tr>
+<tr>
+<td><strong>Formbank</strong></td>
+<td>2×2</td>
+<td>1 → 1</td>
+<td>R05, R06, R07</td>
+<td>6 Blech + 4 Schrauben (in Abschnitt 2 steht eine)</td>
+<td>Start Abschnitt 2</td>
+</tr>
+<tr>
+<td><strong>Ätzbad</strong></td>
+<td>2×2</td>
+<td>2 → 1</td>
+<td>R13, R14</td>
+<td>6 Blech + 4 Glas + 2 Kunststoffplatten</td>
+<td>C3</td>
+</tr>
+<tr>
+<td><strong>Belichter</strong></td>
+<td>2×2</td>
+<td>2 → 1</td>
+<td>R21, R22, R23</td>
+<td>6 Blech + 4 Linsen + 2 Spulen</td>
+<td>C5</td>
+</tr>
+</tbody></table></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Hilfsbau</th>
+<th>Größe</th>
+<th>Wirkung</th>
+<th>Kosten</th>
+<th>frei bei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Kiste</strong></td>
+<td>1×1</td>
+<td>20 Stück einer Sorte</td>
+<td>2 Blech</td>
+<td>F2</td>
+</tr>
+<tr>
+<td><strong>Ladeplatz</strong></td>
+<td>1×1</td>
+<td>lädt einen Bit mit 30/Takt aus dem Netz (Umkreis 5)</td>
+<td>2 Blech + 4 Draht</td>
+<td>F4</td>
+</tr>
+<tr>
+<td><strong>Großkiste</strong></td>
+<td>2×2</td>
+<td>4 Fächer × 25</td>
+<td>6 Blech + 4 Schrauben</td>
+<td>F7</td>
+</tr>
+<tr>
+<td><strong>Staubsammler</strong></td>
+<td>1×1</td>
+<td>nur auf Lüftergitter; 1 Staub je 20 Takte, fasst 10</td>
+<td>1 Motor + 1 Gehäuseteil + 2 Blech</td>
+<td>C2</td>
+</tr>
+<tr>
+<td><strong>Lift</strong></td>
+<td>1×1</td>
+<td>Lift-Kiste (30, eine Sorte), in allen Abschnitten dieselbe</td>
+<td>4 Blech + 1 Motor</td>
+<td>C4</td>
+</tr>
+<tr>
+<td><strong>Lichtzelle</strong></td>
+<td>1×1</td>
+<td>1 Ladung/Takt (Lichtfeld 2), Speicher 500</td>
+<td>2 Lichtfolien + 1 Blech + 2 Draht</td>
+<td>D3</td>
+</tr>
+</tbody></table></div>
+<p>Fest auf jeder Karte: <strong>Notstrom-Buchse</strong> (1×1, am Ziel, unendlich, 3/Takt, ein Platz).</p>
+<h3 id="66-bits-adressen-karten">6.6 Bits, Adressen, Karten</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th>Bit I / II / III</th>
+<th>Lastbit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tragkraft</td>
+<td>2 / 4 / 8</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Tempo (Felder je Takt)</td>
+<td>1 / 1,5 / 2</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td>Akku</td>
+<td>600 / 1200 / 2400</td>
+<td>2400</td>
+</tr>
+<tr>
+<td>Speicher</td>
+<td>24 / 48 / 96</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Abbauen</td>
+<td>Kralle 2 Takte, Schaber 1, Sauger 1 (2 Staub)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Laden</td>
+<td>30/Takt am Ladeplatz, 3/Takt an der Notstrom-Buchse</td>
+<td>gleich</td>
+</tr>
+</tbody></table></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Abschnitt</th>
+<th>Adressen</th>
+<th>Karte (Stufe 1 → 2 → 3)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 Festplatte</td>
+<td>1 (F1) → 3 (F2) → 5 (F4) → <strong>7 (F6)</strong></td>
+<td>12×16 → 16×20 (F3) → 20×24 (F5)</td>
+</tr>
+<tr>
+<td>2 CD-Laufwerk</td>
+<td>6 (Start; Empfehlung 7, siehe 9.) → 8 (C2) → 10 (C5)</td>
+<td>16×20 → 20×24 (C4) → 24×28 (C7)</td>
+</tr>
+<tr>
+<td>3 Diskettenlaufwerk</td>
+<td>10 → 12 (D1) → 14 (D3) → 16 (D5)</td>
+<td>20×24 → 24×28 (D3) → 28×32 (D6)</td>
+</tr>
+<tr>
+<td>4 Frontblende</td>
+<td>16 → 18 (B1) → 20 (B3) → 24 (B4)</td>
+<td>24×28 → 28×32 (B4) → 32×36 (B6)</td>
+</tr>
+<tr>
+<td>Leere Buchten</td>
+<td>Klein 16 / Mittel 24 / Groß 32</td>
+<td>24×24 / 32×32 / 40×40</td>
+</tr>
+</tbody></table></div>
+<p><strong>Start jedes Abschnitts:</strong> Montage, Schmelze, Ziehbank (verstaubt, aber gehen), Notstrom-Buchse, BYTE; ab Abschnitt 2
+zusätzlich das Umzugspaket (4 Bits, 20 Blech, 20 Draht), in Abschnitt 2 eine Formbank. Alles früher Freigeschaltete
+darf gebaut werden.</p>
+<p><strong>Kartenskizze Abschnitt 1, Stufe 1 (12×16):</strong></p>
+<pre><code>    1 2 3 4 5 6 7 8 9 0 1 2
+ 1  Z Z Z Z . . # # . . . .     Z  Festplatte (Ziel, 4×2)
+ 2  Z Z Z Z . . # # . . S S     N  Notstrom-Buchse
+ 3  N . . . . . . . . . S S     S  Schrott-Ader
+ 4  . . . . . . . . . . S .     K  Kupfer-Ader
+ 5  . . M M . . . H H . . .     u  Staubflusen
+ 6  . . M M . . . H H . . .     #  Staubhaufen (20 Staub)
+ 7  . . . . . . . . . . . .     =  Kabelknäuel (Schaber nötig)
+ 8  . . . . . @ . . D . . .     M  Montage   H  Schmelze
+ 9  . K K . . . . . . . . .     D  Ziehbank  @  BYTE
+10  . K . . . . . . . . = =
+11  . . . . # # . . . . . .
+12  . . . . # # . . . u . .
+13  . . . . . . . . u u . .
+14  . = . . . . . . . . . .
+15  . = . . . . . . . . S .
+16  . . . . . . . . . . . .
+</code></pre>
+<p>Stufe 2 (16×20, F3): rechts 4 Spalten mit zweiter Kupfer-Ader und 4 Staubflusen, unten 4 Reihen mit Schraubenhaufen.
+Stufe 3 (20×24, F5): links Silizium-Ader (4 Felder) und ein Lüftergitter, unten weitere Schrott-Adern weit weg
+(lohnt Tragkraft II).</p>
+<p><strong>Lageskizzen Abschnitt 2–4</strong> (ein Zeichen = 2×2 Felder; Buchstaben wie oben, P Kunststoff, I Silizium, L Lüftergitter,
+<code>*</code> Lichtfeld, F Formbank):</p>
+<pre><code>Abschnitt 2 (24×28)              Abschnitt 3 (28×32)                Abschnitt 4 (32×36)
+. . . . . . . . . . . Z          Z Z Z . . . = = . . . . . .        * * * * * * * * * * * * * * * *
+. P P . . . # . . . . Z          Z Z Z . . . = . . . K K . .        . . . . Z Z Z Z Z Z Z Z . . . .
+. P . . . . . . I I . Z          N . . . . . . . . . K . . .        . . . . . . . N . . . . . . . .
+. . . M . H . . I . . N          . . . . . . . . . . . . . *        . I I . . . . . . . . . . P P .
+. . . . . . . . . . . .          . S S . . P . . . . . . . *        . I . . . # . . . . # . . . P .
+S S . . . F . . . = = .          . S . . . P P . . = = . . .        . . . . . . . . . . . . . . . .
+S . . . . . . . . . . .          . . . . . . . . . . . . . *        S S . . . . u u u u . . . . K K
+. . u u . . K K . . L .          . u u . . . . I I I . . . .        S . . . . . u . . u . . . . . K
+. . u . . . K . . . . .          . u . . L . . I . . . . . .        . . . . L . . . . . . L . . . .
+. # . . . . . . . . . .          . . . . . . . . . . . . . .        . . . . . . . . . . . . . . . .
+. . . . . * . . . u u .          . . . . . . . . . . . . . .        = = . . . . . . . . . . . . = =
+. . . . . . . . . . S S          = = . . S S . . . . K . . u        . . . . I . . S S . . K . . . .
+. . L . . . . . . . . .          . . . . . . . . P P . . u u        . . . . . . . S . . . . . . . .
+. . . . . . . . . . . .                                             . u u . . . . . . . . . . u u .
+</code></pre>
+<p>Gedanke Abschnitt 2: Kunststoff liegt nah am Ziel, Schrott und Kupfer weit weg. Abschnitt 3: viele Kabelknäuel
+(„Kabelsalat“), Lichtfelder am rechten Rand, zweite Adern weit unten → Lastbits. Abschnitt 4: alle Rohstoffe
+symmetrisch, Staub in der Mitte für viele Bits.</p>
+<h3 id="67-kampagne-alle-lieferziele-mit-freischaltung">6.7 Kampagne: alle Lieferziele mit Freischaltung</h3>
+<p>Zeit = Spielzeit je Ziel. Abschnitt 1 gemessen (Modell 05, sorgfältiger Spieler; gemütlich etwa × 1,6), sonst Schätzung.
+Spalte „Sprache“ nennt neue Bausteine und Werkzeuge, „Werk“ neue Bauten, Rezepte, Upgrades, Adressen, Karten.</p>
+<p><strong>Abschnitt 1 – Festplatte (Reihenfolge, Schleife, erste Bedingung) · ≈ 2,5 h</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Name</th>
+<th>Lieferung</th>
+<th>Sprache</th>
+<th>Werk</th>
+<th>Zeit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F1</td>
+<td>„Staub im Gehäuse“</td>
+<td>6 Schrott (BYTE trägt)</td>
+<td>gehe zu, baue ab, nimm, lege ab, Ort (Namen), Tempo, Spur; Vorlagen Sammler, Pendel</td>
+<td>Bauplan Bit, 1 Adresse</td>
+<td>8 min</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>„Erstes Blech“</td>
+<td>10 Blech</td>
+<td><strong>wiederhole n-mal</strong> (LOOP), warte n Takte, Markierungen (Farbe, Fahne), Schritt, Zeile, Verlauf</td>
+<td>Kiste, 3 Adressen</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>„Kabel für den Kopf“</td>
+<td>10 Blech + 20 Draht</td>
+<td>„genau n“ bei nimm/lege ab</td>
+<td>Presse (Schrauben), Schaber, Karte 16×20</td>
+<td>19 min</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>„Schrauben locker“</td>
+<td>30 Schrauben + 10 Blech</td>
+<td><strong>lade auf, wenn, mein Akku unter n %</strong> (GATE); Vorlage Lade-Pause; <strong>Akkuverbrauch beginnt</strong></td>
+<td>Generator, Ladeplatz, Rezepte Brikett + Federn, 5 Adressen</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>„Federn für den Arm“</td>
+<td>16 Federn + 20 Draht</td>
+<td>–</td>
+<td>Wickler (Spule), Tragkraft II, Karte 20×24 (Silizium, Lüftergitter)</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>„Neue Wicklung“</td>
+<td>10 Spulen + 20 Schrauben</td>
+<td><strong>sonst, ist fertig, trage ich</strong>; Vorlage Maschinen-Bediener</td>
+<td>Lötstation (Lesekopf), Rezept Motor, <strong>7 Adressen</strong></td>
+<td>21 min</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>„Lesekopf hängt“</td>
+<td>4 Leseköpfe + 4 Motoren</td>
+<td>–</td>
+<td>Rezepte Glas, Plattenscheibe, Rahmen; Kristallofen, Großkiste, Bauplan Spindel</td>
+<td>23 min</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>„Spindel steht“ (Finale)</td>
+<td>3 Spindeln</td>
+<td>Programm-Bibliothek in allen Abschnitten</td>
+<td>Abschnitt 2</td>
+<td>27 min</td>
+</tr>
+</tbody></table></div>
+<p><strong>Abschnitt 2 – CD-Laufwerk (Wissen) · ≈ 2,9 h (Modell)</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Name</th>
+<th>Lieferung</th>
+<th>Sprache</th>
+<th>Werk</th>
+<th>Zeit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C1</td>
+<td>„Schublade klemmt“</td>
+<td>20 Kunststoffplatten</td>
+<td><strong>ist voll, Anzahl, Ort „nächste … mit …“</strong>, Haltepunkt (GATE)</td>
+<td>Rezepte Zahnrad, Gehäuseteil</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>„Zähne fehlen“</td>
+<td>30 Zahnräder + 10 Gehäuseteile</td>
+<td><strong>warte bis</strong></td>
+<td>Sauger, Staubsammler, 8 Adressen</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>„Antrieb“</td>
+<td>6 Motoren + 20 Zahnräder</td>
+<td><strong>solange, vergleiche</strong></td>
+<td>Akku II, Ätzbad (Leiterplatte)</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>„Neue Platine“</td>
+<td>15 Leiterplatten + 20 Draht</td>
+<td>–</td>
+<td>Rezepte Wafer, Linse; Lift; Karte 20×24</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>„Glasklar“</td>
+<td>10 Linsen + 10 Wafer</td>
+<td><strong>gibt es, nicht/und/oder, raus aus Schleife, von vorn, stopp, Zonen</strong></td>
+<td>Belichter (Chips), Tempo II, 10 Adressen</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>„Denkchips“</td>
+<td>20 Chips</td>
+<td>–</td>
+<td>Rezepte Steuerplatine, Laser; Speicher II</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>„Steuerung“</td>
+<td><strong>4 Steuerplatinen + 6 Gehäuseteile</strong></td>
+<td>–</td>
+<td>Rezept Getriebe, Getriebesatz (Stufe II), Karte 24×28</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>„Laser an“</td>
+<td><strong>4 Laser + 4 Getriebe</strong></td>
+<td>–</td>
+<td>Bauplan Lasereinheit, Tragkraft III</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>„Schublade auf“ (Finale)</td>
+<td><strong>3 Lasereinheiten</strong></td>
+<td>Blaupausen</td>
+<td>Abschnitt 3</td>
+<td>20 min</td>
+</tr>
+</tbody></table></div>
+<p><strong>Abschnitt 3 – Diskettenlaufwerk (Variable, eigene Bausteine) · ≈ 4 h (Schätzung)</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Name</th>
+<th>Lieferung</th>
+<th>Sprache</th>
+<th>Werk</th>
+<th>Zeit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D1</td>
+<td>„Kabelsalat“</td>
+<td>30 Kabel</td>
+<td><strong>merke, ändere, Zettel, zeige, mein Ware/Feld/Platz</strong> (OKTA), Zettel-Anzeige</td>
+<td>Rezept Kontakte, 12 Adressen</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>„Wackelkontakt“</td>
+<td>40 Kontakte + 10 Leiterplatten</td>
+<td><strong>rechne, gemeinsame Zettel, stelle Rezept ein</strong></td>
+<td>Rezepte Stecker, Magnetkopf</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>„Stecker rein“</td>
+<td>20 Stecker + 10 Steuerplatinen</td>
+<td>–</td>
+<td>Lastbit, Rezept Lichtfolie, Lichtzelle, Karte 24×28, 14 Adressen</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>„Dauerlauf“ (Dauerziel)</td>
+<td>halte 12 Kabel + 12 Kontakte je Minute, bis der Balken voll ist</td>
+<td><strong>neuer Baustein</strong> (PATCH)</td>
+<td>Akku III</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>„Kopf verbogen“</td>
+<td>12 Magnetköpfe + 20 Federn</td>
+<td><strong>Eingang, gib zurück</strong></td>
+<td>Auswurfsatz (Stufe III), 16 Adressen</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>„Der Reihe nach“</td>
+<td>40 Teile in fester Reihenfolge (Stecker, Magnetkopf, Motor, Steuerplatine, …)</td>
+<td>– (Variablen-Rätsel)</td>
+<td>Tempo III, Speicher III, Bauplan Laufwerksmechanik, Karte 28×32</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>„Diskette steckt“ (Finale)</td>
+<td>5 Laufwerksmechaniken + 20 Stecker</td>
+<td>Disketten (Codes teilen)</td>
+<td>Abschnitt 4, Leere Buchten</td>
+<td>50 min</td>
+</tr>
+</tbody></table></div>
+<p><strong>Abschnitt 4 – Frontblende (Liste, Signal, Selbstversorgung) · ≈ 4 h (Schätzung)</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Name</th>
+<th>Lieferung</th>
+<th>Sprache</th>
+<th>Werk</th>
+<th>Zeit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B1</td>
+<td>„Dunkel hinter Glas“</td>
+<td>40 LEDs</td>
+<td><strong>füge hinzu, nimm erstes, für jedes, Anzahl in Liste</strong> (ASKI)</td>
+<td>Rezept Tastenkappen, 18 Adressen</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>„Tasten klemmen“</td>
+<td>60 Tastenkappen + 20 Kontakte</td>
+<td><strong>sende, warte auf, mein Name</strong> (MORSE)</td>
+<td>Rezepte LED-Leiste, Tastenfeld</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>„Leuchtleiste“</td>
+<td>10 LED-Leisten</td>
+<td><strong>gib Programm</strong></td>
+<td>Dauerauftrag der Montage, Bauplan Akkupack, 20 Adressen</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>„Selbst gebaut“</td>
+<td>6 neue Bits ziehen ein (BYTE darf die Montage nicht anfassen)</td>
+<td><strong>lade Bit auf, baue Gebäude</strong></td>
+<td>Karte 28×32, 24 Adressen</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>„Im Takt“ (Dauerziel)</td>
+<td>halte 6 Steuerplatinen je Minute, bis der Balken voll ist</td>
+<td>–</td>
+<td>Bauplan Frontmodul</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>„Bedienfeld“</td>
+<td>8 Tastenfelder + 8 LED-Leisten</td>
+<td>–</td>
+<td>Karte 32×36</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td>B7</td>
+<td>„Ersatzteillager“</td>
+<td>je 2 Spindeln, Lasereinheiten, Laufwerksmechaniken</td>
+<td>–</td>
+<td>– („alle Laufwerke bekommen Ersatz“)</td>
+<td>40 min</td>
+</tr>
+<tr>
+<td>B8</td>
+<td>„Einschalten“ (Finale)</td>
+<td>3 Frontmodule</td>
+<td>Statuslichter</td>
+<td>Einschaltknopf, Abspann</td>
+<td>25 min</td>
+</tr>
+</tbody></table></div>
+<p><strong>Spielzeit:</strong> Abschnitt 1 ≈ 2,5 h (148 min gemessen, gemütlich 239 min), Abschnitt 2 ≈ 2,9 h, Abschnitt 3 ≈ 4 h,
+Abschnitt 4 ≈ 4 h → <strong>Kampagne ≈ 13–14 h</strong> (Tüftler 10 h, gemütlich 20 h). Dazu Herausforderungen und Buchten 5–20 h.</p>
+<h3 id="68-seeds-die-leeren-buchten-frei-ab-d7">6.8 Seeds: die Leeren Buchten (frei ab D7)</h3>
+<p>Weiterbauen ohne Vorgaben, alle Freischaltungen der Kampagne gelten. Keine Wertung, Belohnungen nur kosmetisch.
+Mehrere Buchten gleichzeitig (je ein Spielstand).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Werte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Seed</td>
+<td>6 Zeichen (Buchstaben/Ziffern) oder „Zufall“</td>
+</tr>
+<tr>
+<td>Größe</td>
+<td>Klein 24×24 (16 Adressen), Mittel 32×32 (24), Groß 40×40 (32)</td>
+</tr>
+<tr>
+<td>Reichtum</td>
+<td>viele kleine Adern / wenige große</td>
+</tr>
+<tr>
+<td>Unordnung</td>
+<td>wenig / mittel / viel Hindernisse</td>
+</tr>
+<tr>
+<td>Aufträge</td>
+<td>Besucher-Ketten (Standard) / ohne Ziel (Sandkasten)</td>
+</tr>
+</tbody></table></div>
+<p>Erzeugung (deterministisch aus dem Seed):</p>
+<ol>
+<li><strong>Startfeld</strong> in der Mitte, 8×8 frei: Montage, Schmelze, Ziehbank, Notstrom-Buchse, Generator, 2 Ladeplätze, BYTE,
+Umzugspaket (4 Bits, 40 Blech, 40 Draht).</li>
+<li><strong>Ringe:</strong> Ring 1 (bis 10 Felder) je mindestens eine Schrott- und Kupfer-Ader, 4 Staubflusen. Ring 2 (bis 18):
+Silizium, Kunststoff, 1 Lüftergitter. Ring 3: größere Adern (4–6 Felder), Lichtfelder, mehr Hindernisse.</li>
+<li><strong>Adern-Gruppen</strong> gleichmäßig gestreut, Größe 2–6 je nach Reichtum.</li>
+<li><strong>Hindernisse</strong> als Wolken mit Rauschen; Flutfüllung prüft, dass jedes Vorkommen und Ziel ohne Wegräumen erreichbar
+ist, sonst wird ein Weg freigeschnitten.</li>
+<li><strong>Aufträge:</strong> 3–5 Ziel-Felder am Rand, je ein Besucher (VIRUS, ERROR, DAEMON). Je eine <strong>Kette aus 5 Lieferungen</strong>
+aus dem Rezeptbaum, Tiefe 1 → 4, Mengen nach Größe. Am Ende ein Lack oder ein Satz.</li>
+<li>Kein Seed ist unlösbar (Erreichbarkeit und alle nötigen Rohstoffe werden geprüft).</li>
+</ol>
+<h3 id="69-herausforderungen">6.9 Herausforderungen</h3>
+<p><strong>Regeln:</strong> feste Karte (kein Bauen), Bits auf Startfeldern ● (Zahl frei bis zur Zahl der Startfelder), <strong>kein BYTE</strong>,
+nur freigeschaltete Bausteine (oben angezeigt), <strong>3 Prüfläufe</strong> mit verschiedenen Zufallswerten (wo es welche gibt),
+gilt nur, wenn alle klappen. Fertig, sobald das Ziel erfüllt ist. Kein Verlieren, echter Neustart, Probe-Lauf mit
+Zurückspulen. <strong>3 Lösungsplätze</strong> je Aufgabe; jede Wertung hat ihre eigene Bestmarke.</p>
+<p><strong>Standard-Bit</strong> (wenn die Aufgabe nichts anderes sagt): Tragkraft 2, Tempo 1, Kralle, Speicher 96, Akku unendlich
+(Gruppe 8: Akku 40). <strong>Rezepte und Zeiten wie in der Kampagne</strong> (6.3). Herausforderungen dürfen Kisten-Größen und
+Tragkraft eigens setzen.</p>
+<p><strong>Wertung</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Zahl</th>
+<th>Symbol</th>
+<th>Was zählt (weniger ist besser)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bausteine</td>
+<td>▤</td>
+<td>alle Zeilen aller Programme; ein <strong>geteiltes Programm</strong> zählt einmal; ein eigener Baustein zählt einmal seine Zeilen, jeder Aufruf 1</td>
+</tr>
+<tr>
+<td>Takte</td>
+<td>⧗</td>
+<td>bis das Ziel erfüllt ist; zählt der <strong>langsamste</strong> Prüflauf</td>
+</tr>
+<tr>
+<td>Bits</td>
+<td>◆</td>
+<td>wie viele mitgearbeitet haben (in #28 auch gebaute)</td>
+</tr>
+<tr>
+<td>Akku</td>
+<td>ϟ</td>
+<td>verbrauchte Ladung aller Bits; immer gemessen, <strong>gewertet nur in Gruppe 8</strong> (statt ⧗)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Abzeichen:</strong> je gewertete Zahl Richtwerte <strong>gut</strong> und <strong>sehr gut</strong>: gelöst = 1 LED, gut = 2, sehr gut = 3 (in der
+LED-Leiste der Kachel). <strong>Meisterpunkte</strong> = Summe aller LEDs. Keine Belohnung in der Kampagne.</p>
+<p><strong>Freischaltung:</strong> Gruppe öffnet mit ihren Bausteinen; das ★ <strong>Meisterstück</strong> öffnet, wenn zwei andere der Gruppe gelöst
+sind (Gruppe 8: wenn #29 gelöst ist). Ab der Lieferziel-Kachel kurz: „Neue Herausforderung offen“.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Gruppe</th>
+<th>Thema</th>
+<th>öffnet bei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Reihenfolge</td>
+<td>F1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Schleifen</td>
+<td>F2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Wenn</td>
+<td>F6 (#09, #11); C1 (#10, #12★)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Variablen</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Eigene Bausteine</td>
+<td>D5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Listen und Signale</td>
+<td>B2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Viele Bits</td>
+<td>B3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Energie</td>
+<td>F5</td>
+</tr>
+</tbody></table></div>
+<p><strong>Legende der Karten:</strong> <code>●</code> Startfeld · <code>K</code> Kupfer · <code>S</code> Schrott · <code>I</code> Silizium · <code>P</code> Kunststoff · <code>u</code> Staubflusen ·
+<code>Z</code> Ziel · <code>A</code>–<code>E</code> Kisten · <code>M(…)</code> Maschine · <code>#</code> Wand/Hindernis · <code>L</code> Ladeplatz · <code>G</code> Generator · <code>+</code> Engstelle ·
+<code>.</code> Boden. Format der Richtwerte: <code>▤ gut/sehr gut · ⧗ gut/sehr gut · ◆ höchstens</code>. <strong>(g)</strong> = gemessen in 05 (Regel
+05), sonst Startwert aus 03 – <strong>ungemessen</strong>, nach Messung in 05 vermutlich 30–80 % zu großzügig; vor dem Bau
+nachmessen.</p>
+<p><strong>Gruppe 1 – Reihenfolge</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Karte</th>
+<th>Aufgabe</th>
+<th>Richtwerte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td>Erste Lieferung</td>
+<td><code>● . . K</code> / <code>● . . .</code> / <code>Z . . .</code></td>
+<td>6 Kupfer ins Ziel</td>
+<td><strong>(g)</strong> ▤ 5/4 · ⧗ 45/25 · ◆ 2</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Zwei Haufen</td>
+<td><code>K . ● . S</code> / <code>. . ● . .</code> / <code>. . Z . .</code></td>
+<td>4 Kupfer + 4 Schrott</td>
+<td>▤ 9/8 · ⧗ 110/60 · ◆ 2</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Umweg</td>
+<td><code>● # # K</code> / <code>. . # .</code> / <code>. . . .</code> / <code>Z # # .</code></td>
+<td>5 Kupfer, Wand im Weg</td>
+<td>▤ 6/4 · ⧗ 120/90 · ◆ 1</td>
+</tr>
+<tr>
+<td>04★</td>
+<td>Umladen</td>
+<td><code>● A . . . B</code> / <code>● . . . . .</code> / <code>. . Z . . .</code></td>
+<td>A hat 8 Draht; am Ende 4 im Ziel, 4 in B</td>
+<td>▤ 9/8 · ⧗ 90/60 · ◆ 2</td>
+</tr>
+</tbody></table></div>
+<p><strong>Gruppe 2 – Schleifen</strong> (hier Tragkraft 3)</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Karte</th>
+<th>Aufgabe</th>
+<th>Richtwerte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>05</td>
+<td>Volle Hände</td>
+<td><code>● . . . . K</code> / <code>. . . . . .</code> / <code>Z . . . . .</code></td>
+<td>12 Kupfer</td>
+<td><strong>(g)</strong> ▤ 6/5 · ⧗ 80/67 · ◆ 1</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Pendel</td>
+<td><code>K ● . . . A . . ● Z</code> (Kiste A in der Mitte)</td>
+<td>15 Kupfer</td>
+<td>▤ 7/5 · ⧗ 200/130 · ◆ 2</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Schmelze im Takt</td>
+<td><code>● S . M(Schmelze) . Z</code> + zweite Bodenreihe</td>
+<td>6 Blech</td>
+<td><strong>(g)</strong> ▤ 9/8 · ⧗ 140/70 · ◆ 2</td>
+</tr>
+<tr>
+<td>08★</td>
+<td>Treppe</td>
+<td><code>● K . . . . .</code> / <code>● . . . . . .</code> / <code>A B C D E . .</code></td>
+<td>1 Kupfer in A, 2 in B … 5 in E</td>
+<td>▤ 12/9 · ⧗ 220/170 · ◆ 2</td>
+</tr>
+</tbody></table></div>
+<p><strong>Gruppe 3 – Wenn</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Karte</th>
+<th>Aufgabe</th>
+<th>Richtwerte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>09</td>
+<td>Sortierer</td>
+<td><code>● . A</code> (Großkiste, gemischt) / <code>. . . .</code> / <code>B(K) . C(S)</code></td>
+<td>Kupfer und Schrott aus A sortieren (Prüfläufe: andere Mengen)</td>
+<td>▤ 9/7 · ⧗ 160/120 · ◆ 2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Volle Kiste</td>
+<td><code>● K . A</code> / <code>● . . .</code> / <code>. . . B</code></td>
+<td>A fasst 5; erst A, dann B, zusammen 10</td>
+<td>▤ 9/7 · ⧗ 150/110 · ◆ 2</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Warten lohnt</td>
+<td><code>● S M(Schmelze) M(Schmelze) Z</code> + zweite Bodenreihe</td>
+<td>8 Blech, ein Bit</td>
+<td><strong>(g)</strong> ▤ 11/9 · ⧗ 170/125 · ◆ 1</td>
+</tr>
+<tr>
+<td>12★</td>
+<td>Nachschub</td>
+<td><code>● K . . Z1</code> / <code>. . . . .</code> / <code>● S . . Z2</code></td>
+<td>Z1 will Kupfer, Z2 Schrott, verbrauchen langsam; 60 Takte nie leer</td>
+<td>▤ 12/9 · ⧗ fest · ◆ 2</td>
+</tr>
+</tbody></table></div>
+<p><strong>Gruppe 4 – Variablen</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Karte</th>
+<th>Aufgabe</th>
+<th>Richtwerte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>13</td>
+<td>Genau sieben</td>
+<td><code>● K . Z</code></td>
+<td>genau 7 Kupfer, dann auf dem Startfeld stehen</td>
+<td>▤ 8/6 · ⧗ 90/75 · ◆ 1</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Abwechselnd</td>
+<td><code>K . ● . S</code> / <code>. . Z ● .</code></td>
+<td>Ziel will Kupfer, Schrott, Kupfer … (falsches wartet); 10 Stück</td>
+<td>▤ 10/7 · ⧗ 150/110 · ◆ 2</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Zwei zu eins</td>
+<td><code>● D(Draht-Kiste) . . P</code> / <code>. . M(Wickler) .</code> / <code>● . Z . .</code></td>
+<td>4 Kabel (2 Draht + 1 Kunststoff)</td>
+<td>▤ 12/9 · ⧗ 200/150 · ◆ 2</td>
+</tr>
+<tr>
+<td>16★</td>
+<td>Inventur</td>
+<td><code>A B C . ●</code> / <code>. . . . .</code> / <code>. . Z . .</code></td>
+<td>zufällig gefüllt; alles aus der <strong>vollsten</strong> Kiste ins Ziel</td>
+<td>▤ 16/12 · ⧗ 140/100 · ◆ 1</td>
+</tr>
+</tbody></table></div>
+<p><strong>Gruppe 5 – Eigene Bausteine</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Karte</th>
+<th>Aufgabe</th>
+<th>Richtwerte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>17</td>
+<td>Werkzeugkiste</td>
+<td><code>K . . . . I</code> / <code>. ● . . ● .</code> / <code>. . Z . . .</code> / <code>. ● . . ● .</code> / <code>S . . . . P</code></td>
+<td>je 3 von allen vier Rohstoffen</td>
+<td>▤ 12/9 · ⧗ 200/120 · ◆ 4</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Drei Hallen</td>
+<td>drei gleich gebaute, verschieden gedrehte Ecken: K→Ziehbank, S→Schmelze, P→Formbank; Ziel unten Mitte</td>
+<td>je 3 Produkte (Draht, Blech, Kunststoffplatte)</td>
+<td>▤ 14/10 · ⧗ 260/180 · ◆ 3</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Kette</td>
+<td><code>● P M(Formbank) M(Presse) Z</code> + <code>● ● .</code></td>
+<td>Kunststoff → Platte → Zahnrad; 4 Zahnräder</td>
+<td>▤ 16/12 · ⧗ 300/220 · ◆ 3</td>
+</tr>
+<tr>
+<td>20★</td>
+<td>Baukasten</td>
+<td><code>K S . .</code> / <code>● ● ● ●</code> / <code>M(Schmelze) M(Ziehbank) M(Montage) Z</code></td>
+<td>Montage baut 1 Bit (3 Blech + 4 Draht)</td>
+<td>▤ 22/16 · ⧗ 380/280 · ◆ 4</td>
+</tr>
+</tbody></table></div>
+<p><strong>Gruppe 6 – Listen und Signale</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Karte</th>
+<th>Aufgabe</th>
+<th>Richtwerte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>21</td>
+<td>Bestellliste</td>
+<td><code>K S I ●</code> / <code>. . . .</code> / <code>Z</code> (zeigt Liste)</td>
+<td>8 Teile in der gezeigten Reihenfolge (Prüfläufe: andere Liste)</td>
+<td>▤ 12/9 · ⧗ 180/140 · ◆ 1</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Staffel</td>
+<td><code>● K . . + . . ● + . . ●  . Z</code> (<code>+</code> = Tür)</td>
+<td>ein Bit je Abschnitt, Übergabe per Signal; 8 Kupfer</td>
+<td>▤ 15/11 · ⧗ 200/150 · ◆ 3</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Gemeinsam schwer</td>
+<td><code>● . . . ●</code> / <code>. . H . .</code> / <code>. . . . .</code> / <code>. . Z . .</code> (H = Schwerlast-Haufen)</td>
+<td>4 Schwerlasten ins Ziel, <strong>Schwerlast-Regel</strong></td>
+<td>▤ 12/8 · ⧗ 140/100 · ◆ 2</td>
+</tr>
+<tr>
+<td>24★</td>
+<td>Ampel</td>
+<td><code>● K . . # . . S ●</code> / <code>. . . . + . . . .</code> / <code>. . . . # . . . .</code> / <code>Z1 . . . # . . . Z2</code></td>
+<td>zwei Bits teilen sich die Kreuzung; je 6 Lieferungen</td>
+<td>▤ 16/12 · ⧗ 220/170 · ◆ 2</td>
+</tr>
+</tbody></table></div>
+<p><strong>Schwerlast-Regel</strong> (nur Herausforderungen): Eine Schwerlast heben zwei Bits zusammen. <code>nimm</code> gelingt erst, wenn zwei
+Bits neben ihr <code>nimm</code> begonnen haben (wer allein beginnt, wartet gelb „warte auf Partner“). Danach liegt sie in beiden
+Händen; <code>lege ab</code> gelingt ebenso nur gemeinsam neben dem Ziel.</p>
+<p><strong>Gruppe 7 – Viele Bits</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Karte</th>
+<th>Aufgabe</th>
+<th>Richtwerte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>25</td>
+<td>Schwarm</td>
+<td><code>K K K K K K</code> (eine Ader-Gruppe) / <code>● ● ● ● ● ●</code> / <code>. . . . . .</code> / <code>. . . Z . .</code></td>
+<td>60 Kupfer, bis 6 Bits; ein geteiltes Programm reicht, weil <code>gehe zu</code> freie Ader-Felder wählt</td>
+<td>▤ 8/5 · ⧗ 220/160 · ◆ 6</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Engpass</td>
+<td><code>● ● ● ●</code> / <code>S S S S</code> / <code>. M(Schmelze) .</code> / <code>Z</code></td>
+<td>12 Blech, eine Schmelze</td>
+<td>▤ 12/9 · ⧗ 260/200 · ◆ 4</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Gegenverkehr</td>
+<td><code>K ● + + + + . + + + + ● S</code> / <code># # # # # . # # # # # # #</code> / <code>Z1 . . . . . . . . . . Z2</code></td>
+<td>Gang aus Engstellen mit einer Ausweichstelle; je 8 Lieferungen</td>
+<td>▤ 14/10 · ⧗ 260/200 · ◆ 2</td>
+</tr>
+<tr>
+<td>28★</td>
+<td>Werkstatt baut Werkstatt</td>
+<td><code>K S . . M(Montage)</code> / <code>● . . . . . . .</code> / <code>. . . . . . . Z</code> + Schmelze, Ziehbank</td>
+<td>Start mit 1 Bit; die Montage baut Bits (Dauerauftrag mit Programm-Vorlage); 30 Kupfer</td>
+<td>▤ 18/13 · ⧗ 500/380 · ◆ alle</td>
+</tr>
+</tbody></table></div>
+<p><strong>Gruppe 8 – Energie</strong> (gewertet ▤ · ϟ · ◆; Akku 40; 1 Ladung je Feld bzw. aktivem Takt)</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Karte</th>
+<th>Aufgabe</th>
+<th>Richtwerte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>29</td>
+<td>Letzte Ladung</td>
+<td><code>● . . . . . . K</code> / <code>● . . . . . . .</code> / <code>Z . . . . . . .</code>, <strong>Ladeplatz L in einer Nische zwei Felder neben dem Weg</strong> (mit Strom)</td>
+<td>10 Kupfer; der Akku reicht nicht für alles</td>
+<td><strong>(g)</strong> ▤ 8/7 · ϟ 190/175 · ◆ 2</td>
+</tr>
+<tr>
+<td>30★</td>
+<td>Selbstversorger</td>
+<td><code>u . G . L</code> / <code>● . . . .</code> / <code>● . . . K</code> / <code>● . . . Z</code></td>
+<td>Generator verbrennt Staub; nichts ist geladen; 20 Kupfer</td>
+<td>▤ 18/14 · ϟ 520/430 · ◆ 3</td>
+</tr>
+</tbody></table></div>
+<h3 id="610-wochenaufgabe">6.10 Wochenaufgabe</h3>
+<ul>
+<li><strong>Eine je Woche</strong>, keine tägliche (kein Pflichtgefühl). <strong>Seed = Jahr + Kalenderwoche</strong>, offline auf jedem Handy gleich.</li>
+<li>Erzeuger aus <strong>≈ 20 Aufgaben-Bauplänen</strong> („Sortieren“, „Kette“, „Engpass“ …) mischt Lage, Rohstoffe, Mengen,
+Hindernisse. Jeder Bauplan hat eine <strong>Muster-Lösung</strong>, die jede Karte vorher prüft; klappt sie nicht, nimmt er
+<code>seed + 1</code>. Nie eine unlösbare Woche.</li>
+<li>Leichte Fassung für Neue (erlaubt nur, was man hat); <strong>Rangliste nur für die schwere Fassung</strong> (braucht alle
+Bausteine bis B2).</li>
+<li>Wertung wie eine Herausforderung; Rangliste „kurz“ mit Zeitraum „Woche“ (Google Play setzt zurück). Alte Wochen im
+<strong>Wochen-Archiv</strong> spielbar (ohne Rangliste); jede gelöste Woche gibt eine Marke.</li>
+</ul>
+<h3 id="611-erfolge-30-auch-als-google-play-erfolge">6.11 Erfolge (30, auch als Google-Play-Erfolge)</h3>
+<p>Sichtbar mit Bedingung, außer (geheim). 🔹 = gibt Lack/Glow (im Spiel als Lichtkasten-Symbol, nicht als Emoji).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Bedingung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Handarbeit</td>
+<td>BYTE liefert das erste Teil per Hand</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Hallo, Bit</td>
+<td>das erste Bit ist gebaut</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Es läuft!</td>
+<td>ein Bit führt sein Programm 10-mal ganz durch</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Schleife</td>
+<td>der erste „wiederhole“-Baustein läuft</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Wenn, dann</td>
+<td>ein „wenn“ nimmt bei einem Bit einmal den Ja- und einmal den Nein-Weg</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Belegschaft</td>
+<td>10 Bits arbeiten gleichzeitig</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Großbetrieb</td>
+<td>30 Bits arbeiten gleichzeitig (nur in einer großen Bucht möglich)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Erster Schacht</td>
+<td>die Festplatte ist repariert</td>
+</tr>
+<tr>
+<td>9</td>
+<td>BABEL bootet</td>
+<td>alle Schächte repariert 🔹 Blaulack + Blauglut für die Figur</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Fließband</td>
+<td>1 000 Teile geliefert</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Großserie</td>
+<td>10 000 Teile geliefert 🔹 Platinenlack</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Hände frei</td>
+<td>10 Minuten (echte Zeit) liefert die Werkstatt, ohne dass BYTE etwas trägt</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Eigener Strom</td>
+<td>ein Generator läuft 20 Minuten nur von Bits versorgt, kein Bit bleibt leer stehen</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Roboter bauen Roboter</td>
+<td>ein Bit baut an der Montage ein neues Bit (ohne BYTE)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Eigener Baustein</td>
+<td>der erste eigene Baustein wird von 3 verschiedenen Bits benutzt</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Funkverkehr</td>
+<td>100 Signale gesendet</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Erste Wertung</td>
+<td>eine Herausforderung gelöst</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Halbzeit</td>
+<td>15 Herausforderungen gelöst</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Alle 30</td>
+<td>alle Herausforderungen gelöst</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Auf die Sekunde</td>
+<td>in einer Herausforderung ⧗ <strong>genau</strong> gleich dem Sehr-gut-Wert (Punktlandung) 🔹 Lötfunken</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Kurz und knapp</td>
+<td>in 10 Herausforderungen „sehr gut“ bei ▤</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Taktgefühl</td>
+<td>in 10 Herausforderungen „sehr gut“ bei ⧗</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Drei Sterne</td>
+<td>eine Herausforderung „sehr gut“ in allen gewerteten Zahlen</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Meisterstücke</td>
+<td>alle 8 ★ gelöst</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Summ-Summ</td>
+<td>Gruppe 6 komplett – DUO kommt 🔹 Wabenlack + Pollenfunken</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Ein Programm für alle</td>
+<td>#25 Schwarm mit einem einzigen geteilten Programm und 6 Bits</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Sparfuchs</td>
+<td>in Gruppe 8 „sehr gut“ bei ϟ in beiden Aufgaben</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Wochenwerk</td>
+<td>eine Wochenaufgabe gelöst</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Stammkunde</td>
+<td>10 Wochenaufgaben gelöst (nicht hintereinander nötig)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Großer Bruder (geheim)</td>
+<td>ein Gast-Roboter aus einem anderen BABEL-Spiel ist hier als Figur unterwegs</td>
+</tr>
+</tbody></table></div>
+<p>Bewusst keine Erfolge für „X Tage hintereinander“ und keine für Spielzeit.</p>
+<h3 id="612-ranglisten-google-play">6.12 Ranglisten (Google Play)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Rangliste</th>
+<th>Anzahl</th>
+<th>Sortierung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>je Herausforderung <strong>„kurz“</strong></td>
+<td>30</td>
+<td>▤, dann ⧗ (Gruppe 8: ϟ), dann ◆; eine Zahl: ▤ × 1 000 000 + ⧗ × 100 + ◆</td>
+</tr>
+<tr>
+<td><strong>Wochenaufgabe</strong> („kurz“, Zeitraum Woche)</td>
+<td>1</td>
+<td>wie oben</td>
+</tr>
+<tr>
+<td><strong>Meisterpunkte</strong></td>
+<td>1</td>
+<td>Summe aller LEDs</td>
+</tr>
+<tr>
+<td><strong>Summe</strong></td>
+<td><strong>32</strong></td>
+<td>–</td>
+</tr>
+</tbody></table></div>
+<p>„Schnell“ und „sparsam“ gibt es <strong>nur lokal</strong> mit Histogramm. <strong>Histogramme</strong> sind mitgeliefert (aus Testspielern, mit
+jedem Update neu aus den Ranglisten berechnet) und gehen offline. Freunde-Ansicht wie in B&amp;B (mit dem Fix „Play Games
+friends bug“: <code>has_method</code> ist bei Java-Plugins falsch). Später auf 62 erweiterbar (dann „schnell“ je Aufgabe).</p>
+<h3 id="613-lacke-und-babel-verbindung">6.13 Lacke und BABEL-Verbindung</h3>
+<p>Kennungen bleiben, damit die anderen BABEL-Spiele nichts ändern müssen.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Lack/Glow</th>
+<th>Kennung</th>
+<th>Bedingung in Lines &amp; Loads</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Blaulack + Blauglut</strong> (Meisterlack + Spiel-Glow)</td>
+<td><code>lack:ll</code>, <code>glow:ll</code>, Regel <code>level</code></td>
+<td>für die <strong>Figur</strong>, mit der man B8 erfüllt. Weitere Figuren: siehe 9. Technisch gemeldet als „Sieg auf Stufe 5“</td>
+</tr>
+<tr>
+<td><strong>Platinenlack</strong> „Großserie“</td>
+<td><code>lack:platine</code>, Zähler <code>items10k</code></td>
+<td>10 000 Teile an Ziele geliefert (Kampagne und Buchten)</td>
+</tr>
+<tr>
+<td><strong>Lötfunken</strong> „Auf die Sekunde“</td>
+<td><code>glow:loet</code>, Zähler <code>close_call</code></td>
+<td>Punktlandung: ⧗ genau gleich „sehr gut“ (mit <code>warte n</code> einstellbar, alles ist wiederholbar)</td>
+</tr>
+<tr>
+<td><strong>Wabenlack + Pollenfunken</strong></td>
+<td><code>lack:waben</code>, <code>glow:pollen</code>, Regel <code>secret ll DUO</code></td>
+<td>mit DUO, für alle Roboter</td>
+</tr>
+<tr>
+<td><strong>BABEL-Glut</strong></td>
+<td><code>glow:babel</code>, Regel <code>babel *</code></td>
+<td>neu: hier und in jedem anderen gemeldeten BABEL-Spiel ein Meisterlack</td>
+</tr>
+</tbody></table></div>
+<h3 id="614-duo-der-geheim-roboter">6.14 DUO, der Geheim-Roboter</h3>
+<ul>
+<li><strong>Logo 7× antippen</strong> schaltet DUO frei (wie bisher).</li>
+<li><strong>Ehrlicher Weg:</strong> alle 4 Herausforderungen der Gruppe 6 lösen (dort steht #23 „Gemeinsam schwer“). Dann summt DUO
+auf die Karte.</li>
+<li>Als <strong>Figur</strong> wählbar (Werte wie BYTE, plus „Zwei in einem“) und als <strong>Gast</strong> über die BABEL-Verbindung in anderen
+Spielen. Thema Honig (Waben-Hintergrund, Honigtropfen wie in B&amp;B), sobald DUO da ist.</li>
+</ul>
+<h3 id="615-hilfen">6.15 Hilfen</h3>
+<ul>
+<li><strong>Zustand sagen, nicht Lösung.</strong> Blase über dem Bit springt zur Zeile.</li>
+<li><strong>Neuer Baustein:</strong> ein Satz (≤ 8 Wörter) + Mini-Animation (2–3 s, 3×3 Felder); lange drücken = nochmal.</li>
+<li><strong>Festgefahren</strong> (nur lokal gemessen): Ziel 5 Minuten ohne Fortschritt · gleiche Fehler-Blase 3× nach Änderungen ·
+10 Änderungen ohne Erfolg · 3 gescheiterte Prüfläufe · gleiche Hilfe-Animation 3×.</li>
+<li><strong>Hilfe in Stufen</strong> (Glühbirnen-LED am Rand, kein Fenster): 1 Wo hakt es? (Kamera + Zeile) · 2 Was ist los? (Satz) ·
+3 Welche Familie hilft? · 4 Welcher Baustein? (wackelt, aber nicht wohin) · 5 nur Kampagne: Vorlage zeigen.
+In Herausforderungen nur 1–3, ohne Abzug. Einstellbar: an / leise / aus.</li>
+</ul>
+<hr>
+<h2 id="7-bildschirme-und-block-editor">7. Bildschirme und Block-Editor</h2>
+<p>Kurzfassung von 04. Alle Maße in echten Pixeln bei 1080×2340 (≈ 420 dpi, 48 dp ≈ <strong>124 px</strong> Mindest-Tippziel). Die
+Entwürfe sind im halben Maßstab gezeichnet. <strong>Hinweis:</strong> Die Entwürfe zeigen noch die alte Palette („GIB IN“, „HOLE
+AUS“, rotes „WARTET“). Endgültig gilt: nur <code>nimm</code>/<code>lege ab</code> (5.2), Warten gelb, Rot nur für Fehler und Engpass-Rahmen.</p>
+<p><img src="bilder/entwurf_01.jpg" alt="Entwurf 1: (a) Karte mit Bits, Wegen und Engpass · (b) Block-Editor mit Schleife, Wenn und Zielwahl auf der Karte · (c) Schritt-Modus mit leuchtender Zeile"></p>
+<p><img src="bilder/entwurf_02.jpg" alt="Entwurf 2: (d) Montage – Bit bauen · (e) Lieferziel-Übersicht · (f) Herausforderung mit Wertung und Histogramm"></p>
+<p><img src="bilder/entwurf_03.jpg" alt="Entwurf 3: (g) Einfügen – Tippen-Tippen und Ziehen · (h) Zeile gewählt – Aktionen, Einklappen, Fehler · (i) eigener Baustein"></p>
+<p>Quelle aller Bilder: <code>bilder/entwuerfe_04.html</code>.</p>
+<h3 id="71-raster-und-daumenzone">7.1 Raster und Daumenzone</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>y (px)</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>oben (schwer)</td>
+<td>0–780</td>
+<td>Anzeigen, seltene Knöpfe; Tippen auf die Karte erlaubt</td>
+</tr>
+<tr>
+<td>Mitte (gut)</td>
+<td>780–1560</td>
+<td>Programmzeilen, Engpass-Hinweis, Trennleiste</td>
+</tr>
+<tr>
+<td>unten (leicht)</td>
+<td>1560–2260</td>
+<td>Palette, Abspielen/Schritt, Bauen, Navigation, Hauptknopf</td>
+</tr>
+</tbody></table></div>
+<p>Feste Maße: Systemleiste 0–88 · App-Kopf 88–208 (Zurück 88×88, Titel 60 px) · Gestenleiste 2260–2340 frei · Rand 24 ·
+Hauptknopf 168–176 hoch, Amber · Knöpfe ≥ 124×124 · <strong>Programmzeile 116 + 8 = 124er-Raster</strong>, Schrift 54 · Schrift
+Titel 60 / Text 48 / klein 40 / min. 36 (VT323) · Kachel #1B212B, Linie #2E3644 (4 px), Radius 16, LED-Leiste 8 px.</p>
+<h3 id="72-bildschirm-fluss">7.2 Bildschirm-Fluss</h3>
+<pre><code>Vorspann (BabelWelt) ─► MENÜ ─┬─► ABSCHNITT WÄHLEN ─► KARTE ◄──────────────────────────────┐
+                              ├─► HERAUSFORDERUNGEN ─► (Karte im Aufgabenmodus) ─► WERTUNG │
+                              ├─► ARCHIV                │                                  │
+                              └─► EINSTELLUNGEN         ├─ BAUEN (Blatt) ─► Platzieren ────┤
+                                                        ├─ Gebäude tippen ─► Gebäude-Blatt │ (Montage ─► BIT BAUEN)
+                                                        ├─ BITS / Bit tippen ─► BLOCK-EDITOR ─► TESTEN/SCHRITT
+                                                        ├─ ZIELE ─► LIEFERZIEL-ÜBERSICHT
+                                                        └─ ENGPASS ─► ENGPASS-ANSICHT (Ebene auf der Karte)
+</code></pre>
+<p>Die Karte ist der Mittelpunkt; alles andere ist Blatt über ihr. „Zurück“ = eine Ebene höher, alles wird sofort
+gespeichert. Die erste Sitzung startet direkt in Abschnitt 1.</p>
+<h3 id="73-die-bildschirme">7.3 Die Bildschirme</h3>
+<ul>
+<li><strong>Menü:</strong> BABEL-Gehäuse oben (reparierte Schächte leuchten); große Kacheln 1032×200: WEITERBAUEN (Amber, 1980–2180),
+HERAUSFORDERUNGEN, ARCHIV; klein Zahnrad und Seeds.</li>
+<li><strong>Abschnitt wählen:</strong> Glaskacheln 1032×280: Festplatte, CD-Laufwerk, Diskette, Frontblende, dann Leere Buchten.
+Je Kachel Pixelbild, „Ziele 3 von 8“, Zahl der Bits, LED (grün fertig, amber in Arbeit, grau gesperrt mit Grund).
+NEUER SEED öffnet das Blatt aus 6.8.</li>
+<li><strong>Karte (a):</strong> Kopf mit Abschnitt + Ziel-Balken (88–224) · Karte 224–1664, Felder 90 px · Übersicht-Knopf 88×88 ·
+Engpass-Hinweis 1684–1784 (nur wenn einer da ist) · Bit-Leiste 1804–1988 (Chips 248×184: Kennfarbe, Name, Zustand
+TRÄGT / WARTET gelb / LÄDT grün / AKKU LEER grau) · Navigation 2024–2256: <strong>BAUEN · BITS · ZIELE · ENGPASS · MENÜ</strong>.
+Feld tippen = BYTE geht hin; Vorkommen = abbauen; Gebäude = Gebäude-Blatt; Bit = Streifen „BIT 2 · ZEILE 3: BAUE AB“
+mit PROGRAMM und ANHALTEN. <strong>Ein Tippen trifft das nächste sinnvolle Ziel im Umkreis von 1,5 Feldern</strong>; bei
+Gleichstand eine Auswahl mit zwei großen Knöpfen.</li>
+<li><strong>Bauen:</strong> Blatt 1240–2260 mit Reitern (Verarbeiten · Lager · Energie · Bits), Kacheln 324×300 mit Kosten; fehlende
+Teile rot („Blech 2 fehlt“). Geist folgt dem Finger 1 Feld darüber (grün passt, rot belegt); ABBRECHEN / HIER BAUEN
+(je 504×168). Nie beim Loslassen bauen.</li>
+<li><strong>Montage – Bit bauen (d):</strong> Vorschau-Glaskasten mit Bit (236–836); Plätze um das Bit: <strong>Werkzeug, Akku, Räder
+(Tempo), Korb (Tragkraft), Chip (Speicher)</strong> – Tipp = vorhandenes Upgrade gleich mit einbauen (kommt zu den Kosten).
+Werte als Kästchen, Verbesserung grün „+1“ · Kennfarbe (6) · Kosten mit Lagerbestand · Grund im Klartext („Draht
+fehlt: Ziehbank hat 0“) · „Programm übernehmen“ · BAUEN 1032×176. Ab B3 Schalter <strong>Dauerauftrag</strong> + Vorlage.</li>
+<li><strong>Testen / Schritt (c):</strong> Karte folgt dem Bit (212–1022), Info-Streifen (trägt, Akku, Takt), Programm (nur lesen,
+<strong>laufende Zeile leuchtet</strong>: Amber 30 %, 6 px Rand, Pfeil; andere Zeilen 55 %), Tempo 1×/2×/4×, STOP · SCHRITT ·
+ABSPIELEN. Schleifenkopf zeigt „2/4“. Auf der Karte: Schein, Aktionsschild, Weg punktiert, Ziel gestrichelt.
+Haltepunkt: Zeile lang drücken. Test läuft auf der echten Karte nur mit diesem Bit, die anderen laufen weiter (außer
+ALLE ANHALTEN). STOP setzt nicht zurück.</li>
+<li><strong>Lieferziele (e):</strong> PC-Bauteil als Pixelbild (repariert grün, aktuell amber, fehlend grau), Ziel-Karte mit Zutaten,
+„14/20“, Balken, Rate „+3/min“ (keine Uhr). Langsamste Zutat rot mit ZEIGEN (öffnet Engpass-Ansicht). „Schaltet frei“
+in echter Optik. Alle Ziele: Haken, Pfeil, Schloss mit „?“.</li>
+<li><strong>Engpass-Ansicht:</strong> Ebene auf der Karte. Auslastung als 8 Kästchen; die drei größten Engpässe mit rotem Rahmen und
+„!“; Bits mit Schild WARTET (gelb) oder AKKU LEER (grau); Wege nach Verkehr dicker. Unten Blatt mit den 3 größten
+Engpässen im Klartext, je ZEIGEN und BIT ÖFFNEN. <strong>Kein fertiger Lösungsvorschlag.</strong> Dazu „Was hakt?“-Liste (nach
+Dauer sortiert, Balken statt Sekunden) und Wege-Ansicht (oft gelaufen = heller).</li>
+<li><strong>Herausforderungen (f):</strong> Liste (Kacheln 1032×240 mit Mini-Karte und drei Bestwerten). Aufgabe: gleicher Editor,
+feste Karte, oben „0/10 Draht“, echter Neustart. Wertung: drei Kacheln 1032×392 (BAUSTEINE, TAKTE, BITS; in Gruppe 8
+AKKU statt TAKTE), eigener Wert groß in Amber, Histogramm, „besser als 81 %“, Platz (nur online), Freunde-Streifen,
+NOCHMAL / WEITER.</li>
+<li><strong>Archiv:</strong> Bausteine (mit Animation), Maschinen und Rezepte (Rezeptbaum als wischbare Ketten), PC-Bauteile mit
+BABEL-Text, gespeicherte Programme und eigene Bausteine. Reiter als Filter wie in B&amp;B, Kacheln 1032×200. Dazu
+Lageplan, Roboter, Erfolge, Werkstatt (Lacke).</li>
+<li><strong>Einstellungen:</strong> Sprache DE/EN, Thema (Lichtkasten-Varianten), Linkshänder (spiegelt Trennleiste, Palette, Griffe),
+Schriftgröße (Zeile 54/62 px), Vibration bei Fehlern, Farbhilfe (Buchstaben T/S/W/D/E/G), Hilfen an/leise/aus,
+Google-Play-Anmeldung, Spielstand sichern. Kein Ton nötig.</li>
+</ul>
+<h3 id="74-block-editor">7.4 Block-Editor</h3>
+<p><strong>Aufbau (b):</strong> Kopf (Bit in Kennfarbe, Name, „7 / 24 ZEILEN“) · Karte 212–752 (6 Reihen, auf das Bit zentriert) ·
+<strong>Trennleiste</strong> 752–844 (Rückgängig, Wiederholen, Griff, TESTEN) · <strong>Programm</strong> 844–1880 (124er-Raster, Nummernspalte
+80 px, Griff 72 px) · Reiter 1904–1976 (TUN · STEUERN · WISSEN · DATEN · EIGENE · SIGNALE, nur freie) · <strong>Palette</strong>
+1972–2260 (6 Kacheln 324×124; mehr Bausteine → wischen). Trennleiste mit 3 Raststufen (Karte groß / halb / Programm
+groß); man sieht etwa 8 Zeilen.</p>
+<p><strong>Einfügen (g):</strong> <strong>Tippen-Tippen zuerst:</strong> Ein Amber-Einfügestrich zeigt, wo der nächste Baustein landet (Standard:
+Ende). Tipp in eine Lücke setzt ihn; Tipp auf eine Palette-Kachel fügt ein, der Strich rückt nach. <strong>Ziehen</strong> als
+Zweitweg: 250 ms drücken, Baustein schwebt 1 Zeile über dem Finger, „HIER EINRASTEN“, Rand-Scrollen, über der Palette
+loslassen = abbrechen.</p>
+<p><strong>Klammern:</strong> werden mit leerem Bauch eingefügt, der Strich springt hinein; heraus mit Tipp unter den Fuß oder „AUS
+KLAMMER“. Keine End-Zeile. „SONST“ ist ein schmaler Trenner, per Tipp auf „wenn“ an/aus. Sechseck-Lücken nehmen nur
+Bedingungen; Tipp auf eine leere springt zum Reiter WISSEN. Klammer am Griff ziehen nimmt den Inhalt mit.</p>
+<p><strong>Parameter:</strong> Chips in der Zeile. <strong>Ort-Chip tippen → Zielwahl auf der Karte:</strong> Streifen „ZIEL FÜR ZEILE 6: TIPPE AUF
+DIE KARTE“, Unpassendes abgedunkelt, Gültiges gestrichelt, Tipp wählt; ohne Schild vergibt das Spiel eins. Knopf
+„LISTE“ zeigt alle Orte und das Blatt „Nächste/Filter“ (5.3). Lange drücken auf einen Ort-Chip = Umbenennen/Farbe.
+Zahlen: –/+ (124×124) und Kacheln 1–9, keine Tastatur. Auswahl (Rezept, Sorte): Blatt mit Pixelbild-Kacheln.</p>
+<p><strong>Wählen (h):</strong> Tipp auf Zeile wählt (Amber-Rand), die Palette wird Aktionsleiste: KOPIEREN · VERSCHIEBEN · LÖSCHEN ·
+ALS EIGENER BAUSTEIN · ALLE ZIELE ZEIGEN. Wischen über die Nummern erweitert. Zwischenablage gilt über alle Bits.
+Verschieben am Griff ≡ sofort. <strong>Löschen ohne Rückfrage</strong>, 3 s „GELÖSCHT · RÜCKGÄNGIG“. Rückgängig/Wiederholen je Bit
+<strong>100 Schritte</strong>, solange der Abschnitt offen ist. Kein Speichern-Knopf.</p>
+<p><strong>Eigene Bausteine (i):</strong> Zeilen wählen → ALS EIGENER BAUSTEIN → weißer Baustein, Name + Zeichen, Orte fest oder als
+Eingang. Lange drücken öffnet den Bauplan (gestrichelt, „Ändern ändert alle Stellen“, „benutzt von …“). Reiter EIGENE.</p>
+<p><strong>Lange Programme:</strong> Klammern ohne End-Zeile · Einklappen (Klammerkopf lang drücken; „3 ZEILEN“, Nummern springen; im
+Schritt-Modus klappt sie von selbst auf) · eigene Bausteine · Speicher als Grenze · Ziel: ein Programm passt eingeklappt
+auf einen Bildschirm (8–12 Zeilen) · „Alle Ziele zeigen“ zeichnet die Wege.</p>
+<p><strong>Geteilte Programme:</strong> Kopf „PROGRAMM ‚SAMMLER‘ · 3 BITS“, alle Bits mit Roboter-Symbol in der Nummernspalte an
+ihrer Zeile. Ein laufendes Bit zeigt seine Zeile auch außerhalb des Testmodus.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ich will …</th>
+<th>Geste</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Baustein anhängen</td>
+<td>Kachel tippen</td>
+</tr>
+<tr>
+<td>an bestimmter Stelle einfügen</td>
+<td>Lücke tippen, dann Kachel · oder Kachel lang drücken und ziehen</td>
+</tr>
+<tr>
+<td>in / aus Klammer</td>
+<td>geht von selbst / unter den Fuß tippen oder „AUS KLAMMER“</td>
+</tr>
+<tr>
+<td>Ziel setzen</td>
+<td>Ort-Chip tippen, dann Karte</td>
+</tr>
+<tr>
+<td>Zahl ändern</td>
+<td>Zahl-Chip, dann –/+ oder 1–9</td>
+</tr>
+<tr>
+<td>Zeilen wählen</td>
+<td>tippen · über die Nummern wischen</td>
+</tr>
+<tr>
+<td>verschieben / löschen / kopieren</td>
+<td>Griff ziehen / Aktionsleiste</td>
+</tr>
+<tr>
+<td>einklappen</td>
+<td>Klammerkopf lang drücken</td>
+</tr>
+<tr>
+<td>eigener Baustein</td>
+<td>wählen → „ALS EIGENER BAUSTEIN“</td>
+</tr>
+<tr>
+<td>Haltepunkt</td>
+<td>im Test Zeile lang drücken</td>
+</tr>
+</tbody></table></div>
+<h3 id="75-lesbarkeit-und-fehler-ohne-ton">7.5 Lesbarkeit und Fehler ohne Ton</h3>
+<ul>
+<li>Familienfarben und Formen wie 5.1. Zeile: Fläche in Familienfarbe 13–15 %, Rand 4 px, linke Leiste 14 px, Text heller
+(Tun #FFD27A). Text = Verb in Großbuchstaben („GEHE ZU“). Pfeile, Pins, Haken, Schlösser selbst gezeichnet.</li>
+<li>Jeder <strong>Fehler</strong> zeigt sich auf drei stummen Wegen: am Ort (Bit wackelt 2 px 3×, rotes Schild, Gebäude rot mit „!“),
+im Programm (Zeile rot, Kachel mit Satz und Hilfe), auf der Karte (Engpass-Hinweis, roter Punkt an ENGPASS).</li>
+<li><strong>Warten</strong> ist gelb und wackelt nicht. Vibration nur zusätzlich.</li>
+</ul>
+<hr>
+<h2 id="8-simulation-balance-ziele-risiken">8. Simulation, Balance-Ziele, Risiken</h2>
+<h3 id="81-simulation">8.1 Simulation</h3>
+<p><code>docs/werk/sim/</code> (Python, nur Standardbibliothek, deterministisch): <code>lnl.py</code> (Regeln, Karte, Wegsuche, Interpreter),
+<code>beispiele.py</code>, <code>kampagne.py</code> (Abschnitt 1), <code>abschnitt2.py</code>, <code>energie.py</code>, <code>herausforderungen.py</code>, <code>run_all.py</code>.
+Sie ist die Vorlage für die Godot-Tests (10.4).</p>
+<h3 id="82-ergebnisse">8.2 Ergebnisse</h3>
+<p><strong>Abschnitt 1 (Spieler-Fabrik je Ziel):</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Bits</th>
+<th>Warten</th>
+<th>gesamt</th>
+<th>Energie</th>
+<th>Zeilen max</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F1</td>
+<td>0</td>
+<td>≈ 3 min (per Hand)</td>
+<td>8 min</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>1</td>
+<td>2,4 min</td>
+<td>10 min</td>
+<td>0 %</td>
+<td>8</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>3</td>
+<td>2,7 min</td>
+<td>19 min</td>
+<td>0 %</td>
+<td>7</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>3</td>
+<td>2,6 min</td>
+<td>15 min</td>
+<td>0 %</td>
+<td>10</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>5</td>
+<td>1,8 min</td>
+<td>25 min</td>
+<td>20 %</td>
+<td>10</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>5</td>
+<td>2,7 min</td>
+<td>21 min</td>
+<td>20 %</td>
+<td>10</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>7</td>
+<td>4,6 min</td>
+<td>23 min</td>
+<td>14 %</td>
+<td>20</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>7</td>
+<td>3,3 min</td>
+<td>27 min</td>
+<td>14 %</td>
+<td><strong>24</strong></td>
+</tr>
+<tr>
+<td>Summe</td>
+<td></td>
+<td><strong>23 min</strong></td>
+<td><strong>148 min</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Abschnitt 2 (Phasen-Modell, obere Grenze):</strong> C1–C9 zusammen 55 Phasen, <strong>47 min Warten</strong> mit den kleineren
+C7–C9-Mengen (52 min mit den alten), keine Phase über 1,9 min. Spielzeit ≈ 2,9 h.</p>
+<p><strong>Energie (30 min eingeschwungen, 6 Arbeits-Bits + 1 Staub-Bit):</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Energie gesamt</th>
+<th>Ertrag/min</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>jede Runde laden, alte Regel „warten ohne Strom“</td>
+<td>14 %</td>
+<td><strong>0 (Stillstand für immer)</strong></td>
+</tr>
+<tr>
+<td>jede Runde laden, „lade auf endet ohne Strom“</td>
+<td>27 %</td>
+<td>28,5</td>
+</tr>
+<tr>
+<td><strong>nur wenn Akku &lt; 30 %</strong></td>
+<td><strong>16 %</strong></td>
+<td><strong>32,2</strong></td>
+</tr>
+<tr>
+<td>wie oben, 12 Arbeits-Bits</td>
+<td>9 %</td>
+<td>36,9</td>
+</tr>
+<tr>
+<td>gar nicht laden (Akku 600 / 1200)</td>
+<td>–</td>
+<td>7,8 / 13,6 (38 % / 19 % leer)</td>
+</tr>
+</tbody></table></div>
+<p>Staub 60 Ladung: bis ≈ 12 Bits reicht ein Staub-Bit, danach braucht es mehr (bei 40 Ladung stehen Bits erstmals leer).</p>
+<p><strong>Beispiele und Herausforderungen:</strong> siehe 5.10 und 6.9 (gemessene Werte mit (g)).</p>
+<h3 id="83-balance-ziele-beim-prototyp-prüfen">8.3 Balance-Ziele (beim Prototyp prüfen)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Wert</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>erstes Bit</td>
+<td>≤ 6 min</td>
+</tr>
+<tr>
+<td>erste Schleife</td>
+<td>≈ 18 min</td>
+</tr>
+<tr>
+<td>reine Wartezeit je Ziel</td>
+<td>≤ 3–5 min; je Phase ≤ 2 min</td>
+</tr>
+<tr>
+<td>Anteil Warten an der Spielzeit</td>
+<td>≈ 1/5</td>
+</tr>
+<tr>
+<td>Bit-Zeit für Strom</td>
+<td>10–20 %</td>
+</tr>
+<tr>
+<td>Akku in echter Fabrik</td>
+<td>≥ 10 min je Ladung (gemessen ≈ 12)</td>
+</tr>
+<tr>
+<td>leer stehende Bits mit Lade-Logik</td>
+<td>0 %</td>
+</tr>
+<tr>
+<td>längstes nötiges Programm Abschnitt 1</td>
+<td>≤ 24 Zeilen</td>
+</tr>
+<tr>
+<td>Kampagne</td>
+<td>10–20 h</td>
+</tr>
+<tr>
+<td>Herausforderungen</td>
+<td>gut = sorgfältiger Erstlöser, sehr gut = Tüftler nach 2–3 Versuchen</td>
+</tr>
+</tbody></table></div>
+<h3 id="84-risiken">8.4 Risiken</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Risiko</th>
+<th>Folge</th>
+<th>Gegenmittel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Arbeitszeit nur geschätzt</strong> (≈ 80 % der Spielzeit)</td>
+<td>Spielzeit kann stark abweichen</td>
+<td>Prototyp mit Testspielern, lokale Messung je Ziel</td>
+</tr>
+<tr>
+<td>Abschnitte 3–4, Lastbit, Lichtzellen, Auswurf, große Signal-Fabriken, Wochenaufgabe nicht simuliert</td>
+<td>Zahlen dort Schätzung</td>
+<td>Simulation erweitern, bevor Abschnitt 3 gebaut wird</td>
+</tr>
+<tr>
+<td>Engstellen (#22, #24, #27) und Schwerlast (#23) nicht gemessen</td>
+<td>Rätsel unlösbar oder zu leicht</td>
+<td>mit Prototyp nachmessen</td>
+</tr>
+<tr>
+<td>Richtwerte der Herausforderungen 30–80 % zu großzügig</td>
+<td>„sehr gut“ zu billig</td>
+<td>jede Aufgabe mit 2–4 Lösungen messen</td>
+</tr>
+<tr>
+<td>Strom fühlt sich trotz allem lästig an</td>
+<td>Frust wie bei Craftomation</td>
+<td>Messen (Anteil, leere Bits, ob Spieler laden); Ersatz „Strom als Grenze“ bereit (9.)</td>
+</tr>
+<tr>
+<td>Abschnitt 2 startet mit 6 Adressen (Abschnitt 1 endet mit 7)</td>
+<td>fühlt sich wie Rückschritt an</td>
+<td>9.</td>
+</tr>
+<tr>
+<td>Handy-Leistung mit 24–32 Bits und Wegsuche</td>
+<td>Ruckeln</td>
+<td>Wege cachen (Distanzkarten je Ziel), Takt-Logik getrennt vom Zeichnen</td>
+</tr>
+<tr>
+<td>Block-Editor auf kleinen Handys</td>
+<td>Fehlgriffe</td>
+<td>124er-Raster, Tippen-Tippen, Zielwahl mit 1,5-Felder-Hilfe</td>
+</tr>
+<tr>
+<td>Google-Play-Grenze für Ranglisten (aus Erinnerung 70)</td>
+<td>weniger Ranglisten</td>
+<td>32 statt 62; in der Play Console prüfen</td>
+</tr>
+<tr>
+<td>Seed-Erzeuger erzeugt langweilige Karten</td>
+<td>Buchten ungenutzt</td>
+<td>Ringe, Prüfung, Besucher-Ketten</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="9-offene-entscheidungen-für-den-auftraggeber">9. Offene Entscheidungen für den Auftraggeber</h2>
+<p>Kurz, je mit Empfehlung. Das Konzept ist mit der jeweils empfohlenen Antwort geschrieben. Ausnahmen: bei #11 ist
+die Wahl offen (6.13 nennt nur die Figur von B8), bei #14 zeigen die Tabellen den gemessenen Stand (6 Adressen).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Frage</th>
+<th>Empfehlung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Wenn schon in Abschnitt 1</strong> (F4 mit Strom, F6 sonst/fertig); Abschnitt 2 lehrt dann „Wissen“</td>
+<td><strong>Ja</strong> – ohne Schwelle kostet Strom 27 % statt 16 %, ohne „fertig“ verklemmen F7/F8</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Energie gnädig</strong> (Akku, Laden, Staub) oder <strong>„Strom als Grenze“</strong> (kein Verbrauch, Generator gibt Plätze für aktive Bits)</td>
+<td><strong>Gnädig</strong> bauen und messen (16 %, keine leeren Bits); „Strom als Grenze“ als fertiger Ersatz, falls Testspieler es lästig finden</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Speicher 24/48/96</strong> oder 16 behalten und eine Adresse mehr</td>
+<td><strong>24/48/96</strong> – das längste nötige Programm hat 24 Zeilen</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Staub 60 Ladung</strong> (Strom wird in großen Werkstätten eine Aufgabe) oder 120 (fast nebenbei)</td>
+<td><strong>60</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>C7–C9 kleiner</strong> (4+6 / 4+4 / 3) oder Finalziele bewusst lang</td>
+<td><strong>kleiner</strong> (Warten 5,6 / 7,7 / 8,0 min statt bis 10,2)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>32 Ranglisten</strong> statt 62</td>
+<td><strong>Ja</strong> (wie E&amp;E: eine je Aufgabe), später erweiterbar</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Lötfunken als Punktlandung</strong> (⧗ genau „sehr gut“)</td>
+<td><strong>Ja</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>DUO</strong> frei mit Gruppe 6 (+ Logo 7×), Schwerlast-Regel für #23</td>
+<td><strong>Ja</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Rosa für Signale</strong> (Rot bleibt Fehlern vorbehalten)</td>
+<td><strong>Ja</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Freie Namen per Tastatur</strong> für Schilder (bis 8 Zeichen)</td>
+<td><strong>Nicht im Prototyp</strong>; später optional, Buchstabe + Farbe reichen</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Meisterlack für weitere Figuren:</strong> 03 wollte „alle 8 ★ mit der Figur“ – aber Figuren spielen in Herausforderungen nicht mit und Lösungen sind gespeichert</td>
+<td><strong>Jede Figur, die beim Lösen eines ★ gewählt ist</strong>, oder nur die Figur von B8 – bitte wählen</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Offline:</strong> Werkstatt läuft nicht weiter, nur der offene Abschnitt läuft</td>
+<td><strong>Ja</strong> (ruhig, wiederholbar, akkuschonend)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Engstellen</strong> nur in Herausforderungen/Wochenaufgaben, Kampagne ohne Stau</td>
+<td><strong>Ja</strong></td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Abschnitt 2 startet mit 6 Adressen</strong> (gemessen) oder 7 wie am Ende von Abschnitt 1</td>
+<td><strong>7</strong> (kein Rückschritt-Gefühl; schadet der Messung nicht)</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Wochenaufgabe</strong> statt täglich</td>
+<td><strong>Ja</strong></td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Hilfe-Stufe 5</strong> (Vorlage) auch in Herausforderungen</td>
+<td><strong>Nein</strong></td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Histogramme</strong> mitgeliefert (neu nur mit Updates) statt eigener Server</td>
+<td><strong>Ja</strong></td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Gemeinsame Zettel</strong> je Abschnitt; Bibliothek ab F8 für alle</td>
+<td><strong>Ja</strong></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Nach dem Einschaltknopf: Buchten + Herausforderungen; ein fünfter Schacht später?</td>
+<td><strong>Später entscheiden</strong></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Dauerziel-Balken: voll nach 5 Minuten bei voller Rate</td>
+<td><strong>Ja</strong>, im Prototyp prüfen</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="10-bauplan-für-godot">10. Bauplan für Godot</h2>
+<h3 id="101-was-im-repo-steht-stand-branch-fabrik-011-code-15">10.1 Was im Repo steht (Stand: Branch <code>fabrik</code>, 0.1.1, Code 15)</h3>
+<p>Das Repo <code>C:\Dev\Lines-and-Loads</code> ist heute ein Fließband-Spiel (Bänder, Hallen, Schicht-Runs, Platine). Die Simulation
+ist nicht wiederverwendbar, der Rahmen der App schon.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Datei/Ordner</th>
+<th>Was es ist</th>
+<th>Für das neue Spiel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>project.godot</code>, <code>export_presets.cfg</code>, <code>android/</code>, <code>release/</code>, <code>store/</code></td>
+<td>App <code>com.beigel.loads</code>, Export</td>
+<td><strong>behalten</strong>; Signatur mit dem B&amp;B-Schlüssel (sonst scheitert die Installation wegen der geteilten Berechtigung)</td>
+</tr>
+<tr>
+<td><code>autoload/game.gd</code></td>
+<td>Takt-Schleife (10 Ticks/s, bis 20 Schritte je Frame), Speichern als JSON <code>user://loads.json</code>, Autosave 30 s, <code>alpha()</code> zum weichen Zeichnen</td>
+<td><strong>umbauen</strong>: Takt-Uhr auf 2 Takte/s × Tempo, Spielstand-Schema aus 4.11; Muster behalten</td>
+</tr>
+<tr>
+<td><code>autoload/loc.gd</code>, <code>i18n/en.gd</code></td>
+<td>Sprachen DE/EN</td>
+<td><strong>behalten</strong>, Texte neu</td>
+</tr>
+<tr>
+<td><code>autoload/sfx.gd</code></td>
+<td>Töne</td>
+<td>behalten, nie nötig für das Spielen</td>
+</tr>
+<tr>
+<td><code>core/babel.gd</code></td>
+<td>Welt BABEL (erzeugt aus <code>babel_world_data.py</code>, nicht von Hand ändern)</td>
+<td><strong>behalten</strong> (Lageplan, Intro, Archiv)</td>
+</tr>
+<tr>
+<td><code>core/liveries.gd</code></td>
+<td>Lacke und Glows (gleich in allen BABEL-Spielen)</td>
+<td><strong>behalten</strong>, Bedingungen aus 6.13</td>
+</tr>
+<tr>
+<td><code>addons/babel_link/</code></td>
+<td>BABEL-Verbindung (ContentProvider, Lacke, Roboter teilen)</td>
+<td><strong>behalten</strong>, Meldungen anpassen (Blaulack, Platinenlack, Lötfunken, Waben, BABEL-Glut neu)</td>
+</tr>
+<tr>
+<td><code>addons/manifest_extras/</code></td>
+<td>Manifest-Zusätze</td>
+<td>behalten</td>
+</tr>
+<tr>
+<td><code>ui/babel_intro.gd</code></td>
+<td>Start-Intro (BYTE schaltet den Chip an, BIOS, BabelWelt)</td>
+<td><strong>behalten</strong> als Vorspann</td>
+</tr>
+<tr>
+<td><code>ui/babel_map.gd</code>, <code>ui/home_crew.gd</code></td>
+<td>Lageplan, Roboter-Gruppe auf der Startseite</td>
+<td>behalten (Menü/Archiv)</td>
+</tr>
+<tr>
+<td><code>ui/style.gd</code>, <code>ui/metal_box.gd</code>, <code>ui/glow_*.gd</code></td>
+<td>Farben, Theme (Blechplatten)</td>
+<td><strong>ersetzen</strong> durch das Lichtkasten-Kit <code>addons/babel_look</code> aus <code>Bits-and-Bolts</code> (auch in BABEL-Werkstatt, Bootsequenz)</td>
+</tr>
+<tr>
+<td><code>ui/item_icon.gd</code>, <code>ui/part_art.gd</code>, <code>ui/ui_icons.gd</code></td>
+<td>Pixelbilder für Teile</td>
+<td>teilweise behalten, Teile aus 6.2 nachziehen</td>
+</tr>
+<tr>
+<td><code>scenes/main.gd</code></td>
+<td>Menü, Archiv, Verlauf, Werkstatt, Einstellungen, Blätter (<code>_open_sheet</code>, <code>_options_sheet</code>), Geheim-Logo</td>
+<td><strong>Muster behalten</strong> (Blätter, Archiv, Einstellungen, Werkstatt, Logo 7×), Run-/Stufen-Teile entfernen</td>
+</tr>
+<tr>
+<td><code>core/factory.gd</code>, <code>board.gd</code>, <code>run.gd</code>, <code>hall.gd</code>, <code>progress.gd</code>, <code>defs.gd</code>, <code>ui/grid_view.gd</code>, <code>ui/play_screen.gd</code>, <code>ui/walkers.gd</code></td>
+<td>Bänder, Hallen, Runs, Stufen</td>
+<td><strong>ablösen</strong> (im Git-Verlauf bleibt alles)</td>
+</tr>
+<tr>
+<td><code>tests/run_tests*.gd</code>, <code>tools/shot.gd</code>, <code>tools/babel_shots.gd</code></td>
+<td>Kopflose Tests, Bildschirmfotos</td>
+<td><strong>Muster behalten</strong>, Tests neu</td>
+</tr>
+<tr>
+<td>Play Games</td>
+<td>fehlt in L&amp;L</td>
+<td>aus B&amp;B übernehmen: <code>addons/GodotPlayGameServices</code> + <code>autoload/play_games.gd</code> (mit Freunde-Fix)</td>
+</tr>
+</tbody></table></div>
+<h3 id="102-aufbau-des-neuen-codes">10.2 Aufbau des neuen Codes</h3>
+<pre><code>core/werk/regeln.gd        alle Zahlen aus Kapitel 4 und 6 als Konstanten (eine Quelle)
+core/werk/welt.gd          Karte, Felder, Gebäude, Takt-Ablauf (4.5), Strom, Ziele; reine Logik, deterministisch
+core/werk/wege.gd          Breitensuche, Distanzkarten je Ziel (gecacht), Andockplätze
+core/werk/bit.gd           Werte, Hände, Akku, Aktion, Merk-Ort, Zettel
+core/werk/programm.gd      Bausteine als Baum (Befehl/Klammer/Bedingung/Wert), Zeilenzählung, Wertung ▤
+core/werk/interpreter.gd   Denk-Bausteine ohne Zeit, Denkgrenze 20, Tun-Aktionen, Warten/Fehler mit Klartext
+core/werk/kampagne.gd      Ziele F1–B8, Freischaltungen, Kartenstufen, Adressen
+core/werk/aufgaben.gd      Herausforderungen, Prüfläufe, Wertung, Seeds
+ui/werk/karte.gd           Karte zeichnen, Zoom, Tipp-Hilfe 1,5 Felder, Engpass-Ebene
+ui/werk/editor.gd          Block-Editor (7.4)
+ui/werk/blaetter.gd        Bauen, Montage, Gebäude, Lieferziele
+</code></pre>
+<p>Die Logik läuft ohne Bildschirm (kopflose Tests, Bildschirmfotos ohne Fenster).</p>
+<h3 id="103-prototyp-umfang-abschnitt-1-mit-lehrplan-bis-schleife-und-wenn">10.3 Prototyp-Umfang: Abschnitt 1 mit Lehrplan bis Schleife und Wenn</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Drin</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Karte</td>
+<td>Abschnitt 1, Stufen 12×16 → 16×20 → 20×24 (Skizze 6.6), Adern, Flusen, Hindernisse, Lüftergitter</td>
+</tr>
+<tr>
+<td>Figur</td>
+<td>BYTE (Tippen: gehen, abbauen, tragen, legen, nehmen, Bauplätze füllen, leere Bits tragen, Upgrades einbauen)</td>
+</tr>
+<tr>
+<td>Gebäude</td>
+<td>Montage, Schmelze, Ziehbank, Presse, Generator, Wickler, Lötstation, Kristallofen; Kiste, Großkiste, Ladeplatz, Notstrom-Buchse</td>
+</tr>
+<tr>
+<td>Rezepte</td>
+<td>R01–R04, R08, R09, R11, R17–R19, R24; Baupläne Bit, Schaber, Tragkraft II, Spindel</td>
+</tr>
+<tr>
+<td>Bausteine</td>
+<td>gehe zu, baue ab, nimm (genau n), lege ab (n), Ort (Namen), wiederhole, warte n, lade auf, wenn/sonst, mein Akku unter n %, trage ich, ist fertig (12)</td>
+</tr>
+<tr>
+<td>Strom</td>
+<td>ab F4 komplett (Akku, Ladeplatz, Generator, Staub/Brikett, Notstrom, „endet ohne Strom“)</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>Tippen-Tippen, Ziehen, Klammern, Zielwahl auf der Karte, Zahlen-Rad, Wählen/Kopieren/Löschen, Rückgängig, geteilte Programme</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>Schritt, Zeile, Tempo, leuchtende Zeile, Spur, Verlauf; Warten gelb / Fehler rot mit Klartext</td>
+</tr>
+<tr>
+<td>Ziele</td>
+<td>F1–F8 mit Tafel, Freischaltungen, LOOP- und GATE-Besuch mit Übung</td>
+</tr>
+<tr>
+<td>Anzeigen</td>
+<td>Bit-Leiste, Engpass-Ansicht (einfach), „Was hakt?“</td>
+</tr>
+<tr>
+<td>Herausforderungen</td>
+<td>#01, #05, #07, #11, #29 (die gemessenen) mit Wertung und lokalem Ergebnis</td>
+</tr>
+<tr>
+<td>Rahmen</td>
+<td>Intro, Menü (WEITERBAUEN, HERAUSFORDERUNGEN, Einstellungen), Speichern, Lichtkasten-Look, DE/EN</td>
+</tr>
+<tr>
+<td>Messung</td>
+<td>lokal: Zeit je Ziel, reine Wartezeit, Strom-Anteil, leere Bits, Fehler je Ziel, Programmlängen</td>
+</tr>
+<tr>
+<td><strong>Nicht</strong> drin</td>
+<td>Abschnitte 2–4, Seeds, Woche, Ranglisten, Lacke-Bedingungen, eigene Bausteine, Listen, Signale</td>
+</tr>
+</tbody></table></div>
+<h3 id="104-schritte">10.4 Schritte</h3>
+<ol>
+<li><strong>Branch</strong> <code>werk</code> von <code>fabrik</code> anlegen, Version 0.2.0. Alte Run-Teile aus dem Hauptweg nehmen.</li>
+<li><strong>Regeln + Welt + Interpreter</strong> (<code>core/werk/</code>) als reine Logik. Tests nach der Python-Simulation: Beispiele 1–5
+(9,2 / 16 bzw. 25,4 / 24,2 / 9,8–19,9–31,3 / 24,0 je min), Energie-Varianten (Stillstand-Regression, 16 % mit
+Schwelle), Abschnitt 1 F2–F8 (Wartezeiten ± 10 %), Herausforderungen #01, #05, #07, #11, #29.</li>
+<li><strong>Karte + BYTE</strong> (Zeichnen, Zoom, Tipp-Hilfe, Bauen mit Geist und Bauplatz).</li>
+<li><strong>Block-Editor</strong> mit Palette, Klammern, Zielwahl, Rückgängig; Zeilenzähler und Speicher.</li>
+<li><strong>Test/Schritt-Modus</strong>, Zustände (Bit-LED, Schilder, Fehler-Kachel, Bit-Leiste).</li>
+<li><strong>Kampagne F1–F8</strong>: Tafel, Freischaltungen, Kartenstufen, Adressen, Montage-Blatt, Besuche mit Übung, erste 30
+Minuten nach 3.1.</li>
+<li><strong>Engpass-Ansicht</strong> und Hilfen Stufe 1–3.</li>
+<li><strong>Herausforderungen</strong> (#01, #05, #07, #11, #29) mit Wertung und Probe-Lauf.</li>
+<li><strong>Rahmen</strong>: Lichtkasten-Kit, Intro, Menü, Einstellungen, Speichern nach 4.11, babel_link-Meldung.</li>
+<li><strong>Testspieler</strong>: lokale Messwerte auswerten, Zahlen in <code>regeln.gd</code> nachstellen, dann 9. Punkte entscheiden.</li>
+<li>Danach: Abschnitte 2–4 (vorher Simulation für 3–4 erweitern), eigene Bausteine, Listen, Signale, Seeds,
+Wochenaufgabe, Play Games (Ranglisten, Erfolge), Lacke, DUO, Archiv.</li>
+</ol>
+<p>Test-APKs nur bauen und installieren, wenn der Auftraggeber es sagt.</p>
+<hr>
+<h2 id="anhang-a-was-gegenüber-0105-vereinheitlicht-wurde">Anhang A: Was gegenüber 01–05 vereinheitlicht wurde</h2>
+<h3 id="a1-übernommene-entscheidungen-aus-05-vorrang-vor-0103">A.1 Übernommene Entscheidungen aus 05 (Vorrang vor 01–03)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Punkt</th>
+<th>vorher</th>
+<th>jetzt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gehen</td>
+<td>01: 2 Takte/Feld · 02/03: 1</td>
+<td>1 Takt/Feld; Tempo II 1,5, III 2; Lastbit 0,5</td>
+</tr>
+<tr>
+<td>Abbauen</td>
+<td>01: 4 Takte, 1 Stück · 02: Kralle 2, füllt die Hände</td>
+<td>Kralle 2 / Schaber 1 / Sauger 1, <strong>1 Stück</strong> (Sauger 2 Staub)</td>
+</tr>
+<tr>
+<td>Tragkraft</td>
+<td>01: 1/3/6 · 03: 3</td>
+<td>2/4/8, Lastbit 16; Herausforderungen dürfen eigene Werte setzen</td>
+</tr>
+<tr>
+<td>Akku</td>
+<td>01: 1000</td>
+<td>600/1200/2400</td>
+</tr>
+<tr>
+<td>Akku-Kosten</td>
+<td>je Aktion verschieden</td>
+<td>1 je aktivem Takt, 1 je Feld, Denken/Warten 0</td>
+</tr>
+<tr>
+<td>Laden</td>
+<td>01: 50/Takt, „Ladestation“</td>
+<td><strong>Ladeplatz</strong>, 30/Takt (auch im Ort-Wähler und in #29/#30)</td>
+</tr>
+<tr>
+<td>Generator</td>
+<td>01: Kohle 500 · 02: Staub 120/Brikett 480</td>
+<td>Staub 60 / Brikett 240; 10/Takt = Brennrate in den Speicher 2000</td>
+</tr>
+<tr>
+<td>Ohne Strom</td>
+<td>wartet</td>
+<td><code>lade auf</code> endet sofort</td>
+</tr>
+<tr>
+<td>Speicher</td>
+<td>01: 16/32/64 · 02: 12/24/48 · 04: 8/16/32</td>
+<td>24/48/96, Lastbit 48</td>
+</tr>
+<tr>
+<td>gib in / hole aus</td>
+<td>02, 03, 04-Entwürfe</td>
+<td>entfallen; <code>nimm</code>/<code>lege ab</code> wirken auf alles; Upgrade = <code>lege ab in [Bit]</code></td>
+</tr>
+<tr>
+<td>Rezepte in Herausforderungen</td>
+<td>03: pauschal 4 Takte, erfundene Rezepte</td>
+<td>echte Rezepte und Zeiten aus 6.3</td>
+</tr>
+<tr>
+<td>Kiste</td>
+<td>01: 24 gemischt · 03: 10</td>
+<td>20, eine Sorte; gemischt nur Großkiste</td>
+</tr>
+<tr>
+<td>Fächer / Boden</td>
+<td>01: 6 / 20</td>
+<td>10 / 10</td>
+</tr>
+<tr>
+<td>Bits pro Feld</td>
+<td>01: einer, Reservierung</td>
+<td>Bits überlappen; nur Ader, Ladeplatz, Engstelle fassen einen</td>
+</tr>
+<tr>
+<td>Andocken</td>
+<td>01: reserviert, Schlange</td>
+<td>keine Reservierung an Maschinen/Kisten</td>
+</tr>
+<tr>
+<td>Falsche Sorte an Maschine</td>
+<td>01: rot</td>
+<td>nimmt jede Sorte ihrer Rezepte; rot nur, wenn keins sie nutzt</td>
+</tr>
+<tr>
+<td>„Maschine mit X“</td>
+<td>hat X im Ausgang</td>
+<td>„die X herstellt“ (eingestelltes Rezept)</td>
+</tr>
+<tr>
+<td>Rezept umstellen</td>
+<td>01: ab Z10 · 02: nur Tipp</td>
+<td>Tipp immer, Baustein ab D2</td>
+</tr>
+<tr>
+<td>Denkgrenze</td>
+<td>03: 8</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Wertung ▤</td>
+<td>01: alle Zeilen + Zeilen eigener Bausteine</td>
+<td>geteiltes Programm einmal, eigener Baustein einmal + Aufruf 1</td>
+</tr>
+<tr>
+<td>Familienfarben</td>
+<td>01: Blau/Gelb/Grün/Violett/Rosa/Türkis</td>
+<td>04: Amber/Lila/Cyan/Grün/Weiß/Rosa</td>
+</tr>
+<tr>
+<td>Erstes Bit, erstes Ziel</td>
+<td>01/03: andere Kosten und Ziele</td>
+<td>02: F1 6 Schrott, Bit 3 Blech + 4 Draht, Schmelze ab Start</td>
+</tr>
+<tr>
+<td>Akkupack</td>
+<td>kein Rezept</td>
+<td>Bauplan 1 Spule + 1 Blech + 2 Draht, 12 Takte, B3</td>
+</tr>
+<tr>
+<td>Generator-Kosten</td>
+<td>8 Blech + 2 Spulen</td>
+<td>6 Blech + 6 Draht</td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>03: „läuft beim Wiedereinstieg weiter“</td>
+<td>läuft nicht; steht beim Wiedereinstieg genau dort</td>
+</tr>
+<tr>
+<td>Ranglisten</td>
+<td>03: 62</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Lötfunken</td>
+<td>03: „treffen oder unterbieten“</td>
+<td>genau treffen (Punktlandung)</td>
+</tr>
+<tr>
+<td>DUO / #23</td>
+<td>Mechanik fehlte</td>
+<td>Gruppe 6 komplett; Schwerlast-Regel</td>
+</tr>
+<tr>
+<td>Freischaltung</td>
+<td>01: Z0–Z24 · 02: eigene Zeiten</td>
+<td>Tabelle 5.2/6.7 (05 Abschnitt 2)</td>
+</tr>
+<tr>
+<td>Adressen Abschnitt 1</td>
+<td>1/3/5/6</td>
+<td>1/3/5/7 (7 mit F6)</td>
+</tr>
+<tr>
+<td>Zeit-Faustregel</td>
+<td>02: 1/3 bauen, 2/3 laufen</td>
+<td>≈ 4/5 bauen, ≈ 1/5 warten</td>
+</tr>
+<tr>
+<td>Karten-Skizzen 03</td>
+<td>#01 ein Startfeld, #07/#11 einreihig</td>
+<td>#01 zwei ●, #07/#11 zweite Bodenreihe</td>
+</tr>
+<tr>
+<td>Sensor „Feld frei?“</td>
+<td>02 C1</td>
+<td>entfällt (<code>gibt es</code>)</td>
+</tr>
+<tr>
+<td>C7–C9</td>
+<td>6+10 / 6+6 / 4</td>
+<td>4+6 / 4+4 / 3 (als empfohlene Antwort auf 9.5)</td>
+</tr>
+<tr>
+<td>#29</td>
+<td>Ladeplatz neben dem Ziel</td>
+<td>in einer Nische abseits des Wegs; Richtwerte aus 05</td>
+</tr>
+<tr>
+<td>Beispiel 8 / 4b</td>
+<td>Rechenfehler / Profi baut voll ab</td>
+<td>16,4 statt 8,2 je Arbeiter / nur halb so viel abbauen</td>
+</tr>
+</tbody></table></div>
+<h3 id="a2-von-mir-vereinheitlicht-oder-genauer-gefasst-nicht-ausdrücklich-in-0105">A.2 Von mir vereinheitlicht oder genauer gefasst (nicht ausdrücklich in 01–05)</h3>
+<ol>
+<li><strong>Akku-Kosten von Rezept, lade Bit auf, gib Programm = 2</strong> (2 Takte × 1 je aktivem Takt); 01 hatte 1.</li>
+<li><strong>Akku wird beim Beginn bezahlt</strong> (beim Gehen der ganze Weg), wie in der Simulation.</li>
+<li><strong>Ladeplatz und Notstrom-Buchse sind Gebäude</strong>, an denen man andockt (wie in der Simulation), nicht Felder, auf die
+man fährt (02 „steht auf“). Der Ort-Wähler „nächster Ladeplatz“ schließt die Notstrom-Buchse ein.</li>
+<li><strong><code>gehe zu [Ader-Gruppe]</code> wählt ein freies Feld</strong> der Gruppe (die Simulation nahm das nächste, auch besetzte). So
+reicht in #25 ein geteiltes Programm; „meine Nummer“ (03) ist nicht nötig.</li>
+<li><strong>Werkzeug ersetzt die Kralle</strong>; Schaber kann keinen Staub, Sauger nur Staub (wie Simulation); Ausbau per Tipp.</li>
+<li><strong>Kabelknäuel gibt erst 6 Kupfer, dann 4 Kunststoff</strong> (Hände tragen nur eine Sorte).</li>
+<li><strong><code>baue Gebäude</code> setzt einen Bauplatz</strong>, gefüllt mit <code>lege ab</code>; der „Bausatz“ aus 01 entfällt (es gab kein Rezept).</li>
+<li><strong>Ziel nimmt nur, was das offene Ziel braucht</strong>; Überzähliges wartet gelb, fremde Sorte rot. Das „Ziel-Lager“ für
+das nächste Ziel aus 01 entfällt (02: gelieferte Teile werden verbraucht, immer ein Ziel offen).</li>
+<li><strong>D6 / #14 falsche Reihenfolge = gelb warten</strong> (ein anderer Bit kann das richtige Teil bringen).</li>
+<li><strong>Farben der Zustände:</strong> Warten gelb, &gt; 60 Takte orange, Fehler rot, Akku leer/ruht grau (01/02). 04 zeigte
+Wartende rot; Maschinen „Ausgang voll“ (02 rot) und Kiste voll (02 rot) sind jetzt gelb. Rot nur für Fehler und
+die Engpass-Rahmen.</li>
+<li><strong>Montage:</strong> Teile-Baupläne laufen wie Rezepte, Bits je Auftrag (BAUEN) bis zum Dauerauftrag (B3); neues Bit nur
+mit freier Adresse.</li>
+<li><strong>Montage-Blatt mit 5 Plätzen</strong> (Werkzeug, Akku, Räder, Korb, Chip) statt 4 (04: Greifer, Akku, Räder, Rumpf),
+damit Speicher dabei ist; Plätze bauen vorhandene Upgrades gleich ein.</li>
+<li><strong>Dauerziel-Balken</strong> genau gefasst: 10 Kästchen, je Minute + 2 × Erfüllung, voll nach 5 Minuten (02 nannte nur das Prinzip).</li>
+<li><strong>Lichtzelle mit eigenem Speicher 500</strong> (02 sagte nichts dazu).</li>
+<li><strong>Abriss gibt alle Kosten zurück</strong> (passt zu PATCH-Schub „Abriss gibt alles zurück“ aus BABEL.md).</li>
+<li><strong>Speichern alle 30 s</strong> (wie <code>game.gd</code> heute; 01 hatte 60 s).</li>
+<li><strong>Tempo-Leiste ab dem ersten Programm</strong> (01: Z0; 03: erst bei 24:00).</li>
+<li><strong>Akkuverbrauch erst ab F4</strong>, Akku-Anzeige erst dann (05 „Akkuverbrauch beginnt“ bei F4).</li>
+<li><strong>„mein Akku unter n %“ ist eine Form von W7</strong> (Zählung bleibt 38).</li>
+<li><strong>Bibliothek bis F8 je Abschnitt, danach für alle</strong> (02 Festplatte = Bibliothek; 01 sagte „für alle“).</li>
+<li><strong>Freischaltung der Werkzeuge:</strong> Spur F1, Schritt/Zeile/Verlauf F2, Haltepunkt C1, Zettel-Anzeige D1.</li>
+<li><strong>Herausforderungs-Gruppen:</strong> Gruppe 3 teils erst ab C1 (#10 braucht „ist voll“), Gruppe 4 D1, 5 D5, 6 B2, 7 B3
+(05 nannte nur 1, 2, 3, 8).</li>
+<li><strong>Standard-Bit in Herausforderungen</strong> festgelegt (Tragkraft 2, Kralle, Speicher 96, Akku unendlich bzw. 40).</li>
+<li><strong>Herausforderungen mit echten Rezepten umgeschrieben:</strong> #09 Großkiste statt gemischter Kiste, #15 Wickler →
+Kabel, #18 P → Formbank (statt Silizium → Formbank), #19 Kunststoff → Platte → Zahnrad, #20 Montage baut ein Bit
+(3 Blech + 4 Draht; vorher Chip und „Hülle“), #30 Staub statt Kohle, #27 Gang aus Engstellen. Ihre Richtwerte sind
+ungemessen.</li>
+<li><strong>Meisterpunkte</strong> = Summe der LEDs (1/2/3 je gewertete Zahl); 03 war unklar.</li>
+<li><strong>Beispiele 7 und 8</strong> nutzen echte Teile (Kabel; Draht/Blech/Schrauben) statt der Platzhalter-„Platine“; die
+gemessenen Zahlen stammen von der Platzhalter-Form. Beispiel 9 nutzt Glas statt Wafer (Schmelze macht kein Wafer)
+und „genau 4“ statt 3.</li>
+<li><strong>Beispiel 4a</strong> ohne <code>warte bis</code> (das gibt es erst ab C2); <code>nimm</code> wartet von selbst, die Takte sind gleich.</li>
+</ol>
+<h3 id="a3-umbenannt-um-doppelungen-zu-vermeiden">A.3 Umbenannt, um Doppelungen zu vermeiden</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>vorher</th>
+<th>jetzt</th>
+<th>Grund</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C9 „Lade auf“</td>
+<td><strong>„Schublade auf“</strong></td>
+<td>gleich wie der Baustein <code>lade auf</code></td>
+</tr>
+<tr>
+<td>D4 „Großserie“</td>
+<td><strong>„Dauerlauf“</strong></td>
+<td>gleich wie Platinenlack/Erfolg „Großserie“</td>
+</tr>
+<tr>
+<td>Erfolg 13 „Selbstversorger“</td>
+<td><strong>„Eigener Strom“</strong></td>
+<td>gleich wie Herausforderung #30</td>
+</tr>
+<tr>
+<td>Variable</td>
+<td><strong>Zettel</strong> (im Spiel), Variable nur im Lehrplan</td>
+<td>01 nennt sie selbst „Zettel“</td>
+</tr>
+<tr>
+<td>„Ladestation“</td>
+<td><strong>Ladeplatz</strong></td>
+<td>05 #6</td>
+</tr>
+</tbody></table></div>
+<h3 id="a4-widerspruchsprüfung">A.4 Widerspruchsprüfung</h3>
+<p>Geprüft: jedes Lieferziel braucht nur Rezepte und Bauten, die vorher frei sind (F2–B8 einzeln nachgerechnet; z. B.
+Kristallofen F7 braucht Glas F7, Lötstation F6 braucht Spulen F5, Generator F4 nur Blech + Draht); jede Herausforderung
+nutzt nur Bausteine, die beim Öffnen ihrer Gruppe frei sind (#10/#12 deshalb ab C1, #18 Eingang deshalb Gruppe 5 ab D5,
+#28 Dauerauftrag deshalb Gruppe 7 ab B3); Baustein-Zählung 38; Freischaltungen in 5.2, 6.7 und 6.9 stimmen überein;
+Erfolg 7 (30 Bits) ist nur in einer großen Bucht (32 Adressen) erreichbar – gewollt, steht dabei. Offen bleiben die
+Punkte in Kapitel 9.</p>
+<hr>
+<h2 id="anhang-b-quellen">Anhang B: Quellen</h2>
+<p>Aus den Teil-Konzepten übernommen (dort mit Zusammenhang):</p>
+<ul>
+<li>Craftomation 101: <a href="https://store.steampowered.com/app/1724140/Craftomation_101">Steam</a>,
+<a href="https://www.gog.com/game/craftomation_101_programming_craft">GOG</a>,
+<a href="https://ludenio.itch.io/craftomation101/devlog/388512/how-we-came-up-with-craftomation-101">Devlog</a>,
+<a href="https://gamingonlinux.com/2022/06/craftomation-101-merges-survival-crafting-and-automation-programming">GamingOnLinux</a>,
+<a href="https://www.pcgamer.com/visual-program-some-adorable-robots-to-heat-up-a-frozen-world-in-craftomation-101/">PC Gamer</a>,
+<a href="https://vaporlens.app/app/1724140/craftomation_101_programming_craft">Spielerstimmen</a></li>
+<li>Human Resource Machine: <a href="https://en.wikipedia.org/wiki/Human_Resource_Machine">Wikipedia</a>,
+<a href="https://www.pcgamer.com/human-resource-machine-review">PC Gamer</a></li>
+<li>7 Billion Humans: <a href="https://en.wikipedia.org/wiki/7_Billion_Humans">Wikipedia</a></li>
+<li>Scratch/ScratchJr: <a href="https://textbooks.cs.ksu.edu/intro-scratch/02-blocks/02-block-shapes/">Block Shapes</a>,
+<a href="https://sites.bc.edu/devtech/wp-content/uploads/sites/181/2018/02/scratchjr_idc_2013.pdf">Designing ScratchJr</a></li>
+<li>Lightbot: <a href="https://www.lightbot.com/Lightbot_HowDoesLightbotTeachProgramming.pdf">How does Lightbot teach programming</a></li>
+<li>Opus Magnum: <a href="https://biggieblog.com/tracking-the-global-opus-magnum-records/">biggieblog</a></li>
+<li>Satisfactory: <a href="https://satisfactory.wiki.gg/wiki/Milestones">Milestones</a> · Factorio:
+<a href="https://wiki.factorio.com/Production_statistics">Production statistics</a> · Autonauts:
+<a href="https://www.pcgamer.com/autonauts-is-a-management-sim-full-of-adorable-programmable-robots/">PC Gamer</a></li>
+<li>BABEL: <code>C:\Dev\Bits-and-Bolts\docs\BABEL.md</code> (Orte, Rollen, Lacke)</li>
+<li>Google-Play-Grenze von 70 Ranglisten: aus Erinnerung, in der Play Console prüfen.</li>
+</ul>
+</main>
+
+
+</body></html>

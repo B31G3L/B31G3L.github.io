@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BABEL Spiele-Review</title>
+
+
+<style>
+@font-face{font-family:VT323;src:url(/babel/fonts/VT323-Regular.woff2) format('woff2');font-display:swap}
+
+:root{color-scheme:dark;--bg:#0A0C10;--fl:#12161D;--fl2:#1B212B;--li:#2E3644;--tx:#ECE4D4;--dim:#9A948A;--am:#FFB000;--rot:#FF5A5A;--gr:#5BE37D;--cy:#5CD6FF;--lila:#B46CFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:VT323,monospace;font-weight:400;line-height:1.05}
+.hero{padding:clamp(28px,4vw,56px) max(5vw,16px);border-bottom:1px solid var(--li);background:linear-gradient(#0f1520,#0A0C10)}
+.in{max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(44px,7vw,76px);color:var(--am);margin:0}
+.hero .sub{font-family:VT323,monospace;font-size:28px;color:var(--cy);margin:4px 0 14px}
+.hero p{font-size:18px;max-width:70ch}
+.hero img{width:100%;height:auto;border:1px solid var(--li);margin-top:18px;display:block}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:18px}
+.kacheln div{background:var(--fl);border:1px solid var(--li);padding:10px 12px}
+.kacheln b{display:block;font-family:VT323,monospace;font-weight:400;font-size:34px;color:var(--am);line-height:1}
+.kacheln span{font-size:14px;color:var(--dim)}
+#doc{padding:10px max(5vw,16px) 60px}
+#doc h2{font-size:clamp(34px,4.5vw,46px);color:var(--am);border-top:1px solid var(--li);padding-top:26px;margin-top:40px}
+#doc h3{font-size:30px;color:var(--cy);margin-top:28px}
+#doc h4{font-size:24px;color:var(--tx)}
+#doc a{color:var(--cy)}
+#doc img{max-width:100%;height:auto;border:1px solid var(--li);display:block;margin:12px 0}
+#doc code{background:var(--fl2);padding:1px 5px;font-size:14px;overflow-wrap:anywhere}
+#doc pre{background:var(--fl);border:1px solid var(--li);padding:12px;overflow-x:auto;font-size:13px;line-height:1.3}
+#doc pre code{background:none;padding:0}
+#doc blockquote{border-left:4px solid var(--am);margin:12px 0;padding:4px 14px;color:var(--tx);background:var(--fl)}
+.tab{overflow-x:auto;margin:12px 0}
+#doc table{border-collapse:collapse;font-size:14px;min-width:100%}
+#doc th{background:var(--fl2);color:var(--am);text-align:left;font-weight:600}
+#doc th,#doc td{border:1px solid var(--li);padding:6px 9px;vertical-align:top}
+#doc tr:nth-child(even) td{background:#0e1117}
+#lade{color:var(--dim);padding:20px 0}
+</style></head><body>
+<nav style="padding:10px max(5vw,16px);font-family:VT323,monospace;font-size:22px"><a style="color:#5CD6FF" href="../">‹ Alle Konzepte</a></nav>
+<header class="hero"><div class="in">
+<h1>Bits &amp; Bolts · Bots &amp; Boots</h1>
+<div class="sub">Durchsicht · Stand 24.12.2026 · aktualisiert mit Bits &amp; Bolts 1.4.1</div>
+<p>Beide Spiele komplett durchgegangen: Code, Tests, Messungen, Store-Texte und Verlauf. Je Spiel: Ist-Stand, ehrliche Bewertung, priorisierte Verbesserungen und offene Entscheidungen. Neu: Die kleinen Punkte K1–K6 von Bits &amp; Bolts sind in Version 1.4.1 umgesetzt (Abschnitt C.4).</p>
+<div class="kacheln">
+<div><b>1.4.1</b><span>K1–K6 umgesetzt</span></div><div><b>2053</b><span>B&amp;B-Logiktests grün</span></div><div><b>18</b><span>B&amp;B-Verbesserungen</span></div><div><b>11</b><span>B&amp;B-Entscheidungen</span></div><div><b>~80 %</b><span>Bots &amp; Boots = StS-Ablauf</span></div><div><b>4</b><span>Wege zur Eigenständigkeit</span></div><div><b>10</b><span>Bots-&amp;-Boots-Entscheidungen</span></div>
+</div>
+</div></header>
+<main id="doc" class="in"><h2 id="teil-1-·-bits--bolts">Teil 1 · Bits &amp; Bolts</h2>
+<p>Stand: 24.12.2026 · Grundlage: Branch <code>main</code>, Version 1.4.0 (Code 62), letzter Commit 20.12.2026 (<code>54876e2</code>).
+Gelesen: <code>core/</code>, <code>scenes/main.gd</code>, <code>ui/</code>, <code>autoload/</code>, <code>data/</code>, <code>tests/</code>, <code>tools/</code> (Mess-Werkzeuge), <code>docs/</code> (BABEL.md,
+balance, design_review), README, <code>store/</code>, git-Verlauf (314 Commits, die letzten ~160 genau).
+Gemessen: Logiktests (<code>tests/run_tests.gd</code>: <strong>2035 bestanden, 0 fehlgeschlagen</strong>) und eine neue Balance-Messung
+(<code>tools/balance_report.gd -- 12 freq bots</code>, Godot 4.7.2 headless, Abschnitt A.9). Am Spiel wurde nichts geändert.</p>
+<p>Dieses Dokument ist in einfachen Wörtern geschrieben. „Run“ heißt ein Lauf von unten bis zum Hauptrechner.</p>
+<hr>
+<h3 id="inhalt">Inhalt</h3>
+<ul>
+<li><strong>Teil A – Ist-Stand</strong><ul>
+<li>A.1 Pitch und Rolle in der Reihe</li>
+<li>A.2 Das Kern-Rätsel</li>
+<li>A.3 Bedienung im Rätsel</li>
+<li>A.4 Alle 42 Roboter</li>
+<li>A.5 Zusatzregeln, Hinweisfelder, Ereignisse, Fähigkeiten im Einzelnen</li>
+<li>A.6 Der Run: Etagen, Gegenden, Stufen, Gäste, Hauptrechner, Endlos</li>
+<li>A.7 Meta: Freischaltung, Erinnerungen, Erfolge, Lacke, Rangliste, BABEL-Verbindung, Werkstatt-Lieferung</li>
+<li>A.8 Bildschirme und Ablauf</li>
+<li>A.9 Zahlen, Balance und Messung</li>
+<li>A.10 Texte, Ton, Look, Technik</li>
+</ul>
+</li>
+<li><strong>Teil B – Bewertung</strong><ul>
+<li>B.1 Was stark ist</li>
+<li>B.2 Was schwach ist</li>
+<li>B.3 Neulinge: wo es hakt</li>
+<li>B.4 Profis: wo Tiefe fehlt</li>
+<li>B.5 Langweilig oder unklar</li>
+<li>B.6 Vergleich mit den Vorbildern</li>
+<li>B.7 Kleine Funde im Code und in den Texten</li>
+</ul>
+</li>
+<li><strong>Teil C – Verbesserungen</strong><ul>
+<li>C.1 Übersicht nach Priorität</li>
+<li>C.2 Groß</li>
+<li>C.3 Mittel</li>
+<li>C.4 Klein</li>
+<li>C.5 Abgleich mit den anderen BABEL-Konzepten</li>
+<li>C.6 Vorschlag für die Reihenfolge</li>
+</ul>
+</li>
+<li><strong>Teil D – Offene Entscheidungen für den Auftraggeber</strong></li>
+<li>Quellen</li>
+</ul>
+<hr>
+<h2 id="teil-a--ist-stand">Teil A – Ist-Stand</h2>
+<h3 id="a1-pitch-und-rolle-in-der-reihe">A.1 Pitch und Rolle in der Reihe</h3>
+<p><strong>Ein Satz:</strong> Binär-Rätsel (Takuzu/Binairo) als Roguelite: 0 und 1 in ein Raster, über 10 Etagen bis zum Hauptrechner,
+mit 42 kleinen Robotern, von denen jeder eine Regel ändert.</p>
+<ul>
+<li><strong>Plattform:</strong> Android, Hochformat, Godot 4.7, Paket <code>com.beigel.bitsandbolts</code>. Offener Test im Play Store.</li>
+<li><strong>Store-Name:</strong> „Bits &amp; Bolts: Logikrätsel“, Kurzbeschreibung „Binär-Rätsel (Takuzu) als Roguelite: 0 und 1, 42 kleine
+Roboter“. Ohne Werbung, ohne Käufe, ohne Konto, offline spielbar.</li>
+<li><strong>Versprechen:</strong> Jedes Rätsel ist ohne Raten lösbar (Generator mit menschlichem Löser). Tipps erklären den Schritt.</li>
+<li><strong>Rolle in BABEL:</strong> Hauptspiel der Reihe. BABEL ist ein alter Tower-PC, Bits &amp; Bolts spielt im <strong>Prozessor/Hauptrechner</strong>.
+Beitrag zur Reihe: <strong>Gedächtnis</strong> – die Erinnerungen der Roboter kommen zurück. Es teilt Lacke, Roboter und Rohstoffe
+mit Bots &amp; Boots und der BABEL Werkstatt (Amps &amp; Arcs, Echoes &amp; Encores, Lines &amp; Loads pausiert).</li>
+<li><strong>Seit 14.12.2026</strong> sind alle anderen Spiele pausiert, Bits &amp; Bolts ist das einzige aktiv gepflegte Spiel (neben der neuen
+Werkstatt und Bots &amp; Boots).</li>
+</ul>
+<h3 id="a2-das-kern-rätsel">A.2 Das Kern-Rätsel</h3>
+<p><strong>Grundregeln (immer, <code>core/rules.gd</code>):</strong></p>
+<ol>
+<li>Jede Zelle bekommt eine 0 oder eine 1.</li>
+<li>Nie drei gleiche Ziffern direkt nebeneinander oder untereinander.</li>
+<li>Jede Zeile und jede Spalte hat gleich viele Nullen und Einsen.</li>
+</ol>
+<p><strong>Rastergrößen:</strong> 6×6 und 8×8 (Einführung auch 4×4). Gerade Größen, weil Regel 3 sonst nicht geht.</p>
+<p><strong>Eindeutig und ohne Raten:</strong> Der Generator (<code>core/generator.gd</code>) baut eine zufällige gültige Lösung, legt Regeln und
+Hinweise darauf und nimmt dann Vorgaben weg (<code>reduce</code>), solange der menschliche Löser (<code>core/solver.gd</code>) das Rätsel noch
+schafft. Ziel je Rätsel ist eine Zahl von <strong>Durchdenken-Schritten</strong> (Fallunterscheidung über eine Zelle) zwischen x und y.</p>
+<p><strong>Techniken des Lösers</strong> in fester Reihenfolge (<code>TECH_ORDER</code>): Hinweis ablesen, Zwilling (<code>pair</code>: zwei gleiche → Nachbarn
+anders), Lücke (<code>gap</code>: 0_0 → Mitte 1), Schleife, Diagonale, die vier Formregeln, Zeichen, Paare, Spiegel, Schieben, Block,
+Summe, Nullstelle, Sensor, Abzählen (<code>count</code>), Pixel, Glitch, XOR, Wechsel, Symmetrie, Gruppen, zuletzt Durchdenken
+(<code>think</code>). Für Tipps gilt eine andere Reihenfolge (<code>TIP_ORDER</code>): erst die einfachen Schritte, das Umrechnen der
+Zahlenfelder kommt spät, damit ein Tipp nicht die ganze Zeile verrät.</p>
+<p><strong>Kettenlänge:</strong> Ein Durchdenken-Schritt ist eine Kette von der falschen Ziffer bis zum Widerspruch. Je Stufe ist die Kette
+begrenzt (<code>MAX_CHAIN</code>: 2,2,2,3,3, auf Stufe 5 nur im Hauptrechner ohne Grenze). Verzweigte Schritte gibt es nur im
+Hauptrechner der Endstufe.</p>
+<h3 id="a3-bedienung-im-rätsel">A.3 Bedienung im Rätsel</h3>
+<ul>
+<li><strong>Wischen nach oben = 1, nach unten = 0.</strong> Beim Ziehen zeigt die Zelle die Ziffer, erst das Loslassen trägt ein,
+Zurückziehen bricht ab. Tastatur: ↑ ↓ oder 1 0.</li>
+<li><strong>Notizen</strong> nur mit der <strong>Notiz-Taste</strong> (seit 17.12.2026); Tippen ohne Notiz-Taste tut nichts.</li>
+<li><strong>Kurzschluss:</strong> Im Run wird jede falsche Ziffer sofort erkannt, <strong>nicht eingetragen</strong> und kostet Ladung (1, bei
+Überspannung 2). Der Roboter nennt den Grund (<code>BinRules.why_wrong</code>, <code>TipText.why_cell</code>). Die <strong>richtige Ziffer wird als
+Notiz gesetzt</strong> (<code>play_screen.gd</code>, <code>notes[cell] = 1 - digit</code>).</li>
+<li><strong>Tipp:</strong> zeigt den nächsten Schritt mit Begründung, markiert die Zellen, aus denen er folgt. Knöpfe „Eintragen“ oder
+„Selbst machen“. Ein offener Tipp kostet beim zweiten Antippen nicht noch einmal. Steht irgendwo eine falsche Ziffer
+(nur außerhalb des Runs möglich) oder die falsche Vorgabe, zeigt der Tipp zuerst diese.</li>
+<li><strong>Rückgängig</strong> gibt es; außerhalb des Runs löscht Tippen eine Ziffer.</li>
+<li><strong>Bühne:</strong> Unter dem Raster lebt der gespielte Roboter (<code>ui/bot_stage.gd</code>): atmet, läuft, nickt bei fertigen Linien,
+zittert beim Kurzschluss, schläft nach 70 s ein. Sprechblase nur, wenn er etwas zu sagen hat (Tipp, Grund, Warnung,
+freche Sprüche höchstens alle 20 s).</li>
+<li><strong>Stellenwerte:</strong> Bei Oktal, Hex und ASCII stehen die Werte (4 2 1 / 8 4 2 1 / alle Zweierpotenzen) über den Spalten,
+Gruppen in gleicher Farbe (<code>Board.place_values</code>).</li>
+<li><strong>Ohne Ton verständlich:</strong> Alles hat ein Bild oder einen Text. Vibration abschaltbar.</li>
+</ul>
+<h3 id="a4-alle-42-roboter">A.4 Alle 42 Roboter</h3>
+<p>Reihenfolge wie <code>RunLogic.BOTS</code>. <strong>Art:</strong> Hinweis (bringt Hinweisfelder am Rand), Regel (Zusatzregel), Ereignis (Störung
+in jedem seiner Rätsel), Hilfe (Fähigkeit), Joker (UNI), Basis (BYTE). Die fünf Geheimen (UNI, REX, LUNA, DUO, LILY)
+zählen bei Erfolgen nicht mit, 37 eigene Roboter sind das volle Ziel.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Roboter</th>
+<th>Art</th>
+<th>Was er ändert</th>
+<th>Freischaltung (<code>RunLogic.UNLOCKS</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>BYTE</td>
+<td>Basis</td>
+<td>nur Grundregeln</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>2</td>
+<td>OKTA</td>
+<td>Hinweis</td>
+<td>Oktalzahlen an Zeilen (<code>2,6</code>), je Ziffer 3 Zellen</td>
+<td>4 Siege</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GATE</td>
+<td>Regel</td>
+<td>Zeichen zwischen Zellen: <code>=</code> gleich, <code>×</code> verschieden (8 auf 6×6, 10 auf 8×8)</td>
+<td>1 Sieg</td>
+</tr>
+<tr>
+<td>4</td>
+<td>NULL</td>
+<td>Hinweis</td>
+<td>Stelle der <strong>zweiten</strong> 0 einer Linie, Pfeil zeigt die Richtung</td>
+<td>3 Siege</td>
+</tr>
+<tr>
+<td>5</td>
+<td>HEXA</td>
+<td>Hinweis</td>
+<td>Hexzahlen an Zeilen (<code>?,A</code>), je Ziffer 4 Zellen</td>
+<td>5 Siege</td>
+</tr>
+<tr>
+<td>6</td>
+<td>PARI</td>
+<td>Regel</td>
+<td>2×2-Blöcke mit gleich vielen 0 und 1 (3 Blöcke auf 6×6, 4 auf 8×8)</td>
+<td>2 Siege</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ASKI</td>
+<td>Hinweis</td>
+<td>ASCII-Zeichen = ganze Zeile in Bits (6×6 Satzzeichen, 8×8 Buchstaben); Antippen zeigt den Wert</td>
+<td>6 Siege</td>
+</tr>
+<tr>
+<td>8</td>
+<td>QUBIT</td>
+<td>Regel</td>
+<td>3–4 verschränkte Paare: alle gleich oder alle verschieden, unbekannt welches</td>
+<td>15 Rätsel mit Sensoren</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CHROMA</td>
+<td>Hinweis</td>
+<td>drei Farbbalken R/G/B, je 2 Bits; ab Etage 3 bleibt ein Balken offen</td>
+<td>15 Rätsel mit Hex</td>
+</tr>
+<tr>
+<td>10</td>
+<td>NIBBLE</td>
+<td>Regel</td>
+<td>Rahmen um 4 Zellen einer Linie mit der Zahl der Einsen (3/4 Rahmen)</td>
+<td>15 Rätsel mit Blöcken</td>
+</tr>
+<tr>
+<td>11</td>
+<td>GLITCH</td>
+<td>Hinweis</td>
+<td>zwei Pixelmuster an einer Linie, nur eines stimmt</td>
+<td>5 Rätsel mit Störsignal</td>
+</tr>
+<tr>
+<td>12</td>
+<td>PATCH</td>
+<td>Hilfe</td>
+<td>erster Kurzschluss je Rätsel kostet nichts, höchstens 3 je Run</td>
+<td>50 Kurzschlüsse</td>
+</tr>
+<tr>
+<td>13</td>
+<td>LOOP</td>
+<td>Regel</td>
+<td>kein Rand: „nie drei gleiche“ auch über den Rand</td>
+<td>mit 6 Robotern gewonnen</td>
+</tr>
+<tr>
+<td>14</td>
+<td>XOR</td>
+<td>Hinweis</td>
+<td>Zahl an einer Klammer: an wie vielen Stellen sich zwei Nachbarlinien unterscheiden</td>
+<td>15 Rätsel mit Zeichen</td>
+</tr>
+<tr>
+<td>15</td>
+<td>MIRA</td>
+<td>Hinweis</td>
+<td>Klammer: zwei Linien sind Spiegelbilder (höchstens 2 Paare)</td>
+<td>5 Rätsel mit Einzigartig</td>
+</tr>
+<tr>
+<td>16</td>
+<td>PIXA</td>
+<td>Hinweis</td>
+<td>Pixelblöcke (wie Nonogramm) an Zeilen und Spalten, doppelt so viele</td>
+<td>10 Rätsel mit Farbe</td>
+</tr>
+<tr>
+<td>17</td>
+<td>SHIFT</td>
+<td>Hinweis</td>
+<td>Klammer: Nachbarlinie um eine Stelle verschoben (mit Umlauf)</td>
+<td>10 Rätsel mit Spiegel</td>
+</tr>
+<tr>
+<td>18</td>
+<td>ROOT</td>
+<td>Regel</td>
+<td>„nie drei gleiche“ auch auf den zwei langen Diagonalen</td>
+<td>10 Rätsel in 8×8</td>
+</tr>
+<tr>
+<td>19</td>
+<td>VIRUS</td>
+<td>Ereignis</td>
+<td>Ansteckung</td>
+<td>5 Rätsel mit Ansteckung</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ERROR</td>
+<td>Ereignis</td>
+<td>Falsche Vorgabe</td>
+<td>5 Rätsel mit falscher Vorgabe</td>
+</tr>
+<tr>
+<td>21</td>
+<td>DAEMON</td>
+<td>Ereignis</td>
+<td>Auftrag</td>
+<td>3 Rätsel mit Auftrag</td>
+</tr>
+<tr>
+<td>22</td>
+<td>MORSE</td>
+<td>Ereignis</td>
+<td>Nebel</td>
+<td>5 Rätsel mit Nebel</td>
+</tr>
+<tr>
+<td>23</td>
+<td>FUSE</td>
+<td>Hilfe</td>
+<td>in jedem Rätsel fällt das erste Ereignis weg (das eines Roboters bleibt)</td>
+<td>8 Rätsel mit Überspannung</td>
+</tr>
+<tr>
+<td>24</td>
+<td>VOLT</td>
+<td>Hilfe</td>
+<td>Rätsel ohne Kurzschluss: +1 Ladung, höchstens bis zum Startwert</td>
+<td>mit 3 Robotern gewonnen</td>
+</tr>
+<tr>
+<td>25</td>
+<td>SORT</td>
+<td>Hilfe</td>
+<td>1× je Run: Zeile mit den meisten leeren LEDs wird richtig gefüllt</td>
+<td>10 Rätsel mit Oktal</td>
+</tr>
+<tr>
+<td>26</td>
+<td>PING</td>
+<td>Hilfe</td>
+<td>1× je Rätsel: 2 leere LEDs bekommen die richtige Notiz</td>
+<td>10 Rätsel mit Nullstelle</td>
+</tr>
+<tr>
+<td>27</td>
+<td>PROBE</td>
+<td>Hilfe</td>
+<td>jeder zweite Tipp kostet nichts</td>
+<td>25 Kurzschlüsse</td>
+</tr>
+<tr>
+<td>28</td>
+<td>DIMM</td>
+<td>Ereignis</td>
+<td>Stromausfall</td>
+<td>6 Rätsel mit Stromausfall</td>
+</tr>
+<tr>
+<td>29</td>
+<td>AMP</td>
+<td>Ereignis</td>
+<td>Überspannung</td>
+<td>12 Rätsel mit Überspannung</td>
+</tr>
+<tr>
+<td>30</td>
+<td>FUZZ</td>
+<td>Ereignis</td>
+<td>Störsignal</td>
+<td>10 Rätsel mit Störsignal</td>
+</tr>
+<tr>
+<td>31</td>
+<td>QUAD</td>
+<td>Regel</td>
+<td>nie ein 2×2-Quadrat aus vier gleichen</td>
+<td>10 Rätsel mit Blöcken</td>
+</tr>
+<tr>
+<td>32</td>
+<td>STEP</td>
+<td>Regel</td>
+<td>nie 0011 oder 1100 in einer Linie</td>
+<td>25 Rätsel mit Zeichen</td>
+</tr>
+<tr>
+<td>33</td>
+<td>EDGE</td>
+<td>Regel</td>
+<td>erste und letzte Ziffer jeder <strong>Zeile</strong> verschieden</td>
+<td>10 Rätsel mit Schleife</td>
+</tr>
+<tr>
+<td>34</td>
+<td>FLICK</td>
+<td>Regel</td>
+<td>nie 0101 oder 1010 in einer Linie</td>
+<td>8 Rätsel mit Diagonale</td>
+</tr>
+<tr>
+<td>35</td>
+<td>SWAP</td>
+<td>Hinweis</td>
+<td>Zahl = wie oft Nachbarn in der Linie verschieden sind</td>
+<td>10 Rätsel mit Pixel</td>
+</tr>
+<tr>
+<td>36</td>
+<td>SYM</td>
+<td>Hinweis</td>
+<td>Zahl = Stellen der ersten Hälfte gleich ihrem Spiegelbild</td>
+<td>10 Rätsel mit Spiegel</td>
+</tr>
+<tr>
+<td>37</td>
+<td>CLUMP</td>
+<td>Hinweis</td>
+<td>Zahl = Gruppen aus Einsen in der Linie</td>
+<td>10 Rätsel mit Wechsel</td>
+</tr>
+<tr>
+<td>38</td>
+<td>UNI (geheim)</td>
+<td>Joker</td>
+<td>jede Station die Regel eines anderen Roboters, ohne Wiederholung; Glitzerschild (1. Kurzschluss im Run gratis); Besuche setzen LEDs, Sternschnuppen geben Tipps</td>
+<td>Stufe 5 ohne Kurzschluss gewinnen, oder Logo 7× antippen</td>
+</tr>
+<tr>
+<td>39</td>
+<td>REX (geheim)</td>
+<td>Hilfe</td>
+<td>Stampfen: 1× je Run 2 LEDs richtig setzen</td>
+<td>aus Amps &amp; Arcs (BABEL-Verbindung)</td>
+</tr>
+<tr>
+<td>40</td>
+<td>LUNA (geheim)</td>
+<td>Hilfe</td>
+<td>Spürnase: 1× je Run zeigt eine sicher bestimmbare Zelle</td>
+<td>aus Echoes &amp; Encores</td>
+</tr>
+<tr>
+<td>41</td>
+<td>DUO (geheim)</td>
+<td>Hilfe</td>
+<td>Doppelt hält besser: erster Tipp setzt zwei Schritte</td>
+<td>aus Lines &amp; Loads</td>
+</tr>
+<tr>
+<td>42</td>
+<td>LILY (geheim)</td>
+<td>Hilfe</td>
+<td>Zweite Blüte: leerer Akku bleibt 1× bei 1 Ladung</td>
+<td>aus Bots &amp; Boots</td>
+</tr>
+</tbody></table></div>
+<p>Zusammen: <strong>14 Hinweis-Roboter, 10 Regel-Roboter, 7 Ereignis-Roboter, 9 Hilfe-Roboter, UNI, BYTE.</strong>
+Jeder Roboter hat 3 Erinnerungen (Texte für alle 42 vorhanden), eigene freche Sprüche (<code>ui/sass.gd</code>, 230 Spruch-Schlüssel),
+eine eigene Ansicht (Farben und Hintergrund-Motiv) und ein Pixelbild mit Gliedmaßen (<code>ui/robot_rig.gd</code>).
+<strong>Probespiele</strong> (<code>data/tutorial_*.json</code>) gibt es für 21 Roboter. Die zehn Neuen mit Regel, Hinweis oder Ereignis
+(DIMM, AMP, FUZZ, QUAD, STEP, EDGE, FLICK, SWAP, SYM, CLUMP) haben <strong>keins</strong>; ihnen wird die Regel nur als Text gezeigt.</p>
+<h3 id="a5-zusatzregeln-hinweisfelder-ereignisse-fähigkeiten-im-einzelnen">A.5 Zusatzregeln, Hinweisfelder, Ereignisse, Fähigkeiten im Einzelnen</h3>
+<h3 id="zusatzregeln-ohne-eigenen-roboter">Zusatzregeln ohne eigenen Roboter</h3>
+<ul>
+<li><strong>Einzigartig:</strong> keine zwei Zeilen und keine zwei Spalten gleich. Ab Stufe 3, in ~15–25 % der Rätsel, belegt 2 Plätze der
+Regel-Obergrenze.</li>
+<li><strong>Sensor:</strong> Zahl in einer Zelle zählt die Einsen oben/unten/links/rechts (3 auf 6×6, 4 auf 8×8). Ab Stufe 2.</li>
+</ul>
+<h3 id="hinweisfelder-im-run">Hinweisfelder im Run</h3>
+<ul>
+<li>Eigene Etagen (1–2) bekommen 2 Felder, die ganze Ziffern verraten. Danach verrät ein Zahlenfeld nur <strong>eine Ziffer</strong>
+(Maske), sonst würden Felder Rätsel leichter machen. Felder, die fast eine ganze Zeile verraten (ASCII, Farbe, Glitch),
+kommen in Zufallsrätseln nur einmal. Pixel, Nullstelle, Wechsel, Symmetrie, Gruppen kommen doppelt.</li>
+<li>Zahl der Felder je Stufe: 1,1,2,2,3,3 (Hauptrechner 1,1,1,2,2,3).</li>
+</ul>
+<h3 id="ereignisse-7-coreevent_logicgd--alle-zählen-in-zügen-es-gibt-keine-uhr">Ereignisse (7, <code>core/event_logic.gd</code>) – alle zählen in <strong>Zügen</strong>, es gibt keine Uhr</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ereignis</th>
+<th>Wirkung</th>
+<th>Ab Stufe</th>
+<th>Roboter</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stromausfall</td>
+<td>nach der 4. Ziffer (8×8: 6.) erlöschen die Vorgaben, außer neben eigenen Ziffern; eine Ziffer daneben holt sie zurück</td>
+<td>1</td>
+<td>DIMM</td>
+</tr>
+<tr>
+<td>Überspannung</td>
+<td>Kurzschluss kostet 2 Ladungen</td>
+<td>1</td>
+<td>AMP</td>
+</tr>
+<tr>
+<td>Störsignal</td>
+<td>2×2-Feld rauscht (8×8: zwei), eine richtige Ziffer daneben räumt es für immer; jedes Feld ist nachweislich frei zu bekommen</td>
+<td>2</td>
+<td>FUZZ</td>
+</tr>
+<tr>
+<td>Falsche Vorgabe</td>
+<td>eine Vorgabe zeigt die falsche Ziffer; ein falscher Verdacht frei, jeder weitere 1 Ladung; Folgefehler kosten nichts</td>
+<td>2</td>
+<td>ERROR</td>
+</tr>
+<tr>
+<td>Nebel</td>
+<td>klar nur Zeile und Spalte der letzten Zelle und die Nachbarn; richtige Ziffern lichten dauerhaft</td>
+<td>3</td>
+<td>MORSE</td>
+</tr>
+<tr>
+<td>Ansteckung</td>
+<td>nach einem Kurzschluss ist eine Nachbarziffer befallen; eine Ziffer daneben in den nächsten 2 heilt, sonst erlischt sie und es wandert</td>
+<td>3</td>
+<td>VIRUS</td>
+</tr>
+<tr>
+<td>Auftrag</td>
+<td>markierte Zelle muss unter den nächsten 4 Ziffern (8×8: 5) sein, sonst −1 Ladung; immer herleitbar</td>
+<td>4</td>
+<td>DAEMON</td>
+</tr>
+</tbody></table></div>
+<p>Nie zusammen: Stromausfall+Auftrag, Auftrag+Ansteckung, Nebel+Störsignal, Nebel+Stromausfall, Überspannung+Ansteckung;
+Nebel+Einzigartig. Das Ereignis des Roboters hat Vorrang.</p>
+<h3 id="fähigkeiten-hilfe-roboter-runlogicpowers">Fähigkeiten (Hilfe-Roboter, <code>RunLogic.POWERS</code>)</h3>
+<p>PATCH Flicken, FUSE Sicherung, VOLT Nachladen, SORT Sortieren, PING Echo, PROBE Messen, dazu die vier Geheimen REX, LUNA,
+DUO, LILY und UNIs Glitzerschild (Werte siehe A.4). Fähigkeiten gelten <strong>nur, wenn man mit dem Roboter spielt</strong>.</p>
+<h3 id="themes-kosmetik-mit-kleinem-bonus">Themes (Kosmetik mit kleinem Bonus)</h3>
+<p>Freie Geheim-Roboter bringen ein App-Theme (Einhorn, Urzeit, Park, Honig, Garten). Im Theme kommt der Roboter in jedem
+zweiten Rätsel vorbei und setzt eine LED, sein „Ding“ fliegt zum Fangen übers Raster (im Run +1 Tipp). Im Endlos-Modus
+wirkt das Theme nicht (fair für die Rangliste).</p>
+<h3 id="a6-der-run">A.6 Der Run</h3>
+<h3 id="aufbau">Aufbau</h3>
+<ul>
+<li><strong>10 Etagen</strong> (<code>LAYOUT = p p p e p p e p p x</code>): 7 Rätsel, 2 <strong>Zwischenrechner</strong> (Etage 4 und 7), oben der
+<strong>Hauptrechner</strong> mit 1–4 <strong>Sektoren</strong> (Stufe + 1). Ein Run hat 10 bis 13 Rätsel.</li>
+<li><strong>Die Karte ist eine gerade Linie.</strong> Jede Etage hat genau eine Station (<code>make_map</code>), die Karte zeigt alle Stationen
+vorab mit Roboter, Größe, Regel- und Ereignis-Symbolen. Es gibt keinen Weg zu wählen.</li>
+<li><strong>Gegenden</strong> der Platine (<code>AREAS</code>): Steckkarten (1–2), Knopfzelle (3–4, Wetter Stromausfall), Chipsatz (5–7,
+Überspannung/Ansteckung), Arbeitsspeicher (8–9, Störsignal/Nebel), Hauptrechner. Wird ein Rätsel verflucht, ist es zu
+50 % das Wetter der Gegend.</li>
+<li><strong>Ladung und Tipps:</strong> für alle Roboter und Stufen gleich, <strong>5 Ladungen, 3 Tipps</strong>. Akku leer = Run vorbei.</li>
+<li><strong>Nach einem Zwischenrechner</strong> wählt man: +2 Ladung (ab Stufe 4: +3) <strong>oder</strong> +1 Tipp. Ist der Akku voll, gibt
+„Ladung“ +1 Höchstladung (seit 20.12.2026). <strong>Das ist die einzige Wahl im Run.</strong></li>
+<li><strong>Nach jedem Sektor</strong> des Hauptrechners +1 Ladung und die nächste <strong>Erinnerung</strong> des Roboters, von dem der Sektor stammt.</li>
+</ul>
+<h3 id="wer-bringt-welches-rätsel-gäste">Wer bringt welches Rätsel (Gäste)</h3>
+<ul>
+<li>Etage 1–2 und beide Zwischenrechner: der <strong>eigene Roboter</strong> (seit 20.12.2026 auch die Zwischenrechner).</li>
+<li>Übrige Etagen: ein <strong>zufälliger freigeschalteter</strong> Roboter (Gast) mit seinen Hinweisen und Regeln.</li>
+<li>Hauptrechner-Sektoren: je ein anderer Roboter aus dem Pool; Roboter mit offenen Erinnerungen kommen zuerst.</li>
+<li>Zusatzregeln anderer Roboter (Zeichen, Block, Summe, Paare, Diagonale) kommen auch zufällig in Rätsel, sobald ihr
+Roboter frei ist; die neuen Formregeln (QUAD, STEP, EDGE, FLICK) und LOOP nur in Rätseln ihres eigenen Roboters.</li>
+</ul>
+<h3 id="stufen-0-bis-5-eine-stufe-öffnet-sich-mit-einem-sieg-auf-der-stufe-davor-für-alle-roboter-zugleich">Stufen 0 bis 5 (eine Stufe öffnet sich mit einem Sieg auf der Stufe davor, <strong>für alle Roboter zugleich</strong>)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>nur 6×6, leichtere Rätsel (ein Durchdenken-Schritt weniger), 1 Regel je Rätsel, keine Ereignisse, Hauptrechner 1 Sektor</td>
+</tr>
+<tr>
+<td>1</td>
+<td>bis 2 Regeln, Ereignisse nur bei Rechnern (Überspannung, Stromausfall), 2 Sektoren</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ohne Erleichterung, Sensoren, Störsignal und falsche Vorgabe, 3 Sektoren</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ereignisse ab Etage 4 (40 %), schwerer ab Etage 4, bis 3 Regeln, Einzigartig, Nebel und Ansteckung, 4 Sektoren</td>
+</tr>
+<tr>
+<td>4</td>
+<td>8×8 ab Etage 8, Zwischenrechner +3 Ladung, schwerer ab Etage 5, Hauptrechner in 8×8, Auftrag</td>
+</tr>
+<tr>
+<td>5</td>
+<td>überall schwerer, 8×8 ab Etage 6, Ereignisse ab Etage 3 (60 %), bis 2 Ereignisse, bis 4 Regeln, Hauptrechner ohne Kettengrenze</td>
+</tr>
+</tbody></table></div>
+<h3 id="endlos-modus-frei-nach-dem-ersten-sieg">Endlos-Modus (frei nach dem ersten Sieg)</h3>
+<ul>
+<li>Keine Karte, ein Rätsel nach dem anderen. Akku und Tipps tragen sich weiter. Jede 10. Etage ein Zwischenrechner.</li>
+<li>Stufe steigt alle ~17 Etagen, die „Etage im Tower“ (Größe, Denken, Ereignisse) alle 10. Ab Etage 91 das Schwerste ohne
+Hauptrechner. <strong>Ab Etage 101</strong> alle 20 Etagen eine <strong>Überstufe</strong>: jedes Rätsel mit Ereignis → Zwischenrechner nur halbe
+Ladung → zwei Ereignisse je Rätsel → je Überstufe ein Durchdenken-Schritt mehr (bis +4).</li>
+<li>Ergebnis = geschaffte Etagen. Rangliste bei Google Play Games (<code>Etagen × 100 + Roboter-Nummer</code>), Live-Platz im Rätsel
+(„Platz 12 · 3 Etagen bis Platz 11“), Etagenseite nach jedem Rätsel mit „Top X %“.</li>
+</ul>
+<h3 id="fortsetzen">Fortsetzen</h3>
+<p>Alles hängt am Seed. Ein fortgesetzter Run hat dieselbe Karte, dieselben Rätsel, denselben Stand im Rätsel. Rätsel der
+nächsten Stationen entstehen im Hintergrund (<code>core/puzzle_cache.gd</code>).</p>
+<h3 id="a7-meta">A.7 Meta</h3>
+<h3 id="freischaltung">Freischaltung</h3>
+<p>Die ersten sechs (GATE, PARI, NULL, OKTA, HEXA, ASKI) kommen mit 1–6 Siegen. Alle anderen über Zähler aus dem Spielen
+(Tabelle A.4). Jede Bedingung hängt an etwas, das es vor dem Roboter schon gibt (Test prüft Erreichbarkeit von BYTE aus).
+Am Run-Ende steht das <strong>„Nächste Ziel“</strong> (gesperrter Roboter, dem am wenigsten fehlt, sonst nächste Stufe, Meisterlacke,
+Erinnerungen). Ereignisse gesperrter Roboter kommen in Zufallsflüchen doppelt so oft.</p>
+<h3 id="erinnerungen">Erinnerungen</h3>
+<p>3 je Roboter, also 111 für die 37 eigenen. Eine je gelöstem Hauptrechner-Sektor. Archiv-Reiter „Erinnerungen“.</p>
+<h3 id="erfolge-32-coreachievementsgd">Erfolge (32, <code>core/achievements.gd</code>)</h3>
+<p>Fortschritt (Siege 1/10/50, Stufen, alle Roboter frei/gewonnen mit 22 und 37), Können (ohne Kurzschluss, ohne Tipp, mit
+einer Ladung, Stufe 5 ohne Kurzschluss), Welt (Einführung, Gegenden, Erinnerungen 1/33/66/111), Ereignisse (alle, Nebel 10,
+falsche Vorgabe 10), Regeln (18/25, 8×8 50), Kurioses (100 Kurzschlüsse, 100 Rätsel, 10 Übungsraster), Meisterlacke
+1/11/22/37. Kopie an Google Play Games.</p>
+<h3 id="werkstatt-lacke-und-glows-coreliveriesgd-in-allen-babel-spielen-gleich">Werkstatt: Lacke und Glows (<code>core/liveries.gd</code>, in allen BABEL-Spielen gleich)</h3>
+<ul>
+<li>17 Lacke, 17 Glows, frei kombinierbar.</li>
+<li><strong>Meisterlack (Bernsteinlack + Bernsteinglut):</strong> je Roboter für einen Sieg auf Stufe 5.</li>
+<li>Einhornlack + Regenbogen: Stufe 5 ohne Kurzschluss, für alle Roboter und alle BABEL-Spiele.</li>
+<li>LED-Lack (Sieg ohne Tipp), LED-Lack hell (Sieg mit 1 Ladung), Funkenregen (Sieg ohne Kurzschluss), BABEL-Glut
+(Meisterlack in jedem BABEL-Spiel auf dem Gerät), dazu die Lacke der anderen Spiele.</li>
+</ul>
+<h3 id="rangliste">Rangliste</h3>
+<p>Nur Endlos. Reiter Freunde/Alle, eigener Eintrag immer sichtbar, Gold/Silber/Bronze. Ohne Anmeldung nur die Bestmarke.</p>
+<h3 id="babel-verbindung-addonsbabel_link">BABEL-Verbindung (<code>addons/babel_link</code>)</h3>
+<p>Auf demselben Gerät teilen Apps mit gleicher Signatur ein JSON: Meisterlacke, freigeschaltete Roboter (<code>bots</code>), seit
+17.12.2026 die <strong>Summe aller Werkstatt-Lieferungen</strong>. Geheim-Roboter kommen so herein. Nur Kosmetik, nie Stärke
+(Beschluss 01.12.2026) – Ausnahme: die Fähigkeiten der Geheim-Roboter, die aber nur gelten, wenn man mit ihnen spielt.</p>
+<h3 id="werkstatt-lieferung-corewerkstatt_lieferunggd">Werkstatt-Lieferung (<code>core/werkstatt_lieferung.gd</code>)</h3>
+<p>Jeder Run (nicht abgebrochen, abschaltbar) bringt Rohstoffe: <strong>2 Teile je gelöstes Rätsel</strong>, bei Sieg doppelt, ohne
+Kurzschluss +50 %, bei Niederlage die Hälfte. Welche Stoffe, hängt an der Stufe (Stufe 0 Schrott/Metall … Stufe 5 Quarz),
+Seltenes höchstens ein Viertel. Sieg ab Stufe 3: 1 Fundstück. Endlos: alle 10 Etagen eine Kiste, bei 30/60/90 ein
+Fundstück. Gold nie. Geteilt wird die Summe, die Werkstatt bucht nur den Unterschied und deckelt je Tag.</p>
+<h3 id="a8-bildschirme-und-ablauf">A.8 Bildschirme und Ablauf</h3>
+<ol>
+<li><strong>Start-Intro</strong> (<code>ui/babel_intro.gd</code>): BYTE schaltet eine LED an, BIOS, Kamera zoomt auf die BABEL-Welt. Antippen überspringt.</li>
+<li><strong>Erster Start:</strong> BYTE wacht auf, Einführung mit 3 kleinen Rätseln (4×4, 6×6 geführt, 6×6 frei) oder Überspringen.</li>
+<li><strong>Startseite</strong> (Lichtkasten-Look): Titel im Glaskasten, Roboter auf dem Regal, große Taste „Neuer Run“/„Weiter Etage x
+von 10“, darunter Üben, Archiv, Verlauf, Werkstatt, Rangliste, Einstellungen. Logo 7× antippen = UNI-Geheimnis.</li>
+<li><strong>Roboterwahl:</strong> Galerie aller Roboter (Geheime als ?), Filter nach Art, darunter Regel/Fähigkeit, Stufen als Kacheln
+(aufklappbar mit Beschreibung), „∞ Endlos“ mit Schwierigkeits-Tabelle.</li>
+<li><strong>Roboter-Vorstellung</strong> beim ersten Mal, mit Probespiel (wenn vorhanden).</li>
+<li><strong>Run-Karte:</strong> 10 Etagen von oben nach unten, Gegenden mit Überschrift, nächste Station in Worten, Lageplan, „Betreten“,
+„Run abbrechen“ (mit Rückfrage).</li>
+<li><strong>Neues kurz erklärt:</strong> Vor einem Rätsel mit neuer Regel oder neuem Ereignis ein Fenster mit Erklärung.</li>
+<li><strong>Rätsel:</strong> Kopfzeile (Stufe · Etage · Größe), Bauteil-Icon, Regel-Leiste, Raster, Bühne mit Roboter, HUD (Akku,
+Ereignis-Pillen, Tipps, Fähigkeits-Taste), Notiz-Taste, Bedienzeile.</li>
+<li><strong>Nach einem Rätsel:</strong> kurzer Spruch, Weiter; nach Zwischenrechnern die Wahl; nach Sektoren Erinnerung.</li>
+<li><strong>Run-Ende:</strong> Sieg-Finale mit Crew oder Niederlage, Zusammenfassung, neue Roboter, Erfolge, Lieferung, Nächstes Ziel,
+ggf. Bitte um Bewertung (ab dem zweiten Sieg, höchstens alle 60 Tage).</li>
+<li><strong>Üben:</strong> 6×6 oder 8×8, mit einem oder mehreren freien Robotern zugleich, ohne Ladung.</li>
+<li><strong>Archiv:</strong> Roboter, Regeln, Ereignisse, Erinnerungen, Erfolge, BABEL-Lageplan.</li>
+<li><strong>Verlauf und Statistik:</strong> alle Runs mit Filtern, Statistik (Zeit, Siege, Kurzschlüsse, Lieblingsroboter, Ereignisse).</li>
+<li><strong>Werkstatt:</strong> Lack und Glow je Roboter anprobieren.</li>
+<li><strong>Einstellungen:</strong> Sprache, Ton, Musik, Vibration, freche Sprüche, LED-Stil (3), Pixel-Spielfeld, Thema, Werkstatt-
+Lieferung, Röhren-Look, Version, Test-Knopf „alle frei“, Spielstand löschen.</li>
+</ol>
+<h3 id="a9-zahlen-balance-und-messung">A.9 Zahlen, Balance und Messung</h3>
+<h3 id="feste-werte">Feste Werte</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Wert</th>
+<th>Zahl</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start-Ladung / Tipps</td>
+<td>5 / 3</td>
+</tr>
+<tr>
+<td>Kurzschluss</td>
+<td>−1 (Überspannung −2)</td>
+</tr>
+<tr>
+<td>Zwischenrechner</td>
+<td>+2 Ladung (Stufe 4–5: +3) oder +1 Tipp</td>
+</tr>
+<tr>
+<td>Sektor</td>
+<td>+1 Ladung</td>
+</tr>
+<tr>
+<td>Regeln je Rätsel (Stufe 0–5)</td>
+<td>1, 2, 2, 3, 3, 4</td>
+</tr>
+<tr>
+<td>Ereignisse je Rätsel (Stufe 0–5)</td>
+<td>0, 1, 1, 1, 1, 2 (Hauptrechner 0, 1, 1, 2, 2, 2)</td>
+</tr>
+<tr>
+<td>Fluch-Chance normaler Rätsel</td>
+<td>Stufe 3–4: 40 % ab Etage 4, Stufe 5: 60 % ab Etage 3</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>höchstens 3 Flicken je Run</td>
+</tr>
+</tbody></table></div>
+<h3 id="neue-messung-24122026-balance_reportgd----12-freq-bots">Neue Messung (24.12.2026, <code>balance_report.gd -- 12 freq bots</code>)</h3>
+<p>„Last“ ist die grobe Schätzung des Werkzeugs: leere Zellen + 6 je Durchdenken-Schritt + 2 je Regelschritt. Sie misst
+nur Logik, nicht Umrechnen, Ereignisse oder Spielzeit.</p>
+<p>Dauer der Messung 398 s, 12 Seeds je Stufe (für Häufigkeiten 600 Runs je Stufe), gespielt mit BYTE, Pool je nach Stufe.</p>
+<p><strong>Kurve über die Stufen</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Rätsel je Run</th>
+<th>Last je Run</th>
+<th>Last je Rätsel</th>
+<th>Zuwachs je Rätsel</th>
+<th>Rätsel mit Ereignis</th>
+<th>mit zwei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>10</td>
+<td>391</td>
+<td>39,1</td>
+<td></td>
+<td>0 %</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>11</td>
+<td>472</td>
+<td>42,9</td>
+<td>+10 %</td>
+<td>36 %</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>12</td>
+<td>518</td>
+<td>43,2</td>
+<td><strong>+1 %</strong></td>
+<td>39 %</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>13</td>
+<td>655</td>
+<td>50,4</td>
+<td>+17 %</td>
+<td>57 %</td>
+<td>1,0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>13</td>
+<td>798</td>
+<td>61,4</td>
+<td>+22 %</td>
+<td>60 %</td>
+<td>1,2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>13</td>
+<td>922</td>
+<td>70,9</td>
+<td>+15 %</td>
+<td>73 %</td>
+<td>2,0</td>
+</tr>
+</tbody></table></div>
+<p><strong>Last je Etage (Auszug)</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Etage</th>
+<th>St. 0</th>
+<th>St. 2</th>
+<th>St. 3</th>
+<th>St. 4</th>
+<th>St. 5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>33,8</td>
+<td>28,3</td>
+<td>29,3</td>
+<td>28,9</td>
+<td>34,0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>34,4</td>
+<td>27,7</td>
+<td>28,6</td>
+<td>28,8</td>
+<td>34,5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>33,0</td>
+<td>32,1</td>
+<td>39,6</td>
+<td>38,4</td>
+<td>43,8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>37,5</td>
+<td>42,3</td>
+<td>49,0</td>
+<td>55,7</td>
+<td>56,9</td>
+</tr>
+<tr>
+<td>6</td>
+<td>33,9</td>
+<td>40,2</td>
+<td>54,3</td>
+<td>49,6</td>
+<td><strong>78,8</strong> (8×8)</td>
+</tr>
+<tr>
+<td>7 (Zwischenr.)</td>
+<td>46,7</td>
+<td>49,5</td>
+<td>57,9</td>
+<td>53,3</td>
+<td>87,2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>40,0</td>
+<td>43,8</td>
+<td>53,6</td>
+<td><strong>83,5</strong> (8×8)</td>
+<td>88,3</td>
+</tr>
+<tr>
+<td>9</td>
+<td>39,0</td>
+<td>45,8</td>
+<td>59,3</td>
+<td>94,3</td>
+<td>91,9</td>
+</tr>
+<tr>
+<td>Sektor 1</td>
+<td>53,8</td>
+<td>47,9</td>
+<td>61,6</td>
+<td>65,6 (6×6)</td>
+<td>90,5</td>
+</tr>
+<tr>
+<td>Kern</td>
+<td>–</td>
+<td>48,8</td>
+<td>51,1</td>
+<td>78,9</td>
+<td>83,2</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Etagen 1–2 sind auf <strong>allen</strong> Stufen fast gleich leicht (Last 28–35).</li>
+<li>Sprung zum ersten 8×8: Stufe 4 Etage 7 → 8 <strong>+57 %</strong>, Stufe 5 Etage 5 → 6 <strong>+38 %</strong>.</li>
+<li>Auf Stufe 4 ist der erste Sektor wieder 6×6 und leichter als die 8×8-Etagen davor (65,6 nach 94,3).</li>
+<li>Mindestziel an Durchdenken-Schritten verfehlt vor allem: Stufe 2 Sektoren 1 und 3 (58 %), Stufe 5 erster Zwischenrechner
+(66 %), Stufe 5 Etage 5 (75 %), Stufe 3/4 zweiter Zwischenrechner (75 %).</li>
+</ul>
+<p><strong>Ereignisse je Run (600 Runs je Stufe)</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th>St. 1</th>
+<th>St. 2</th>
+<th>St. 3</th>
+<th>St. 4</th>
+<th>St. 5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stromausfall</td>
+<td>1,97</td>
+<td>2,57</td>
+<td>2,99</td>
+<td>2,89</td>
+<td>3,22</td>
+</tr>
+<tr>
+<td>Überspannung</td>
+<td>2,03</td>
+<td>0,68</td>
+<td>2,66</td>
+<td>2,85</td>
+<td>2,95</td>
+</tr>
+<tr>
+<td>Störsignal</td>
+<td>–</td>
+<td>0,22</td>
+<td>0,48</td>
+<td>0,80</td>
+<td>1,00</td>
+</tr>
+<tr>
+<td>Falsche Vorgabe</td>
+<td>–</td>
+<td>1,17</td>
+<td>1,24</td>
+<td>1,25</td>
+<td>1,63</td>
+</tr>
+<tr>
+<td>Ansteckung</td>
+<td>–</td>
+<td>–</td>
+<td>0,71</td>
+<td>0,62</td>
+<td>1,12</td>
+</tr>
+<tr>
+<td>Auftrag</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>0,31</td>
+<td>0,70</td>
+</tr>
+<tr>
+<td>Nebel</td>
+<td>–</td>
+<td>–</td>
+<td>0,37</td>
+<td>0,35</td>
+<td>0,89</td>
+</tr>
+</tbody></table></div>
+<p>Stromausfall und Überspannung machen zusammen etwa zwei Drittel aller Ereignisse aus; Auftrag und Nebel sieht man selbst
+auf Stufe 5 nur in jedem zweiten Run einmal.</p>
+<p><strong>Regeln, Anteil der Rätsel auf Stufe 5:</strong> Zeichen 32 %, Einzigartig 24 %, Block 15 %, Sensor 11 %, Summe 11 %, Paare 11 %,
+Diagonale 7 %, Schleife 3 %, Hinweisfelder 34 %.</p>
+<p><strong>Roboter, eigene Rätsel (Etage 1–2) auf Stufe 2, Last</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Gruppe</th>
+<th>Last eigen</th>
+<th>Last als Gast (Etage 5)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OKTA, HEXA, ASKI, CHROMA (Umrechnen zählt nicht)</td>
+<td>19,5–19,9</td>
+<td>32–35</td>
+</tr>
+<tr>
+<td>BYTE und alle Ereignis- und Hilfe-Roboter, LUNA, DUO, LILY</td>
+<td><strong>27,0 (genau wie BYTE)</strong></td>
+<td>35,1</td>
+</tr>
+<tr>
+<td>GLITCH, QUBIT, XOR, PARI, NULL, NIBBLE, QUAD, CLUMP, ROOT, FLICK, SWAP, UNI</td>
+<td>30–37</td>
+<td>37–47</td>
+</tr>
+<tr>
+<td>SYM, EDGE, STEP, LOOP, MIRA, PIXA</td>
+<td>37–40</td>
+<td>43–54</td>
+</tr>
+<tr>
+<td>GATE, SHIFT</td>
+<td>43–46</td>
+<td>55–58</td>
+</tr>
+</tbody></table></div>
+<p>Die Rätsel der 16 Ereignis- und Hilfe-Roboter sind in der Logik <strong>gleich</strong> wie die von BYTE; der Unterschied liegt nur im
+Ereignis bzw. in der Fähigkeit.</p>
+<h3 id="a10-texte-ton-look-technik">A.10 Texte, Ton, Look, Technik</h3>
+<ul>
+<li><strong>Ton:</strong> trocken, spöttisch, nie verletzend (BABEL-Steckbriefe). Freche Sprüche je Anlass und je Roboter, nie zweimal
+derselbe, abschaltbar. Erinnerungen ruhig und etwas wehmütig.</li>
+<li><strong>Sprachen:</strong> Deutsch und Englisch (1397 Text-Schlüssel je Sprache).</li>
+<li><strong>Look:</strong> „Lichtkasten“ (17.12.2026): beleuchtetes PC-Gehäuse, Glas-Kacheln mit LED-Leiste, Pixel-Stil, 3 LED-Stile,
+jede Roboter-Ansicht in eigenen Farben. Gemeinsamer Baukasten <code>addons/babel_look</code> in allen BABEL-Apps.</li>
+<li><strong>Ton/Musik:</strong> im Code erzeugt, 8-Bit-Titelmusik, alles abschaltbar.</li>
+<li><strong>Technik:</strong> reine Logik in <code>core/</code> ohne UI, sicheres Speichern (tmp + bak), Spielstand-Version 4 mit Umstellung alter
+Stände, 2035 Logiktests + UI-Tests + Effekt-Tests ohne Fenster, viele Mess- und Bildwerkzeuge in <code>tools/</code>.</li>
+</ul>
+<hr>
+<h2 id="teil-b--bewertung">Teil B – Bewertung</h2>
+<h3 id="b1-was-stark-ist">B.1 Was stark ist</h3>
+<ol>
+<li><strong>Faire Rätsel mit Beweis.</strong> Generator + menschlicher Löser garantieren „ohne Raten“; selbst Ereignisse sind
+nachweislich fair (Tests: 432 Aufträge herleitbar, alle 72 Störfelder freiräumbar, alle Befälle rettbar). Das
+hebt Bits &amp; Bolts über viele Takuzu-Apps, die nur „eindeutig“ versprechen.</li>
+<li><strong>Tipps, die erklären.</strong> Tipps nennen Technik, Gründe und Beweiskette (<code>TipText</code>, <code>refute</code>, <code>think_tip</code>), auch beim
+Kurzschluss. Das ist echter Lern-Wert und passt zum Store-Versprechen.</li>
+<li><strong>Viele Regel-Ideen auf einem Grundspiel.</strong> 25 Regel-Schlüssel, 7 Ereignisse – von anschaulich (Zeichen, Blöcke) bis
+„Informatik-Witz“ (Oktal, Hex, ASCII, XOR). Das ist eine eigene Handschrift; kein Mitbewerber hat das.</li>
+<li><strong>Ereignisse in Zügen statt Uhren.</strong> Kein Zeitdruck, trotzdem Spannung (Stromausfall: geschicktes Planen hält 72 %
+statt 52 % der Vorgaben). Passt zu „In Ruhe knobeln“ und zu stummen Handys.</li>
+<li><strong>Charme und Welt.</strong> Lebendige Roboter, Sprüche, Erinnerungen, Lageplan, BABEL-Intro – viel Liebe, einheitlicher Look.</li>
+<li><strong>Sauberes Handwerk.</strong> Klare Trennung Logik/UI, 2035 grüne Tests, Mess-Werkzeuge, sicheres Speichern, Seed-Fortsetzen.</li>
+<li><strong>Endlos mit Live-Platz</strong> gibt Profis ein Ziel und ist seit 20.12.2026 nach oben offen.</li>
+</ol>
+<h3 id="b2-was-schwach-ist">B.2 Was schwach ist</h3>
+<ol>
+<li><strong>Der Roguelite-Teil ist dünn.</strong> Belege: <code>make_map</code> baut eine <strong>gerade Linie</strong> (eine Station je Etage, kein Weg zu
+wählen); die <strong>einzige Entscheidung im Run</strong> ist nach den zwei Zwischenrechnern „Ladung oder Tipp“ (<code>apply_choice</code>).
+Es gibt keine Gegenstände, keine Aufbau-Entscheidungen, keine Risiko-Wege. Die Vorbilder leben genau davon (B.6).
+Ein Run ist im Kern „10–13 Rätsel nacheinander mit Lebensbalken“.</li>
+<li><strong>Ein Kurzschluss ist eine bezahlte Lösung.</strong> Die falsche Ziffer wird nicht eingetragen, die richtige als Notiz gesetzt.
+Mit 5 Ladungen kann man also 4 Zellen „kaufen“, und Raten ist oft billiger als ein Tipp (1 Ladung, die man am
+Zwischenrechner zurückholt, gegen 1 von 3 Tipps). Das schwächt das Versprechen „ohne Raten“ und macht Ladung zu einer
+zweiten Tipp-Währung.</li>
+<li><strong>Die Kurve ist unten flach und springt oben.</strong> Messung (A.9): Je Rätsel ist Stufe 2 so schwer wie Stufe 1 (43,2 zu
+42,9, +1 %); Stufe 2 bringt vor allem ein Rätsel mehr. Etagen 1–2 sind auf allen Stufen fast gleich (Last 28–35). Der
+Sprung kommt mit 8×8: +57 % (Stufe 4) und +38 % (Stufe 5) von einer Etage zur nächsten; danach ist auf Stufe 4 der erste
+Sektor wieder 6×6 und leichter.</li>
+<li><strong>Roboter-Identität verwässert mit der Zahl.</strong> Mit 37 freien Robotern kommt ein bestimmter Gast im Schnitt nur selten
+vor (5 Zufallsetagen je Run aus ~37). Was man gewählt hat, spürt man auf 4 von 10 Etagen; der Rest ist Zufall. Viele
+der 42 unterscheiden sich nur durch eine Zahl am Rand. 10 Neue haben kein Probespiel.</li>
+<li><strong>Lange, mechanische Sammel-Ziele.</strong> Meisterlacke für alle 37 = 37 Siege auf Stufe 5. Alle 111 Erinnerungen = mindestens
+28 Siege auf Stufe 5 (4 Sektoren je Run). Das ist viel Wiederholung derselben Runform ohne neue Entscheidungen.</li>
+<li><strong>Kein täglicher Anlass.</strong> Es gibt kein Tagesrätsel und keine Serie. Der „Run der Woche“ kam am 07.12. und ging am
+08.12.2026 wieder. Daily-Puzzles sind der stärkste Rückkehr-Grund im Genre (LinkedIn: 80 % spielen am nächsten Tag wieder).</li>
+</ol>
+<h3 id="b3-neulinge-wo-es-hakt">B.3 Neulinge: wo es hakt</h3>
+<ul>
+<li><strong>Zu viele Begriffe auf einmal:</strong> Ladung, Tipps, Kurzschluss, Zwischenrechner, Sektor, Stufe, Gegend, Ereignis, Regel,
+Gast, Fähigkeit, Lack, Glow, Erinnerung. Die Erklärung „Neues kurz erklärt“ ist gut, aber Ereignis + neue Regel + Gast
+können in einem Rätsel zusammenkommen (auf Stufe 3 im Schnitt 1,8–2,1 Regeln je Rätsel).</li>
+<li><strong>Zahlensysteme früh:</strong> OKTA (4 Siege), HEXA (5), ASKI (6) kommen als Gäste auch in Runs anderer Roboter. Tester fanden
+sie früher zu schwer (docs/balance/messung.md).</li>
+<li><strong>Notizen nur mit Taste</strong> (seit 17.12.) und Wischen statt Tippen: ungewohnt für Takuzu-Spieler, die Tippen-zum-Wechseln
+kennen. Die Bedienzeile hilft; wer die Einführung überspringt, sieht sie im ersten Run hervorgehoben.</li>
+<li><strong>Freischalt-Bedingungen mit Fehlern:</strong> PATCH braucht 50, PROBE 25 Kurzschlüsse – belohnt Fehler und passt nicht zu
+„ohne Raten“.</li>
+<li><strong>Wo stehe ich?</strong> Stufen öffnen sich global, Meisterlacke je Roboter: das Ziel „mit jedem Roboter Stufe 5“ ist nirgends als
+Fortschrittsbalken sichtbar (nur im Nächsten Ziel und in Erfolgen).</li>
+</ul>
+<h3 id="b4-profis-wo-tiefe-fehlt">B.4 Profis: wo Tiefe fehlt</h3>
+<ul>
+<li><strong>Keine Planung über das Rätsel hinaus.</strong> Die Karte ist vorab bekannt, aber man kann nichts damit tun.</li>
+<li><strong>Keine Builds.</strong> Fähigkeiten hängen fest am Roboter. Kombinationen (z. B. VOLT + Überspannung meiden, PING + Nebel)
+sind nicht möglich, weil man immer nur einen Roboter hat.</li>
+<li><strong>Stufe 5 ist das Ende.</strong> Danach bleiben Endlos und Sammeln. Es fehlt eine „Ascension“-Leiter mit Modifikatoren (Balatro:
+Stakes, Slay the Spire: Aufstiege).</li>
+<li><strong>Wertung im Normal-Run fehlt.</strong> Ein Run wird gewonnen oder nicht; Zeit, Kurzschlüsse und Tipps fließen nur in Erfolge.
+Für Profis wäre eine Punktzahl je Run (oder je Tagesrun) ein Ziel.</li>
+<li><strong>8×8 ist die Obergrenze.</strong> Takuzu-Apps gehen bis 12×12 oder 14×14. Für das Handy ist 8×8 vernünftig, aber 10×10 als
+Profi-Sektor wäre denkbar.</li>
+</ul>
+<h3 id="b5-langweilig-oder-unklar">B.5 Langweilig oder unklar</h3>
+<ul>
+<li><strong>Gleichförmige Etagen 1–2</strong> auf allen Stufen (Last 28–35, auf Stufe 0–4 kein Durchdenken-Schritt): wer Stufe 4 spielt,
+löst erst zwei sehr leichte Rätsel.</li>
+<li><strong>Ereignis- und Hilfe-Roboter haben dieselben Rätsel wie BYTE</strong> (Last 27,0 bei allen 16, A.9). Bei Hilfe-Robotern ist
+der Run also „BYTE mit Vorteil“.</li>
+<li><strong>Seltene Ereignisse:</strong> Auftrag und Nebel kommen selbst auf Stufe 5 nur 0,7–0,9-mal je Run; Stromausfall und
+Überspannung machen zwei Drittel aus. Die interessanteren Ereignisse sieht man kaum.</li>
+<li><strong>Endlos bis Etage 30</strong> ist für Profis Aufwärmen; jede Etage wird gemeldet, aber es passiert wenig.</li>
+<li><strong>Sektoren</strong> unterscheiden sich vor allem durch Größe und Ereignis; die „Endgegner“-Idee (Slay-the-Spire-Boss mit eigener
+Regel) ist nur angedeutet.</li>
+<li><strong>Hilfe-Roboter vs. Regel-Roboter:</strong> Wer mit PATCH, VOLT, PROBE spielt, macht es sich leichter; wer mit QUAD spielt, macht
+es sich anders. Beide zählen gleich für Meisterlack und Erfolge. Unklar, ob das gewollt ist (gleiche Belohnung für
+verschieden schwere Runs).</li>
+<li><strong>README ist veraltet</strong> (23 Roboter, Version 1.0.5, 24 Errungenschaften) – unklar für Mitlesende.</li>
+</ul>
+<h3 id="b6-vergleich-mit-den-vorbildern">B.6 Vergleich mit den Vorbildern</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Vorbild</th>
+<th>Was es macht</th>
+<th>Was Bits &amp; Bolts hat</th>
+<th>Lehre</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>LinkedIn Tango</strong> (6×6 Sonne/Mond, = und ×)</td>
+<td>ein Rätsel am Tag, Serie, Vergleich mit Netzwerk, 3–10 min</td>
+<td>gleiches Grundrätsel + viel mehr; kein Tagesrätsel, keine Serie</td>
+<td>Tagesrätsel + Serie + Teilen ist der Haken für tägliche Rückkehr</td>
+</tr>
+<tr>
+<td><strong>Takuzu-Apps</strong> (Binario, Bitwise, Rumba)</td>
+<td>Tagesrätsel, Rangliste, Stufen bis 12×12, Serien</td>
+<td>Endlos-Rangliste, 6×6/8×8</td>
+<td>Tages-Herausforderung mit gleichem Seed für alle ist Standard; größere Raster als Profi-Option</td>
+</tr>
+<tr>
+<td><strong>Slay the Spire</strong></td>
+<td>Karte mit Wegen: Elite (Risiko, Relikt), Rast, Shop; Risiko gegen Lohn</td>
+<td>gerade Linie, eine Wahl je Zwischenrechner</td>
+<td>Wege mit Risiko-Wahl machen aus „Rätsel nacheinander“ einen Run</td>
+</tr>
+<tr>
+<td><strong>Balatro</strong></td>
+<td>wenige Systeme, tief erkundet; Joker als <strong>Regeländerer</strong>, nur 5 Plätze → man legt sich fest; Stakes als Leiter; kurze Runs</td>
+<td>Roboter ändern Regeln (gut!), aber nur einer, fest</td>
+<td>Regeländerer <strong>sammeln und kombinieren</strong> statt einen fest wählen; begrenzte Plätze; Leiter nach dem Sieg</td>
+</tr>
+<tr>
+<td><strong>CiniCross</strong> (Nonogramm-Roguelite)</td>
+<td>verzweigte Wege, Shops, Lagerfeuer, Artefakte (Spalte auto-füllen, mehr Lohn, Zeit langsamer), Boss mit eigener Macht</td>
+<td>Fähigkeiten existieren schon (SORT füllt Zeile, PING Notizen …), aber nur am Roboter</td>
+<td>genau unsere Fähigkeiten als <strong>Artefakte im Run</strong> finden lassen</td>
+</tr>
+<tr>
+<td><strong>DemonCrawl</strong> (Minesweeper-Roguelite)</td>
+<td>Gegenstände, Fortschritt, Ereignisse auf dem Feld</td>
+<td>Ereignisse ja, Gegenstände nein</td>
+<td>Gegenstände geben dem Fehlerbudget Bedeutung</td>
+</tr>
+</tbody></table></div>
+<p>Kurz: <strong>Das Rätsel ist besser als bei den Takuzu-Apps, der Run ist schwächer als bei den Roguelites.</strong> Die Bausteine für
+einen echten Roguelite-Run (Fähigkeiten, Ereignisse, Gäste, Karte) liegen schon im Code.</p>
+<h3 id="b7-kleine-funde-im-code-und-in-den-texten">B.7 Kleine Funde im Code und in den Texten</h3>
+<ul>
+<li><code>RunLogic</code> Kommentar PING: „3 leere LEDs“, Konstante <code>ECHO_NOTES := 2</code>, Text sagt 2. Kommentar PROBE: „der erste Tipp in
+jedem Rätsel“, umgesetzt ist „jeder zweite Tipp“ (<code>main._pay_tip</code>). Nur Kommentare.</li>
+<li>REX: <code>apply_bot_rule</code> kennt noch <code>"fossil"</code>, aber kein Roboter bringt die Regel mehr (<code>RULE_BOTS</code> ohne REX). Die
+Fossil-Regel ist toter Code; README beschreibt sie noch als „vorerst verborgen“ mit <code>GUEST_OPEN</code>, das es nicht mehr gibt.</li>
+<li>FUSE und AMP hängen am selben Zähler (Überspannung 8 bzw. 12): sie kommen fast zusammen.</li>
+<li><code>Achievements</code> hat alte Ziele mit 22 Robotern neben den neuen mit 37 (bei Google nicht mehr änderbar) – im Archiv
+stehen also zwei fast gleiche Ziele.</li>
+<li>Store-Text sagt „32 Errungenschaften“ (stimmt), README „24“ (veraltet).</li>
+<li>Werkstatt-Konzept erwartet von Bits &amp; Bolts „10 Kupfer, 10 Draht, 5 Spulen, selten Quarz, Fundstück Alte Platine,
+Tagebuchseiten“ – geliefert wird eine andere Mischung nach Stufe (C.5).</li>
+</ul>
+<hr>
+<h2 id="teil-c--verbesserungen">Teil C – Verbesserungen</h2>
+<p>Aufwand grob: <strong>S</strong> bis 1 Tag, <strong>M</strong> 2–5 Tage, <strong>L</strong> 1–3 Wochen (mit Tests und Texten).</p>
+<h3 id="c1-übersicht-nach-priorität">C.1 Übersicht nach Priorität</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Vorschlag</th>
+<th>Größe</th>
+<th>Aufwand</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G1</td>
+<td>Karte mit Wegen (Risiko-Wahl je Etage)</td>
+<td>groß</td>
+<td>L</td>
+<td>Run bekommt Entscheidungen</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Module: Fähigkeiten als Fundstücke im Run (3 Plätze)</td>
+<td>groß</td>
+<td>L</td>
+<td>Builds, Wiederspielwert, Roboter bleiben Kern</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>Tages-Run mit gleichem Seed für alle, Serie</td>
+<td>groß</td>
+<td>M</td>
+<td>tägliche Rückkehr</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>Leiter nach Stufe 5: „Übertakten“ (Modifikatoren) statt nur mehr Stufen</td>
+<td>groß</td>
+<td>M</td>
+<td>Ziel für Profis</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Kurzschluss verrät nichts mehr (oder nur auf Stufe 0–1)</td>
+<td>mittel</td>
+<td>S</td>
+<td>„ohne Raten“ wird ehrlich</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Kurve glätten: Etagen 1–3 wachsen mit der Stufe, 8×8 weicher</td>
+<td>mittel</td>
+<td>S–M</td>
+<td>weniger Langeweile, kein Sprung</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Probespiele für die 10 Neuen</td>
+<td>mittel</td>
+<td>M</td>
+<td>Neulinge verstehen die Regel</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Gäste lenken: Gäste aus „Lieblingen“ + eigene Regel öfter</td>
+<td>mittel</td>
+<td>S</td>
+<td>Wahl spürbar</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>Run-Wertung (Punkte) für Normal-Runs</td>
+<td>mittel</td>
+<td>S–M</td>
+<td>Profi-Ziel, Basis für Tages-Run</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Werkstatt-Lieferung an das Werkstatt-Konzept angleichen</td>
+<td>mittel</td>
+<td>S</td>
+<td>Reihe passt zusammen</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>Freischaltung ohne Fehler-Zähler</td>
+<td>mittel</td>
+<td>S</td>
+<td>passt zu „ohne Raten“</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>Hauptrechner als echte Endgegner (je Sektor eine Boss-Regel)</td>
+<td>mittel</td>
+<td>M</td>
+<td>Höhepunkt</td>
+</tr>
+<tr>
+<td>K1</td>
+<td>README, Kommentare, toter Code (Fossil)</td>
+<td>klein</td>
+<td>S</td>
+<td>Ordnung</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>Fortschritt „Meisterlacke 12/37“ in der Roboterwahl</td>
+<td>klein</td>
+<td>S</td>
+<td>Ziel sichtbar</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>Spielzeit je Rätsel lokal messen (für Balance)</td>
+<td>klein</td>
+<td>S</td>
+<td>echte Zahlen statt „Last“</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>Ergebnis teilen (Text mit Emoji-Raster wie Wordle/Tango)</td>
+<td>klein</td>
+<td>S</td>
+<td>Mundpropaganda</td>
+</tr>
+<tr>
+<td>K5</td>
+<td>Doppelte Erfolge (22/37) im Archiv zusammenfassen</td>
+<td>klein</td>
+<td>S</td>
+<td>Klarheit</td>
+</tr>
+<tr>
+<td>K6</td>
+<td>Endlos ab Etage 1 wählbar „Start ab 31“ für Profis</td>
+<td>klein</td>
+<td>S</td>
+<td>weniger Aufwärmen</td>
+</tr>
+</tbody></table></div>
+<h3 id="c2-groß">C.2 Groß</h3>
+<h3 id="g1-karte-mit-wegen">G1 Karte mit Wegen</h3>
+<p><strong>Warum:</strong> Heute ist die Karte eine Linie (B.2.1). Slay the Spire und CiniCross zeigen: Die Wahl des Weges macht aus
+Rätseln einen Run.
+<strong>Wie:</strong></p>
+<ul>
+<li><code>make_map</code> baut je Etage <strong>2 Stationen</strong> (Etage 1 und Hauptrechner nur eine), jede mit 1–2 Verbindungen nach oben. Die
+Struktur <code>to: []</code> und <code>available()</code> gibt es schon; <code>run_map.gd</code> zeichnet bisher eine Spalte, muss zwei zeigen.</li>
+<li>Neue Stationsarten (je mit Seed fest):<ul>
+<li><strong>Rätsel</strong> (wie heute), <strong>Rätsel mit Fluch</strong> (sichtbares Ereignis, dafür Modul oder +1 Tipp),</li>
+<li><strong>Wartung</strong> (kein Rätsel: +2 Ladung oder +1 Tipp, höchstens 1–2 je Run),</li>
+<li><strong>Werkbank</strong> (kleines Rätsel 4×4 oder 6×6 leicht, Lohn: ein Modul aus 3 zur Wahl, siehe G2),</li>
+<li><strong>Speicherbank</strong> (Rätsel, das eine Erinnerung gibt – macht das Sammeln planbar).</li>
+</ul>
+</li>
+<li>Die Karte zeigt weiter alles vorab (Roboter, Größe, Ereignis). Endlos bleibt ohne Karte.</li>
+<li>Regeln: kein Fluch auf Etage 1–2; höchstens eine Wartung je Gegend; Zwischenrechner bleiben fest auf Etage 4 und 7.
+<strong>Risiko:</strong> Mehr Bildschirm auf kleinen Handys. 2 Spalten passen (heute 10 Zeilen), Test auf 16:9 nötig.</li>
+</ul>
+<h3 id="g2-module-fähigkeiten-als-fundstücke">G2 Module: Fähigkeiten als Fundstücke</h3>
+<p><strong>Warum:</strong> Builds fehlen (B.4). Die Fähigkeiten gibt es schon fertig im Code (PATCH-Flicken, FUSE-Sicherung, VOLT-Nachladen,
+SORT, PING-Echo, PROBE-Messen, REX-Stampfen, LUNA-Spürnase, DUO-Doppelt, LILY-Blüte). Balatro: wenige Plätze zwingen zur
+Festlegung. CiniCross: genau solche Artefakte (Spalte füllen, Lohn erhöhen).
+<strong>Wie:</strong></p>
+<ul>
+<li><strong>3 Modul-Plätze</strong> je Run. Module kommen von Werkbank-Stationen (G1), nach Zwischenrechnern (dritte Wahl neben Ladung/Tipp)
+und aus Flüchen. Volle Plätze: tauschen oder ablehnen.</li>
+<li>Erste Liste (15): die 10 vorhandenen Fähigkeiten in schwächerer Form (z. B. „Flicken: 1 Kurzschluss gratis, dann weg“),
+dazu neue einfache: „Kondensator +1 Höchstladung“, „Lupe: Tipp zeigt nur die Zelle“ (billiger), „Kühler: Überspannung
+kostet 1“, „Taschenlampe: Stromausfall 2 Züge später“, „Antenne: Nebel-Radius +1“, „Sicherungskasten: falscher Verdacht
+zweimal frei“.</li>
+<li>Der <strong>gewählte Roboter bleibt der Kern</strong> (seine Regel bzw. volle Fähigkeit), Module ergänzen. Hilfe-Roboter behalten so
+ihren Sinn.</li>
+<li><strong>Nur in Bits &amp; Bolts, nur im Run</strong> – die BABEL-Regel „nur Kosmetik über Spiele“ bleibt unberührt.</li>
+<li>Daten: <code>run.modules = [...]</code>, alles am Seed; <code>RunLogic</code> bekommt <code>module_effect(run, key)</code>, die vorhandenen Stellen
+(<code>apply_zap</code>, <code>_pay_tip</code>, <code>_run_solved</code>, <code>_plan</code>) fragen statt <code>run.bot == X</code> künftig „Roboter oder Modul“.
+<strong>Risiko:</strong> Balance und Endlos-Fairness. Im Endlos nur Module aus dem Run selbst, gleiche Regeln für alle.</li>
+</ul>
+<h3 id="g3-tages-run">G3 Tages-Run</h3>
+<p><strong>Warum:</strong> Kein täglicher Anlass (B.2.6). Tango und alle großen Takuzu-Apps leben vom Tagesrätsel mit Serie.
+<strong>Wie:</strong></p>
+<ul>
+<li>Seed = Datum. <strong>Fester Roboter des Tages</strong>, Stufe 2 (oder nach eigenem Stand 2–4 in drei Ligen), kürzere Form:
+5 Etagen + 1 Sektor (~10–15 min).</li>
+<li>Ein Versuch am Tag, Ergebnis = Punkte (M5). Serie (Tage hintereinander) mit kleinen Kosmetik-Belohnungen (Glow
+„Tagesserie“ nach 7 Tagen). Kein Druck: eine verpasste Serie friert ein (1 „Frostschutz“ je Woche).</li>
+<li>Google-Rangliste „Heute“ optional (Play Games kann tägliche Zeitspanne).</li>
+<li><strong>Teilen</strong> (K4): Text mit Raster aus Symbolen, z. B. „Bits &amp; Bolts 24.12. · GATE · ⚡⚡⚡⚡· · 0 Tipps“.
+<strong>Hinweis:</strong> Der „Run der Woche“ wurde nach einem Tag entfernt – der Grund steht nicht im Repo (Teil D).</li>
+</ul>
+<h3 id="g4-leiter-nach-stufe-5-übertakten">G4 Leiter nach Stufe 5: „Übertakten“</h3>
+<p><strong>Warum:</strong> Nach Stufe 5 bleibt nur Sammeln (B.4). Balatro hat Stakes, Slay the Spire Aufstiege.
+<strong>Wie:</strong> Nach dem ersten Sieg auf Stufe 5 öffnet sich <strong>Übertakten 1–10</strong>, je Stufe ein Modifikator, der bleibt:
+weniger Start-Tipps, Zwischenrechner geben 1 weniger, ein Ereignis mehr im Hauptrechner, Kurzschluss verrät nichts (M1),
+8×8 ab Etage 5, Boss mit verzweigten Schritten, Module nur 2 Plätze, … Belohnung: Glow-Stufen am Meisterlack (Bronze/Silber/
+Gold-Rand) – reine Kosmetik. Technisch: <code>level</code> 6–15 in <code>RunLogic</code>, die meisten Werte sind schon Tabellen je Stufe.</p>
+<h3 id="c3-mittel">C.3 Mittel</h3>
+<h3 id="m1-kurzschluss-verrät-nichts">M1 Kurzschluss verrät nichts</h3>
+<p><strong>Warum:</strong> Heute setzt ein Kurzschluss die richtige Ziffer als Notiz (B.2.2).
+<strong>Wie:</strong> Auf Stufe 0–1 bleibt es (Lernhilfe). Ab Stufe 2 wird die Ziffer nur abgelehnt, ohne Notiz; der Grund wird weiter
+genannt, wenn er eine sichtbare Regel bricht, sonst „Das folgt noch nicht – denk weiter“. Einstellbar als „Lernhilfe
+Kurzschluss“ in den Einstellungen (Standard: an bis Stufe 1).
+<strong>Aufwand:</strong> S (<code>play_screen._on_run_cell</code>, eine Bedingung; Texte; Test).</p>
+<h3 id="m2-kurve-glätten">M2 Kurve glätten</h3>
+<p><strong>Warum:</strong> Etagen 1–3 sind auf Stufe 0–3 fast gleich (A.9), dann springt 8×8.
+<strong>Wie:</strong></p>
+<ul>
+<li><code>think_range</code> für Etage 1–3 ab Stufe 2 um 1 anheben (0–1 statt 0–0), ab Stufe 4 Etage 1–2 mit einer Regel mehr.</li>
+<li>8×8 weicher einführen: auf Stufe 3 <strong>ein</strong> 8×8-Rätsel als zweiter Zwischenrechner (bekannt, mit Ankündigung), auf
+Stufe 4 ab Etage 7 statt 8; die ersten 8×8-Rätsel mit einem Durchdenken-Schritt weniger.</li>
+<li>Stufe 2 je Rätsel spürbar schwerer als Stufe 1 machen (heute +1 %): z. B. Etage 3–6 mit <code>level_think</code> +1 schon ab Stufe 2.</li>
+<li>Auf Stufe 4 auch den ersten Sektor in 8×8 (heute 6×6 nach zwei 8×8-Etagen, wirkt wie ein Rückschritt).</li>
+<li>Seltene Ereignisse öfter: Wetter-Gewicht für Nebel, Auftrag, Ansteckung erhöhen, Überspannung/Stromausfall senken.</li>
+<li>Nachmessen mit <code>balance_report.gd</code>, Ziel: Last je Etage steigt in jeder Stufe gleichmäßig, kein Sprung über +30 %.</li>
+</ul>
+<h3 id="m3-probespiele-für-die-10-neuen">M3 Probespiele für die 10 Neuen</h3>
+<p>DIMM, AMP, FUZZ, QUAD, STEP, EDGE, FLICK, SWAP, SYM, CLUMP: je ein kleines Rätsel (6×6), erste Zeile geführt, wie die 21
+vorhandenen (<code>data/tutorial_*.json</code>). Lässt sich mit dem Generator vorbauen und von Hand prüfen. Aufwand M (Texte de/en).</p>
+<h3 id="m4-gäste-lenken">M4 Gäste lenken</h3>
+<p><strong>Warum:</strong> Die Wahl verwässert mit 37 Robotern (B.2.4).
+<strong>Wie:</strong> Zufallsetagen kommen zu 50 % vom eigenen Roboter oder seinen <strong>zwei „Freunden“</strong> (feste Paare, z. B. MIRA–SHIFT–SYM,
+OKTA–HEXA–ASKI, GATE–XOR–STEP, DIMM–FUSE–VOLT), sonst aus dem Pool. Die Formregeln (QUAD …) kommen wie Zeichen und Blöcke
+auch als zufällige Zusatzregel vor, sobald ihr Roboter frei ist (heute nur bei ihm selbst). Aufwand S.</p>
+<h3 id="m5-run-wertung">M5 Run-Wertung</h3>
+<p>Punkte je Run: gelöste Rätsel × Stufenfaktor, Bonus für ohne Kurzschluss/ohne Tipp, kleiner Zeitbonus (ohne Uhr im Rätsel,
+nur am Ende). Zeigt sich im Verlauf, ist Grundlage für G3 und eine Bestmarke je Roboter. Aufwand S–M.</p>
+<h3 id="m6-werkstatt-lieferung-angleichen">M6 Werkstatt-Lieferung angleichen</h3>
+<p>Siehe C.5. Aufwand S.</p>
+<h3 id="m7-freischaltung-ohne-fehler">M7 Freischaltung ohne Fehler</h3>
+<p>PATCH: „10 Rätsel nach einem Kurzschluss trotzdem gelöst“ statt „50 Kurzschlüsse“; PROBE: „15 Tipps genutzt“ oder „10
+Rätsel mit Durchdenken-Schritt“. AMP und FUSE an verschiedene Zähler (FUSE: 5 Rätsel mit zwei Ereignissen). Aufwand S,
+alte Spielstände behalten Freigeschaltetes.</p>
+<h3 id="m8-hauptrechner-als-endgegner">M8 Hauptrechner als Endgegner</h3>
+<p>Jeder Sektor bekommt eine sichtbare <strong>Boss-Regel</strong> (CiniCross: Boss mit eigener Macht): z. B. „Löschen: alle 6 Züge erlischt
+die älteste eigene Ziffer, bis du die Linie füllst“, „Spiegel: der Sektor ist punktsymmetrisch“, „Takt: abwechselnd 0 und 1
+eintragen“. Kern-Sektor mit zwei. Alles in Zügen und herleitbar (gleiche Prüfungen wie <code>event_logic.gd</code>). Aufwand M.</p>
+<h3 id="c4-klein">C.4 Klein</h3>
+<blockquote>
+<p><strong>Umgesetzt in 1.4.1 (Code 63), 24.12.2026.</strong> Alle sechs Punkte sind drin. Abweichungen vom Vorschlag: K1 entfernt die
+Fossil-Regel nicht, sondern markiert sie als ruhend (Entscheidung D11 offen). K2 zeigt den Meisterlack als Funkeln
+auf der Kachel-Ecke statt „Stufe 5 ✓“ (die Schrift hat kein Häkchen). K4 gibt es am Run-Ende und nach Endlos, den
+Tages-Run gibt es noch nicht. K6 zählt die übersprungenen Etagen in der Rangliste mit, aber nicht in Statistik,
+Erfolgen und Werkstatt-Lieferung. Das Teilen auf Android ist noch nicht auf dem Handy geprüft.</p>
+</blockquote>
+<ul>
+<li><strong>K1</strong> README auf 1.4.0 bringen (42 Roboter, 32 Erfolge, Lichtkasten, Lieferung), Kommentare PING/PROBE berichtigen,
+Fossil-Code entfernen oder als „nur für REX in A&amp;A“ markieren.</li>
+<li><strong>K2</strong> In der Roboterwahl je Roboter ein kleines Abzeichen „Stufe 5 ✓“ und oben „Meisterlacke 12/37 · Erinnerungen
+40/111“.</li>
+<li><strong>K3</strong> Je Rätsel lokal Zeit, Kurzschlüsse, Tipps speichern (nur im Verlauf, nie gesendet) und in <code>tools/</code> auswerten. So
+bekommt die Balance echte Spielzeiten statt der „Last“.</li>
+<li><strong>K4</strong> Teilen-Knopf am Run-Ende und im Tages-Run (Android Share-Intent, nur Text).</li>
+<li><strong>K5</strong> Im Archiv die Erfolge „alle Roboter 22“ und „37“ als Stufen eines Erfolgs zeigen.</li>
+<li><strong>K6</strong> Endlos: wer Etage 50 schon einmal erreicht hat, darf ab Etage 31 starten (zählt in der Rangliste gleich, weil
+Etagen gezählt werden; alternativ eigene Liste).</li>
+</ul>
+<h3 id="c5-abgleich-mit-den-anderen-babel-konzepten">C.5 Abgleich mit den anderen BABEL-Konzepten</h3>
+<p>Gelesen: <code>BABEL-Werkstatt/docs/konzept/WERKSTATT_KONZEPT.md</code>, Abschnitte 1.5, 4.11, 5.5.1, 5.15.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>Werkstatt-Konzept</th>
+<th>Bits &amp; Bolts heute</th>
+<th>Vorschlag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rolle</td>
+<td>Werkstatt ist „Zuhause“, andere Spiele sind „Einsätze“ und liefern</td>
+<td>liefert seit 1.3.0</td>
+<td>passt</td>
+</tr>
+<tr>
+<td>Mischung</td>
+<td>B&amp;B: 10 Kupfer, 10 Draht, 5 Spulen am Tag, selten Quarz</td>
+<td>Mischung nach Stufe aus 11 Stoffen (Schrott … Quarz, Zinn, Magnet, Chip)</td>
+<td><code>STUFEN</code> auf Kupfer/Draht/Spule (Grund) + Quarz (selten, ab Stufe 3) umstellen; Schrott/Metall/Blech/Schrauben gehören zu Bots &amp; Boots</td>
+</tr>
+<tr>
+<td>Fundstück</td>
+<td>„Alte Platine“, jeden 4. Tag</td>
+<td><code>funde</code> ohne Art</td>
+<td>Art <code>alte_platine</code> mitschicken</td>
+</tr>
+<tr>
+<td>Extra</td>
+<td>gelöste Rätsel werden <strong>Tagebuchseiten</strong> („BABEL erinnert sich an …“)</td>
+<td>fehlt</td>
+<td>Erinnerungen (Texte gibt es!) als Tagebuchseiten mitschicken: Feld <code>erinnerungen</code> mit Roboter + Nummer; passt genau zum Beitrag „Gedächtnis“</td>
+</tr>
+<tr>
+<td>Grenzen</td>
+<td>25 Teile/Spiel/Tag, Werkstatt deckelt</td>
+<td>B&amp;B schickt Summe, Werkstatt bucht Unterschied</td>
+<td>passt; B&amp;B muss nichts deckeln</td>
+</tr>
+<tr>
+<td>Roboter</td>
+<td>Roboter-Kapseln für Crew, die im anderen Spiel frei ist</td>
+<td><code>bots</code> wird geteilt</td>
+<td>passt</td>
+</tr>
+<tr>
+<td>Zurück</td>
+<td>nur Roboter-Wahl und Kosmetik</td>
+<td>Lacke, Glows</td>
+<td>passt; neu denkbar: Werkstatt-Deko „Hauptrechner-Modell“ als Lack/Glow in B&amp;B</td>
+</tr>
+<tr>
+<td>Stärke</td>
+<td>Werkstatt muss allein gehen, mit allen Spielen höchstens ~30 % schneller</td>
+<td>Geheim-Roboter haben Fähigkeiten</td>
+<td>so lassen; Module (G2) bleiben B&amp;B-intern</td>
+</tr>
+<tr>
+<td>Roboter-Charakter</td>
+<td>Werkstatt gibt jedem eine Arbeits-Regel (PROBE Messen, SORT Abgabe, VOLT Nachladen …)</td>
+<td>gleiche Namen, ähnliche Bedeutung</td>
+<td>gut: Fähigkeiten-Namen in beiden Spielen gleich halten</td>
+</tr>
+</tbody></table></div>
+<p><strong>BABEL.md</strong> sagt: „Jedes Spiel funktioniert allein“, „nur Kosmetik über Spiele“. Alle Vorschläge halten das ein. Der
+Tages-Run (G3) könnte in der Werkstatt als „Rohrpost-Brief von BYTE“ angekündigt werden (nur Hinweis, kein Lohn).</p>
+<h3 id="c6-vorschlag-für-die-reihenfolge">C.6 Vorschlag für die Reihenfolge</h3>
+<ol>
+<li><strong>Sofort (1.4.x):</strong> K1, K2, M1, M7, M3 (erst 3–4 Probespiele), M6.</li>
+<li><strong>1.5 „Tag für Tag“:</strong> M5 + G3 + K4 (Tages-Run mit Wertung und Teilen).</li>
+<li><strong>1.6 „Wege“:</strong> G1 + G2 zusammen (Werkbank-Stationen geben Module), M4, M2 mit Nachmessung.</li>
+<li><strong>1.7 „Übertakten“:</strong> G4 + M8.</li>
+</ol>
+<hr>
+<h2 id="teil-d--offene-entscheidungen-für-den-auftraggeber">Teil D – Offene Entscheidungen für den Auftraggeber</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Frage</th>
+<th>Möglichkeiten</th>
+<th>Empfehlung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D1</td>
+<td>Soll der Run echte Entscheidungen bekommen (Wege + Module)?</td>
+<td>a) ja, beides · b) nur Wege · c) so lassen, Rätsel bleibt allein im Mittelpunkt</td>
+<td><strong>a)</strong> – größter Hebel, die Bausteine sind da</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Bleibt die Fähigkeit fest am Roboter oder werden Fähigkeiten auch als Module gefunden?</td>
+<td>a) Roboter + Module · b) nur Roboter</td>
+<td><strong>a)</strong>, der Roboter behält die volle Form, Module sind schwächer</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Tages-Run wieder einführen? Warum wurde der Run der Woche am 08.12. entfernt?</td>
+<td>a) Tages-Run mit Serie · b) Woche · c) nein</td>
+<td><strong>a)</strong>, kurz (10–15 min), ein Versuch, Teilen</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Soll ein Kurzschluss weiter die richtige Ziffer verraten?</td>
+<td>a) nur Stufe 0–1 · b) immer · c) nie</td>
+<td><strong>a)</strong> mit Schalter „Lernhilfe“</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Wie geht es nach Stufe 5 weiter?</td>
+<td>a) Übertakten 1–10 · b) nur Endlos · c) neue Stufen 6–7</td>
+<td><strong>a)</strong>, nur Kosmetik als Lohn</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Wie viele Roboter? Bei 42 bleiben oder weiter?</td>
+<td>a) Stopp bei 42, Tiefe statt Breite · b) weitere Pakete</td>
+<td><strong>a)</strong> – zuerst Probespiele und Freundes-Gruppen</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Zählen Hilfe-Roboter (PATCH, VOLT, PROBE …) gleich für Meisterlacke?</td>
+<td>a) ja wie heute · b) nur Regel/Hinweis/Ereignis · c) Hilfe-Roboter brauchen Stufe 5 ohne Fähigkeit</td>
+<td><strong>a)</strong> lassen; schwerere Wege über Übertakten belohnen</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Werkstatt-Mischung</td>
+<td>a) an Werkstatt-Konzept angleichen (Kupfer/Draht/Spulen/Quarz) · b) Werkstatt passt sich an B&amp;B an</td>
+<td><strong>a)</strong>, dazu Tagebuchseiten aus Erinnerungen</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>Freischaltung über Kurzschlüsse (PATCH 50, PROBE 25)</td>
+<td>a) ersetzen · b) lassen</td>
+<td><strong>a)</strong></td>
+</tr>
+<tr>
+<td>D10</td>
+<td>Größere Raster (10×10) als Profi-Inhalt?</td>
+<td>a) nur im Übertakten/Endlos · b) nein</td>
+<td><strong>b)</strong> vorerst; erst Spielzeit messen (K3)</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>Fossil-Regel von REX</td>
+<td>a) löschen · b) für Übertakten/Boss aufheben</td>
+<td><strong>b)</strong> als Boss-Regel „Gestein“ (M8), sonst löschen</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="quellen">Quellen</h3>
+<ul>
+<li>LinkedIn: Tango-Ankündigung und Spiele-Daten – <a href="https://news.linkedin.com/2024/October/linkedin-announces-tango-">https://news.linkedin.com/2024/October/linkedin-announces-tango-</a> ;
+Rückkehr-Zahlen und Serien – <a href="https://fortune.com/2024/07/22/linkedin-microsoft-puzzles-games-ai-network-attract-users">https://fortune.com/2024/07/22/linkedin-microsoft-puzzles-games-ai-network-attract-users</a> ,
+<a href="https://www.socialmediatoday.com/news/linkedin-adds-another-puzzle-game-adds-game-improvements/729295/">https://www.socialmediatoday.com/news/linkedin-adds-another-puzzle-game-adds-game-improvements/729295/</a> ,
+<a href="https://www.linkedin.com/help/linkedin/answer/a6284860">https://www.linkedin.com/help/linkedin/answer/a6284860</a></li>
+<li>Takuzu-Apps mit Tagesrätsel, Rangliste, Serie: Bitwise <a href="https://apps.apple.com/us/app/bitwise/id6759831605">https://apps.apple.com/us/app/bitwise/id6759831605</a> ,
+Rumba <a href="https://apps.apple.com/app/id6740433202">https://apps.apple.com/app/id6740433202</a> , Binario <a href="https://chrome-stats.com/d/id6759195276">https://chrome-stats.com/d/id6759195276</a> ,
+Bineroo <a href="https://skich.app/games/bineroo-binary-puzzle">https://skich.app/games/bineroo-binary-puzzle</a></li>
+<li>Balatro-Analysen: <a href="https://saschb2b.github.io/game-mechanics/games/balatro/patterns">https://saschb2b.github.io/game-mechanics/games/balatro/patterns</a> ,
+<a href="https://saschb2b.github.io/game-mechanics/games/balatro/decks-and-stakes">https://saschb2b.github.io/game-mechanics/games/balatro/decks-and-stakes</a> , <a href="https://game-wisdom.com/analysis/balatro">https://game-wisdom.com/analysis/balatro</a> ,
+<a href="https://GameSpot.com/reviews/balatro-review-one-more-blind/1900-6418192/">https://GameSpot.com/reviews/balatro-review-one-more-blind/1900-6418192/</a></li>
+<li>Slay the Spire, Karte und Risiko: <a href="https://saschb2b.github.io/game-mechanics/games/slay-the-spire/map-and-nodes">https://saschb2b.github.io/game-mechanics/games/slay-the-spire/map-and-nodes</a> ,
+<a href="https://slaythespire.wiki.gg/wiki/Map_Location">https://slaythespire.wiki.gg/wiki/Map_Location</a></li>
+<li>CiniCross (Nonogramm-Roguelite): <a href="https://store.steampowered.com/app/3933120/CiniCross/">https://store.steampowered.com/app/3933120/CiniCross/</a> ,
+<a href="https://www.pcgamer.com/games/puzzle/i-can-now-say-ive-been-killed-by-a-nonogram-thanks-to-this-roguelike-that-turns-picross-into-a-dungeon-crawler">https://www.pcgamer.com/games/puzzle/i-can-now-say-ive-been-killed-by-a-nonogram-thanks-to-this-roguelike-that-turns-picross-into-a-dungeon-crawler</a></li>
+<li>Weitere Logik-Roguelites: RogueFlip <a href="https://store.steampowered.com/app/4291760/RogueFlip/">https://store.steampowered.com/app/4291760/RogueFlip/</a> , DemonCrawl
+<a href="https://nodal.gg/game/demoncrawl-1141220">https://nodal.gg/game/demoncrawl-1141220</a></li>
+<li>Hinweis: Einige Quellen sind Store-Texte oder Blog-Analysen, keine unabhängigen Tests. Die LinkedIn-Zahlen stammen von
+LinkedIn selbst.</li>
+</ul>
+<h2 id="teil-2-·-bots--boots">Teil 2 · Bots &amp; Boots</h2>
+<p>Stand: 24.12.2026, Branch <code>master</code> (8446857: Kampf mit Zügen wie vor dem Dauerprogramm, Tempo 1×/2×/4×).
+Gelesen: <code>core/*.gd</code>, <code>ui/</code>, <code>scenes/main.gd</code>, <code>tests/</code>, <code>tools/</code>, <code>store/</code>, die drei Runden Neustart-Konzepte (Übersicht
+und Pitches), git log (rund 150 Commits). Gemessen mit Godot headless (<code>tools/zug_sim.gd</code> und einem eigenen
+Prüfskript im Scratch-Ordner). Im Spiel wurde nichts geändert.</p>
+<p>Auftrag: „Aktuell ist es mir noch zu sehr ein Slay-the-Spire-Klon.“ Gesucht ist ein eigener Kniff, der den
+gelobten Zug-Kampf behält und die Vision erfüllt:</p>
+<blockquote>
+<p>„Ein Roguelite mit Stufen 0–5 und deinen Robotern. Im Lauf sammelst du Programmierbausteine, die man ohne
+Programmiererfahrung versteht. Je mehr Bausteine du hast, desto mehr beeinflussen und verbessern sie sich
+gegenseitig.“ Leicht zu lernen, schwer zu meistern.</p>
+</blockquote>
+<p>Nicht wieder vorgeschlagen werden: Dauerprogramm, Boot-Schleife, Fundament, Signal-Kette (ein Wert fließt durch die
+Bausteine), Typen-Kreis.</p>
+<hr>
+<h3 id="inhalt-1">Inhalt</h3>
+<ul>
+<li><a href="#kurz-gesagt">Kurz gesagt</a></li>
+<li><a href="#teil-a-ist-stand">Teil A: Ist-Stand</a><ul>
+<li><a href="#a1-ein-zug">A1 Ein Zug</a></li>
+<li><a href="#a2-ein-kampf">A2 Ein Kampf</a></li>
+<li><a href="#a3-die-bausteine">A3 Die Bausteine</a></li>
+<li><a href="#a4-die-roboter">A4 Die Roboter</a></li>
+<li><a href="#a5-die-st%C3%B6rungen">A5 Die Störungen</a></li>
+<li><a href="#a6-der-lauf">A6 Der Lauf</a></li>
+<li><a href="#a7-stufen-05">A7 Stufen 0–5</a></li>
+<li><a href="#a8-meta-was-zwischen-den-l%C3%A4ufen-bleibt">A8 Meta: was zwischen den Läufen bleibt</a></li>
+<li><a href="#a9-bildschirme">A9 Bildschirme</a></li>
+<li><a href="#a10-zahlen-und-messungen">A10 Zahlen und Messungen</a></li>
+</ul>
+</li>
+<li><a href="#teil-b-wo-es-slay-the-spire-ist-und-wo-es-eigen-ist">Teil B: Wo es Slay the Spire ist und wo es eigen ist</a><ul>
+<li><a href="#b1-was-andere-spiele-anders-gemacht-haben-recherche">B1 Was andere Spiele anders gemacht haben (Recherche)</a></li>
+<li><a href="#b2-die-tabelle-element-f%C3%BCr-element">B2 Die Tabelle, Element für Element</a></li>
+<li><a href="#b3-befund">B3 Befund</a></li>
+</ul>
+</li>
+<li><a href="#teil-c-vier-wege-zur-eigenst%C3%A4ndigkeit">Teil C: Vier Wege zur Eigenständigkeit</a><ul>
+<li><a href="#weg-1-debuggen-patches-im-programm-der-st%C3%B6rung">Weg 1: Debuggen (Patches im Programm der Störung)</a></li>
+<li><a href="#weg-2-gleicher-takt-beide-programme-auf-einer-uhr">Weg 2: Gleicher Takt (beide Programme auf einer Uhr)</a></li>
+<li><a href="#weg-3-kontakte-stecker-zwischen-nachbarn">Weg 3: Kontakte (Stecker zwischen Nachbarn)</a></li>
+<li><a href="#weg-4-verkn%C3%BCpfen-bausteine-die-zusammen-laufen-wachsen-zusammen">Weg 4: Verknüpfen (Bausteine, die zusammen laufen, wachsen zusammen)</a></li>
+<li><a href="#vergleich-und-empfehlung">Vergleich und Empfehlung</a></li>
+</ul>
+</li>
+<li><a href="#teil-d-weitere-verbesserungen-und-offene-entscheidungen">Teil D: Weitere Verbesserungen und offene Entscheidungen</a><ul>
+<li><a href="#d1-verbesserungen-nach-wichtigkeit">D1 Verbesserungen (nach Wichtigkeit)</a></li>
+<li><a href="#d2-offene-entscheidungen">D2 Offene Entscheidungen</a></li>
+</ul>
+</li>
+<li><a href="#quellen">Quellen</a></li>
+</ul>
+<hr>
+<h3 id="kurz-gesagt">Kurz gesagt</h3>
+<ul>
+<li><strong>Ehrlicher Befund:</strong> Der Ablauf ist zu etwa 80 % Slay the Spire (StS): Stapel, 5 ziehen, Energie (hier Slots),
+Absicht, Block, der verfällt, Gift (hier Dauerstrom), Erschöpfen (überhitzt), Behalten (speichern), Karte nach
+dem Kampf (1 von 3), Karte mit Elite/Rast/Laden/Ereignis, Schmied (Werkbank), Entfernen (Recycling), Aufstieg.
+Eigen sind: die <strong>Reihenfolge</strong> im Programm (Roboter-Regeln lesen oben/unten/Nachbar), <strong>Klammern</strong> („falls Schlag
+kommt“, „wiederhole“), <strong>Lücken</strong>, das <strong>sichtbare Programm der Störung</strong> mit Wenn-dann-Schlägen und Klemmschlag,
+die genaue Vorschau. Das Eigene ist aber zu schwach, weil 23 von 36 Bausteinen im Laden <strong>allein</strong> wirken und ein
+Kampf im Schnitt nur <strong>2,9 Züge</strong> dauert: meist ist es egal, wo ein Baustein liegt.</li>
+<li><strong>Empfehlung:</strong> <strong>Weg 1 „Debuggen“</strong>: Manche Bausteine legst du nicht in dein Programm, sondern als <strong>Patch auf
+eine Zeile im Programm der Störung</strong> (Schlag −5, Schlag trifft ihren Helfer, Zeile fällt aus …). Patches bleiben
+den Kampf über und <strong>verstärken sich gegenseitig und deine Leser-Bausteine</strong> („+3 je Patch in der Störung“). Das
+kann kein anderes Deckbuilder-Spiel so, es passt genau zum Thema (Störungen sind Bugs, die Roboter debuggen den PC)
+und baut auf dem auf, was schon eigen ist (das ganze Gegner-Programm ist sichtbar).</li>
+<li>Dazu als Grundlage: <strong>Kämpfe länger</strong> machen (5–7 Züge statt 3), den <strong>Laden ausdünnen</strong> (36 → etwa 24
+Bausteine, fast alle mit Bezug zu anderen) und den <strong>Store-Text</strong> erneuern (er beschreibt noch das alte Spiel).</li>
+</ul>
+<hr>
+<h3 id="teil-a-ist-stand">Teil A: Ist-Stand</h3>
+<h3 id="a1-ein-zug">A1 Ein Zug</h3>
+<ol>
+<li>Du ziehst <strong>5 Bausteine</strong> vom Stapel (<code>Lauf.ZIEHEN</code>), Hand höchstens 8 (<code>HAND_MAX</code>). Ist der Stapel leer, wird
+die Ablage gemischt.</li>
+<li>Über jeder Störung steht ihre <strong>Absicht</strong> (nächste Zeile ihres Programms: Schlag 8, lädt auf, Schild 6 …). Tippen
+zeigt ihr ganzes Programm.</li>
+<li>Du ziehst Bausteine aus der Hand in die <strong>Slots</strong> deines Programms (3 bis 5 je Zug, nach Ebene: <code>SPEICHER = [3,3,3,4,4,4,5,5]</code>, plus gekaufte Slots, OKTA/NIBBLE +1, ROOT −1). Ein Baustein braucht 0, 1 oder 2 Slots.
+<strong>Lücken</strong>: du darfst auf Feld 2 oder 3 legen, auch wenn davor nichts liegt; Lücken laufen nicht mit.
+Bausteine auf eine Störung ziehen = Ziel (bei 2 Gegnern).</li>
+<li>Oben in der Arena siehst du die <strong>Vorschau</strong> (Schaden je Störung, Schild, was bei dir ankommt), gerechnet mit
+denselben Regeln wie der echte Zug (<code>AutoKampf.vorschau</code>).</li>
+<li><strong>Ausführen</strong>: das Programm läuft einmal von oben nach unten (Zeile leuchtet, Tempo 1×/2×/4×). Dann macht jede
+lebende Störung ihre Zeile, dann wirkt Dauerstrom, dann verfällt dein Schild (GATE: halb).</li>
+<li>Programm und Hand gehen auf die Ablage (Notiz und Cache bleiben auf der Hand, überhitzte sind bis Kampfende weg).</li>
+</ol>
+<h3 id="a2-ein-kampf">A2 Ein Kampf</h3>
+<ul>
+<li><strong>Spannung</strong> = deine Lebenspunkte für den ganzen Lauf. Fällt sie auf 0: verloren, aber es gibt <strong>2 neue Versuche
+je Lauf</strong> (<code>VERSUCHE = 2</code>): derselbe Kampf noch einmal von vorn.</li>
+<li>1–2 Störungen (<code>gruppe = [1,2,2,1,2,2,2,1]</code>, Alphas mit Helfer, Bosse allein). In der Gruppe hat der Anführer
+halbes Leben, Helfer ein Viertel und schlagen mit 30 %.</li>
+<li><strong>Hitze</strong>: ab Zug 5 (Stufe 4–5: ab Zug 4) schlägt jede Störung je Zug 3 härter. Kein Kampf ohne Ende.</li>
+<li>Wirkungen im Kampf: Schaden, Schild (verfällt), Dauerstrom (Schaden am Zugende, bleibt), Spannung zurück,
+Selbstschaden, „nächster doppelt“ (Takten), „wiederholt den davor“ (Nochmal), Ziehen, Rauschen in die Ablage.</li>
+<li>Klammern: <strong>falls Schlag kommt</strong> (Schild darin doppelt), <strong>falls Störung offen</strong> (Schaden darin dreifach),
+<strong>wiederhole 2×/3×</strong> (kostet Inhalt × 1,5 / × 2 Slots). Weitere Bedingungen (Schild da, Spannung knapp, Zug 1–2)
+gibt es im Code, im Laden nur die zwei falls-Klammern und wiederhole.</li>
+</ul>
+<h3 id="a3-die-bausteine">A3 Die Bausteine</h3>
+<ul>
+<li>Daten in <code>core/karten.gd</code> (über 200 Einträge, viele aus älteren Fassungen), Bausteinform in <code>core/bauplan.gd</code>.</li>
+<li><strong>Start-Stapel</strong>: 10 Bausteine, fast immer 4× Zap (3 Schaden), 4× Abblocken (Schild 4), 1× Dauerstrom (2) und
+1 eigener Baustein des Roboters. Ab Stufe 1 dazu „falls Schlag kommt“, ab Stufe 2 „falls Störung offen“,
+ab Stufe 3 ein Rauschen.</li>
+<li><strong>Laden-Topf</strong> (<code>Lauf.laden_pool</code>, gemessen für BYTE, Stufe 0, Ebene 1): <strong>36 verschiedene Bausteine</strong>.<ul>
+<li><strong>13 hängen von anderen ab</strong>: Takten, Nochmal, Übertakten, Erstschlag, Entladen, Kettenblitz, Vorstoß,
+Bootloader, Zähler, Variable, Wenn-Dann, Funktion, Compiler.</li>
+<li><strong>23 wirken allein</strong>: Hieb, Panzerplatte, Rammbock, Flächenbrand, Flutwelle, Kettenblitz (Typ), Dauerstrom,
+Blitzschlag, Schutzschild, Konter, Starkstrom, Stromschild, Notiz, Cache, Überlast, Notstrom, Stromstoß,
+Kurzschluss, Reparatur, Vorrat, Hochspannung, For-Schleife, While-Schleife (die beiden letzten werden zu Klammern).</li>
+</ul>
+</li>
+<li>Seltene Bausteine kommen mit 15 % je Platz (Alpha/Zwischenboss: 30 %, dazu +1).</li>
+<li><strong>Verbessern</strong>: Zahl +1 (Laden 4 Bits, jede weitere +1; Werkbank 2× umsonst). Schleifen: n +1 (höchstens 4).</li>
+</ul>
+<h3 id="a4-die-roboter">A4 Die Roboter</h3>
+<ul>
+<li>12 spielbare (<code>Karten.REIHE</code>) und 5 geheime (UNI, REX, LUNA, DUO, LILY; frei über Erfolge oder andere BABEL-Spiele).
+Die anderen 25 aus Bits &amp; Bolts liegen als Daten bereit.</li>
+<li>Jeder hat <strong>Spannung</strong>, <strong>eine Regel</strong> (<code>AutoKampf.REGEL_TEXT</code>) und <strong>2 eigene Bausteine</strong> (<code>Karten.EIGENE</code>).</li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Roboter</th>
+<th>Spannung</th>
+<th>Regel (kurz)</th>
+<th>Art der Regel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BYTE</td>
+<td>42</td>
+<td>erster Baustein +2</td>
+<td>Ort im Programm</td>
+</tr>
+<tr>
+<td>LOOP</td>
+<td>33</td>
+<td>zweiter Baustein läuft am Ende noch 2×</td>
+<td>Ort im Programm</td>
+</tr>
+<tr>
+<td>GATE</td>
+<td>38</td>
+<td>halber Schild bleibt</td>
+<td>Zahl</td>
+</tr>
+<tr>
+<td>VOLT</td>
+<td>37</td>
+<td>nach jedem Zug 3 Spannung zurück</td>
+<td>Zahl</td>
+</tr>
+<tr>
+<td>SHIFT</td>
+<td>46</td>
+<td>letzter Baustein +3</td>
+<td>Ort im Programm</td>
+</tr>
+<tr>
+<td>NULL</td>
+<td>40</td>
+<td>Schild fängt Schlag ganz: 4 Schaden</td>
+<td>Zahl</td>
+</tr>
+<tr>
+<td>STEP</td>
+<td>28</td>
+<td>jede Aktion + Anzahl davor (bis +5)</td>
+<td>Reihenfolge</td>
+</tr>
+<tr>
+<td>MIRA</td>
+<td>46</td>
+<td>gleich wie der davor: doppelt</td>
+<td>Nachbar</td>
+</tr>
+<tr>
+<td>SWAP</td>
+<td>50</td>
+<td>halber Restschild wird Schaden</td>
+<td>Zahl</td>
+</tr>
+<tr>
+<td>HEXA</td>
+<td>52</td>
+<td>Störung ≤ 12 Leben: alles +2</td>
+<td>Zahl</td>
+</tr>
+<tr>
+<td>CLUMP</td>
+<td>48</td>
+<td>nur Schaden oder nur Schild: je +4</td>
+<td>Zusammensetzung</td>
+</tr>
+<tr>
+<td>AMP</td>
+<td>27</td>
+<td>alles +2, Treffer kosten 1 mehr</td>
+<td>Zahl</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Freischalten: Siege, besiegte Störungen, Alphas, Stufen, Erinnerungen, verschiedene Sieger-Roboter.</li>
+<li><strong>Befund:</strong> 6 der 12 Regeln lesen das Programm (Ort, Reihenfolge, Nachbar). Das ist das Eigenste am Spiel.
+Die anderen 6 sind Zahlenregeln, wie sie auch in StS als Relikt stehen könnten.</li>
+</ul>
+<h3 id="a5-die-störungen">A5 Die Störungen</h3>
+<ul>
+<li>19 Störungen + Alphas + 3 Zwischenbosse (Hitzestau, Busstau, Kurzschluss) + Systemabsturz (<code>core/stoerungen.gd</code>).</li>
+<li>Jede hat ein <strong>sichtbares Programm</strong> je Stufe (<code>core/gegner_prog.gd</code>, Kurzschrift wie <code>2x[s6 l] b7 s15</code>): Schlag,
+lädt auf, heilt sich, Schild, leitet ab (macht Dauerstrom kleiner), Schleifen. Ein Durchlauf ist höchstens 6 Zeilen.</li>
+<li>Ab Stufe 3 <strong>Klemmschlag</strong> (sperrt einen Slot im nächsten Zug), ab Stufe 4 <strong>Wenn-dann-Schläge</strong>: Schildbrecher
+(hast du Schild, geht er ganz durch), Lückenschlag (ohne Schild +50 %), Erdschlag (halbiert Dauerstrom), ab Stufe 5
+<strong>Phase 2</strong> der Bosse und <strong>Schützen</strong> (Helfer geben ihren Schild dem Anführer).</li>
+<li>Rollen (Archiv): Lader, Bombe, Heiler, Ableiter, Schildträger, Renner, Zäher, Typwechsler.</li>
+<li>Leben z. B. Wackelkontakt 24, Kondenswasser 36, Systemabsturz 70; dazu +8 je bisher gewonnenem Kampf, Stufe-Faktor
+0,8–1,0, in Gruppen × 0,5.</li>
+</ul>
+<h3 id="a6-der-lauf">A6 Der Lauf</h3>
+<ul>
+<li>8 Ebenen auf dem Boot-Weg: Netzteil (1–2), Spannungswandler (3–4, Zwischenboss auf 4), Flachbandkabel (5–7),
+BIOS-Chip (8, Systemabsturz).</li>
+<li>Lauf-Karte mit 2–3 Stationen je Ebene: Störung, Alpha, Werkbank, Recycling, Erinnerung (8 kleine Ereignisse mit
+zwei Wegen), Ladestation (30 %, ab Stufe 2 nur 15 %). Wege zu den Nachbarn darüber.</li>
+<li><strong>Nach jedem Sieg der Laden</strong>: 3 Beute-Bausteine (einer umsonst) + 4 zum Kaufen, Slot +1 (12 Bits, jeder weitere
++6), Zahl +1, höchstens 2× neu würfeln. Bits: 9 je Kampf, 14 Alpha, 16 Boss.</li>
+<li>Für die BABEL-Werkstatt sammelt der Lauf Rohstoffe (bei Absturz die Hälfte).</li>
+</ul>
+<h3 id="a7-stufen-05">A7 Stufen 0–5</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Neu</th>
+<th>Zahlen (<code>Lauf.AUFSTIEG</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>kurze feste Gegner-Programme</td>
+<td>Härte 0,75</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Störungen laden auf, du bekommst „falls Schlag kommt“</td>
+<td>Schlag +1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Schleifen und Heilen bei Störungen, du bekommst „falls Störung offen“</td>
+<td>−4 Spannung, Laden 15 %</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Klemmschlag, Rauschen im Stapel, Steckplatz im Laden</td>
+<td>Leben +20 %</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Wenn-dann-Schläge, Hitze ab Zug 4</td>
+<td>Schlag +3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Phase 2 der Bosse, Helfer schützen</td>
+<td>Bosse +30 Leben, +3 Schlag</td>
+</tr>
+</tbody></table></div>
+<p>Gut: jede Stufe bringt eine <strong>neue Idee</strong>, nicht nur Zahlen. Das ist besser als in vielen StS-Nachahmern.</p>
+<h3 id="a8-meta-was-zwischen-den-läufen-bleibt">A8 Meta: was zwischen den Läufen bleibt</h3>
+<ul>
+<li>Roboter freischalten, 22 Erfolge, Verlauf (30 Läufe), Rangliste (10), Statistik, Archiv (Erfolge, Bausteine,
+Störungen, Erinnerungen), BABEL Link (geheime Roboter und Rohstoffe mit anderen BABEL-Apps auf dem Gerät).</li>
+<li><strong>Es gibt keine Relikte</strong> (StS: dauerhafte Gegenstände im Lauf) und keine Freischaltung von Bausteinen.</li>
+</ul>
+<h3 id="a9-bildschirme">A9 Bildschirme</h3>
+<ul>
+<li><strong>Menü</strong>: Titel, Regal mit 4 Robotern, große Taste, 4 Tasten (Roboter, Archiv, Verlauf, Einstellungen/Hilfe).</li>
+<li><strong>Roboterwahl</strong>: Raster, unten fest der gewählte Roboter mit Regel, eigenen Bausteinen, Aufstieg, „Lauf starten“.</li>
+<li><strong>Lauf</strong>: Lauf-Karte (Symbole), Kampf in einem Bildschirm (Arena oben mit Gegnern, Absicht und Lebensleiste;
+Programm mit Slot-Nummern links; Hand mit Stapel/Ablage/weg als kleine Haufen; Ausführen; beim Abspielen Anhalten
+und Tempo), Laden, Werkbank, Recycling, Erinnerung, Ladestation, Nochmal, Lauf-Ende.</li>
+<li>Tutorial: geführter erster Kampf (Störung lesen, Zap, Schild, Ausführen). Start-Intro mit der BABEL-Welt.</li>
+<li>Ruhiger Lichtkasten-Look (VT323, Glaskacheln, LED-Leisten), Effekte (Funke im Bogen, Rückstoß, Schild-Kuppel),
+Arena-Hintergrund je Ort.</li>
+</ul>
+<h3 id="a10-zahlen-und-messungen">A10 Zahlen und Messungen</h3>
+<p>Sim-Spieler (<code>tools/sim_spieler.gd</code>, plant jeden Zug durch Ausprobieren), 12 Roboter × 8 Läufe, heute gemessen:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Siege gesamt</th>
+<th>Spanne der Roboter</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>83 %</td>
+<td>STEP, CLUMP 63 % … SWAP, HEXA 100 %</td>
+</tr>
+<tr>
+<td>3</td>
+<td>48 %</td>
+<td>BYTE, LOOP, GATE, NULL, STEP 25 % … HEXA 100 %</td>
+</tr>
+<tr>
+<td>5</td>
+<td>26 %</td>
+<td>NULL, AMP 0 % … HEXA 63 %</td>
+</tr>
+</tbody></table></div>
+<p>(8 Läufe sind wenig; die Richtung stimmt mit den Werten im git log überein: S0 92, S3 62, S5 24 %.)</p>
+<p>Eigenes Prüfskript (BYTE, Stufe 0, 12 Läufe): <strong>2,9 Züge je Kampf</strong>, <strong>Stapel am Ende 20 Bausteine</strong>.
+Ein Kampf sieht also rund 15 Bausteine; der Stapel wird kaum einmal durchgemischt.</p>
+<hr>
+<h3 id="teil-b-wo-es-slay-the-spire-ist-und-wo-es-eigen-ist">Teil B: Wo es Slay the Spire ist und wo es eigen ist</h3>
+<h3 id="b1-was-andere-spiele-anders-gemacht-haben-recherche">B1 Was andere Spiele anders gemacht haben (Recherche)</h3>
+<p>Jedes erfolgreiche Spiel nach StS hat <strong>einen</strong> Kniff, den man in einem Satz sagen kann und der die Frage „was tue ich
+in meinem Zug?“ ändert, nicht nur die Zahlen.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Spiel</th>
+<th>Der eine Kniff</th>
+<th>Was es für den Zug bedeutet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Balatro</strong></td>
+<td>Punkte = Chips × Mult, Joker wirken von links nach rechts</td>
+<td>Reihenfolge der Joker, Multiplizieren statt Addieren (×1,5 nach hinten)</td>
+</tr>
+<tr>
+<td><strong>Monster Train</strong></td>
+<td>Kampf auf 3 Etagen, Gegner fahren nach oben zum Herz</td>
+<td>Wo spiele ich die Karte? Räumlich, wie Tower Defense</td>
+</tr>
+<tr>
+<td><strong>Inscryption</strong></td>
+<td>Karten kosten Blut: du opferst eigene Karten auf 4 Bahnen</td>
+<td>Eigene Karten sind Kosten, das Brett zählt</td>
+</tr>
+<tr>
+<td><strong>Cobalt Core</strong></td>
+<td>Das Schiff bewegt sich auf einer Achse, Ausweichen und Zielen</td>
+<td>Position statt Block, Gegner-Schüsse sieht man als Linien</td>
+</tr>
+<tr>
+<td><strong>Wildfrost</strong></td>
+<td>Jede Figur hat einen Zähler, der abläuft; Karten verschieben Zähler</td>
+<td>Zeit ist die Hauptsache: wer handelt wann</td>
+</tr>
+<tr>
+<td><strong>Dicey Dungeons</strong></td>
+<td>Würfel in Ausrüstungs-Slots mit Bedingungen (gerade, ≥ 4)</td>
+<td>Zuordnen statt Ausspielen, Zufall offen sichtbar</td>
+</tr>
+<tr>
+<td><strong>Backpack Hero</strong></td>
+<td>Gegenstände im Rucksack, Nachbarn verstärken sich</td>
+<td>Lage im Raster ist der Aufbau</td>
+</tr>
+<tr>
+<td><strong>Luck be a Landlord</strong></td>
+<td>Symbole auf einem Automaten wirken auf ihre Nachbarn, man spielt nicht selbst</td>
+<td>Bauen statt Spielen; Vorbild für Balatro</td>
+</tr>
+<tr>
+<td><strong>Peglin</strong></td>
+<td>Pachinko: Kugeln fallen durch Stifte, Treffer zählen</td>
+<td>Geschick und Zufall statt Karte wählen</td>
+</tr>
+<tr>
+<td><strong>Slay the Spire 2</strong></td>
+<td>Bleibt StS, neue Figuren: Diener (Osty), zweite Währung (Sterne), Doom</td>
+<td>Zeigt: selbst der Nachfolger erneuert über <strong>Figuren-Mechaniken</strong>, nicht über den Ablauf</td>
+</tr>
+</tbody></table></div>
+<p>Lehren für Bots &amp; Boots:</p>
+<ol>
+<li>Der Kniff muss <strong>im Zug</strong> sichtbar sein, nicht in der Karte oder im Laden.</li>
+<li>Er sollte etwas tun, das <strong>nur zum Thema</strong> passt (Inscryption: Opfer; Cobalt Core: Raumschiff weicht aus).</li>
+<li><strong>Wachsendes Zusammenspiel</strong> entsteht entweder durch <strong>Raum</strong> (Nachbarn: Backpack Hero, Luck be a Landlord), durch
+<strong>Zeit</strong> (Wildfrost) oder durch <strong>Multiplizieren</strong> (Balatro). Bots &amp; Boots hat Raum (die Programmspalte) und Zeit
+(das Gegner-Programm), nutzt beides aber kaum.</li>
+</ol>
+<h3 id="b2-die-tabelle-element-für-element">B2 Die Tabelle, Element für Element</h3>
+<p>Legende: <strong>übernommen</strong> = wie in StS · <strong>abgewandelt</strong> = StS-Idee mit anderer Form · <strong>eigen</strong> = gibt es in StS nicht.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Bots &amp; Boots</th>
+<th>Slay the Spire</th>
+<th>Urteil</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stapel, Ablage, Mischen</td>
+<td>Stapel, Ablage, weg</td>
+<td>Draw, Discard, Exhaust</td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td>5 ziehen je Zug</td>
+<td>5, Hand höchstens 8</td>
+<td>5, Hand 10</td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td>Energie</td>
+<td>Slots 3–5 je Zug, Bausteine 0–2 Slots</td>
+<td>3 Energie, Karten 0–3</td>
+<td>abgewandelt (Platz statt Punkte, wächst mit der Ebene)</td>
+</tr>
+<tr>
+<td>Absicht der Gegner</td>
+<td>Absicht über dem Kopf</td>
+<td>Intent über dem Kopf</td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td>Ganzes Gegner-Programm sichtbar</td>
+<td>ja, mit Schleifen, je Stufe</td>
+<td>nein, nur nächste Absicht</td>
+<td><strong>eigen</strong></td>
+</tr>
+<tr>
+<td>Wenn-dann-Schläge, die dein Programm prüfen</td>
+<td>Schildbrecher, Lückenschlag, Erdschlag</td>
+<td>kaum (einzelne Gegner)</td>
+<td><strong>eigen</strong></td>
+</tr>
+<tr>
+<td>Klemmschlag (Slot gesperrt)</td>
+<td>ab Stufe 3</td>
+<td>ähnlich: Karten verstopfen (Status)</td>
+<td>abgewandelt</td>
+</tr>
+<tr>
+<td>Block, der verfällt</td>
+<td>Schild</td>
+<td>Block</td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td>Halber Block bleibt</td>
+<td>GATE</td>
+<td>Barricade/Calipers</td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td>Gift</td>
+<td>Dauerstrom</td>
+<td>Poison</td>
+<td>übernommen (Dauerstrom sinkt nicht, Gift schon)</td>
+</tr>
+<tr>
+<td>Erschöpfen</td>
+<td>überhitzt</td>
+<td>Exhaust</td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td>Behalten</td>
+<td>Notiz, Cache (speichern)</td>
+<td>Retain</td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td>Nächste Karte doppelt</td>
+<td>Takten</td>
+<td>Double Tap/Burst</td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td>Mehrere Gegner, Ziel ziehen</td>
+<td>1–2, auf Störung ziehen</td>
+<td>1–5, Karte auf Gegner</td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td><strong>Reihenfolge zählt</strong></td>
+<td>Programm oben → unten, Roboter-Regeln lesen Ort/Nachbar</td>
+<td>Reihenfolge nur bei wenigen Karten</td>
+<td><strong>eigen</strong> (aber selten entscheidend, siehe B3)</td>
+</tr>
+<tr>
+<td><strong>Klammern</strong></td>
+<td>falls Schlag kommt, falls offen, wiederhole n×</td>
+<td>nichts Vergleichbares</td>
+<td><strong>eigen</strong></td>
+</tr>
+<tr>
+<td>Lücken im Programm</td>
+<td>ja</td>
+<td>nein</td>
+<td>eigen (klein)</td>
+</tr>
+<tr>
+<td>Genaue Vorschau des Zugs</td>
+<td>Schaden, Schild, was ankommt</td>
+<td>nur Schadenszahl auf Absicht</td>
+<td>abgewandelt (Into the Breach)</td>
+</tr>
+<tr>
+<td>Figur mit Regel</td>
+<td>12 + 5 Roboter mit einer Regel</td>
+<td>4 Figuren mit Start-Relikt</td>
+<td>abgewandelt (mehr, kleinere Figuren)</td>
+</tr>
+<tr>
+<td>Eigene Karten je Figur</td>
+<td>2 je Roboter</td>
+<td>eigene Kartensätze (75 je Figur)</td>
+<td>abgewandelt (viel kleiner)</td>
+</tr>
+<tr>
+<td>Karte nach dem Kampf</td>
+<td>1 von 3 umsonst</td>
+<td>1 von 3</td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td>Laden</td>
+<td>nach <strong>jedem</strong> Sieg, Slot +1, Zahl +1</td>
+<td>eigene Station</td>
+<td>abgewandelt</td>
+</tr>
+<tr>
+<td>Lauf-Karte</td>
+<td>8 Ebenen, 2–3 Stationen</td>
+<td>15+ Etagen, Verzweigungen</td>
+<td>übernommen (kürzer)</td>
+</tr>
+<tr>
+<td>Elite, Rast, Schmied, Entfernen, Ereignis</td>
+<td>Alpha, Ladestation, Werkbank, Recycling, Erinnerung</td>
+<td>Elite, Campfire, Smith, Remove, <code>?</code></td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td>Bosse</td>
+<td>Zwischenboss + Endboss, Phase 2 ab Stufe 5</td>
+<td>3 Akt-Bosse</td>
+<td>übernommen</td>
+</tr>
+<tr>
+<td>Aufstieg</td>
+<td>0–5, jede Stufe eine neue Idee</td>
+<td>Ascension 0–20, meist Zahlen</td>
+<td>abgewandelt (besser erklärt)</td>
+</tr>
+<tr>
+<td>Relikte</td>
+<td><strong>keine</strong></td>
+<td>zentral</td>
+<td>fehlt</td>
+</tr>
+<tr>
+<td>Neuer Versuch nach Niederlage</td>
+<td>2 je Lauf</td>
+<td>nein</td>
+<td>eigen (eher Komfort)</td>
+</tr>
+<tr>
+<td>Hitze ab Zug 5</td>
+<td>ja</td>
+<td>nein (nur einzelne Gegner)</td>
+<td>eigen (klein)</td>
+</tr>
+<tr>
+<td>Welt, Look</td>
+<td>alter PC, Boot-Weg, Lichtkasten, BABEL Link</td>
+<td>Turm, Fantasy</td>
+<td><strong>eigen</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="b3-befund">B3 Befund</h3>
+<ul>
+<li><strong>Übernommen: 17 · abgewandelt: 9 · eigen: 8.</strong> Das Eigene steckt fast nur in drei Dingen: <strong>Reihenfolge mit
+Roboter-Regel</strong>, <strong>Klammern</strong> und <strong>sichtbares Gegner-Programm</strong>.</li>
+<li>Warum es trotzdem wie ein Klon wirkt:<ol>
+<li><strong>Die meisten Bausteine wirken allein.</strong> 23 von 36 im Laden tun dasselbe, egal wo sie liegen. Für sie ist das
+Programm nur eine Ablage, Slots sind Energie. Dann spielt sich ein Zug wie StS.</li>
+<li><strong>Kämpfe sind sehr kurz (2,9 Züge).</strong> Schleifen im Gegner-Programm, Dauerstrom, Zähler, Hitze, Phase 2: alles,
+was über Züge wächst, kommt kaum zum Tragen. StS-Kämpfe dauern länger, also gewinnt dort die Zug-Logik.</li>
+<li><strong>Das sichtbare Gegner-Programm wird kaum genutzt.</strong> Man liest es, aber kein Baustein greift hinein. Es ist eine
+längere Absicht.</li>
+<li><strong>Die Klammern lesen fast nur die Absicht</strong> („Schlag kommt“, „offen“). Sie sind ein schöneres „wenn Gegner
+angreift“, also auch StS-Denken.</li>
+<li><strong>Der Lauf ist StS ohne Relikte:</strong> gleiche Stationen, gleiche Belohnungen.</li>
+</ol>
+</li>
+<li>Die Kritik in den Neustart-Briefs („Zap macht 3, egal was daneben liegt“) bestätigt der Code genau.</li>
+</ul>
+<hr>
+<h3 id="teil-c-vier-wege-zur-eigenständigkeit">Teil C: Vier Wege zur Eigenständigkeit</h3>
+<p>Alle vier behalten den Zug-Kampf (5 ziehen, Programm legen, Absicht lesen, Ausführen), die Roboter mit Regel, die
+Stufen 0–5, den Look und die Lücken. Keiner lässt einen Wert durch die Bausteine fließen, keiner hält das Programm
+über den Lauf fest, keiner läuft im Kreis.</p>
+<p>Jeder Weg hat <strong>einen Satz, den man im Store sagen kann.</strong></p>
+<h3 id="weg-1-debuggen-patches-im-programm-der-störung">Weg 1: Debuggen (Patches im Programm der Störung)</h3>
+<blockquote>
+<p><strong>„Du programmierst nicht nur deinen Roboter, du flickst auch die Störung.“</strong></p>
+</blockquote>
+<p><strong>Prinzip</strong></p>
+<ul>
+<li>Die Störungen sind Bugs im PC. Ihr ganzes Programm ist schon heute sichtbar. Neu: <strong>Patch-Bausteine</strong> (eigene
+Farbe, z. B. Cyan mit Pflaster-Zeichen) legst du nicht in dein Programm, sondern <strong>auf eine Zeile im Programm der
+Störung</strong>. Sie kosten Slots wie jeder Baustein.</li>
+<li>Ein Patch <strong>bleibt bis Kampfende</strong> auf seiner Zeile. Läuft das Gegner-Programm im Kreis, wirkt er bei jedem
+Durchlauf wieder. Nach dem Kampf ist er wieder im Stapel.</li>
+<li>Drei Arten, wie sich Bausteine gegenseitig beeinflussen, und alle wachsen mit der Zahl:<ol>
+<li><strong>Patch auf Zeile</strong>: ändert, was die Störung tut.</li>
+<li><strong>Patch mit Patch</strong>: zwei Patches auf derselben Zeile ergeben einen Zusatz (z. B. „Zeile fällt einmal aus“).</li>
+<li><strong>Leser in deinem Programm</strong>: deine Bausteine zählen Patches („+3 Schaden je Patch in der Störung“, Klammer
+„falls die Zeile gepatcht ist“). Je mehr Patches du im Stapel hast und legst, desto stärker werden deine
+normalen Bausteine.</li>
+</ol>
+</li>
+<li>Leicht zu lernen: „Zieh das Pflaster auf den großen Schlag, dann ist er kleiner.“ Schwer zu meistern: welche Zeile
+(die nächste oder die große in drei Zügen?), wann lohnt der Slot jetzt statt eines Schilds, wie baut man Patches,
+die sich stapeln, gegen Störungen, die Patches löschen.</li>
+</ul>
+<p><strong>Beispiel-Bausteine (Vorschlag, Zahlen zum Ausprobieren)</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Baustein</th>
+<th>Slots</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dämpfer (Patch)</td>
+<td>1</td>
+<td>Schlag dieser Zeile −5</td>
+</tr>
+<tr>
+<td>Umleiten (Patch)</td>
+<td>1</td>
+<td>Schlag dieser Zeile trifft die Störung selbst zur Hälfte (bei Gruppe: ihren Nachbarn)</td>
+</tr>
+<tr>
+<td>Haltepunkt (Patch)</td>
+<td>1</td>
+<td>Läuft diese Zeile, ziehst du im nächsten Zug 2 mehr</td>
+</tr>
+<tr>
+<td>Leck (Patch)</td>
+<td>1</td>
+<td>Heilt sich die Störung in dieser Zeile, bekommst du die Spannung</td>
+</tr>
+<tr>
+<td>Schildklau (Patch)</td>
+<td>1</td>
+<td>Baut sie hier Schild, bekommst du ihn</td>
+</tr>
+<tr>
+<td>Entschärfen (Patch)</td>
+<td>0</td>
+<td>Nimmt einer Wenn-dann-Zeile die Bedingung (Stufe 4–5)</td>
+</tr>
+<tr>
+<td>Kopie (Patch, selten)</td>
+<td>1</td>
+<td>Kopiert den Patch darüber auf diese Zeile</td>
+</tr>
+<tr>
+<td>Ausnutzen</td>
+<td>1</td>
+<td>2 Schaden, +3 je Patch in dieser Störung</td>
+</tr>
+<tr>
+<td>Fehlerbericht</td>
+<td>1</td>
+<td>Schild 2, +2 je Patch in dieser Störung</td>
+</tr>
+<tr>
+<td>falls gepatcht (Klammer)</td>
+<td>1</td>
+<td>Alles darin doppelt, wenn die Zeile, die die Störung gleich macht, einen Patch hat</td>
+</tr>
+<tr>
+<td>Zwei Patches auf einer Zeile</td>
+<td>–</td>
+<td>Die Zeile fällt im nächsten Durchlauf einmal ganz aus</td>
+</tr>
+</tbody></table></div>
+<p><strong>Beispielzug mit Zahlen</strong></p>
+<p>Elko (Netzteil, Stufe 0): Programm <code>s5 l s13</code>, mit Härte 0,75 → <strong>Schlag 4 · lädt auf · Schlag 10</strong>, 25 Leben.
+3 Slots. Hand: Zap (3), Zap (3), Abblocken (4), Dämpfer, Ausnutzen.</p>
+<ul>
+<li><strong>Heute (StS-Denken):</strong> Zap, Zap, Abblocken → 6 Schaden, Schild 4 fängt den Schlag 4. Zug 3 kommt Schlag 10.</li>
+<li><strong>Mit Debuggen:</strong> Dämpfer auf „Schlag 10“, Zap, Ausnutzen (2 + 3 × 1 = 5) → <strong>8 Schaden</strong>, du nimmst 4.
+Zug 3 kommt nur <strong>Schlag 5</strong>, im zweiten Durchlauf (Zug 6) wieder nur 5. Legst du in Zug 2 einen zweiten Patch
+(Haltepunkt auf „Schlag 4“), macht Ausnutzen ab dann 2 + 6 = 8 und Fehlerbericht Schild 6.</li>
+<li>Mit wachsendem Stapel: 4 Patches im Kampf → Ausnutzen 14, Fehlerbericht Schild 10, zwei Zeilen fallen je
+Durchlauf einmal aus. Genau das „je mehr, desto mehr“ der Vision, aber sichtbar an der Störung.</li>
+</ul>
+<p><strong>Roboter (wie die Regeln greifen, Beispiele)</strong></p>
+<ul>
+<li>BYTE: der erste Patch jedes Kampfs kostet keinen Slot.</li>
+<li>LOOP: läuft eine gepatchte Zeile, läuft dein zweiter Baustein noch einmal (statt immer 2×).</li>
+<li>NULL: fängt dein Schild einen gedämpften Schlag ganz ab, 4 Schaden (wirkt mit Dämpfer viel öfter).</li>
+<li>SWAP: Umleiten trifft ganz statt zur Hälfte.</li>
+<li>Neuer Roboter <strong>DEBUG</strong> (später): Patches wirken doppelt, eigene Bausteine sind schwächer.</li>
+</ul>
+<p><strong>Störungen und Stufen</strong></p>
+<ul>
+<li>Fehlerkorrektur (Heiler) wird zum <strong>Patch-Löscher</strong>: in ihren offenen Zeilen fällt der älteste Patch weg.</li>
+<li>Abschirmung: Zeilen mit Schild nehmen keinen Patch.</li>
+<li>Phase 2 der Bosse (Stufe 5) wischt alle Patches weg: neues Programm, neues Debuggen.</li>
+<li>Wenn-dann-Zeilen (Stufe 4) werden gute Patch-Ziele (Entschärfen).</li>
+<li>Neue Stufen-Idee möglich: „Störungen reparieren sich: am Ende jedes Durchlaufs fällt ein Patch weg.“</li>
+</ul>
+<p><strong>Was sich am Code ändert (grob, Größe etwa wie „Mehrere Gegner“, f0136bc)</strong></p>
+<ul>
+<li><code>core/gegner_prog.gd</code>: Zeilen bekommen <code>patches: []</code>; <code>ablauf()</code> trägt sie mit.</li>
+<li><code>core/stoerungen.gd</code> <code>absicht()</code>: Patches ändern Wert und Art der Zeile (Dämpfer, Entschärfen, Ausfall).</li>
+<li><code>core/autokampf.gd</code>: <code>_feind_zug</code> wertet Umleiten, Leck, Schildklau, Haltepunkt aus; <code>_wirken</code> neue Wirkungen
+(<code>ausnutzen</code>, <code>fehlerbericht</code>); Klammer-Bedingung <code>gepatcht</code> in <code>bedingung()</code>; <code>vorschau()</code> rechnet Patches mit.</li>
+<li><code>core/karten.gd</code>/<code>bauplan.gd</code>: neue Bausteine mit <code>patch: {...}</code>; Speicher wie bisher.</li>
+<li><code>core/lauf.gd</code>: <code>_ablegen</code>/<code>zug_ziehen</code>: gelegte Patches bleiben am Gegner (nicht auf die Ablage), nach dem Kampf
+zurück in den Stapel; Laden-Topf.</li>
+<li><code>ui/</code>: Zeilen des Gegner-Programms werden <strong>Ablagestellen</strong> (heute ist „auf Gegner ziehen“ = Ziel: Patches
+brauchen eine eigene, gut sichtbare Leiste unter der Absicht); Pflaster-Zeichen an der Zeile; Absicht zeigt den
+gepatchten Wert.</li>
+<li><code>tools/sim_spieler.gd</code>: <code>moeglich()</code> probiert Patches auf jeder Zeile; Balance neu.</li>
+<li>Tests für jede Patch-Art.</li>
+</ul>
+<p><strong>Risiken</strong></p>
+<ul>
+<li><strong>Platz auf dem Handy:</strong> das Gegner-Programm muss beim Bauen dauernd lesbar sein (heute: Absicht + Antippen).
+Mit 2 Gegnern wird es eng. Lösung: Leiste mit den nächsten 3 Zeilen je Gegner.</li>
+<li><strong>Kurze Kämpfe</strong> (2,9 Züge) machen Patches auf späte Zeilen wertlos. Ohne längere Kämpfe trägt der Weg nicht
+(siehe D1, Punkt 2).</li>
+<li>Dämpfer kann zu stark sein (alles kleindämpfen). Grenze: höchstens 2 Patches je Zeile, Patch-Löscher, Phase 2.</li>
+<li>Neulinge: Patches erst ab Ebene 2 oder Stufe 1 einführen (wie die Klammern heute).</li>
+</ul>
+<h3 id="weg-2-gleicher-takt-beide-programme-auf-einer-uhr">Weg 2: Gleicher Takt (beide Programme auf einer Uhr)</h3>
+<blockquote>
+<p><strong>„Dein Programm und das der Störung laufen auf derselben Uhr. Wer zuerst kommt, gewinnt.“</strong></p>
+</blockquote>
+<p><strong>Prinzip</strong></p>
+<ul>
+<li>Deine Slots sind <strong>Takte</strong> (1 bis 5). Die Zeile der Störung bekommt auch einen Takt: „Schlag 11 <strong>nach Takt 2</strong>“.
+Beim Ausführen laufen beide ineinander: deine Bausteine 1 und 2, dann schlägt die Störung, dann deine 3 bis 5.</li>
+<li>Schild zählt nur, wenn er <strong>vor</strong> dem Schlag steht. Schaden <strong>vor</strong> einem „lädt auf“ kann es <strong>unterbrechen</strong>
+(z. B. 8 Schaden vor dem Takt: die Ladung platzt, der große Schlag danach fällt aus).</li>
+<li><strong>Lücken werden Warten</strong>: eine Lücke ist ein Takt, in dem nichts passiert. Das ist heute eine Bedienhilfe, hier
+wird es ein Werkzeug.</li>
+<li>Gegenseitiger Einfluss: Bausteine mit Takt-Bezug: „vor dem Schlag“, „nach dem Schlag“ (Konter: +4, wenn dein Schild
+hielt), „Schnell“ (läuft in Takt 0), „Bremse“ (schiebt den Takt der Störung um 1 nach hinten), „Nachhall“ (alles
+nach dem Schlag +1). Mit mehr Slots und mehr solchen Bausteinen wird die Uhr zum Rätsel.</li>
+</ul>
+<p><strong>Beispielzug mit Zahlen</strong></p>
+<p>Überspannung (Stufe 0): „lädt auf (nach Takt 3, unterbrechbar mit 8 Schaden)“, nächster Zug „Schlag 11“.
+4 Slots. Hand: Zap (3), Zap (3), Vorstoß (4, nächster zählt als erster), Abblocken (4), Konter (2, nach einem Schlag +4).</p>
+<ul>
+<li><strong>Heute:</strong> Zap, Zap, Vorstoß, Abblocken → 10 Schaden, nächster Zug kommt Schlag 11.</li>
+<li><strong>Gleicher Takt:</strong> Vorstoß (4, BYTE +2 = 6), Zap (3) → 9 Schaden vor Takt 3: <strong>Ladung platzt</strong>, der Schlag 11 im
+nächsten Zug fällt aus. Takt 3 Zap, Takt 4 Abblocken (wird hier nicht gebraucht, besser Konter für später behalten).</li>
+<li>Anderer Zug, Störung „Schlag 11 nach Takt 2“: Abblocken, Abblocken (Schild 8) · Schlag: 3 kommen durch ·
+Zap (3), Konter (2 + 4 = 6) → 9 Schaden. Falsche Reihenfolge (Zaps zuerst): 6 Schaden und 11 durch.</li>
+</ul>
+<p><strong>Was sich am Code ändert (groß)</strong></p>
+<ul>
+<li><code>AutoKampf.runde</code> neu: Programm und Gegner-Zeilen ineinander statt nacheinander; jede Gegner-Zeile mit Takt
+(<code>gegner_prog.gd</code> Kurzschrift z. B. <code>s11@2</code>); Unterbrechen; mehrere Gegner mit verschiedenen Takten.</li>
+<li>Vorschau, Abspielen (Arena-Animation zwischen deinen Zeilen), Bausteine mit 2 Slots (welcher Takt?).</li>
+<li>Sim-Spieler, alle Balance-Zahlen, Tests der Runde.</li>
+</ul>
+<p><strong>Risiken</strong></p>
+<ul>
+<li>Größter Umbau des gelobten Kampfs. Er fühlt sich danach anders an (eher Wildfrost/Into the Breach).</li>
+<li>Bei 2 Gegnern mit zwei Takten wird es unübersichtlich.</li>
+<li>Klammern „falls Schlag kommt“ verlieren an Sinn (der Takt sagt es genauer).</li>
+<li>Das „je mehr Bausteine“ ist hier schwächer: es geht mehr um Reihenfolge als um Zusammenspiel. Eher ein Kniff für
+den Zug als für den Lauf.</li>
+</ul>
+<h3 id="weg-3-kontakte-stecker-zwischen-nachbarn">Weg 3: Kontakte (Stecker zwischen Nachbarn)</h3>
+<blockquote>
+<p><strong>„Jeder Baustein hat oben und unten einen Stecker. Passt er zum Nachbarn, leuchtet ein Kontakt auf.“</strong></p>
+</blockquote>
+<p><strong>Prinzip</strong></p>
+<ul>
+<li>Jeder Baustein hat ein kleines Zeichen <strong>oben</strong> (was er gern über sich hat) und <strong>unten</strong> (was er weitergibt):
+Blitz (Schaden), Schild, Strom. Liegt A direkt über B und passt A unten zu B oben: <strong>Kontakt, B +2</strong>.</li>
+<li>Die Programmspalte bleibt, aber jetzt zählt jede Nachbarschaft. 3 Slots = höchstens 2 Kontakte, 5 Slots = 4.
+Dazu Bausteine, die Kontakte verändern: Verteiler (Kontakt an alle darunter), Lötbrücke (passt immer),
+Netz (+1 je Kontakt im Zug auf alle).</li>
+<li>Die Roboter-Regeln werden <strong>Kontakt-Regeln</strong>: MIRA (gleicher Baustein = doppelter Kontakt), STEP (jeder Kontakt
++1 mehr als der vorige: 2, 3, 4, 5), SYM (oberster und unterster sind auch Nachbarn), XOR (verschiedene Zeichen
+passen auch), BYTE (der erste hat oben immer Kontakt).</li>
+<li>Das ist <strong>Luck be a Landlord / Backpack Hero in einer Programmspalte</strong>. Es ist die einfachste Erfüllung der
+Vision, aber für sich <strong>kein</strong> neuer Satz im Store. (Ähnlich wie Runde-1-Konzepte „Verdrahtet“ und „Steckbrett“.)</li>
+</ul>
+<p><strong>Beispielzug mit Zahlen</strong></p>
+<p>4 Slots. Hand: Abblocken (oben –, unten Blitz), Zap (oben Blitz, unten Blitz), Zap (oben Blitz, unten Strom),
+Dauerstrom (oben Strom), Hieb.</p>
+<ul>
+<li><strong>Heute:</strong> Zap, Zap, Abblocken, Dauerstrom → 6 Schaden, Schild 4, Dauerstrom 2.</li>
+<li><strong>Kontakte:</strong> Abblocken → Zap (Kontakt: 5) → Zap (Kontakt: 5) → Dauerstrom (Kontakt: 4) → <strong>10 Schaden,
+Schild 4, Dauerstrom 4.</strong> Mit STEP: Kontakte +2, +3, +4 → Zap 5, Zap 6, Dauerstrom 6 (+ STEP-Regel).</li>
+</ul>
+<p><strong>Was sich am Code ändert (klein bis mittel)</strong></p>
+<ul>
+<li><code>karten.gd</code>: je Baustein <code>oben</code>/<code>unten</code>; <code>autokampf.gd</code> <code>_regel_ctx</code> zählt Kontakte vor dem Lauf, <code>_wirken</code> addiert;
+Roboter-Regeln umschreiben; <code>baustein_zeile.gd</code> malt Stecker und leuchtende Kontakte; Laden zeigt „+2 Kontakte in
+deinem Stapel“.</li>
+</ul>
+<p><strong>Risiken</strong></p>
+<ul>
+<li>Nur Addieren (+2) wirkt schnell flach; Balatro zeigt, dass Multiplizieren klebt.</li>
+<li>Lösen sich die Kontakte zu leicht, legt man immer gleich; zu schwer, frustriert die Hand.</li>
+<li>Hebt das Spiel nicht vom Genre ab, nur vom „Zap macht immer 3“.</li>
+</ul>
+<h3 id="weg-4-verknüpfen-bausteine-die-zusammen-laufen-wachsen-zusammen">Weg 4: Verknüpfen (Bausteine, die zusammen laufen, wachsen zusammen)</h3>
+<blockquote>
+<p><strong>„Was oft zusammen läuft, wird verknüpft: ziehst du den einen, kommt der andere mit.“</strong></p>
+</blockquote>
+<p><strong>Prinzip</strong></p>
+<ul>
+<li>Nach jedem Sieg darfst du <strong>zwei Bausteine verknüpfen</strong>, die in diesem Kampf direkt untereinander lagen
+(Lötpunkt). Im Stapel sind sie dann ein Paar: ziehst du einen, kommt der Partner mit (zählt nicht gegen die 5).
+Ketten bis 3.</li>
+<li>Liegen Verknüpfte im Programm untereinander, wirken beide <strong>+1 je Verknüpfung in deinem ganzen Stapel</strong> („Netz“).
+Mit 1 Verknüpfung +1, mit 4 schon +4 für jedes Paar: der Stapel wird mit jedem Kampf ein Geflecht.</li>
+<li>Programmier-Bild: <strong>Abhängigkeiten</strong> („import“), aber ohne das Wort. Das gibt es in StS nicht: dort ist jede
+Karte allein im Stapel.</li>
+</ul>
+<p><strong>Beispielzug mit Zahlen</strong></p>
+<p>Stapel mit 3 Verknüpfungen, eine davon <strong>Takten–Hieb</strong>. Du ziehst Takten, Hieb kommt mit.</p>
+<ul>
+<li>Takten → Hieb: Hieb (4 + 3) × 2 = <strong>14</strong> statt 8.</li>
+<li>Zweites Paar Abblocken–Konter in derselben Hand: Abblocken 4 + 3 = 7, Konter (2 + 3) Schaden, (2 + 3) Schild.</li>
+</ul>
+<p><strong>Was sich am Code ändert (mittel)</strong></p>
+<ul>
+<li><code>lauf.gd</code>: Bausteine im Stapel tragen <code>bund</code>-Nummer; <code>zug_ziehen</code> holt Partner; nach dem Sieg Angebot „verknüpfen“
+(neue Station oder Teil des Ladens); <code>_wirken</code> Bonus je Bund. UI: Kettenglied an den Kacheln, Paar zieht sich
+gemeinsam. Sim-Spieler wählt Paare.</li>
+</ul>
+<p><strong>Risiken</strong></p>
+<ul>
+<li>Die Hand wird groß und immer gleich (Konstanz ist stark, Abwechslung leidet).</li>
+<li>Nahe an „Verschmelzen“ (Runde-1-Konzept „Lötstelle“).</li>
+<li>Wirkt im Kampf erst nach mehreren Siegen; der erste Lauf fühlt sich gleich an wie heute.</li>
+</ul>
+<h3 id="vergleich-und-empfehlung">Vergleich und Empfehlung</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th>Weg 1 Debuggen</th>
+<th>Weg 2 Gleicher Takt</th>
+<th>Weg 3 Kontakte</th>
+<th>Weg 4 Verknüpfen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hebt vom StS ab</td>
+<td><strong>stark</strong> (gibt es so nirgends)</td>
+<td>stark</td>
+<td>schwach</td>
+<td>mittel</td>
+</tr>
+<tr>
+<td>Passt zum Thema</td>
+<td><strong>sehr</strong> (Bugs flicken)</td>
+<td>gut (Takt im PC)</td>
+<td>gut (Stecker)</td>
+<td>gut (Lötpunkte)</td>
+</tr>
+<tr>
+<td>Vision „je mehr, desto mehr“</td>
+<td>stark (Patch × Patch × Leser)</td>
+<td>mittel</td>
+<td>stark</td>
+<td>stark</td>
+</tr>
+<tr>
+<td>Zug-Kampf bleibt</td>
+<td>ja, Neues kommt dazu</td>
+<td>verändert ihn</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Leicht zu lernen</td>
+<td>gut (Pflaster auf den großen Schlag)</td>
+<td>mittel</td>
+<td>sehr gut</td>
+<td>gut</td>
+</tr>
+<tr>
+<td>Tiefe</td>
+<td>hoch</td>
+<td>hoch</td>
+<td>mittel</td>
+<td>mittel</td>
+</tr>
+<tr>
+<td>Umbau</td>
+<td>mittel</td>
+<td>groß</td>
+<td>klein–mittel</td>
+<td>mittel</td>
+</tr>
+<tr>
+<td>Nutzt Vorhandenes</td>
+<td>sichtbares Gegner-Programm, Wenn-dann, Phase 2</td>
+<td>Lücken, Absicht</td>
+<td>Roboter-Nachbar-Regeln</td>
+<td>Programmspalte</td>
+</tr>
+</tbody></table></div>
+<p><strong>Empfehlung: Weg 1 „Debuggen“.</strong></p>
+<ul>
+<li>Es ist der einzige Weg mit einem Satz, den kein anderes Deckbuilder-Spiel sagen kann, und er macht aus der
+stärksten eigenen Sache (das ganze Gegner-Programm ist sichtbar) das Herz des Spiels. Bisher <strong>liest</strong> man die
+Störung, danach <strong>bearbeitet</strong> man sie. Das ist Programmieren, ohne dass jemand „Programmieren“ lernen muss.</li>
+<li>Der Zug-Kampf bleibt unberührt: 5 ziehen, legen, Absicht lesen. Neu ist nur ein zweiter Ort zum Ablegen.</li>
+<li>Die Vision wird sichtbar erfüllt: jeder weitere Patch macht alle Leser stärker und kann sich mit dem nächsten
+Patch verbinden.</li>
+<li>Reihenfolge zum Ausprobieren (wie bisher auf einem eigenen Branch):<ol>
+<li>Kämpfe länger machen (D1 Punkt 2), sonst wirkt kein Patch.</li>
+<li>4 Patches (Dämpfer, Umleiten, Haltepunkt, Entschärfen) + 2 Leser (Ausnutzen, Fehlerbericht), ab Ebene 2.</li>
+<li>Sim-Spieler patcht mit; spielen auf dem Pixel.</li>
+<li>Erst wenn es trägt: Patch × Patch, Klammer „falls gepatcht“, Patch-Löscher, Roboter-Fassungen.</li>
+</ol>
+</li>
+<li><strong>Weg 3 „Kontakte“</strong> ist der beste zweite Schritt, falls die eigenen Bausteine danach noch zu sehr allein wirken.
+Nicht beide gleichzeitig bauen.</li>
+<li>Weg 2 nur, wenn Debuggen nicht gefällt: er ist eigen, kostet aber den gelobten Kampf.</li>
+</ul>
+<hr>
+<h3 id="teil-d-weitere-verbesserungen-und-offene-entscheidungen">Teil D: Weitere Verbesserungen und offene Entscheidungen</h3>
+<h3 id="d1-verbesserungen-nach-wichtigkeit">D1 Verbesserungen (nach Wichtigkeit)</h3>
+<ol>
+<li><strong>Laden-Topf ausdünnen und umbauen.</strong> 36 Bausteine, 23 davon allein wirkend, viele fast gleich (Zap/Hieb,
+Abblocken/Panzerplatte, Konter/Stromschild). Ziel etwa 24, fast alle mit einem Bezug (zu Nachbar, Ort, Klammer,
+Patch). Wichtiger als jede neue Idee, weil sonst jede Idee untergeht.</li>
+<li><strong>Kämpfe länger machen.</strong> 2,9 Züge sind zu kurz für Zusammenspiel über Züge. Ziel 5–7 Züge: mehr Leben bei den
+Störungen, dafür weniger Kämpfe je Lauf oder kleinere Schläge; Hitze erst ab Zug 7. Mit dem Sim-Spieler messen
+(<code>zug_sim.gd</code> kann Züge je Kampf ausgeben, das Protokoll hat sie schon).</li>
+<li><strong>Store-Text erneuern</strong> (<code>store/de/listing.md</code>, <code>store/en/</code>). Er beschreibt noch das alte Spiel: „Kampf läuft von
+selbst, nach jeder Runde eine Sache ändern“, 42 Roboter (heute 12 + 5), 19 Störungen mit „lockern, frieren ein,
+verschlucken“ (aus), Überschuss bringt Bits (aus), Multiplikator und Akku (im Laden nicht mehr erreichbar).</li>
+<li><strong>Texte, die lügen</strong>, weil die Elemente aus sind (<code>Typ.AN = false</code>): Flächenbrand zeigt „brennt 3 Züge nach“,
+Kettenblitz (Typ) „die nächsten 2 +2“, beides wirkt nicht (<code>AutoKampf._wirken</code> prüft den Typ, der entfernt ist).
+Entweder aus dem Laden-Topf nehmen oder neu belegen.</li>
+<li><strong>For-Schleife ist zu billig.</strong> Sie kommt über <code>Karten.pool</code> in den Laden, wird zur Klammer „wiederhole 2×“, kostet
+aber 4 Bits statt 7 (<code>Lauf.preis</code> prüft nur die id <code>wiederhole</code>) und kommt schon auf Ebene 1. While-Schleife
+kostet 8 statt 9. Entweder aus dem Topf oder Preis angleichen.</li>
+<li><strong>Balance der Roboter auf Stufe 3–5</strong> (Messung oben): HEXA 100 % auf S3, BYTE/LOOP/GATE/NULL/STEP 25 %; NULL und
+AMP 0 % auf S5. Mit mehr Läufen (20 je Roboter) nachmessen, dann Spannung oder Regelzahl anpassen.</li>
+<li><strong>Relikt-Ebene fehlt.</strong> Kein Lauf fühlt sich durch einen Fund besonders an. Mit Weg 1 könnten das „Werkzeuge“ sein
+(z. B. „jeder Patch +1“, „Patches bleiben 1 Kampf länger“). Klein anfangen: 6–8, nur von Alphas und Bossen.</li>
+<li><strong>Alter Code aufräumen</strong>: Kartenkampf-Reste in <code>lauf.gd</code> (<code>deck</code>, <code>beute</code>, <code>werkbank(nr)</code>, <code>recycling(nr)</code>,
+<code>_angebot_wuerfeln</code>, <code>start_programm</code>, <code>start_lager</code>), Kommentar „nur noch die zwei falls-Klammern“ stimmt nicht
+(wiederhole kommt ab Ebene 2), Karten-Daten der 25 ruhenden Roboter. Macht künftige Umbauten billiger.</li>
+<li><strong>Dauerstrom eigen machen</strong>: er sinkt nie (anders als Gift in StS). Das ist schon ein Unterschied, wird aber nicht
+erzählt. Mit Weg 1 könnte „Dauerstrom auf gepatchter Zeile doppelt“ ihn einbinden.</li>
+</ol>
+<h3 id="d2-offene-entscheidungen">D2 Offene Entscheidungen</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Frage</th>
+<th>Möglichkeiten</th>
+<th>Empfehlung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Welcher Weg?</td>
+<td>1 Debuggen · 2 Gleicher Takt · 3 Kontakte · 4 Verknüpfen</td>
+<td><strong>1 Debuggen</strong> auf eigenem Branch ausprobieren, Weg 3 als möglicher zweiter Schritt</td>
+</tr>
+<tr>
+<td>Länge eines Kampfs</td>
+<td>heute 2,9 Züge · 5–7 Züge</td>
+<td><strong>5–7 Züge</strong>, sonst trägt keine Idee über Züge</td>
+</tr>
+<tr>
+<td>Laden nach jedem Sieg?</td>
+<td>jeder Sieg · nur an Laden-Stationen (wie StS)</td>
+<td><strong>jeder Sieg behalten</strong>, aber kleiner (Beute + 2 Angebote): es ist schneller und schon eigen</td>
+</tr>
+<tr>
+<td>Zwei Gegner je Kampf?</td>
+<td>1–2 · immer 1</td>
+<td><strong>1–2 behalten</strong>, aber mit Weg 1 die Gegner-Leiste kürzen (nächste 3 Zeilen)</td>
+</tr>
+<tr>
+<td>Klammern</td>
+<td>behalten · streichen</td>
+<td><strong>behalten</strong>: sie sind das Programmier-Gefühl. Mit Weg 1 kommt „falls gepatcht“ dazu, eine Klammer, die nicht nur die Absicht liest</td>
+</tr>
+<tr>
+<td>Zwei neue Versuche je Lauf</td>
+<td>2 · 1 · nur auf Stufe 0–1</td>
+<td><strong>auf Stufe 0–2 je 2, ab Stufe 3 einer</strong>: Komfort für Neulinge, Druck für Könner</td>
+</tr>
+<tr>
+<td>Wie viele Roboter?</td>
+<td>12 + 5 · mehr aus Bits &amp; Bolts</td>
+<td><strong>12 + 5 lassen</strong>, bis der Kniff steht; dann Roboter mit Patch-Regel (DEBUG) statt alte zurückholen</td>
+</tr>
+<tr>
+<td>Relikte?</td>
+<td>keine · wenige „Werkzeuge“</td>
+<td><strong>wenige (6–8)</strong>, erst nach dem Kniff, passend zu ihm</td>
+</tr>
+<tr>
+<td>Wo werden Patches eingeführt?</td>
+<td>sofort · Ebene 2 · Stufe 1</td>
+<td><strong>Ebene 2</strong>, im Tutorial noch nicht; ein Patch kommt als feste Beute nach dem ersten Sieg</td>
+</tr>
+<tr>
+<td>Store-Name</td>
+<td>„Bots &amp; Boots: Bausteine“ · mit dem Kniff</td>
+<td>erst nach dem Test entscheiden; mit Weg 1 z. B. Untertitel „Debug den PC“</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="quellen-1">Quellen</h3>
+<p>Recherche am 24.12.2026 (WebSearch). Zahlen und Zitate laut den Seiten zu diesem Zeitpunkt; was Einschätzung ist,
+steht im Text als Lehre oder Urteil.</p>
+<ul>
+<li>Balatro: <a href="https://en.wikipedia.org/wiki/Balatro">Wikipedia</a>, <a href="https://saschb2b.github.io/game-mechanics/games/balatro/jokers">Game Mechanics – Jokers</a>, <a href="https://gamesradar.com/games/roguelike/after-an-unbeatable-year-for-balatro-we-asked-a-professional-poker-player-to-break-down-what-makes-the-indie-roguelike-so-good">GamesRadar</a>, <a href="https://GameSpot.com/reviews/balatro-review-one-more-blind/1900-6418192/">GameSpot</a></li>
+<li>Monster Train: <a href="https://pcgamer.com/monster-train-review">PC Gamer Review</a>, <a href="https://www.softpedia.com/reviews/games/pc/monster-train-review-530377.shtml">Softpedia</a>, <a href="https://cogconnected.com/review/monster-train-review/">COGconnected</a></li>
+<li>Inscryption: <a href="https://pcgamer.com/inscryption-review">PC Gamer</a>, <a href="https://www.gamesradar.com/have-you-tried-building-an-animal-army-fueled-by-dead-squirrels-in-the-madhouse-deckbuilder-inscryption">GamesRadar</a>, <a href="https://www.softpedia.com/reviews/games/pc/inscryption-review-534242.shtml">Softpedia</a></li>
+<li>Cobalt Core: <a href="https://www.pcgamer.com/cobalt-core-review/">PC Gamer Review</a>, <a href="https://turnbasedlovers.com/review/cobalt-core-review">Turn Based Lovers</a>, <a href="https://store.steampowered.com/app/2179850/Cobalt_Core">Steam</a></li>
+<li>Wildfrost: <a href="https://twinfinite.net/2023/04/wildfrost-review/">Twinfinite</a>, <a href="https://primagames.com/featured/wildfrost-review-cold-and-calculating">Prima Games</a>, <a href="https://store.steampowered.com/app/1811990/_Wildfrost">Steam</a></li>
+<li>Dicey Dungeons: <a href="https://en.wikipedia.org/wiki/Dicey_Dungeons">Wikipedia</a>, <a href="https://pcgamer.com/dicey-dungeons-review">PC Gamer</a>, <a href="https://www.gamespot.com/reviews/dicey-dungeons-review/1900-6417267/">GameSpot</a></li>
+<li>Backpack Hero: <a href="https://www.destructoid.com/reviews/review-backpack-hero/">Destructoid</a>, <a href="https://store.steampowered.com/app/1970580">Steam</a>, <a href="https://store.epicgames.com/news/backpack-hero-makes-inventory-management-a-blissful-delight">Epic Games Store</a></li>
+<li>Luck be a Landlord: <a href="https://www.pushsquare.com/reviews/ps4/luck-be-a-landlord">Push Square</a>, <a href="https://www.pocketgamer.com/luck-be-a-landlord/review">Pocket Gamer</a>, <a href="https://store.steampowered.com/app/1404850?l=greek">Steam</a></li>
+<li>Peglin: <a href="https://www.siliconera.com/review-peglin-is-perfect-in-pint-sized-doses/">Siliconera</a>, <a href="https://www.nme.com/features/gaming-features/peglin-is-a-delightful-synthesis-of-peggle-and-murder-3218301">NME</a>, <a href="https://store.steampowered.com/app/1296610/Peglin/">Steam</a></li>
+<li>Slay the Spire 2: <a href="https://thinkygames.com/features/slay-the-spire-2-early-access-review-a-sequel-that-polishes-an-already-pretty-perfect-roguelike-deckbuilder/">Thinky Games</a>, <a href="https://www.pcgamesn.com/slay-the-spire-2/regent-class-mechanics">PCGamesN Regent</a>, <a href="https://www.pcgamer.com/games/card-games/slay-the-spire-2-opinions/">PC Gamer</a></li>
+</ul>
+</main>
+
+
+</body></html>

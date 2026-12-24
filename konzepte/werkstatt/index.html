@@ -1,0 +1,5007 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BABEL Werkstatt Konzept</title>
+
+
+<style>
+@font-face{font-family:VT323;src:url(/babel/fonts/VT323-Regular.woff2) format('woff2');font-display:swap}
+
+:root{color-scheme:dark;--bg:#0A0C10;--fl:#12161D;--fl2:#1B212B;--li:#2E3644;--tx:#ECE4D4;--dim:#9A948A;--am:#FFB000;--rot:#FF5A5A;--gr:#5BE37D;--cy:#5CD6FF;--lila:#B46CFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:VT323,monospace;font-weight:400;line-height:1.05}
+.hero{padding:clamp(28px,4vw,56px) max(5vw,16px);border-bottom:1px solid var(--li);background:linear-gradient(#0f1520,#0A0C10)}
+.in{max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(44px,7vw,76px);color:var(--am);margin:0}
+.hero .sub{font-family:VT323,monospace;font-size:28px;color:var(--cy);margin:4px 0 14px}
+.hero p{font-size:18px;max-width:70ch}
+.hero img{width:100%;height:auto;border:1px solid var(--li);margin-top:18px;display:block}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:18px}
+.kacheln div{background:var(--fl);border:1px solid var(--li);padding:10px 12px}
+.kacheln b{display:block;font-family:VT323,monospace;font-weight:400;font-size:34px;color:var(--am);line-height:1}
+.kacheln span{font-size:14px;color:var(--dim)}
+#doc{padding:10px max(5vw,16px) 60px}
+#doc h2{font-size:clamp(34px,4.5vw,46px);color:var(--am);border-top:1px solid var(--li);padding-top:26px;margin-top:40px}
+#doc h3{font-size:30px;color:var(--cy);margin-top:28px}
+#doc h4{font-size:24px;color:var(--tx)}
+#doc a{color:var(--cy)}
+#doc img{max-width:100%;height:auto;border:1px solid var(--li);display:block;margin:12px 0}
+#doc code{background:var(--fl2);padding:1px 5px;font-size:14px;overflow-wrap:anywhere}
+#doc pre{background:var(--fl);border:1px solid var(--li);padding:12px;overflow-x:auto;font-size:13px;line-height:1.3}
+#doc pre code{background:none;padding:0}
+#doc blockquote{border-left:4px solid var(--am);margin:12px 0;padding:4px 14px;color:var(--tx);background:var(--fl)}
+.tab{overflow-x:auto;margin:12px 0}
+#doc table{border-collapse:collapse;font-size:14px;min-width:100%}
+#doc th{background:var(--fl2);color:var(--am);text-align:left;font-weight:600}
+#doc th,#doc td{border:1px solid var(--li);padding:6px 9px;vertical-align:top}
+#doc tr:nth-child(even) td{background:#0e1117}
+#lade{color:var(--dim);padding:20px 0}
+</style></head><body>
+<nav style="padding:10px max(5vw,16px);font-family:VT323,monospace;font-size:22px"><a style="color:#5CD6FF" href="../">‹ Alle Konzepte</a></nav>
+<header class="hero"><div class="in">
+<h1>BABEL Werkstatt</h1>
+<div class="sub">Gesamtkonzept · Stand 24.12.2026</div>
+<p>Die Werkstatt ist das Zuhause der BABEL-Roboter, tief im alten Tower-PC. Du weckst Roboter aus ihren Kapseln, gibst ihnen Arbeit in den Räumen, schickst sie auf Expeditionen in den PC und reparierst mit dem, was sie herstellen und finden, BABEL Stück für Stück. Gemütlich, jeden Tag ein paar Minuten, und alles aus den anderen BABEL-Spielen kommt hier an.</p>
+<div class="kacheln">
+<div><b>43</b><span>Roboter</span></div><div><b>12</b><span>Räume in 6 Etagen</span></div><div><b>15</b><span>Maschinen</span></div><div><b>28</b><span>Reparaturen in 7 Akten</span></div><div><b>22</b><span>Expeditionsgebiete</span></div><div><b>12</b><span>Feste im PC</span></div><div><b>40</b><span>Erfolge</span></div><div><b>~8</b><span>Wochen bis BABEL hochfährt</span></div>
+</div>
+<img src="bilder/entwurf_a_querschnitt_karte_expedition.jpg" alt="Querschnitt, Roboter-Karte, Expedition">
+</div></header>
+<main id="doc" class="in"><p>Dieses Dokument fasst die Teilkonzepte 00–05 zu <strong>einem</strong> widerspruchsfreien Bauplan zusammen. Wo sich 01–04
+widersprochen haben, gilt die Entscheidung aus 05 (Simulation). Was hier steht, gilt. Die Teilkonzepte bleiben als
+Hintergrund liegen. Was vereinheitlicht oder umbenannt wurde, steht im <strong>Anhang A</strong>.</p>
+<p>App: <code>com.beigel.babelwerkstatt</code> · Repo <code>C:\Dev\BABEL-Werkstatt</code> · Godot 4.7 · Android hochkant · offline · ein Daumen ·
+ohne Ton verständlich · keine Werbung, kein Echtgeld, keine Energie-Bremse.</p>
+<hr>
+<h2 id="inhalt">Inhalt</h2>
+<ol>
+<li><a href="#1-pitch-vision-s%C3%A4ulen-vorbilder-rolle-in-der-reihe">Pitch, Vision, Säulen, Vorbilder, Rolle in der Reihe</a></li>
+<li><a href="#2-welt-ort-ton-byte-und-patch">Welt, Ort, Ton, BYTE und PATCH</a></li>
+<li><a href="#3-spielablauf">Spielablauf</a></li>
+<li><a href="#4-alle-regeln">Alle Regeln</a></li>
+<li><a href="#5-tabellen-mit-endg%C3%BCltigen-zahlen">Tabellen mit endgültigen Zahlen</a></li>
+<li><a href="#6-bildschirme-und-bedienung">Bildschirme und Bedienung</a></li>
+<li><a href="#7-simulation-balance-ziele-risiken">Simulation, Balance-Ziele, Risiken</a></li>
+<li><a href="#8-offene-entscheidungen-f%C3%BCr-den-auftraggeber">Offene Entscheidungen für den Auftraggeber</a></li>
+<li><a href="#9-bauplan-f%C3%BCr-godot">Bauplan für Godot</a></li>
+</ol>
+<ul>
+<li><a href="#anhang-a-vereinheitlicht-und-umbenannt">Anhang A: Vereinheitlicht und umbenannt</a></li>
+<li><a href="#anhang-b-textbausteine-die-unver%C3%A4ndert-aus-den-teilkonzepten-gelten">Anhang B: Textbausteine, die unverändert aus den Teilkonzepten gelten</a></li>
+</ul>
+<hr>
+<h2 id="1-pitch-vision-säulen-vorbilder-rolle-in-der-reihe">1. Pitch, Vision, Säulen, Vorbilder, Rolle in der Reihe</h2>
+<h3 id="11-pitch-ein-satz">1.1 Pitch (ein Satz)</h3>
+<p>Die Werkstatt ist das Zuhause der BABEL-Roboter tief im alten Tower-PC: Du weckst Roboter aus ihren Kapseln, gibst
+ihnen Arbeit in den Räumen des Laufwerksschachts, schickst sie auf Expeditionen durch den PC und reparierst mit dem,
+was sie herstellen und finden, BABEL Stück für Stück, bis er wieder hochfährt.</p>
+<h3 id="12-vision-halbe-seite">1.2 Vision (halbe Seite)</h3>
+<p>Man öffnet die App morgens für zwei Minuten. Ein Druck auf den Rundgang-Knopf, und die Kamera fährt durch den
+warm beleuchteten Querschnitt des PCs: Über Nacht hat das Grobwerk Draht gezogen, OKTA hat alles ins Lager getragen,
+das Team aus dem Netzteil ist mit zwei Gold zurück, ein Brief von Kurt Kondensator steckt im Rohr, und im Lift steht
+eine Kiste aus Bits &amp; Bolts. Fünf, sechs Drücke, alles ist eingesammelt, das Team ist wieder unterwegs. PATCH hat sich
+einen Hocker neben seine Kapsel gewünscht. Man stellt ihn hin, er setzt sich drauf und grinst.</p>
+<p>Abends, mit mehr Zeit, plant man: Die Lötkammer wächst mit einer zweiten zur Doppelhalle zusammen, die Maschinen
+bekommen neue Zweitrezepte, DAEMON kommt neben SHIFT, weil das zusammen am meisten bringt. Dann ist der Kondensator
+fertig, und im ganzen Schacht hört das Licht auf zu flackern. Jede große Reparatur ändert sichtbar etwas: ein Lüfter
+dreht, Farben kommen zurück, BABEL spricht erst Wörter, dann Sätze, dann mit jedem Roboter.</p>
+<p>Nach etwa acht Wochen fährt BABEL vollständig hoch. Danach geht das Spiel ruhig weiter: einrichten, Feste feiern, alle
+Roboter kennenlernen. Wer eine Woche nicht da war, wird begrüßt, nicht bestraft. Nichts verfällt, niemand zieht aus,
+nichts geht kaputt.</p>
+<h3 id="13-säulen">1.3 Säulen</h3>
+<ol>
+<li><strong>Gemütlich ohne Druck.</strong> Kein Verlust, keine Strafe, kein Streak. Alles wartet. Offline läuft alles 3 Tage weiter.</li>
+<li><strong>Sichtbarer Wiederaufbau.</strong> Jede Reparatur ändert das Bild. Der Fortschritt ist BABEL selbst.</li>
+<li><strong>Roboter mit Persönlichkeit.</strong> 37 Crew-Roboter (+5 Gäste, +1 Geheimer) mit Talent, Regel, Lieblingsding,
+Sprüchen, Freundschaften.</li>
+<li><strong>Planen in kleinen Portionen.</strong> Ketten, Räume, Zuteilen. Jeder Akt bringt höchstens eine neue Kette und eine neue
+Art von Entscheidung.</li>
+<li><strong>Zuhause der Reihe.</strong> Die anderen BABEL-Spiele liefern hierher. Die Werkstatt macht aber auch allein Spaß.</li>
+</ol>
+<h3 id="14-vorbilder-vom-auftraggeber-bestätigt">1.4 Vorbilder (vom Auftraggeber bestätigt)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Vorbild</th>
+<th>Übernommen</th>
+<th>Bewusst nicht</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fallout Shelter</strong></td>
+<td>Querschnitt mit Etagen, Bewohner in Räume setzen, Werte je Platz (hier Talente), Räume zusammenwachsen bis 3, Ausbau bis III, Expeditionen laufen ohne App weiter</td>
+<td>Tod, Strahlung, Rush-Mechanik, Bewohnerpflicht in jedem Raum</td>
+</tr>
+<tr>
+<td><strong>My Time at Portia / Sandrock</strong></td>
+<td>Großaufträge aus mehreren Teilaufträgen, Herstellungsketten, die Welt wird sichtbar wieder aufgebaut</td>
+<td>Zeitdruck bei Aufträgen</td>
+</tr>
+<tr>
+<td><strong>Animal Crossing / Neko Atsume</strong></td>
+<td>Persönlichkeit, Freundschaft durch Plaudern und Schenken, Lieblingsdinge, Mitbringsel nach Pause, Andenken, Katalog, Feste</td>
+<td>Bewohner ziehen aus, versteckte Bewertung</td>
+</tr>
+<tr>
+<td><strong>Stardew Valley</strong></td>
+<td>Look und Stimmung (2D-Pixel, 3/4-Draufsicht, warm, viel Kleinzeug), Feste werden am Vortag angekündigt</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>Cozy Grove</strong></td>
+<td>Vorfreude auf die täglichen Anlässe</td>
+<td>Tagesdeckel für den Fortschritt</td>
+</tr>
+</tbody></table></div>
+<h3 id="15-rolle-in-der-babel-reihe">1.5 Rolle in der BABEL-Reihe</h3>
+<ul>
+<li>Die Werkstatt ist die <strong>zentrale App</strong> („Zuhause“). Die anderen Spiele sind „Einsätze“ an anderen Orten im PC:
+Bits &amp; Bolts, Bots &amp; Boots, Amps &amp; Arcs, Echoes &amp; Encores, Lines &amp; Loads.</li>
+<li>Sie <strong>liefern</strong> Teile, seltene Stoffe (begrenzt, nie Gold), Fundstücke, Roboter-Kapseln und Nachrichten über die
+BABEL-Verbindung (<code>addons/babel_link</code>) in den <strong>Lastenlift</strong> im Lager.</li>
+<li>Zurück geht nur <strong>Roboter-Wahl und Kosmetik</strong> (Lacke, Glows, Abzeichen, Deko-Themen). Nie Stärke.</li>
+<li>Die Werkstatt muss <strong>allein</strong> durchspielbar sein. Mit allen Spielen geht es höchstens etwa 30 % schneller
+(gemessen: 17–25 %).</li>
+</ul>
+<hr>
+<h2 id="2-welt-ort-ton-byte-und-patch">2. Welt, Ort, Ton, BYTE und PATCH</h2>
+<h3 id="21-welt">2.1 Welt</h3>
+<p><strong>BABEL</strong> ist ein alter Tower-PC, in dem eine ganze kleine Welt wohnt. Er ist halb kaputt und dämmert vor sich hin.
+Jede BABEL-App spielt an einem Ort in ihm:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ort im PC</th>
+<th>Spiel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Prozessor / Hauptrechner</td>
+<td>Bits &amp; Bolts</td>
+</tr>
+<tr>
+<td>Boot-Weg (BIOS-Chip, Netzteil, Spannungswandler)</td>
+<td>Bots &amp; Boots</td>
+</tr>
+<tr>
+<td>Grafikkarte, Soundkarte, Anschlüsse (Annahme, siehe 8)</td>
+<td>Amps &amp; Arcs</td>
+</tr>
+<tr>
+<td>Lautsprecher, Soundkarte (Annahme)</td>
+<td>Echoes &amp; Encores</td>
+</tr>
+<tr>
+<td>Leiterbahnen und Laufwerke (Flachbandkabel, CD, Festplatte) (Annahme)</td>
+<td>Lines &amp; Loads</td>
+</tr>
+<tr>
+<td><strong>Laufwerksschacht</strong></td>
+<td><strong>BABEL Werkstatt</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="22-der-ort-der-laufwerksschacht">2.2 Der Ort: der Laufwerksschacht</h3>
+<p>Die Werkstatt liegt im Laufwerksschacht. Man sieht ihn im <strong>Querschnitt</strong>: unten das Lager auf dem Gehäuseboden,
+darüber Etage um Etage, getrennt durch grüne Platinen-Decken mit Leiterbahnen (die BABEL-Eigenart). Hinter dem Schacht
+liegt BABELs Innenleben: der große CPU-Lüfter, das Netzteil, RAM-Riegel, ein Bildschirm am BABEL-Pult. Was repariert
+ist, leuchtet. Was kaputt ist, ist dunkel und staubig.</p>
+<h3 id="23-ton">2.3 Ton</h3>
+<ul>
+<li>Trocken, spöttisch, nie verletzend. Am Ende halten alle zusammen (wie in <code>BABEL.md</code>).</li>
+<li>Kurze Sätze, einfache Wörter. Höchstens <strong>ein Satz je Sprechblase</strong> im Einstieg.</li>
+<li>Nie Schuld, nie Vorwurf, nie „du hast uns vergessen“. Wiederkommen wird begrüßt:
+„Da bist du ja. Ich hab nichts angefasst. Fast nichts.“</li>
+</ul>
+<h3 id="24-byte-und-patch">2.4 BYTE und PATCH</h3>
+<ul>
+<li><strong>BYTE</strong> ist von Anfang an wach. Er ist Werkstattleiter, Erzähler und der erste Freund. Er sagt in der Tipp-Zeile, was
+als Nächstes sinnvoll ist, schreibt den „Während du weg warst“-Zettel und kündigt Feste an. Erster Satz:
+„Hallo! Du bist also die Hilfe. Na gut.“ Er kann auf Expeditionen gehen (Talente überall ★★).</li>
+<li><strong>PATCH</strong> ist der erste geweckte Roboter (Kapsel 1, kostet 1 Spule). Fürsorglich, glaubt nicht, dass es hält.
+„Hält schon. Bis es nicht mehr hält.“ Im Start-Intro (<code>ui/werkstatt_intro.gd</code>) springt er an den Einschaltknopf. Im
+Spiel liegt er danach entladen in Kapsel 1: Der Knopf hat BABEL nur halb geweckt, und PATCH ist dabei der Strom
+ausgegangen (Brücke zwischen Intro und Spiel).</li>
+</ul>
+<hr>
+<h2 id="3-spielablauf">3. Spielablauf</h2>
+<h3 id="31-täglicher-besuch-25-min-der-rundgang">3.1 Täglicher Besuch (2–5 min): der Rundgang</h3>
+<p>Ein Druck auf den großen <strong>Rundgang-Knopf</strong> fährt nacheinander zu allem, was wartet. Feste Reihenfolge:</p>
+<ol>
+<li>Alles Fertige einsammeln (Maschinen, Beete, eine Station für alles).</li>
+<li>Expedition zurück: Bericht abholen.</li>
+<li>Expedition neu: „OKTA und LOOP wieder ins Netzteil?“ (ein Druck) oder „Anders“.</li>
+<li>Rohrpost: abgeben oder lesen.</li>
+<li>Lift: Lieferungen auspacken.</li>
+<li>Roboter: Guten Morgen, Wunsch eines Roboters, Gast begrüßen.</li>
+<li>Fehlendes für den großen Auftrag („Wickler starten für die letzte Spule?“, nur wenn sinnvoll).</li>
+</ol>
+<p>Schluss-Karte: BYTE-Spruch, Tagesfoto, ein gemütlicher Vorschlag. Ziel: 5–10 Drücke, 60–120 Sekunden.</p>
+<h3 id="32-längere-sitzung-1530-min">3.2 Längere Sitzung (15–30 min)</h3>
+<p>Räume bauen, ausbauen, zusammenwachsen lassen · Maschinen bauen, aufrüsten, Rezepte umschalten · Roboter neu
+verteilen (Talente, Bänder, Raum-Regeln) · Teams für Expeditionen planen, Ausrüstung bauen · Forschung im Labor ·
+Werkbank-Rätsel · Teile für eine große Reparatur abgeben · einrichten, Fotos.</p>
+<h3 id="33-langfristig-wochen">3.3 Langfristig (Wochen)</h3>
+<ul>
+<li><strong>BABEL reparieren:</strong> 7 Akte, 28 Reparaturen. Gemessen 7,9–8,6 Wochen bei täglichem Besuch nur in der Werkstatt.</li>
+<li><strong>Alle Roboter wecken:</strong> bis Akt I etwa 11–12, bis Akt III etwa 28–29, alle 37 bis Akt VII.</li>
+<li><strong>Einrichten und Sammeln:</strong> Gemütlichkeit, Deko-Katalog, Album, Postkarten, Feste übers Jahr.</li>
+<li><strong>Nach dem Ende:</strong> Wartung (endlos, ruhig), Feste, Sammeln.</li>
+</ul>
+<h3 id="34-die-ersten-30-minuten">3.4 Die ersten 30 Minuten</h3>
+<p>Regeln: ein Satz je Sprechblase, zeigen statt erklären, ab Minute 10 blockiert kein Hinweis mehr. Jeder Schritt endet
+mit etwas Sichtbarem. In den ersten 2 Stunden läuft die <strong>Starthilfe</strong> (alle Maschinen ×4).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Minute</th>
+<th>Schritt</th>
+<th>Was man tut</th>
+<th>Was man sieht / bekommt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0:00</td>
+<td>Kaltstart</td>
+<td>–</td>
+<td>Startzeilen, „BABEL fährt hoch … 0 %“ bleibt hängen. Eine Lampe flackert.</td>
+</tr>
+<tr>
+<td>0:30</td>
+<td>BYTE begrüßt</td>
+<td>antippen</td>
+<td>„Hallo! Du bist also die Hilfe. Na gut.“</td>
+</tr>
+<tr>
+<td>1:00</td>
+<td>Licht an</td>
+<td>Stromkasten im Lager antippen</td>
+<td>Licht im Lager, Schrotthaufen sichtbar. Oranger Starthilfe-Blitz am Stromkasten.</td>
+</tr>
+<tr>
+<td>1:30</td>
+<td>Aufräumen</td>
+<td>Gerümpel im Grobwerk 3× antippen</td>
+<td>Schrott ins Lager, Plätze frei, <strong>erste Spule</strong> liegt im Gerümpel. Erfolg „Aufgeräumt“: Kronkorken-Hocker.</td>
+</tr>
+<tr>
+<td>3:00</td>
+<td>Erste Maschine</td>
+<td>Sortierer bauen (10 Schrott)</td>
+<td>Metall und Kupfer rollen heraus.</td>
+</tr>
+<tr>
+<td>4:00</td>
+<td>Grobwerk</td>
+<td>Stanze, Drahtzieher, Presse</td>
+<td>Schrauben, Draht, Blech.</td>
+</tr>
+<tr>
+<td>6:00</td>
+<td>Lift</td>
+<td>Lift reparieren (3 Blech, 6 Schrauben)</td>
+<td>Lift bringt Schrott, der Raum <strong>Reparatur</strong> öffnet (Liste von BABEL, Werkbank, Bastelbank).</td>
+</tr>
+<tr>
+<td>8:00</td>
+<td>PATCH wecken</td>
+<td>Spule in Kapsel 1 legen</td>
+<td>„Wie lange hab ich geschlafen? Egal. Hier wackelt alles.“ Erinnerungsfoto.</td>
+</tr>
+<tr>
+<td>10:00</td>
+<td>Zuteilen</td>
+<td>PATCH an eine Maschine</td>
+<td>Sie läuft doppelt so schnell („+100 %“). Ab hier keine Pflicht-Hinweise.</td>
+</tr>
+<tr>
+<td>12:00</td>
+<td>Einrichten</td>
+<td>Hocker ins Grobwerk stellen</td>
+<td>PATCH setzt sich drauf. Erster Strich an der Gemütlich-Lampe.</td>
+</tr>
+<tr>
+<td>14:00</td>
+<td>Erste Reparatur</td>
+<td>I-1 Steckkartenkontakte: 16 Draht, 12 Schrauben stückweise abgeben</td>
+<td>Grüne LEDs an der Rückwand. „BABEL fährt hoch … 2 %“. Feinwerk, Labor, Rolltor frei. Foto.</td>
+</tr>
+<tr>
+<td>16:00</td>
+<td>Erste Expedition</td>
+<td>BYTE in den Kabelschacht schicken (Einführung: 2 Etappen, 3 min)</td>
+<td>Kleiner Pfeil zeigt die Strecke.</td>
+</tr>
+<tr>
+<td>17:00</td>
+<td>Neuer Raum</td>
+<td>dritte Kammer auf Etage 1 aufräumen, Feinwerk bauen, Wickler</td>
+<td>Spulen kommen ohne Gerümpel.</td>
+</tr>
+<tr>
+<td>19:00</td>
+<td>Expedition zurück</td>
+<td>Bericht antippen</td>
+<td>Kupfer, Draht, Fundstück <strong>Taschenlampe</strong>: aufstellen oder zerlegen (beides richtig).</td>
+</tr>
+<tr>
+<td>21:00</td>
+<td>Zweite Reparatur</td>
+<td>I-2 Rohrpost-Leitung anfangen</td>
+<td>Draht und Blech liegen schon im Auftrag, Spulen fehlen noch („Zum Wickler“).</td>
+</tr>
+<tr>
+<td>24:00</td>
+<td>Album</td>
+<td>öffnet sich kurz</td>
+<td>Drei Fotos: PATCH erwacht, LEDs an, BYTE zurück aus dem Schacht.</td>
+</tr>
+<tr>
+<td>26:00</td>
+<td>Benachrichtigungen</td>
+<td>einmal Ja/Nein</td>
+<td>„Soll ich Bescheid sagen, wenn eine Expedition zurück ist?“</td>
+</tr>
+<tr>
+<td>28:00</td>
+<td>Ausblick</td>
+<td>–</td>
+<td>Tafel mit 3 Zielen: I-2 fertig (Rohrpost), OKTA wecken (Kapsel 2), Lift ausbauen. Erster Stempel der Besuchskarte.</td>
+</tr>
+<tr>
+<td>30:00</td>
+<td>BYTE</td>
+<td>–</td>
+<td>„Morgen ist der Kasten wieder voll. Oder du bleibst. Ich hab Zeit.“</td>
+</tr>
+</tbody></table></div>
+<h3 id="35-die-erste-woche-täglicher-besuch">3.5 Die erste Woche (täglicher Besuch)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Neu</th>
+<th>Ziel des Tages (freiwillig)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>siehe 3.4; abends zweiter Besuch</td>
+<td>I-2 fertig, erste Rohrpost</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Maschinen liefen über Nacht. I-3: Lift an der BABEL-Verbindung (mit anderen Spielen: erste Kiste). Erster <strong>Tagesbrief</strong>, erster <strong>Gast</strong> (Nachbar aus dem PC).</td>
+<td>OKTA wecken (Träger). I-4 Teile sammeln.</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td><strong>I-4 CPU-Lüfterlager</strong> (erstes Herzstück-Rätsel): Großer Reparaturtag, der Lüfter dreht, Etage 2, Lüftergarten, Labor. Akt I fertig.</td>
+<td>Labor und Garten bauen, Tier II erforschen.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Erster <strong>Wunsch des Tages</strong>, erster <strong>Lift-Fund</strong>, erstes <strong>PC-Wetter</strong>. Netzteil, BIOS-Chip, Chipsatz offen.</td>
+<td>Team ins Netzteil (Gold), zweites Team-Mitglied.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Bastelbank: erste Deko-Rezepte.</td>
+<td>Ein Raum wird „Wohnlich“.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Grafikkarte: HEXA wird gerettet (Etappe 3).</td>
+<td>HEXA wecken (Spule, Chip).</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gast kommt zum zweiten Mal. Wanderhändler für morgen angekündigt.</td>
+<td>Eine Kammer auf Stufe II.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Wanderhändler</strong> und erster <strong>Wochenauftrag</strong>. Besuchskarte voll (bei 7 Besuchen, egal wann). Einmal der BABEL-Lageplan mit den anderen Einsätzen. Akt II etwa fertig (2× täglich) bzw. bei II-3 (1× täglich).</td>
+<td>Kondensator (II-1), Lötkammer.</td>
+</tr>
+</tbody></table></div>
+<p>Bewusst noch nicht in Woche 1: Doppelräume, Tier III und mehr, Reisen über 3 h, Feste (außer das Datum passt).</p>
+<hr>
+<h2 id="4-alle-regeln">4. Alle Regeln</h2>
+<h3 id="41-zeit-tag-offline">4.1 Zeit, Tag, Offline</h3>
+<ul>
+<li>Ein Spieltag beginnt um <strong>5:00 Uhr Ortszeit</strong>. Tagesanlässe, Schwung, Lieferungs-Tagesgrenzen und Freundschafts-
+Grenzen hängen an diesem Tag.</li>
+<li>Die Geräte-Uhr gilt. Zeit läuft nie rückwärts (Schutz aus <code>werk.gd</code>). Wer die Uhr vorstellt, bekommt höchstens die
+3 Tage Offline-Zeit. Keine Strafe.</li>
+<li><strong>Offline:</strong> <code>laufen()</code> rechnet höchstens <strong>3 Tage</strong> nach (grobe Schritte). Danach „döst BABEL“: alles steht, nichts
+verdirbt. Beim Öffnen läuft alles weiter.</li>
+<li><strong>Nie festfahren:</strong><ol>
+<li>Was voll ist, pausiert. Nichts verfällt, nichts geht kaputt, kein Beet welkt, kein Roboter wird traurig.</li>
+<li>Volle Kisten (Bericht, Lieferung, Fundstücke) warten. Überschuss liegt in der <strong>Überlaufkiste</strong> am Rolltor (200,
+Rolltor III: 500) oder im Lift-Rückstau, nie gelöscht.</li>
+<li>Es gibt immer Schrott (Haufen rieselt nach, Lift, Gerümpel), immer einen kurzen freien Weg (Kabelschacht) und
+jede Reparatur verlangt nur Teile, die zu dem Zeitpunkt herstellbar sind.</li>
+<li>Reparaturen nehmen Teile stückweise. Abgegebenes bleibt beim Auftrag.</li>
+<li>Strom fehlt nie ganz: Abschalten geht immer, Strom steigt nur.</li>
+<li>Der Zettel „Während du weg warst“ zeigt, was fertig wurde, was pausierte und <strong>warum</strong> („Blech war voll“).</li>
+</ol>
+</li>
+<li><strong>Starthilfe:</strong> die ersten <strong>2 Stunden Echtzeit</strong> ab Spielstart laufen alle Maschinen ×4 (auch offline). Oranger Blitz
+am Stromkasten. „BYTE hat die Spannung hochgedreht. Nicht nachmachen.“</li>
+</ul>
+<h3 id="42-schacht-etagen-kammern">4.2 Schacht, Etagen, Kammern</h3>
+<ul>
+<li><strong>Raster:</strong> 6 Etagen (0–5) × 3 Kammern = 18 Kammern. Etage 0 ist fest (Lager mit Lift, Reparatur, Rolltor). In den
+Etagen 1–5 liegen <strong>15 Kammern</strong> für baubare Räume. Grobwerk und Ladestation sind auf Etage 1 vorgebaut, die dritte
+Kammer dort ist zugerümpelt.</li>
+<li><strong>Darstellung:</strong> Jede Kammer ist auf dem Bildschirm <strong>volle Breite</strong> (1008×380 px). <strong>Senkrecht wischen = Etagen</strong>
+(Hauptrichtung), <strong>waagerecht wischen = Nachbarkammer derselben Etage</strong> (3 Spalten). Doppelkammer = 2 Bildschirme
+breit, Dreifach = 3. Eine kleine Übersicht (Etagen-Leiste rechts) zeigt alle 18 Kammern als Punkte.</li>
+<li><strong>Etagen öffnen:</strong> Etage 2 mit I-4, Etage 3 mit II-4, Etage 4 mit IV-4, Etage 5 mit VI-4.</li>
+</ul>
+<pre><code>Etage 5   [ frei ][ frei ][ frei ]             ← VI-4 Der Kern
+Etage 4   [ frei ][ frei ][ frei ]             ← IV-4 RAM-Timing
+Etage 3   [ frei ][ frei ][ frei ]             ← II-4 Kabelbaum
+Etage 2   [ frei ][ frei ][ frei ]             ← I-4 CPU-Lüfterlager
+Etage 1   [ Grobwerk ][ Ladestation ][ Gerümpel ]   ← Start
+Etage 0   [ Lager + Lift ][ Reparatur ][ Rolltor ]  ← fest
+</code></pre>
+<ul>
+<li>Ein kleiner Aufzug an der Wand fährt Roboter zwischen den Etagen (nur Bild).</li>
+<li>In den ersten drei Tagen öffnet <strong>höchstens ein neuer Raum je Sitzung</strong> (BYTE kündigt ihn an).</li>
+</ul>
+<h3 id="43-bauen-ausbauen-zusammenwachsen-umbauen">4.3 Bauen, Ausbauen, Zusammenwachsen, Umbauen</h3>
+<ul>
+<li><strong>Bauen:</strong> freie Kammer antippen, Raumart wählen, Kosten zahlen, sofort fertig (gebremst nur über Stoffe).</li>
+<li><strong>Ausbau I → II → III:</strong> sofort fertig. Stufe III braucht den Abschluss eines Akts oder eine bestimmte Reparatur
+(Tabelle 5.1). Ausbau gilt für den ganzen zusammengewachsenen Raum.</li>
+<li><strong>Zusammenwachsen:</strong> Zwei oder drei gleiche Räume <strong>nebeneinander auf einer Etage</strong> wachsen von selbst zusammen.
+Geht für Grobwerk, Feinwerk, Lötkammer, Ladestation, Lüftergarten. Alle anderen Räume gibt es einmal.</li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th>Einzel</th>
+<th>Doppel</th>
+<th>Dreifach</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Maschinenplätze I / II / III</td>
+<td><strong>3 / 4 / 5</strong></td>
+<td><strong>7 / 9 / 11</strong></td>
+<td><strong>11 / 14 / 17</strong></td>
+</tr>
+<tr>
+<td>Möbelplätze I / II / III</td>
+<td><strong>6 / 8 / 10</strong></td>
+<td><strong>10 / 13 / 16</strong></td>
+<td><strong>14 / 18 / 22</strong></td>
+</tr>
+<tr>
+<td>Beete (Lüftergarten) I / II / III</td>
+<td>2 / 3 / 4</td>
+<td>5 / 7 / 9</td>
+<td>8 / 11 / 14</td>
+</tr>
+<tr>
+<td>Ausbau-Kosten</td>
+<td>×1</td>
+<td>×1,6</td>
+<td>×2,2</td>
+</tr>
+<tr>
+<td>Laufband (Fertiges geht von selbst ins Lager)</td>
+<td>nein</td>
+<td>alle 15 min</td>
+<td>alle 5 min</td>
+</tr>
+</tbody></table></div>
+<p>  Regel dahinter: Plätze aller Kammern zusammen, <strong>+1 je angewachsene Kammer</strong>. Die Ölstube hat 8 / 10 / 12 Möbelplätze.
+  Wächst eine Kammer an einen ausgebauten Raum an, bekommt sie dessen Stufe gegen den Kostenunterschied.</p>
+<ul>
+<li><strong>Umbauen ohne Reue:</strong> Abreißen gibt alle Bau- und Ausbaukosten zurück. Maschinen kommen als Kiste ins Lager und
+behalten ihr Tier. Fehlt beim Umbau Platz, baut der Spieler sie woanders wieder auf. Keine Wartezeit, keine Strafe.</li>
+</ul>
+<h3 id="44-stoffe-lager-maschinen-rezepte">4.4 Stoffe, Lager, Maschinen, Rezepte</h3>
+<ul>
+<li><strong>30 Stoffe</strong> in Stufen (Tabelle 5.2). <strong>Seltene Stoffe</strong> sind genau vier: <strong>Gold, Quarz, Glimmer, Seltenerde</strong>. Sie
+kommen nur aus Expeditionen, Lieferungen (nie Gold), Rohrpost-Päckchen und Fundstücken (Gold nur über das
+Steckernetzteil an der Werkbank).</li>
+<li><strong>Maschinen</strong> stehen auf Maschinenplätzen in Hallen (Grobwerk, Feinwerk, Lötkammer, Speicherkammer, Lackiererei).
+Sie nehmen Zutaten aus dem Lager. Fertiges wartet an der Maschine (bis 20 Stück), bis man es antippt, ein Träger es
+holt oder das Laufband es bringt.</li>
+<li><strong>Strom:</strong> Jede eingeschaltete Maschine braucht 1 Anschluss. Start <strong>5</strong>, <strong>+1 je Reparatur</strong> (28), <strong>+1 je Kühler</strong>
+(höchstens 4), FUSE +1/+2 im eigenen Raum. Ende etwa 37–39.</li>
+<li><strong>Halbvoll-Regel:</strong> Eine Maschine pausiert, wenn ihr Produkt halb im Lager ist. Ausnahmen, die bis ganz voll laufen:
+seltene Stoffe, Motor, Chip, Steuerplatine, Taktkristall, Lack, Kühler. <strong>Staub zählt als Produkt</strong> des Sortierers:
+Er läuft weiter, solange Staub unter halb voll ist. Überschuss eines Nebenprodukts hält eine Maschine nie an.</li>
+<li><strong>Tiers I–VI</strong> je Maschine: erforschen im Labor (einmal), aufrüsten je Maschine. Höchstes Tier = geschaffte Akte + 1.
+II Tempo ×1,5 · III Zweitrezept (mit Blauplan, umschaltbar) · IV Menge je Lauf ×2 · V Tempo ×2 (statt ×1,5) ·
+VI festes Nebenprodukt alle N Läufe (kein Zufall, nie ein seltener Stoff) · VI braucht zusätzlich den <strong>Meisterbrief</strong>.</li>
+<li><strong>Blaupläne:</strong> aus Expeditionen (Erstfund sicher) und aus Splittern (3 Splitter = nächster fehlender Plan). Labor
+wertet sie aus (Material, keine Zeit).</li>
+<li>Raum-Ausbau gibt <strong>Plätze</strong>, Tiers geben <strong>Können</strong>, Roboter geben <strong>Tempo und Sonderwirkung</strong>. Sie zählen nicht
+doppelt.</li>
+</ul>
+<h3 id="45-garten-wasser-kühler-lift-schrotthaufen">4.5 Garten, Wasser, Kühler, Lift, Schrotthaufen</h3>
+<ul>
+<li><strong>Lüftergarten</strong> (ab I-4): Beete. Säen kostet <strong>5 Staub + 2 Wasser</strong> (Saat). Reifes wartet, nach der Ernte wird von
+selbst nachgesät, wenn Saat da ist. Nichts geht ein. Pflanzen siehe 5.4.</li>
+<li><strong>Kondenswasser:</strong> 3 je Stunde ab I-4 (tropft vom Lüfter).</li>
+<li><strong>Kühlerbank:</strong> 6 Moos + 4 Blech + 2 Kugellager → 1 Kühler. Eingebaut: Strom +1 (höchstens 4). Oder als Teil für VI-3.</li>
+<li><strong>Lift:</strong> Reparatur 3 Blech + 6 Schrauben. Stufe 1 bringt <strong>30 Schrott/h</strong>, jede Stufe ×1,5 (Stufe 5 ≈ 150/h).
+Er bringt auch die Lieferkisten.</li>
+<li><strong>Schrotthaufen</strong> im Lager: rieselt 6 Schrott/h nach (bis 30), Antippen gibt 3. Immer, auch ohne Lift.</li>
+<li><strong>Gerümpel</strong> je Kammer (3–6 Haufen): Antippen gibt Schrott und öffnet die Kammer.</li>
+</ul>
+<h3 id="46-roboter">4.6 Roboter</h3>
+<p><strong>Wer:</strong> 37 Crew-Roboter (alle allein in der Werkstatt erreichbar), 5 Geheime als Gäste (UNI, REX, LUNA, DUO, LILY),
+1 Werkstatt-Geheimer (Platz 43). Wege der Crew: <strong>1 wach ab Start</strong> (BYTE), <strong>8 in Kapseln</strong> in der Ladestation,
+<strong>28 verschollen</strong> auf Expeditionen.</p>
+<p><strong>Wecken:</strong> Teile in die Kapsel legen (Tabelle 5.5). Gerettete kommen von der Expedition in eine Kapsel und werden dort
+geweckt. Ist ein Crew-Roboter in einem anderen BABEL-Spiel schon frei, kommt seine Kapsel mit dem Lift (höchstens eine
+je Tag). Wecken kostet dann dasselbe. Geheime kosten nur 1 Spule (schon woanders erspielt), sobald ihr Spiel sie meldet.</p>
+<p><strong>Kapselwand:</strong> Jeder geweckte Roboter hat seine eigene Kapsel (keine Obergrenze). Die Ladestation-Stufe bestimmt die
+<strong>Ladezeit</strong>.</p>
+<h4 id="461-talente-und-plätze">4.6.1 Talente und Plätze</h4>
+<p>Fünf Talente, jeder Roboter hat ein Haupttalent ★★★, ein Nebentalent ★★, sonst ★. Jeder Platz zeigt ein Talent-Symbol.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Talent</th>
+<th>Symbol</th>
+<th>Plätze</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Kraft (K)</strong></td>
+<td>Faust</td>
+<td>Sortierer, Stanze, Presse, Lift</td>
+</tr>
+<tr>
+<td><strong>Feinarbeit (F)</strong></td>
+<td>Pinzette</td>
+<td>Drahtzieher, Wickler, Drehbank, Spritzguss, Lötstation, Kristallzieher, Lackmischer, Werkbank</td>
+</tr>
+<tr>
+<td><strong>Ordnung (O)</strong></td>
+<td>Kiste</td>
+<td>Träger, Lagerwart, Rohrpost</td>
+</tr>
+<tr>
+<td><strong>Köpfchen (Kö)</strong></td>
+<td>Glühbirne</td>
+<td>Montagetisch, Magnetisierer, Chipfräse, Bestücker, Datenschreiber, Labor-Tisch, Chef-Platz</td>
+</tr>
+<tr>
+<td><strong>Pflege (P)</strong></td>
+<td>Gießkanne</td>
+<td>Ladebank, Beete (Gärtner), Kapsel-Pfleger</td>
+</tr>
+</tbody></table></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Platz</th>
+<th>★ / ★★ / ★★★</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Maschine</td>
+<td>Tempo +25 % / +50 % / +100 %</td>
+</tr>
+<tr>
+<td>Lift</td>
+<td>Schrott +25 % / +50 % / +100 %</td>
+</tr>
+<tr>
+<td>Träger (Lager)</td>
+<td>holt alles Fertige alle 60 / 30 / 15 s</td>
+</tr>
+<tr>
+<td>Lagerwart</td>
+<td>Lager +5 % / +10 % / +15 %</td>
+</tr>
+<tr>
+<td>Rohrpost</td>
+<td>Lohn +25 % / +50 % / +100 %</td>
+</tr>
+<tr>
+<td>Werkbank</td>
+<td>flickt ein Fundstück selbst in 60 / 40 / 30 min (Beute wie 1 Stern)</td>
+</tr>
+<tr>
+<td>Labor-Tisch</td>
+<td>Forschung −10 % / −20 % / −30 % Material</td>
+</tr>
+<tr>
+<td>Chef-Platz (in jedem Raum ab Stufe II)</td>
+<td>alle anderen im Raum +5 %; in der Reparatur zusätzlich große Reparaturen −5 % / −10 % / −15 % Teile (nie Gold)</td>
+</tr>
+<tr>
+<td>Ladebank</td>
+<td>Angeschlagene heilen in 20 / 15 / 10 min (statt 30); Werte-Ausbau −10 % / −20 % / −30 %</td>
+</tr>
+<tr>
+<td>Beete (Gärtner)</td>
+<td>wachsen +25 % / +50 % / +100 %</td>
+</tr>
+</tbody></table></div>
+<p><strong>Eine Maschine, ein Roboter.</strong> Ausnahmen nur per Regel: SYM (zu zweit an einer), DUO und DAEMON III (zwei Maschinen).
+<strong>Regeln kommen zum Talent dazu</strong> (z. B. GATE: Lagerwart ★★★ +15 % und Regel +25 %).</p>
+<h4 id="462-tempo-und-boni-stapelung-endgültig">4.6.2 Tempo und Boni-Stapelung (endgültig)</h4>
+<pre><code>Tempo = 1 × (1 + Summe aller Boni, höchstens +200 %) × Tier-Tempo × Starthilfe
+</code></pre>
+<ul>
+<li><strong>Ohne Roboter: ×1</strong> (offene Entscheidung 8.4: ×0,5).</li>
+<li><strong>In die Summe</strong> gehen: Talent (+25/+50/+100 %; DAEMON doppelt), Schwung (+20 %), <strong>bestes</strong> Band des Roboters zu
+jemandem im selben Raum (Kumpel +10 %, Freunde und Beste Freunde +20 %), Eingespielt (+15 %), Zuhause (+10 %), Chef
+(+5 %, ROOT +15/+25 %), Raum- und Nachbar-Regeln (CHROMA, CLUMP, SHIFT, QUAD, QUBIT …).</li>
+<li><strong>Deckel +200 %</strong> (also höchstens ×3). Ohne Sonderregeln kommt man auf höchstens +165 %.</li>
+<li><strong>Danach als Faktor:</strong> Tier-Tempo (I ×1, II–IV ×1,5, V–VI ×2), Starthilfe (×4). Raum-Vorteile der Stufe III
+wirken auf Zeit oder Menge einzelner Rezepte (Ölbad, Rauchabzug, Staubfang, Daten ×1,5), nicht auf die Summe.</li>
+<li><strong>Während der Roboter lädt</strong>, läuft die Maschine mit ×1 (ohne Boni).</li>
+<li>Anzeige: eine Zahl am Platz („+145 %“), beim Ziehen über jedem freien Platz.</li>
+</ul>
+<h4 id="463-ladung-selbstversorgung">4.6.3 Ladung (Selbstversorgung)</h4>
+<ul>
+<li>0–100. Arbeit kostet <strong>10 je Stunde</strong>. Bei <strong>15</strong> geht der Roboter von selbst in seine Kapsel, lädt
+<strong>60 / 45 / 30 min</strong> (Ladestation I / II / III), Raum „Gemütlich“ −25 %, VOLT halbiert. Danach zurück an denselben
+Platz.</li>
+<li>Keine Warnung, keine Meldung. Balken auf der Roboterkarte, „Zzz“-Wölkchen im Raum.</li>
+<li>Auf Expedition zählt der Wert Akku, nicht die Ladung. Wer heimkommt, ist voll.</li>
+</ul>
+<h4 id="464-laune">4.6.4 Laune</h4>
+<p><strong>Kein Wert.</strong> Nur das Gesicht und der Gang zeigen Freude (Lieblingsraum, Freund daneben, Schwung). Nie Trauer, nie
+rot, nie Warnung. Die Roboterkarte zeigt statt einer Laune-Leiste ein Stimmungs-Wort (munter, zufrieden, verschlafen).</p>
+<h4 id="465-schwung-guten-morgen">4.6.5 Schwung (Guten Morgen)</h4>
+<p>Einmal je Spieltag ab 5 Uhr in der Ladestation „Guten Morgen“ antippen (ein Tipp für alle): alle wachen Roboter
+<strong>+20 % für 8 h</strong> (VOLT: 24 h, VOLT III: +30 %) und +1 Freundschaft. Verpasst = nur ohne Bonus. Nach einer Pause von
+3 Tagen oder mehr hält der erste Schwung 24 h.</p>
+<h4 id="466-freundschaft-spieler-und-roboter">4.6.6 Freundschaft (Spieler und Roboter)</h4>
+<p>Steigt nur, sinkt nie. Höchstens <strong>8 Punkte je Tag und Roboter</strong> (Wunsch des Tages zählt darüber hinaus).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Anlass</th>
+<th>Punkte</th>
+<th>Wie oft</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Guten Morgen</td>
+<td>+1</td>
+<td>1×/Tag</td>
+</tr>
+<tr>
+<td>Antippen und plaudern</td>
+<td>+1</td>
+<td>1×/Tag</td>
+</tr>
+<tr>
+<td>Lieblingsding schenken</td>
+<td>+3 (Lieblingskategorie +1, sonst 0 und ein Witz)</td>
+<td>1 Geschenk/Tag</td>
+</tr>
+<tr>
+<td>Arbeit im Lieblingsraum</td>
+<td>+1 je 4 h</td>
+<td>höchstens +2/Tag</td>
+</tr>
+<tr>
+<td>Expeditionsbericht abgeholt</td>
+<td>+2</td>
+<td>je Reise</td>
+</tr>
+<tr>
+<td>Wunsch des Tages erfüllt</td>
+<td>+5</td>
+<td>wenn einer da ist</td>
+</tr>
+</tbody></table></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Herz</th>
+<th>Punkte</th>
+<th>Belohnung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>10</td>
+<td>Spitzname, neue Sprüche</td>
+</tr>
+<tr>
+<td>2</td>
+<td>30</td>
+<td>Erinnerungsfoto, Lieblingskategorie wird bekannt</td>
+</tr>
+<tr>
+<td>3</td>
+<td>60</td>
+<td><strong>Regel Stufe II</strong> (Zahl ×1,5, gerundet)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>100</td>
+<td>Andenken (Deko nur von ihm), Lack-Vorschlag</td>
+</tr>
+<tr>
+<td>5</td>
+<td>150</td>
+<td><strong>Regel Stufe III</strong>, Kapselschmuck, goldene Album-Seite</td>
+</tr>
+</tbody></table></div>
+<p>BYTE: neu Geweckte starten mit 1 Herz.</p>
+<h4 id="467-bänder-roboter-und-roboter">4.6.7 Bänder (Roboter und Roboter)</h4>
+<p>Gemeinsame Zeit im <strong>selben Raum</strong> (im selben Expeditionsteam doppelt). Bänder sinken nie.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Zeit</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bekannt</td>
+<td>4 h</td>
+<td>erstes Gespräch</td>
+</tr>
+<tr>
+<td>Kumpel</td>
+<td>24 h</td>
+<td>+10 % im selben Raum</td>
+</tr>
+<tr>
+<td>Freunde</td>
+<td>72 h</td>
+<td>+20 % im selben Raum; im Team einmal je Reise Wert +1, wenn eine Etappe sonst gelb wäre; Erinnerungsfoto</td>
+</tr>
+<tr>
+<td>Beste Freunde</td>
+<td>150 h, je Roboter nur einer</td>
+<td>wie Freunde, dazu Doppelrahmen-Foto</td>
+</tr>
+</tbody></table></div>
+<p><strong>Lieblingspaare</strong> wachsen doppelt so schnell und haben eigene Gespräche (Liste 5.5.3).
+<strong>Eingespielt:</strong> sind alle Plätze eines Raums belegt und ist jedes Paar dort mindestens Kumpel: goldener Rahmen, alle
+dort +15 %.</p>
+<h4 id="468-eine-woche-nicht-da">4.6.8 Eine Woche nicht da</h4>
+<p>Nachgerechnet werden 3 Tage, dann döst BABEL. Freundschaft, Bänder, Herzen bleiben. „Da bist du ja“-Szene: Jeder
+Roboter ab 1 Herz hat <strong>ein Mitbringsel</strong> (kleiner Stoff, Deko oder Foto, nie selten). Expeditionen auf „Wiederholen“
+liefen bis zu 3 Tage. Rohrpost, Wünsche, Beete warten. Das Tagebuch erzählt drei kleine Geschichten. Ab 3 Tagen Pause
+gibt es die <strong>Willkommenskiste</strong> (4.13).</p>
+<h3 id="47-expeditionen">4.7 Expeditionen</h3>
+<p><strong>Ablauf (am Rolltor):</strong> Gebiet wählen → Team (der erste Roboter führt und bestimmt die Art) → Ausrüstung (eine je
+Roboter) → Vorschau aller Etappen mit Farbe → Losschicken. Die Reise steht beim Losschicken fest (fester Zufall).
+<strong>Zurückrufen</strong> jederzeit, alles Gefundene bleibt. <strong>Bericht</strong> am Rolltor: Beute, Tagebuch, Gerettete.</p>
+<p><strong>Rolltor-Stufen:</strong> I: 1 Team zu 2 Robotern · II (nach Akt II): 2 Teams zu 2 · III (nach Akt III): 3 Teams zu 3.</p>
+<p><strong>Werte:</strong> Akku, Panzer, Greifer, Sensor (1–5; Ladebank, Tabelle 5.8). Team-Wert = höchster Wert im Team.
+Reichweite = Akku + 1 Etappen (vorsichtig −1). Kiste = Summe Greifer × 2 Sorten.</p>
+<p><strong>Etappen-Farbe:</strong> fehlt 0 = grün, fehlt 1 = gelb, fehlt 2+ = rot (Umkehr). Ab Ring 5 gibt es Doppel-Etappen (zwei
+Hindernisse, beide müssen passen). Manche Roboter gehen durch ein Hindernis einfach durch (Tabelle 5.7).</p>
+<p><strong>Arten:</strong> vorsichtig (eine Etappe Reserve, dreht bei Gelb um) · gierig (Zufallsfund doppelt, geht bei Gelb durch,
+kommt angeschlagen heim) · flink (25 % schneller, kein Heimweg, bei Gelb halb-halb).</p>
+<p><strong>Kein Tod, kein Verlust.</strong> Rot = Umkehr. Angeschlagen = 30 min in der Kapsel oder Flicken (2 Schrauben + 1 Draht).
+Ausrüstung ist nach der Reise verbraucht.</p>
+<p><strong>Dauer:</strong> fest je Gebiet (15 min bis 8 h), Takt je Etappe = Dauer ÷ (1,5 × Etappen), Heimweg = halber Hinweg. HEXA
+halbiert die Dauer, flink −25 %. <strong>Wiederholen</strong> schickt das Team nach jedem Bericht von selbst wieder los (offline bis
+3 Tage). In der Expeditions-Ansicht wählt man, <strong>wie lange wiederholt wird</strong>: 1 Reise · 4 h · 8 h · bis ich rufe.</p>
+<p><strong>Funde (endgültig, 05):</strong></p>
+<ul>
+<li><strong>Seltene Stoffe je Stunde unterwegs.</strong> Jedes Gebiet hat feste Raten je Tag ununterbrochener Reise für ein Team aus
+einem Roboter (Tabelle 5.6.2, Ring-Faktor eingerechnet). Jeder weitere Roboter im Team +25 %, HEXA im Team +25 %. Die
+Reisedauer ist egal, häufiges Umschalten bringt nichts extra.</li>
+<li>Schafft ein Team nicht alle Etappen (Umkehr), gibt es die Rate <strong>anteilig</strong> (geschaffte ÷ alle Etappen).</li>
+<li><strong>Gewöhnliche Funde je Stunde:</strong> Ring 0–1 ~12, Ring 2–3 ~15, Ring 4–6 ~15–20 Teile/h; knappe Teile (Magnet, Chip,
+Motor, Lötzinn) 0,1–1/h (Tabelle 5.6.2). Gierig: Zufallsanteil doppelt.</li>
+<li><strong>Fundstücke:</strong> höchstens <strong>1 je Tag</strong> aus allen Expeditionen zusammen (Fundstück-Kiste 5, Reparatur II: 8).</li>
+<li><strong>Blaupläne:</strong> ab Etappe 3 der nächste fehlende Plan des Gebiets (bis alle gefunden sind).</li>
+<li><strong>Deko:</strong> die erste Reise bis zur markierten Etappe bringt sie sicher, danach höchstens 1 Deko-Fund je Tag.</li>
+<li><strong>Schlafende Roboter</strong> liegen an einer festen Etappe. Erreicht das Team sie, kommt der Roboter mit. PING zeigt sie
+vorher. Ohne PING steht „Hier funkt etwas …“, sobald man das Gebiet betritt.</li>
+<li>Volle Kiste: Überschuss in die Überlaufkiste.</li>
+</ul>
+<p><strong>Tagebuch:</strong> eine Zeile je Etappe, eine kleine Geschichte je Bericht (1–3 Sätze, nie zweimal hintereinander).</p>
+<h3 id="48-reparaturliste-von-babel">4.8 Reparaturliste von BABEL</h3>
+<ul>
+<li><strong>7 Akte</strong>, je <strong>3 Reparaturen + 1 Herzstück</strong>, zusammen <strong>28</strong>. Jede Reparatur hat 2–4 Teilaufträge.</li>
+<li><strong>Stückweise Abgabe:</strong> Fortschrittsbalken am BABEL-Pult. Abgegebenes bleibt beim Auftrag. Bis zu 1 angeheftete
+Reparatur (Reparatur III: 2) zeigt das Pult groß.</li>
+<li>Die 3 Reparaturen eines Akts sind frei wählbar. Das <strong>Herzstück</strong> kommt zuletzt und braucht ein <strong>Werkbank-Rätsel</strong>
+(„Leitungen drehen“, <code>core/leitungen.gd</code>). Beim Öffnen werden seine Teile zur Seite gelegt.</li>
+<li><strong>Jede</strong> Reparatur: Strom +1 und eine <strong>sichtbare Änderung</strong>. Ein abgeschlossener Akt ist ein <strong>Großer
+Reparaturtag</strong> (alle versammeln sich, Foto, Akten-Plakette).</li>
+<li><strong>Prolog</strong> (nicht auf der Liste): Licht an · Grobwerk aufräumen · Sortierer, Stanze, Drahtzieher, Presse · Lift
+reparieren · PATCH wecken.</li>
+<li><strong>Nach dem Ende: Wartung.</strong> Alle 2 Tage ein Wartungsauftrag (z. B. 20 Moos, 10 Öl), Lohn Lacke, Möbel, Splitter, ab und
+zu ein seltener Stoff. Keine Pflicht.</li>
+</ul>
+<h3 id="49-werkbank-fundstücke-bastelbank">4.9 Werkbank, Fundstücke, Bastelbank</h3>
+<ul>
+<li><strong>Fundstücke</strong> kommen in die Fundstück-Kiste. Man kann sie <strong>aufstellen</strong> (Deko, zählt im Katalog), <strong>reparieren</strong>
+(Rätsel, Beute nach Sternen: 1 Stern ×1, 2 ×1,5, 3 ×2) oder <strong>zerlegen</strong> (1/3 der Beute, ERROR 2/3). Ein
+aufgestelltes Stück kann später noch zerlegt werden. Der Werkbank-Roboter flickt selbst (Beute wie 1 Stern).</li>
+<li>Rätselgröße nach Stufe: 1 = 4×4, 2 = 5×5, 3 = 6×6 Kacheln. Herzstück-Rätsel sind eigene, größere Rätsel.</li>
+<li><strong>Bastelbank</strong> (Station in der Reparatur, ab Start): baut Deko aus normalen Stoffen. Rezepte kommen aus Rohrpost,
+Funden, Gästen und Forschung. Alles, was man einmal hatte, lässt sich hier <strong>nachbauen</strong> (Katalog).</li>
+</ul>
+<h3 id="410-rohrpost">4.10 Rohrpost</h3>
+<ul>
+<li>Ab <strong>I-2</strong>. Am <strong>Rohrpost-Brett</strong> (Reparatur) hängen bis <strong>3 Briefe</strong> (Reparatur III: 4). <strong>Alle 3 Stunden</strong> kommt
+ein Brief, wenn Platz ist (ASKI: alle 1,5 h und zwei zur Wahl). Offline höchstens bis das Brett voll ist.</li>
+<li>Briefe <strong>verfallen nie</strong>. Ablehnen kostet nichts, dann kommt nach 30 min ein neuer.</li>
+<li><strong>Größen</strong> (Mischung 50 / 35 / 15 %), verlangt wird nur, was schon herstellbar ist:</li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Größe</th>
+<th>Bedarf</th>
+<th>Lohn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kärtchen</td>
+<td>10–20 min Herstellung, Grobwerk-Teile</td>
+<td>Stoffe im Wert ×1,5, 1 Stempel</td>
+</tr>
+<tr>
+<td>Brief</td>
+<td>1–2 h, Teile aus Feinwerk/Lötkammer</td>
+<td>Stoffe ×1,5 oder Fundstück oder Deko, 2 Stempel</td>
+</tr>
+<tr>
+<td>Päckchen</td>
+<td>3–6 h oder 1–2 seltene Stoffe</td>
+<td><strong>genau 1 seltener Stoff</strong> (nie Gold) oder Blauplan-Splitter, 3 Stempel</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>SORT</strong> am Rohrpost-Platz gibt Kärtchen und Briefe von selbst ab, auch offline, <strong>Päckchen nicht</strong>.</li>
+<li><strong>Stempel</strong> füllen das Rohrpost-Album: je 10 Stempel eine Seite → Möbel, Deko oder Lack.</li>
+<li><strong>Freundschaft zu Bewohnern:</strong> 1 Herz je 3 erfüllte Wünsche des Absenders, höchstens 5. Bei 3 Herzen schickt er seine
+<strong>Briefkette</strong> (falls er eine hat, 6 Ketten). Ab IV-4 schreibt BABEL selbst.</li>
+<li><strong>Tagesbrief:</strong> zusätzlich ein besonderer Brief je Tag mit einem Stück Geschichte und Deko-Lohn, in einem eigenen Fach
+(bis 3 warten). Zählt nicht gegen das Brett.</li>
+<li><strong>Wochenauftrag:</strong> eine große Rohrpost mit 3 Teilen, erster an Tag 7, danach montags. 7 Tage Zeit, danach kommt
+einfach ein neuer. Lohn: seltene Deko oder Blauplan-Splitter.</li>
+<li>Tagesbilanz bei täglichem Besuch: 3–6 Briefe.</li>
+</ul>
+<h3 id="411-lieferungen-der-anderen-spiele">4.11 Lieferungen der anderen Spiele</h3>
+<ul>
+<li>Ab <strong>I-3</strong> (vorher wird gesammelt, nichts geht verloren). Ankunft als <strong>Tageskiste</strong> im Lastenlift, Antippen packt aus.</li>
+<li><strong>Grenzen (endgültig, 05):</strong></li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Grenze</th>
+<th>Wert</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Teile je Spiel und Tag</td>
+<td><strong>25</strong></td>
+</tr>
+<tr>
+<td>Teile aller Spiele je Tag</td>
+<td><strong>100</strong></td>
+</tr>
+<tr>
+<td>Seltene Stoffe</td>
+<td><strong>1 je Spiel, höchstens 2 je Tag</strong>, <strong>nie Gold</strong></td>
+</tr>
+<tr>
+<td>Fundstück</td>
+<td>je Spiel <strong>jeden 4. Tag</strong>, höchstens 2 je Tag</td>
+</tr>
+<tr>
+<td>Roboter-Kapsel</td>
+<td>höchstens 1 je Tag (Crew-Roboter, die im anderen Spiel frei sind)</td>
+</tr>
+<tr>
+<td>Lastenlift</td>
+<td>fasst <strong>1 Tageskiste</strong> (Lager III: <strong>2</strong>). Weitere Tage warten im <strong>Rückstau</strong> und kommen nach dem Auspacken</td>
+</tr>
+<tr>
+<td>MORSE</td>
+<td>je Spiel +4 Teile, gesamt +20 (III: +8 / +40)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Gebucht wird nur der Unterschied zum letzten Stand (keine Doppelzählung), gerecht reihum über die Spiele.</li>
+<li>Was ein Spiel liefert, entscheidet das Spiel nach seinen Erfolgen. Die Werkstatt bucht nur.</li>
+<li><strong>Nie Pflicht:</strong> Jeder Stoff ist in der Werkstatt herstellbar oder auffindbar.</li>
+<li>Zurück gehen nur Roboter-Wahl und Kosmetik. <strong>Kein Werbe-Link, kein Store-Knopf.</strong></li>
+</ul>
+<h3 id="412-deko-und-gemütlichkeit">4.12 Deko und Gemütlichkeit</h3>
+<ul>
+<li>Jede Kammer hat <strong>Möbelplätze</strong> (4.3). <strong>Einrichten-Modus:</strong> Fach antippen = nehmen, Feld antippen = hinstellen (oder
+ziehen), zweiter Tipp dreht. Kostenlos umstellbar, zurück in die Truhe.</li>
+<li><strong>Gemütlichkeit je Raum</strong>, sichtbar als Lampe mit Strichen und 8 Segmenten im Einrichten-Modus:</li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Bedingung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Schlicht</td>
+<td>nichts</td>
+<td>keine (kein Malus, kein Wort wie „ungemütlich“)</td>
+</tr>
+<tr>
+<td>Wohnlich</td>
+<td>2 verschiedene Stücke</td>
+<td>Roboter reden öfter (Sprechblasen)</td>
+</tr>
+<tr>
+<td>Gemütlich</td>
+<td>5 verschiedene, davon 1 Licht</td>
+<td>Ladezeit −25 %; Gäste setzen sich hierher</td>
+</tr>
+<tr>
+<td>Zuhause</td>
+<td>8 verschiedene, davon 1 Lieblingsding eines Roboters, der hier arbeitet oder hier seinen Lieblingsraum hat</td>
+<td><strong>+10 % Tempo</strong> für alle im Raum (in der Boni-Summe), mehr Erinnerungsfotos</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Es zählen <strong>verschiedene</strong> Stücke, die Position ist egal. Bedingungen stehen offen am Raum („Noch 1 Licht bis
+Gemütlich“). „Zuhause“ geht ab Ausbau II einer Einzelkammer. PIXA: Deko zählt in ihrem Raum doppelt.</li>
+<li><strong>Woher Deko:</strong> Bastelbank (Hauptweg), Fundstücke aufstellen, Expedition, Feste, Rohrpost/Wunsch/Wochenauftrag,
+Wanderhändler, Gast-Andenken, andere BABEL-Spiele (immer auch mit Werkstatt-Weg), Erfolge.</li>
+<li><strong>Lackierplatz</strong> (Möbel, ab Start): Roboter groß in der Mitte, zwei Wischreihen Lack und Glow (wie <code>BABEL.md</code>).
+Die <strong>Lackiererei</strong> (V-1) stellt den Stoff Lack her und macht neue Lacke (Glanzlacke).</li>
+<li><strong>Fotos:</strong> Fotoknopf (Bild einfrieren, Ausschnitt, Rahmen, Sticker), Teilen über Android (freiwillig). Erinnerungen
+macht das Spiel selbst (Wecken, Herz 2 und 5, Freunde, erste Rettung, Rekorde, Akt fertig, Feste). 300 eigene Fotos.</li>
+</ul>
+<h3 id="413-tägliche-und-wöchentliche-anlässe">4.13 Tägliche und wöchentliche Anlässe</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Anlass</th>
+<th>Takt</th>
+<th>Wenn man fehlt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rohrpost</td>
+<td>alle 3 h</td>
+<td>Brett voll, wartet</td>
+</tr>
+<tr>
+<td>Tagesbrief</td>
+<td>1/Tag</td>
+<td>bis 3 warten</td>
+</tr>
+<tr>
+<td>Gast des Tages</td>
+<td>1/Tag</td>
+<td>Postkarte + Geschenk im Briefkasten, Besuch zählt</td>
+</tr>
+<tr>
+<td>Wunsch des Tages</td>
+<td>1/Tag, höchstens 3 offen; ist einer 3 Tage offen, kommt erst dann ein neuer</td>
+<td>bleibt stehen</td>
+</tr>
+<tr>
+<td>Lift-Fund</td>
+<td>1/Tag: Fundstück (nie Steckernetzteil), Deko oder Splitter</td>
+<td>Fundkiste sammelt bis 3</td>
+</tr>
+<tr>
+<td>PC-Wetter</td>
+<td>1/Tag: Ruhig, Staubig, Warm, Feucht, Zugig</td>
+<td>nichts</td>
+</tr>
+<tr>
+<td>Wochenauftrag</td>
+<td>wöchentlich</td>
+<td>kommt neu</td>
+</tr>
+<tr>
+<td>Wanderhändler</td>
+<td>1 Tag je Woche, am Vortag angekündigt; 6 Waren gegen Bauteile, höchstens 1 seltener Stoff (nie Gold)</td>
+<td>Karte im Briefkasten, 1 Ware nachbestellbar</td>
+</tr>
+<tr>
+<td>Fotothema</td>
+<td>wöchentlich, freiwillig</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Wochenrückblick</td>
+<td>sonntags, Tagebuchseite</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Besuchskarte</td>
+<td>7 Felder, ein Stempel je Besuchstag, <strong>Lücken löschen nichts</strong>; voll = Deko-Gutschein (1 aus 3)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Willkommenskiste</td>
+<td>ab 3 Tagen Pause, wächst bis Tag 7 (Deko, gewöhnliche Stoffe, nie selten)</td>
+<td>–</td>
+</tr>
+</tbody></table></div>
+<p><strong>PC-Wetter-Wirkungen</strong> (nur Kleinigkeiten): Feucht = Beete +10 %; Staubig = Lift bringt +2 Staub/h; Zugig = Lüftergang
++10 % gewöhnliche Funde; Warm und Ruhig = nur Bild.</p>
+<p><strong>Gäste:</strong> Ein Roboter, mit dem man in einem anderen BABEL-Spiel gespielt hat, besucht die Werkstatt. Ohne andere Spiele
+kommen Nachbarn aus dem PC (Rohrpost-Absender, noch schlafende Roboter, der Wanderhändler). Ablauf: erscheint am Lift,
+geht in den gemütlichsten Raum, setzt sich, 1–2 Sätze, kleiner Wunsch. Bleibt bis zum Tageswechsel. Nach 3, 6, 10
+Besuchen ein Andenken.</p>
+<p><strong>Jahreszeiten</strong> folgen den echten Monaten (Nordhalbkugel, in den Einstellungen umstellbar). Sie ändern nur Licht,
+Garten-Bild, Staub und Sprüche: Frühjahrsputz (März–Mai), Lüftersommer (Juni–Aug.), Staubherbst (Sept.–Nov.),
+Frostbit (Dez.–Feb.).</p>
+<h3 id="414-feste">4.14 Feste</h3>
+<p>12 Feste + Wecktage (Tabelle 5.11). Regeln: ein Tag oder ein Wochenende, Deko danach noch <strong>3 Tage</strong> abholbar, jedes
+Jahr wieder, verpasste Fest-Deko steht im Katalog und lässt sich später nachbauen, ein paar Minuten, keine Punkte, keine
+Ranglisten, Ankündigung am Vortag (Tafel + Brief). Feste laufen ab Spielstart nach Kalender. An Festtagen ist das
+Fest-Gebiet <strong>Frontblende</strong> offen.</p>
+<h3 id="415-meta-babel-fährt-hoch-sammlungen-erfolge">4.15 Meta: „BABEL fährt hoch“, Sammlungen, Erfolge</h3>
+<ul>
+<li><strong>Startbildschirm</strong> wie PC-Hochfahren: Zeilen „RAM ……… OK“, Balken „BABEL fährt hoch … 37 %“, wegtippbar nach 1 s.</li>
+<li><strong>Anteile:</strong> Reparaturliste 70 % (je Reparatur 2,5 %) · Räume geöffnet und ausgebaut 10 % · Crew geweckt 10 % ·
+Gebiete ganz erkundet 10 %. Sinkt nie. Geheime und Abzeichen anderer Spiele zählen nicht.</li>
+<li><strong>VII-4</strong> ist das Ende der Geschichte (Abspann mit allen Robotern und Bewohnern). <strong>100 %</strong> ist das
+Vollständig-Ziel (Erfolg „Hochgefahren“, Kupferlack + Kupferglut, kleines Fest).</li>
+<li>Die anderen Spiele erscheinen als zusätzliche Lichter um den Balken, nicht im %.</li>
+<li><strong>Sammlungen:</strong> Roboter-Album (alle 43 Plätze, Umrisse mit Fundort), Deko-Katalog, Tagebuch (Kapitel je Akt),
+Fundstück-Vitrine, Postkarten, Fotoalbum, Rohrpost-Album.</li>
+<li><strong>Erfolge:</strong> 40, nur Kosmetik, alle allein erreichbar, auch über Google Play Spiele (freiwillig) (Tabelle 5.13).</li>
+<li><strong>Lacke und Glows</strong> wie <code>BABEL.md</code> (gleiche Liste in allen Spielen, Lack und Glow getrennt, alles geteilt).
+Werkstatt-Meisterlack <strong>Kupferlack</strong> + <strong>Kupferglut</strong>.</li>
+</ul>
+<h3 id="416-benachrichtigungen-alle-freiwillig">4.16 Benachrichtigungen (alle freiwillig)</h3>
+<ul>
+<li>Beim ersten Start <strong>aus</strong>. Einmal gefragt, nach der ersten Expedition (Minute 26). Jede Art einzeln schaltbar.</li>
+</ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Standard nach „Ja“</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Expedition zurück</td>
+<td>an</td>
+</tr>
+<tr>
+<td>Fest beginnt (morgens, einmal)</td>
+<td>an</td>
+</tr>
+<tr>
+<td>Lager voll (höchstens 1× am Tag)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td>Lieferung im Lift</td>
+<td>aus</td>
+</tr>
+<tr>
+<td>Gast da</td>
+<td>aus</td>
+</tr>
+<tr>
+<td>Rohrpost voll</td>
+<td>aus</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Höchstens <strong>2 je Tag</strong> (Expedition zurück ausgenommen, aber gebündelt: „Expedition zurück und 7 Sachen fertig“), nie
+in der Ruhezeit (Standard 21–8 Uhr), nach 7 Tagen ohne Öffnen gar keine mehr. Bei „Wiederholen“ meldet nur das Ende,
+nicht jede Runde.</li>
+<li>Text im Ton der Roboter, <strong>nie Schuld</strong>. Antippen öffnet die App im Rundgang.</li>
+</ul>
+<hr>
+<h2 id="5-tabellen-mit-endgültigen-zahlen">5. Tabellen mit endgültigen Zahlen</h2>
+<h3 id="51-räume-12">5.1 Räume (12)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Raum</th>
+<th>Aufgabe</th>
+<th>Plätze Stufe I (Einzel)</th>
+<th>Mehrfach</th>
+<th>Frei ab</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Lager</strong> (fest, Etage 0)</td>
+<td>Vorrat, Schrotthaufen, Lastenlift</td>
+<td>Lift (K), Lagerwart (O), Träger (O); Mö 6</td>
+<td>nein</td>
+<td>Start (Licht an)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Reparatur</strong> (fest)</td>
+<td>BABEL-Pult, Werkbank, Bastelbank, Rohrpost-Brett</td>
+<td>Werkbank (F), Rohrpost (O), ab II Chef-Platz (Kö); Mö 6</td>
+<td>nein</td>
+<td>Lift repariert</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Rolltor</strong> (fest)</td>
+<td>Expeditionen, Ausrüstungsbank, Überlaufkiste</td>
+<td>Team-Bank; Mö 6</td>
+<td>nein</td>
+<td>I-1</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Grobwerk</strong></td>
+<td>Sortierer, Stanze, Drahtzieher, Presse</td>
+<td>3 Maschinen; Mö 6</td>
+<td>ja</td>
+<td>Start (vorgebaut)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Ladestation</strong></td>
+<td>Kapselwand, Guten Morgen, Ladebank</td>
+<td>Ladebank (P), Kapsel-Pfleger (P); Mö 6</td>
+<td>ja</td>
+<td>Start (vorgebaut), Kapseln ab erster Spule</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Feinwerk</strong></td>
+<td>Wickler, Drehbank, Montagetisch, Spritzguss</td>
+<td>3 Maschinen; Mö 6</td>
+<td>ja</td>
+<td>I-1</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Labor</strong></td>
+<td>Forschung, Blauplan-Tafel</td>
+<td>Labor-Tisch (Kö); Mö 6</td>
+<td>nein</td>
+<td>I-1 (Kammer erst mit Etage 2, also I-4)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Lüftergarten</strong></td>
+<td>Beete, Kühlerbank, Kondenswasser</td>
+<td>2 Beete, Gärtner (P); Mö 6</td>
+<td>ja</td>
+<td>I-4</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Lötkammer</strong></td>
+<td>Lötstation, Magnetisierer, Chipfräse, Bestücker</td>
+<td>3 Maschinen; Mö 6</td>
+<td>ja</td>
+<td>II-1</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Ölstube</strong></td>
+<td>Ruheraum: wer keine Arbeit hat, ruht, redet, schließt Bänder</td>
+<td>4 Sitzplätze; Mö 8</td>
+<td>nein</td>
+<td>III-4</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Speicherkammer</strong></td>
+<td>Datenschreiber, Kristallzieher; zeigt BABELs Erinnerungen</td>
+<td>3 Maschinen; Mö 6</td>
+<td>nein</td>
+<td>IV-3</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Lackiererei</strong></td>
+<td>Lackmischer, Lackierkabine</td>
+<td>1 Lackmischer (+1 je Stufe), 1 Kabine; Mö 6</td>
+<td>nein</td>
+<td>V-1</td>
+</tr>
+</tbody></table></div>
+<p>Platzbedarf bei gutem Ausbau: 14 der 15 Kammern. Zum Ende ist genug Platz für alles.</p>
+<p><strong>Bau- und Ausbaukosten (Einzelkammer)</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Raum</th>
+<th>Bauen (I)</th>
+<th>Ausbau II</th>
+<th>Ausbau III (Bedingung)</th>
+<th>Wirkung II</th>
+<th>Wirkung III</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lager</td>
+<td>fest</td>
+<td>40 Blech, 60 Schrauben, 6 Spulen (nach Akt I)</td>
+<td>80 Blech, 20 Kugellager, 4 Motoren (ab II-2)</td>
+<td>Grenzen ×1,5</td>
+<td>Grenzen ×2,25; Lift fasst 2 Tageskisten</td>
+</tr>
+<tr>
+<td>Reparatur</td>
+<td>fest</td>
+<td>20 Blech, 10 Spulen</td>
+<td>10 Steuerplatinen, 20 Kabel (ab IV-1)</td>
+<td>Fundstück-Kiste 8, Werkbank 2 Fundstücke gleichzeitig</td>
+<td>2 angeheftete Reparaturen; Brett 4</td>
+</tr>
+<tr>
+<td>Rolltor</td>
+<td>10 Blech, 10 Draht</td>
+<td>30 Blech, 10 Kugellager, 4 Spulen (nach Akt II)</td>
+<td>6 Motoren, 20 Kabel, 6 Gold (nach Akt III)</td>
+<td>2. Team</td>
+<td>3. Team, 3 Roboter je Team; Überlaufkiste 500</td>
+</tr>
+<tr>
+<td>Grobwerk</td>
+<td>20 Metall, 10 Schrauben</td>
+<td>20 Blech, 30 Schrauben, 6 Spulen</td>
+<td>30 Blech, 15 Kugellager, 4 Motoren (nach Akt II)</td>
+<td>+1 Platz</td>
+<td>+1 Platz; Staubfang: Staub ×2</td>
+</tr>
+<tr>
+<td>Ladestation</td>
+<td>vorgebaut</td>
+<td>20 Blech, 8 Spulen</td>
+<td>4 Motoren, 10 Kabel (nach Akt III)</td>
+<td>Ladezeit 45 min</td>
+<td>Ladezeit 30 min; Werte-Ausbau −20 %</td>
+</tr>
+<tr>
+<td>Feinwerk</td>
+<td>20 Blech, 20 Schrauben</td>
+<td>30 Blech, 10 Kugellager</td>
+<td>20 Kabel, 6 Motoren (nach Akt III)</td>
+<td>+1 Platz</td>
+<td>+1 Platz; Ölbad: Kugellager-Rezepte −20 % Zeit</td>
+</tr>
+<tr>
+<td>Labor</td>
+<td>15 Blech, 10 Draht</td>
+<td>20 Spulen, 10 Kugellager</td>
+<td>10 Chips, 20 Daten (nach Akt IV)</td>
+<td>2 Blaupläne auf einmal</td>
+<td>Forschung −20 %; zeigt, wo Blaupläne liegen</td>
+</tr>
+<tr>
+<td>Lüftergarten</td>
+<td><strong>10 Blech, 20 Staub</strong></td>
+<td>20 Blech, 10 Kunststoff</td>
+<td>40 Kunststoff, 10 Kabel (nach Akt III)</td>
+<td>+1 Beet, Wasser ×1,5</td>
+<td>+1 Beet; Pflanzen −15 % Zeit</td>
+</tr>
+<tr>
+<td>Lötkammer</td>
+<td>30 Blech, 10 Spulen</td>
+<td>20 Kugellager, 10 Lötzinn</td>
+<td>10 Steuerplatinen, 4 Glimmer (ab V-3)</td>
+<td>+1 Platz</td>
+<td>+1 Platz; Rauchabzug: Lötzinn-Rezepte −25 % Zeit</td>
+</tr>
+<tr>
+<td>Ölstube</td>
+<td>20 Blech, 20 Kunststoff, 10 Öl</td>
+<td>30 Kunststoff, 20 Öl</td>
+<td>20 Lack, 10 Moos (nach Akt V)</td>
+<td>6 Sitze, Mö 10</td>
+<td>8 Sitze, Mö 12; Ruhende laden doppelt schnell</td>
+</tr>
+<tr>
+<td>Speicherkammer</td>
+<td>20 Chips, 30 Kabel</td>
+<td>10 Taktkristalle, 20 Kabel</td>
+<td>6 Steuerplatinen, 10 Glimmer (ab V-3)</td>
+<td>+1 Platz</td>
+<td>+1 Platz; Daten ×1,5</td>
+</tr>
+<tr>
+<td>Lackiererei</td>
+<td>30 Kunststoff, 20 Öl, 10 Farbe</td>
+<td>10 Lack, 10 Glimmer</td>
+<td>20 Lack, 6 Motoren (ab VI-1)</td>
+<td>+1 Lackmischer, 2. Kabine</td>
+<td>+1 Lackmischer; Glanzlacke</td>
+</tr>
+</tbody></table></div>
+<p><strong>Lift:</strong> Reparatur 3 Blech, 6 Schrauben. Stufe 2: 30 Blech, 60 Schrauben, 8 Spulen · Stufe 3: 60 Blech, 30 Spulen,
+15 Kugellager · Stufe 4: 120 Blech, 45 Kugellager, 3 Magnete · Stufe 5: 90 Kugellager, 9 Magnete, 2 Chips.
+Schrott/h: 30 / 45 / 68 / 101 / 152.</p>
+<p>STEP senkt alle Ausbauten (Räume, Lift, Beete, Rolltor) um 20 % (III: 35 %).</p>
+<h3 id="52-stoffe-30-und-lager-grenzen">5.2 Stoffe (30) und Lager-Grenzen</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Stoffe</th>
+<th>Woher</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 Rohstoffe</td>
+<td>Schrott, Staub, Kondenswasser, Farbe</td>
+<td>Lift, Haufen, Gerümpel; Staub vom Sortierer; Wasser vom Lüfter; Farbe aus der Farbblume</td>
+</tr>
+<tr>
+<td>1 Grundstoffe</td>
+<td>Metall, Kupfer, Kunststoff</td>
+<td>Sortierer (Kunststoff ab Sortierer III oder Spritzguss)</td>
+</tr>
+<tr>
+<td>2 Halbzeug</td>
+<td>Draht, Schrauben, Blech, Kabel, Platine</td>
+<td>Grobwerk (Kabel, Platine = Zweitrezepte)</td>
+</tr>
+<tr>
+<td>3 Teile</td>
+<td>Spule, Kugellager, Lötzinn, Magnet</td>
+<td>Feinwerk, Lötkammer, Lötlilie</td>
+</tr>
+<tr>
+<td>4 Baugruppen</td>
+<td>Motor, Chip, Wärmeleitpaste, Kühler</td>
+<td>Feinwerk, Lötkammer, Spritzguss III, Kühlerbank</td>
+</tr>
+<tr>
+<td>5 Feinteile</td>
+<td>Steuerplatine, Daten, Taktkristall, Lack</td>
+<td>Lötkammer, Speicherkammer, Lackiererei</td>
+</tr>
+<tr>
+<td>Garten</td>
+<td>Moos, Öl</td>
+<td>Beete</td>
+</tr>
+<tr>
+<td><strong>Selten</strong></td>
+<td><strong>Gold, Quarz, Glimmer, Seltenerde</strong></td>
+<td>Expeditionen, Lieferungen (nie Gold), Päckchen, Steckernetzteil (Gold)</td>
+</tr>
+</tbody></table></div>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stoff</th>
+<th>Lager I</th>
+<th>II (×1,5)</th>
+<th>III (×2,25)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Schrott</td>
+<td>500</td>
+<td>750</td>
+<td>1125</td>
+</tr>
+<tr>
+<td>Metall</td>
+<td>400</td>
+<td>600</td>
+<td>900</td>
+</tr>
+<tr>
+<td>Kupfer, Draht, Schrauben</td>
+<td>300</td>
+<td>450</td>
+<td>675</td>
+</tr>
+<tr>
+<td>Staub</td>
+<td>200</td>
+<td>300</td>
+<td>450</td>
+</tr>
+<tr>
+<td>Kunststoff, Kabel, Daten</td>
+<td>200</td>
+<td>300</td>
+<td>450</td>
+</tr>
+<tr>
+<td>Blech, Platine</td>
+<td>150</td>
+<td>225</td>
+<td>340</td>
+</tr>
+<tr>
+<td>Spule, Kugellager</td>
+<td>100</td>
+<td>150</td>
+<td>225</td>
+</tr>
+<tr>
+<td>Moos</td>
+<td>80</td>
+<td>120</td>
+<td>180</td>
+</tr>
+<tr>
+<td>Öl</td>
+<td>60</td>
+<td>90</td>
+<td>135</td>
+</tr>
+<tr>
+<td>Lötzinn, Chip, Wärmeleitpaste</td>
+<td>50</td>
+<td>75</td>
+<td>110</td>
+</tr>
+<tr>
+<td>Wasser, Magnet, Farbe</td>
+<td>30</td>
+<td>45</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Motor</td>
+<td>25</td>
+<td>40</td>
+<td>55</td>
+</tr>
+<tr>
+<td>Lack, Steuerplatine, Taktkristall</td>
+<td>20</td>
+<td>30</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Kühler</td>
+<td>10</td>
+<td>15</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>60</td>
+<td>90</td>
+<td>135</td>
+</tr>
+<tr>
+<td>Quarz, Glimmer, Seltenerde</td>
+<td>40</td>
+<td>60</td>
+<td>90</td>
+</tr>
+</tbody></table></div>
+<p>Leitlinie: Das Lager reicht für etwa 16 Stunden Lauf. GATE als Lagerwart +25 % (III +50 %).</p>
+<h3 id="53-maschinen-15-und-rezepte">5.3 Maschinen (15) und Rezepte</h3>
+<p><strong>Grundrezepte (Tier I, ohne Roboter)</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Maschine</th>
+<th>Raum</th>
+<th>Talent</th>
+<th>Baukosten</th>
+<th>Ein → Aus</th>
+<th>Dauer</th>
+<th>je h</th>
+<th>Frei ab</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sortierer</td>
+<td>Grobwerk</td>
+<td>K</td>
+<td>10 Schrott</td>
+<td>2 Schrott → 2 Metall, 1 Kupfer (+1 Staub jeder 2. Lauf)</td>
+<td>4 min</td>
+<td>30 Metall, 15 Kupfer</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>Stanze</td>
+<td>Grobwerk</td>
+<td>K</td>
+<td>6 Metall</td>
+<td>1 Metall → 2 Schrauben</td>
+<td>4 min</td>
+<td>30 Schrauben</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>Drahtzieher</td>
+<td>Grobwerk</td>
+<td>F</td>
+<td>6 Metall</td>
+<td>1 Kupfer → 2 Draht</td>
+<td>4 min</td>
+<td>30 Draht</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>Presse</td>
+<td>Grobwerk</td>
+<td>K</td>
+<td>8 Metall, 4 Schrauben</td>
+<td>3 Metall → 1 Blech</td>
+<td>6 min</td>
+<td>10 Blech</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>Wickler</td>
+<td>Feinwerk</td>
+<td>F</td>
+<td>6 Metall, 2 Blech</td>
+<td>3 Draht + 1 Blech → 1 Spule</td>
+<td>10 min</td>
+<td>6 Spulen</td>
+<td>I-1</td>
+</tr>
+<tr>
+<td>Drehbank</td>
+<td>Feinwerk</td>
+<td>F</td>
+<td>4 Blech, 8 Schrauben</td>
+<td>2 Metall + 2 Schrauben → 1 Kugellager</td>
+<td>10 min</td>
+<td>6 Kugellager</td>
+<td>I-1</td>
+</tr>
+<tr>
+<td>Montagetisch</td>
+<td>Feinwerk</td>
+<td>Kö</td>
+<td>20 Blech, 8 Kugellager, 8 Spulen</td>
+<td>2 Spulen + 1 Kugellager + 1 Magnet → 1 Motor</td>
+<td>40 min</td>
+<td>1,5 Motoren</td>
+<td>I-4</td>
+</tr>
+<tr>
+<td>Spritzguss</td>
+<td>Feinwerk</td>
+<td>F</td>
+<td>20 Blech, 6 Kugellager</td>
+<td>2 Staub + 1 Öl → 2 Kunststoff</td>
+<td>15 min</td>
+<td>8 Kunststoff</td>
+<td>III-3</td>
+</tr>
+<tr>
+<td>Lötstation</td>
+<td>Lötkammer</td>
+<td>F</td>
+<td>12 Metall, 4 Blech + Blauplan</td>
+<td>2 Draht + 1 Kupfer → 1 Lötzinn</td>
+<td>20 min</td>
+<td>3 Lötzinn</td>
+<td>II-1</td>
+</tr>
+<tr>
+<td>Magnetisierer</td>
+<td>Lötkammer</td>
+<td>Kö</td>
+<td>8 Blech, 8 Spulen + Blauplan</td>
+<td>1 Spule + 2 Metall → 1 Magnet</td>
+<td>40 min</td>
+<td>1,5 Magnete</td>
+<td>II-1</td>
+</tr>
+<tr>
+<td>Chipfräse</td>
+<td>Lötkammer</td>
+<td>Kö</td>
+<td>12 Blech, 8 Kugellager, 4 Lötzinn + Blauplan</td>
+<td>1 Quarz + 1 Lötzinn + 1 Blech → 2 Chips</td>
+<td>60 min</td>
+<td>2 Chips</td>
+<td>III-1</td>
+</tr>
+<tr>
+<td>Bestücker</td>
+<td>Lötkammer</td>
+<td>Kö</td>
+<td>20 Kabel, 6 Motoren</td>
+<td>1 Platine + 2 Chips + 2 Lötzinn → 1 Steuerplatine</td>
+<td>60 min</td>
+<td>1</td>
+<td>IV-2</td>
+</tr>
+<tr>
+<td>Datenschreiber</td>
+<td>Speicherkammer</td>
+<td>Kö</td>
+<td>10 Chips, 20 Kabel</td>
+<td>1 Chip → 6 Daten</td>
+<td>30 min</td>
+<td>12 Daten</td>
+<td>IV-3</td>
+</tr>
+<tr>
+<td>Kristallzieher</td>
+<td>Speicherkammer</td>
+<td>F</td>
+<td>6 Motoren, 4 Quarz</td>
+<td>1 Quarz + 2 Draht → 1 Taktkristall</td>
+<td>90 min</td>
+<td>0,7</td>
+<td>IV-3</td>
+</tr>
+<tr>
+<td>Lackmischer</td>
+<td>Lackiererei</td>
+<td>F</td>
+<td>20 Kunststoff, 10 Kugellager</td>
+<td>1 Öl + 2 Staub + 1 Farbe → 1 Lack</td>
+<td>30 min</td>
+<td>2 Lack</td>
+<td>V-1</td>
+</tr>
+</tbody></table></div>
+<p><strong>Zweitrezepte (12, ab Tier III mit Blauplan „<maschine> III“, umschaltbar)</maschine></strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Maschine III</th>
+<th>Ein → Aus</th>
+<th>Dauer</th>
+<th>Blauplan von</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sortierer III</td>
+<td>2 Schrott → <strong>1 Metall</strong>, 1 Kupfer, 1 Kunststoff, 1 Staub</td>
+<td>4 min</td>
+<td>Lüftergang, Netzteil</td>
+</tr>
+<tr>
+<td>Drahtzieher III</td>
+<td>2 Draht + 1 Kunststoff → 2 Kabel</td>
+<td>5 min</td>
+<td>Steckkarten, Chipsatz</td>
+</tr>
+<tr>
+<td>Stanze III</td>
+<td>1 Kupfer + 1 Kunststoff → 1 Platine</td>
+<td>6 min</td>
+<td>Chipsatz, Netzteil</td>
+</tr>
+<tr>
+<td>Presse III</td>
+<td>4 Schrott → 1 Blech</td>
+<td>6 min</td>
+<td>BIOS-Chip, Netzteil</td>
+</tr>
+<tr>
+<td>Wickler III</td>
+<td>1 Kabel + 1 Blech → 1 Spule</td>
+<td>6 min</td>
+<td>Lüftergang</td>
+</tr>
+<tr>
+<td>Drehbank III</td>
+<td>3 Metall + 1 Kunststoff → 2 Kugellager</td>
+<td>10 min</td>
+<td>Grafikkarte</td>
+</tr>
+<tr>
+<td>Montagetisch III</td>
+<td>3 Spulen + 1 Kugellager + 1 Kunststoff → 1 Motor (ohne Magnet)</td>
+<td>60 min</td>
+<td>Spannungswandler, Netzteil</td>
+</tr>
+<tr>
+<td>Lötstation III</td>
+<td>1 Kupfer + 1 Staub → 1 Lötzinn</td>
+<td>25 min</td>
+<td>Flachbandkabel</td>
+</tr>
+<tr>
+<td>Magnetisierer III</td>
+<td>1 Seltenerde + 2 Metall → 3 Magnete</td>
+<td>30 min</td>
+<td>Reparatur III-2</td>
+</tr>
+<tr>
+<td>Chipfräse III</td>
+<td>2 Quarz + 1 Lötzinn → 5 Chips</td>
+<td>90 min</td>
+<td>CD-Laufwerk</td>
+</tr>
+<tr>
+<td>Spritzguss III</td>
+<td>1 Öl + 1 Quarz + 2 Staub → 2 Wärmeleitpaste</td>
+<td>30 min</td>
+<td>Knopfzelle</td>
+</tr>
+<tr>
+<td>Datenschreiber III</td>
+<td>1 Fundstück „Alte Platine“ → 20 Daten</td>
+<td>30 min</td>
+<td>RAM-Bänke</td>
+</tr>
+</tbody></table></div>
+<p>Alle Pläne gibt es auch über Splitter (Reihenfolge wie <code>SPLITTER_PLAENE</code>, erweitert um die neuen).</p>
+<p><strong>Tiers</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Wirkung</th>
+<th>Erlaubt nach</th>
+<th>Forschung (einmal)</th>
+<th>Aufrüsten je Maschine</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>II</td>
+<td>Tempo ×1,5</td>
+<td>Akt I</td>
+<td>32 Kupfer, 16 Draht</td>
+<td>24 Schrauben, 12 Blech</td>
+</tr>
+<tr>
+<td>III</td>
+<td>Zweitrezept</td>
+<td>Akt II</td>
+<td>20 Spulen, 8 Kugellager</td>
+<td>24 Draht, 8 Spulen</td>
+</tr>
+<tr>
+<td>IV</td>
+<td>Menge ×2</td>
+<td>Akt III</td>
+<td>16 Kabel, 8 Platinen</td>
+<td>12 Kugellager, 12 Spulen, 12 Öl</td>
+</tr>
+<tr>
+<td>V</td>
+<td>Tempo ×2</td>
+<td>Akt IV</td>
+<td>8 Motoren, 6 Chips</td>
+<td>4 Motoren, 16 Kabel, 16 Öl</td>
+</tr>
+<tr>
+<td>VI</td>
+<td>festes Nebenprodukt</td>
+<td>Akt V + Meisterbrief</td>
+<td>8 Taktkristalle, 8 Magnete</td>
+<td>12 Platinen, 8 Motoren, 6 Magnete</td>
+</tr>
+</tbody></table></div>
+<p><strong>Tier-VI-Nebenprodukte (alle N Läufe):</strong> Sortierer 20 → 1 Magnet · Drahtzieher 25 → 1 Lötzinn · Stanze 10 → 2 Schrauben ·
+Presse 5 → 1 Staub · Wickler 20 → 1 Magnet · Drehbank 15 → 1 Öl · Montagetisch 10 → 1 Spule · Spritzguss 10 → 1 Öl ·
+Lötstation 10 → 1 Lötzinn · Magnetisierer 10 → 1 Magnet · Chipfräse 10 → 1 Chip · Bestücker 10 → 1 Lötzinn ·
+Datenschreiber 10 → 3 Daten · Kristallzieher 10 → 2 Draht · Lackmischer 10 → 1 Farbe.</p>
+<p><strong>Stationen (keine Dauerläufe):</strong> Werkbank (Reparatur), Bastelbank (Reparatur), Ausrüstungsbank (Rolltor, 14 Rezepte,
+5.9), Ladebank (Ladestation, 5.8), Kühlerbank (Garten). Rezepte gesamt: 27 an Maschinen + 1 Kühler + 14 Ausrüstung +
+4 Pflanzen = <strong>46</strong> (ohne Deko-Rezepte der Bastelbank).</p>
+<h3 id="54-pflanzen-saat-immer-5-staub--2-wasser">5.4 Pflanzen (Saat immer 5 Staub + 2 Wasser)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Pflanze</th>
+<th>Ernte</th>
+<th>Dauer</th>
+<th>Frei ab</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Moos</td>
+<td>6 Moos</td>
+<td>6 h</td>
+<td>I-4 (erstes Moos als Geschenk im Lüftergang)</td>
+</tr>
+<tr>
+<td>Ölkraut</td>
+<td>12 Öl</td>
+<td>16 h</td>
+<td>I-4 (Saat auch aus dem Lüftergrund)</td>
+</tr>
+<tr>
+<td>Lötlilie</td>
+<td>3 Lötzinn</td>
+<td>10 h</td>
+<td>I-4</td>
+</tr>
+<tr>
+<td>Farbblume</td>
+<td>4 Farbe</td>
+<td>8 h</td>
+<td>V-1</td>
+</tr>
+</tbody></table></div>
+<p>II-3: Garten +10 % Tempo. VI-3: +1 Beet je Garten.</p>
+<h3 id="55-alle-roboter-42--1">5.5 Alle Roboter (42 + 1)</h3>
+<p>Talente: Haupt ★★★ / Neben ★★, sonst ★. Regel: Stufe I, in Klammern Stufe III (5 Herzen); Stufe II liegt in der
+Mitte (×1,5). Alle Regel-Boni zählen in die Summe (Deckel +200 %).</p>
+<h4 id="551-regel-weg-wecken">5.5.1 Regel, Weg, Wecken</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Roboter</th>
+<th>Talente</th>
+<th>Regel in der Werkstatt (I, in Klammern III)</th>
+<th>Wo</th>
+<th>Wecken</th>
+<th>Ab</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>BYTE</strong></td>
+<td>überall ★★</td>
+<td>Einarbeiten: neu Geweckte starten mit 1 Herz; Bänder mit BYTE wachsen doppelt (III: alle Bänder in seinem Raum +50 %)</td>
+<td>wach</td>
+<td>–</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>PATCH</strong></td>
+<td>F★★★, P★★</td>
+<td>Hält schon: zählt an jeder Maschine als ★★★; an der Werkbank flickt er in 20 min wie 1 Stern (III: 10 min, 2 Sterne)</td>
+<td>Kapsel 1</td>
+<td>1 Spule</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>OKTA</strong></td>
+<td>O★★★, F★★</td>
+<td>Acht Arme: als Träger holt er alle 8 s alles Fertige, räumt Lieferungen und Berichte ins Lager (III: baut fehlende Ausrüstung nach, je Sorte eine)</td>
+<td>Kapsel 2</td>
+<td>2 Spulen, 1 Blech</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>GATE</strong></td>
+<td>O★★★, K★★</td>
+<td>Türsteher: als Lagerwart +25 % Platz (III: +50 %)</td>
+<td>Kapsel 3</td>
+<td>20 Schrauben, 6 Blech</td>
+<td>Lift heil</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>PROBE</strong></td>
+<td>F★★★, Kö★★</td>
+<td>Messen: Aufrüsten an seiner Maschine −25 % (III: −50 %, Werkbank-Rätsel mit einer gesetzten Hilfe)</td>
+<td>Kapsel 4</td>
+<td>8 Draht, 2 Spulen</td>
+<td>I-1</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>SORT</strong></td>
+<td>O★★★, K★★</td>
+<td>Abgabe: am Rohrpost-Platz gibt er Kärtchen und Briefe selbst ab, auch offline, keine Päckchen (III: Lohn +50 %)</td>
+<td>Kapsel 5</td>
+<td>8 Blech, 15 Schrauben</td>
+<td>Reparatur offen</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>FUSE</strong></td>
+<td>Kö★★★, K★★</td>
+<td>Sicherung: sein Raum hat +1 Strom (III: +2)</td>
+<td>Kapsel 6</td>
+<td>3 Spulen, 2 Lötzinn</td>
+<td>I-1</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>STEP</strong></td>
+<td>K★★★, O★★</td>
+<td>Stufe für Stufe: alle Ausbauten −20 % (III: −35 %)</td>
+<td>Kapsel 7</td>
+<td>20 Blech, 6 Kugellager</td>
+<td>I-4</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>FUZZ</strong></td>
+<td>O★★★, P★★</td>
+<td>Staubfänger: im Lager 1 Staub je 5 min, 1 Wasser je 30 min (III: je 2 / 15 min)</td>
+<td>Kapsel 8</td>
+<td>4 Spulen, 20 Staub</td>
+<td>I-4</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>GLITCH</strong></td>
+<td>F★★★, Kö★★</td>
+<td>Festes Muster: seine Maschine liefert reihum ×0,5 / ×1 / ×2, alle 12 Läufe 1 Splitter (III: alle 6)</td>
+<td>Kabelschacht 4</td>
+<td>6 Draht, 1 Lötzinn</td>
+<td>Ring 0</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>EDGE</strong></td>
+<td>K★★★, O★★</td>
+<td>Bis zum Rand: im Team Reichweite +1, letzte Etappe Fund doppelt (III: +2); geht durch Höhe</td>
+<td>Steckkarten 5</td>
+<td>12 Schrauben, 2 Kugellager</td>
+<td>Ring 1</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>HEXA</strong></td>
+<td>Kö★★★, O★★</td>
+<td>Späher: im Team halbe Dauer und +25 % Funde (III: Heimweg 0)</td>
+<td>Grafikkarte 3</td>
+<td>1 Spule, 1 Chip</td>
+<td>Ring 1</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>CHROMA</strong></td>
+<td>Tagesfarbe ★★★, sonst ★★</td>
+<td>Farbwechsel: Rot = K, Grün = P, Blau = F ★★★; alle im Raum mit diesem Talent +15 % (III: +30 %)</td>
+<td>Grafikkarte 6</td>
+<td>3 Spulen, 1 Chip</td>
+<td>Ring 1</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>SHIFT</strong></td>
+<td>O★★★, K★★</td>
+<td>Verschieben: Maschinen links und rechts neben seiner +30 % (III: +60 %)</td>
+<td>Chipsatz 3</td>
+<td>4 Kugellager, 2 Spulen</td>
+<td>Ring 1</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>SWAP</strong></td>
+<td>O★★★, Kö★★</td>
+<td>Tauschbörse: als Lagerwart jede Stunde 10 eines vollen Stoffs gegen 2 eines knappen (III: 4); nie Seltenes</td>
+<td>Chipsatz 4</td>
+<td>10 Blech, 1 Magnet</td>
+<td>Ring 1</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>XOR</strong></td>
+<td>Kö★★★, F★★</td>
+<td>Umschalter: schaltet seine Maschine (ab Tier III) selbst auf das knappere Rezept (III: +1 Stück jeden 10. Lauf)</td>
+<td>Chipsatz 5</td>
+<td>2 Magnete, 12 Draht</td>
+<td>Ring 1</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>DAEMON</strong></td>
+<td>K★★★, F★★</td>
+<td>Hilfsprozess: sein Talent-Bonus zählt doppelt (★★★ = +200 %) (III: bedient zusätzlich die Nachbarmaschine mit ★)</td>
+<td>BIOS-Chip 4</td>
+<td>2 Chips, 3 Lötzinn</td>
+<td>Ring 2</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>VOLT</strong></td>
+<td>P★★★, K★★</td>
+<td>Nachladen: Schwung hält 24 h, Kapseln laden doppelt so schnell (III: Schwung +30 %)</td>
+<td>Spannungswandler 5</td>
+<td>6 Spulen, 2 Magnete</td>
+<td>Ring 2</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>NULL</strong></td>
+<td>F★★★, P★★</td>
+<td>Aus dem Nichts: jeder 4. Lauf ohne Zutaten (III: jeder 2.); geht durch Spalt</td>
+<td>Lüftergrund 3</td>
+<td>20 Staub, 5 Wasser</td>
+<td>Ring 2</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>VIRUS</strong></td>
+<td>P★★★, K★★</td>
+<td>Wuchern: Moos-Beete +50 %, leeres Nachbarbeet wird mit Moos besät, ohne Saat (III: +100 %)</td>
+<td>Lüftergrund 6</td>
+<td>10 Moos, 20 Staub</td>
+<td>Ring 2</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>DIMM</strong></td>
+<td>F★★★, Kö★★</td>
+<td>Nachtschicht: 22–6 Uhr läuft seine Maschine doppelt (III: dreifach); geht durch Dunkel</td>
+<td>Netzteil 2</td>
+<td>4 Lötzinn, 1 Chip</td>
+<td>Ring 2</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>ERROR</strong></td>
+<td>Kö★★★, F★★</td>
+<td>Verwerter: Zerlegen gibt 2/3 statt 1/3 (III: dazu 1 Splitter)</td>
+<td>Netzteil 3</td>
+<td>2 Chips, 30 Schrauben</td>
+<td>Ring 2</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>NIBBLE</strong></td>
+<td>K★★★, P★★</td>
+<td>Hunger: am Lift +50 % zusätzlich (III: +100 %)</td>
+<td>Netzteil 4</td>
+<td>4 Spulen, 1 Gold</td>
+<td>Ring 2</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>AMP</strong></td>
+<td>K★★★, O★★</td>
+<td>Auf Anschlag: seine Maschine ×2, belegt 2 Strom (III: ×3); geht durch Funken</td>
+<td>Netzteil 5</td>
+<td>4 Magnete, 6 Spulen</td>
+<td>Ring 2</td>
+</tr>
+<tr>
+<td>25</td>
+<td><strong>ROOT</strong></td>
+<td>Kö★★★, O★★</td>
+<td>Admin: als Chef alle anderen im Raum +15 % (III: +25 %)</td>
+<td>Netzteil 6</td>
+<td>2 Gold, 2 Chips</td>
+<td>Ring 2</td>
+</tr>
+<tr>
+<td>26</td>
+<td><strong>ASKI</strong></td>
+<td>Kö★★★, O★★</td>
+<td>Briefe: am Rohrpost-Platz alle 1,5 h ein Brief statt alle 3 h, zwei zur Wahl (III: drei, jeder 5. bringt ein Fundstück)</td>
+<td>Diskettenlaufwerk 4</td>
+<td>10 Kunststoff, 2 Chips</td>
+<td>Ring 3</td>
+</tr>
+<tr>
+<td>27</td>
+<td><strong>LOOP</strong></td>
+<td>P★★★, O★★</td>
+<td>Und nochmal: im Garten erntet er von selbst (III: jede 3. Ernte doppelt)</td>
+<td>Festplatte 6</td>
+<td>2 Motoren, 6 Moos</td>
+<td>Ring 3</td>
+</tr>
+<tr>
+<td>28</td>
+<td><strong>SYM</strong></td>
+<td>F★★★, P★★</td>
+<td>Doppelschicht: SYM und sein bester Freund an einer Maschine, beide Boni zählen (III: +25 %)</td>
+<td>Festplatte 3</td>
+<td>4 Magnete, 1 Quarz</td>
+<td>Ring 3</td>
+</tr>
+<tr>
+<td>29</td>
+<td><strong>MIRA</strong></td>
+<td>Kö★★★, O★★</td>
+<td>Spiegelbild: jede große Reparatur gibt 15 % der Teile zurück, nie Gold (III: 30 %)</td>
+<td>Festplatte 8</td>
+<td>2 Quarz, 20 Blech</td>
+<td>Ring 3</td>
+</tr>
+<tr>
+<td>30</td>
+<td><strong>QUBIT</strong></td>
+<td>Kö★★★, F★★</td>
+<td>Verschränkt: sein Talent-Bonus gilt halb für alle Maschinen derselben Art (III: voll)</td>
+<td>Knopfzelle 5</td>
+<td>2 Quarz, 4 Lötzinn</td>
+<td>Ring 4</td>
+</tr>
+<tr>
+<td>31</td>
+<td><strong>QUAD</strong></td>
+<td>O★★★, F★★</td>
+<td>Vier verschiedene: stehen in seinem Raum vier verschiedene Maschinen und bedient er eine davon, laufen alle vier +25 % (III: +50 %)</td>
+<td>RAM-Bänke 2</td>
+<td>6 Platinen, 2 Chips</td>
+<td>Ring 4</td>
+</tr>
+<tr>
+<td>32</td>
+<td><strong>PARI</strong></td>
+<td>K★★★, O★★</td>
+<td>Doppelt geprüft: am Sortierer +1 Kupfer je Lauf (III: +1 Kupfer, +1 Metall)</td>
+<td>RAM-Bänke 4</td>
+<td>4 Platinen, 1 Quarz</td>
+<td>Ring 4</td>
+</tr>
+<tr>
+<td>33</td>
+<td><strong>CLUMP</strong></td>
+<td>P★★★, O★★</td>
+<td>Zusammenhalt: Bänder in seinem Raum wachsen doppelt; je Freundes-Band im Raum +5 % für alle (höchstens +25 %, III: +40 %)</td>
+<td>RAM-Bänke 6</td>
+<td>10 Kabel, 6 Kunststoff</td>
+<td>Ring 4</td>
+</tr>
+<tr>
+<td>34</td>
+<td><strong>PIXA</strong></td>
+<td>P★★★, F★★</td>
+<td>Bildschirm: Deko zählt in ihrem Raum doppelt; Erinnerungsfotos doppelt so oft (III: Fotos ohne Rahmen aufhängbar)</td>
+<td>Grafikkarte 7 (tiefer Teil)</td>
+<td>6 Platinen, 2 Quarz</td>
+<td>IV-4</td>
+</tr>
+<tr>
+<td>35</td>
+<td><strong>PING</strong></td>
+<td>Kö★★★, P★★</td>
+<td>Echo: zeigt auf der Karte Schlafende, Blaupläne, Deko; im Team Sensor +1 (III: +2)</td>
+<td>Lautsprecher 4</td>
+<td>10 Spulen, 2 Quarz</td>
+<td>Ring 5</td>
+</tr>
+<tr>
+<td>36</td>
+<td><strong>FLICK</strong></td>
+<td>O★★★, F★★</td>
+<td>Ruhe bitte: seine Maschine füllt das Lager ganz statt halb (III: +15 %)</td>
+<td>Netzwerkkarte 5</td>
+<td>12 Kabel, 3 Chips</td>
+<td>Ring 5</td>
+</tr>
+<tr>
+<td>37</td>
+<td><strong>MORSE</strong></td>
+<td>Kö★★★, O★★</td>
+<td>Funken: im Team alle Etappenfarben vorab sichtbar, Zurückrufen ohne Heimweg; Lieferungen je Spiel +4, gesamt +20 (III: +8 / +40)</td>
+<td>Anschlüsse 7</td>
+<td>10 Kabel, 2 Gold</td>
+<td>Ring 5</td>
+</tr>
+<tr>
+<td>38</td>
+<td>UNI (geheim)</td>
+<td>überall ★★</td>
+<td>Joker: jeden Tag die Regel eines anderen Roboters, nie zweimal hintereinander</td>
+<td>Bits &amp; Bolts</td>
+<td>1 Spule</td>
+<td>Gast</td>
+</tr>
+<tr>
+<td>39</td>
+<td>REX (geheim)</td>
+<td>K★★★, P★★</td>
+<td>Stampfen: einmal am Tag antippen, alle Maschinen im Raum machen sofort einen Lauf, Schrotthaufen voll; geht durch Hitze</td>
+<td>Amps &amp; Arcs</td>
+<td>1 Spule</td>
+<td>Gast</td>
+</tr>
+<tr>
+<td>40</td>
+<td>LUNA (geheim)</td>
+<td>P★★★, Kö★★</td>
+<td>Spürnase: Expeditionen mit LUNA bringen sicher ein Fundstück und einen Deko-Fund (zählt nicht gegen die Tagesgrenze); im Garten einmal am Tag 1 Lötzinn, Magnet oder Chip; geht durch Nässe</td>
+<td>Echoes &amp; Encores</td>
+<td>1 Spule</td>
+<td>Gast</td>
+</tr>
+<tr>
+<td>41</td>
+<td>DUO (geheim)</td>
+<td>F★★ (doppelt)</td>
+<td>Zwei Hummeln: bedient zwei benachbarte Maschinen zugleich, je mit ★★</td>
+<td>Lines &amp; Loads</td>
+<td>1 Spule</td>
+<td>Gast</td>
+</tr>
+<tr>
+<td>42</td>
+<td>LILY (geheim)</td>
+<td>P★★★, F★★</td>
+<td>Zweite Blüte: nach jeder Ernte braucht das Beet nur die halbe Zeit (III: jede 4. Ernte doppelt)</td>
+<td>Bots &amp; Buddies laut <code>BABEL.md</code> (siehe 8.2)</td>
+<td>1 Spule</td>
+<td>Gast</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Werkstatt-Geheimer (Name offen, 8.2)</td>
+<td>F★★★, Kö★★</td>
+<td>Meister: einmal am Tag macht eine Maschine sofort einen ganzen Lauf</td>
+<td>Logo 7× (Erfolg „Sieben Mal“)</td>
+<td>1 Spule</td>
+<td>Trick</td>
+</tr>
+</tbody></table></div>
+<p>Geheime (38–43) zählen nicht für „Volles Haus“ und nicht für die 100 %.</p>
+<h4 id="552-persönlichkeit">5.5.2 Persönlichkeit</h4>
+<p>Exp.-Art: v = vorsichtig, g = gierig, f = flink. Werte A/P/G/S beim Wecken (Akku/Panzer/Greifer/Sensor).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Roboter</th>
+<th>Art</th>
+<th>Exp.</th>
+<th>A/P/G/S</th>
+<th>Lieblingsding</th>
+<th>Lieblingsraum</th>
+<th>Typischer Spruch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>BYTE</td>
+<td>Werkstattleiter, hat alles schon gesehen</td>
+<td>f</td>
+<td>2/1/1/1</td>
+<td>Diskette „WICHTIG“</td>
+<td>Reparatur</td>
+<td>„Zusammen schaffen wir das. Also ich. Du schaust zu.“</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PATCH</td>
+<td>fürsorglich, glaubt nicht, dass es hält</td>
+<td>v</td>
+<td>1/2/1/1</td>
+<td>Klebebandrolle</td>
+<td>Feinwerk</td>
+<td>„Hält schon. Bis es nicht mehr hält.“</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OKTA</td>
+<td>verspielt, zählt in Achten</td>
+<td>g</td>
+<td>1/1/2/1</td>
+<td>acht bunte Socken</td>
+<td>Lager</td>
+<td>„Blubb! Acht Arme, null Arbeit. Bis jetzt.“</td>
+</tr>
+<tr>
+<td>4</td>
+<td>GATE</td>
+<td>Türsteher</td>
+<td>v</td>
+<td>1/3/1/1</td>
+<td>Schlüsselbund ohne Schloss</td>
+<td>Lager</td>
+<td>„Genehmigt. Leider.“</td>
+</tr>
+<tr>
+<td>5</td>
+<td>PROBE</td>
+<td>misst alles zweimal</td>
+<td>v</td>
+<td>1/1/1/3</td>
+<td>Messschieber</td>
+<td>Feinwerk</td>
+<td>„Gemessen: falsch.“</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SORT</td>
+<td>ordnet alles, auch dich</td>
+<td>v</td>
+<td>1/1/2/1</td>
+<td>Schubladenkasten</td>
+<td>Lager</td>
+<td>„Falsche Schublade.“</td>
+</tr>
+<tr>
+<td>7</td>
+<td>FUSE</td>
+<td>fliegt lieber raus, als dass es knallt</td>
+<td>v</td>
+<td>2/3/1/1</td>
+<td>Ersatzsicherung</td>
+<td>Ladestation</td>
+<td>„Hält. Noch.“</td>
+</tr>
+<tr>
+<td>8</td>
+<td>STEP</td>
+<td>bedächtig</td>
+<td>v</td>
+<td>2/2/3/1</td>
+<td>Trittleiter</td>
+<td>Grobwerk</td>
+<td>„Eins nach dem anderen. Auch beim Ausbauen.“</td>
+</tr>
+<tr>
+<td>9</td>
+<td>FUZZ</td>
+<td>rauscht, döst gern</td>
+<td>f</td>
+<td>1/2/1/3</td>
+<td>Kofferradio</td>
+<td>Lager</td>
+<td>„Kssh … hab ich was verpasst?“</td>
+</tr>
+<tr>
+<td>10</td>
+<td>GLITCH</td>
+<td>ungleiche Augen, nie schuld</td>
+<td>f</td>
+<td>2/1/2/2</td>
+<td>verbogene Antenne</td>
+<td>Labor</td>
+<td>„Das war nicht ich. Diesmal wirklich nicht.“</td>
+</tr>
+<tr>
+<td>11</td>
+<td>EDGE</td>
+<td>wohnt am Rand</td>
+<td>g</td>
+<td>3/1/3/1</td>
+<td>Kletterhaken</td>
+<td>Rolltor</td>
+<td>„Da hinten ist noch was. Da hinten ist immer noch was.“</td>
+</tr>
+<tr>
+<td>12</td>
+<td>HEXA</td>
+<td>Späher, sechs Kanäle</td>
+<td>f</td>
+<td>2/1/1/2</td>
+<td>Taschenrechner</td>
+<td>Labor</td>
+<td>„Sechs Kanäle, alle wach. Wo geht's lang?“</td>
+</tr>
+<tr>
+<td>13</td>
+<td>CHROMA</td>
+<td>launisch in Farben</td>
+<td>f</td>
+<td>2/2/1/3</td>
+<td>Farbfächer</td>
+<td>Lackiererei</td>
+<td>„Heute bin ich rot. Nimm's nicht persönlich.“</td>
+</tr>
+<tr>
+<td>14</td>
+<td>SHIFT</td>
+<td>immer in Bewegung</td>
+<td>f</td>
+<td>3/1/2/1</td>
+<td>Dose Kugellager</td>
+<td>Lager</td>
+<td>„Ich steh nicht rum. Ich rolle nur langsam.“</td>
+</tr>
+<tr>
+<td>15</td>
+<td>SWAP</td>
+<td>kann sich nie entscheiden</td>
+<td>g</td>
+<td>2/1/2/2</td>
+<td>Murmelglas</td>
+<td>Lager</td>
+<td>„Tausch ich. Nein. Doch. Tausch ich.“</td>
+</tr>
+<tr>
+<td>16</td>
+<td>XOR</td>
+<td>sieht Unterschiede</td>
+<td>g</td>
+<td>1/2/2/2</td>
+<td>Münze</td>
+<td>Labor</td>
+<td>„Anders ist gut. Aber nicht so anders.“</td>
+</tr>
+<tr>
+<td>17</td>
+<td>DAEMON</td>
+<td>läuft im Hintergrund</td>
+<td>g</td>
+<td>3/3/3/2</td>
+<td>Sanduhr</td>
+<td>Grobwerk</td>
+<td>„Ich arbeite für zwei. Bezahlt werde ich für keinen.“</td>
+</tr>
+<tr>
+<td>18</td>
+<td>VOLT</td>
+<td>steht unter Strom</td>
+<td>f</td>
+<td>4/2/1/2</td>
+<td>Ladekabel-Kranz</td>
+<td>Ladestation</td>
+<td>„Bzzt. Aufwachen, alle!“</td>
+</tr>
+<tr>
+<td>19</td>
+<td>NULL</td>
+<td>leises Gespenst</td>
+<td>v</td>
+<td>2/1/3/3</td>
+<td>leerer Bilderrahmen</td>
+<td>Ladestation</td>
+<td>„Mehr als nichts. Das ist mein höchstes Lob.“</td>
+</tr>
+<tr>
+<td>20</td>
+<td>VIRUS</td>
+<td>ansteckend gut gelaunt</td>
+<td>g</td>
+<td>2/3/1/2</td>
+<td>Staubflocken-Bonsai</td>
+<td>Lüftergarten</td>
+<td>„Moos ist nur eine sehr langsame Umarmung.“</td>
+</tr>
+<tr>
+<td>21</td>
+<td>DIMM</td>
+<td>Nachtschwärmer</td>
+<td>v</td>
+<td>2/2/2/4</td>
+<td>Schlafmaske</td>
+<td>Ladestation</td>
+<td>„Nachts arbeite ich doppelt. Tags tu ich so.“</td>
+</tr>
+<tr>
+<td>22</td>
+<td>ERROR</td>
+<td>fühlt sich nur bei Fehlern verstanden</td>
+<td>g</td>
+<td>2/3/2/3</td>
+<td>Warnschild</td>
+<td>Reparatur</td>
+<td>„Kaputt ist nur ein anderes Wort für Einzelteile.“</td>
+</tr>
+<tr>
+<td>23</td>
+<td>NIBBLE</td>
+<td>halbes Byte, ganzer Hunger</td>
+<td>g</td>
+<td>2/2/3/1</td>
+<td>Goldkrümel (1 Gold)</td>
+<td>Lager</td>
+<td>„Halbes Byte, ganzer Hunger. Wo ist der Schrott?“</td>
+</tr>
+<tr>
+<td>24</td>
+<td>AMP</td>
+<td>immer laut</td>
+<td>g</td>
+<td>3/4/1/1</td>
+<td>Verstärkerbox</td>
+<td>Grobwerk</td>
+<td>„VOLL AUFGEDREHT!“</td>
+</tr>
+<tr>
+<td>25</td>
+<td>ROOT</td>
+<td>Admin, nimmt sich wichtig</td>
+<td>v</td>
+<td>3/3/2/3</td>
+<td>Polierlappen</td>
+<td>Reparatur</td>
+<td>„sudo gut gemacht.“</td>
+</tr>
+<tr>
+<td>26</td>
+<td>ASKI</td>
+<td>altes Terminal, höflich-bissig</td>
+<td>v</td>
+<td>2/2/3/3</td>
+<td>Briefpapier mit Lochrand</td>
+<td>Reparatur</td>
+<td>„Zwei Briefe zur Wahl. Beide wollen Schrauben.“</td>
+</tr>
+<tr>
+<td>27</td>
+<td>LOOP</td>
+<td>unermüdlich</td>
+<td>f</td>
+<td>3/2/2/3</td>
+<td>Moos</td>
+<td>Lüftergarten</td>
+<td>„Gießen, ernten, gießen. Ich mag das.“</td>
+</tr>
+<tr>
+<td>28</td>
+<td>SYM</td>
+<td>mag Paare</td>
+<td>v</td>
+<td>3/2/3/3</td>
+<td>Blech-Schmetterling</td>
+<td>Lüftergarten</td>
+<td>„Links wie rechts. So muss das.“</td>
+</tr>
+<tr>
+<td>29</td>
+<td>MIRA</td>
+<td>gibt alles zurück</td>
+<td>v</td>
+<td>2/3/2/4</td>
+<td>Handspiegel</td>
+<td>Reparatur</td>
+<td>„Ein Teil kommt zurück. Wie ein schlechter Witz.“</td>
+</tr>
+<tr>
+<td>30</td>
+<td>QUBIT</td>
+<td>hier und dort zugleich</td>
+<td>f</td>
+<td>3/2/2/4</td>
+<td>Schneekugel</td>
+<td>Labor</td>
+<td>„Ich bin an allen Sortierern. Ein bisschen.“</td>
+</tr>
+<tr>
+<td>31</td>
+<td>QUAD</td>
+<td>ordentlich, aber nicht zu</td>
+<td>v</td>
+<td>2/3/3/2</td>
+<td>Zauberwürfel</td>
+<td>Feinwerk</td>
+<td>„Vier verschiedene. Das ist Kunst.“</td>
+</tr>
+<tr>
+<td>32</td>
+<td>PARI</td>
+<td>prüft alles doppelt</td>
+<td>v</td>
+<td>2/3/2/2</td>
+<td>kleines Schachbrett</td>
+<td>Grobwerk</td>
+<td>„Ich prüfe alles doppelt. Auch dich.“</td>
+</tr>
+<tr>
+<td>33</td>
+<td>CLUMP</td>
+<td>kuschelt</td>
+<td>g</td>
+<td>3/3/3/2</td>
+<td>Kuscheldecke</td>
+<td>Ladestation</td>
+<td>„Rückt mal zusammen. Mehr. Noch mehr.“</td>
+</tr>
+<tr>
+<td>34</td>
+<td>PIXA</td>
+<td>Monitorkopf, liebt Bilder</td>
+<td>f</td>
+<td>3/2/3/3</td>
+<td>Fotorahmen</td>
+<td>der gemütlichste Raum</td>
+<td>„Lächeln! Nein, nicht so.“</td>
+</tr>
+<tr>
+<td>35</td>
+<td>PING</td>
+<td>hört alles</td>
+<td>v</td>
+<td>2/2/2/4</td>
+<td>Glöckchen</td>
+<td>Lager</td>
+<td>„Da hinten schläft noch wer. Ich hör ihn schnarchen.“</td>
+</tr>
+<tr>
+<td>36</td>
+<td>FLICK</td>
+<td>hasst Blinken</td>
+<td>f</td>
+<td>4/2/2/3</td>
+<td>ruhiges Nachtlicht</td>
+<td>Labor</td>
+<td>„Lass sie einfach laufen. Bitte.“</td>
+</tr>
+<tr>
+<td>37</td>
+<td>MORSE</td>
+<td>sagt alles nur einmal</td>
+<td>f</td>
+<td>3/2/2/4</td>
+<td>Telegrafentaste</td>
+<td>Rolltor</td>
+<td>„Ich funk es nur einmal: gut.“</td>
+</tr>
+<tr>
+<td>38</td>
+<td>UNI</td>
+<td>Einhorn, glitzert ungefragt</td>
+<td>f</td>
+<td>3/3/3/3</td>
+<td>Glas mit Sternschnuppe</td>
+<td>überall</td>
+<td>„Glitzer ist auch eine Regel.“</td>
+</tr>
+<tr>
+<td>39</td>
+<td>REX</td>
+<td>uralter Großroboter</td>
+<td>g</td>
+<td>3/5/2/1</td>
+<td>Bernstein</td>
+<td>Lager</td>
+<td>„Rooaar. Das war mein Mitgefühl.“</td>
+</tr>
+<tr>
+<td>40</td>
+<td>LUNA</td>
+<td>Hündin mit Mondmarke</td>
+<td>f</td>
+<td>3/2/2/5</td>
+<td>Knochen aus Schrott</td>
+<td>Lüftergarten</td>
+<td>„Wuff. Ich riech, wo das schiefging.“</td>
+</tr>
+<tr>
+<td>41</td>
+<td>DUO</td>
+<td>zwei Hummeln, uneinig</td>
+<td>f</td>
+<td>3/2/3/3</td>
+<td>Honigwabe</td>
+<td>Lüftergarten</td>
+<td>„Wir sind zwei. Wir sind einer. Wir streiten noch.“</td>
+</tr>
+<tr>
+<td>42</td>
+<td>LILY</td>
+<td>Blumenfee, zierlich, stark</td>
+<td>f</td>
+<td>3/2/3/3</td>
+<td>Sternlilie</td>
+<td>Lüftergarten</td>
+<td>„Zart ist nicht dasselbe wie schwach.“</td>
+</tr>
+<tr>
+<td>43</td>
+<td>(offen)</td>
+<td>Vorschlag: kleine Kupfer-Katze</td>
+<td>f</td>
+<td>2/2/2/3</td>
+<td>Kupferspule als Wollknäuel</td>
+<td>Grobwerk</td>
+<td>„Miau. Das heißt: fertig.“</td>
+</tr>
+</tbody></table></div>
+<p>Jeder Roboter hat zusätzlich eine Lieblingskategorie (z. B. PATCH: alles mit Kleber; NIBBLE: alles Glänzende), die man im
+Gespräch erfährt. Weitere Sprüche: Anhang B.</p>
+<h4 id="553-lieblingspaare">5.5.3 Lieblingspaare</h4>
+<p>PATCH+LOOP · BYTE+OKTA · GATE+ROOT · MIRA+SYM · SHIFT+SWAP · FUSE+VOLT · DIMM+AMP · ERROR+GLITCH · NULL+VIRUS ·
+PING+MORSE · QUAD+CLUMP · HEXA+NIBBLE · QUBIT+LOOP · LUNA+REX · DUO+LILY (15).</p>
+<h3 id="56-gebiete-21--fest-gebiet">5.6 Gebiete (21 + Fest-Gebiet)</h3>
+<h4 id="561-lage-öffnung-etappen">5.6.1 Lage, Öffnung, Etappen</h4>
+<p>Schwellen steigen von 0–3 (Ring 0–1) über 2–4 (Ring 2), 3–5 (Ring 3–4) bis 4–6 (Ring 5–6). „Zahl“ hinter einem
+Schlafenden = Etappe.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ring</th>
+<th>Gebiet</th>
+<th>Ort / Spiel</th>
+<th>Öffnet</th>
+<th>Dauer</th>
+<th>Etappen (Hindernis Schwelle)</th>
+<th>Schlafende</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Kabelschacht</td>
+<td>Kabelsalat</td>
+<td>I-1 (erste Reise: 2 Etappen, 3 min)</td>
+<td>15 min</td>
+<td>Weg · Enge 1 · Funken 2 · Enge 3</td>
+<td>GLITCH 4</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Schraubenhalde</td>
+<td>Bots &amp; Boots</td>
+<td>I-1</td>
+<td>20 min</td>
+<td>Weg · Spalt 1 · Höhe 2 · Spalt 2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Steckkarten</td>
+<td>Bits &amp; Bolts</td>
+<td>I-1</td>
+<td>30 min</td>
+<td>Höhe 1 · Spalt 1 · Höhe 2 · Enge 2 · Höhe 3</td>
+<td>EDGE 5</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Lüftergang</td>
+<td>CPU-Lüfter</td>
+<td>I-1</td>
+<td>30 min</td>
+<td>Wind 1 · Spalt 2 · Wind 2 · Spalt 3 · Wind 3</td>
+<td>–</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Grafikkarte</td>
+<td>Amps &amp; Arcs</td>
+<td>I-1; tiefer Teil (Etappe 7) ab IV-4</td>
+<td>45 min</td>
+<td>Dunkel 1 · Hitze 2 · Dunkel 2 · Hitze 3 · Dunkel 4 · Hitze 5 · (Dunkel 5)</td>
+<td>HEXA 3, CHROMA 6, PIXA 7</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Chipsatz</td>
+<td>Kreuzung der Leiterbahnen</td>
+<td>I-4</td>
+<td>1 h</td>
+<td>Enge 1 · Funken 2 · Enge 2 · Rauschen 2 · Funken 3</td>
+<td>SHIFT 3, SWAP 4, XOR 5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BIOS-Chip</td>
+<td>Boot-Weg</td>
+<td>I-4</td>
+<td>1 h 30</td>
+<td>Dunkel 2 · Funken 2 · Rauschen 3 · Dunkel 3 · Funken 3</td>
+<td>DAEMON 4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Netzteil</td>
+<td>Boot-Weg, ganz unten</td>
+<td><strong>I-4</strong></td>
+<td>3 h</td>
+<td>Hitze 2 · Funken 2 · Spalt 3 · Hitze 3 · Funken 4 · Hitze 4</td>
+<td>DIMM 2, ERROR 3, NIBBLE 4, AMP 5, ROOT 6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Spannungswandler</td>
+<td>Boot-Weg</td>
+<td>II-1</td>
+<td>2 h</td>
+<td>Hitze 2 · Funken 2 · Hitze 3 · Funken 3 · Hitze 4</td>
+<td>VOLT 5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lüftergrund</td>
+<td>unter dem Lüfter</td>
+<td>II-1</td>
+<td>2 h 30</td>
+<td>Wind 2 · Dunkel 2 · Nässe 2 · Wind 3 · Dunkel 3 · Nässe 4</td>
+<td>NULL 3, VIRUS 6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Flachbandkabel</td>
+<td>Lines &amp; Loads</td>
+<td>II-4</td>
+<td>2 h</td>
+<td>Höhe 2 · Spalt 3 · Wind 3 · Höhe 3 · Spalt 4</td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CD-Laufwerk</td>
+<td>Lines &amp; Loads</td>
+<td>II-4</td>
+<td>3 h</td>
+<td>Spalt 3 · Hitze 3 · Dunkel 3 · Spalt 4 · Hitze 4 · Dunkel 4</td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Festplatte</td>
+<td>Lines &amp; Loads</td>
+<td>II-4</td>
+<td>5 h</td>
+<td>Wind 3 · Hitze 3 · Dunkel 4 · Spalt 4 · Funken 4 · Dunkel 5 · Hitze 5 · Spalt 5</td>
+<td>SYM 3, LOOP 6, MIRA 8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Diskettenlaufwerk</td>
+<td>ältester Teil</td>
+<td>III-1</td>
+<td>4 h</td>
+<td>Dunkel 3 · Enge 3 · Rauschen 3 · Dunkel 4 · Enge 4 · Rauschen 4</td>
+<td>ASKI 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Knopfzelle</td>
+<td>Bits &amp; Bolts</td>
+<td>III-4</td>
+<td>4 h</td>
+<td>Funken 3 · Nässe 3 · Funken 4 · Höhe 4 · Nässe 4 · Funken 5</td>
+<td>QUBIT 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>RAM-Bänke</td>
+<td>Bits &amp; Bolts</td>
+<td>III-4</td>
+<td>6 h</td>
+<td>Enge 3 · Dunkel 3 · Enge 3 · Dunkel 4 · Enge 4 · Dunkel 5 · Enge 5</td>
+<td>QUAD 2, PARI 4, CLUMP 6</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Soundkarte</td>
+<td>Amps &amp; Arcs / Echoes &amp; Encores</td>
+<td>IV-4</td>
+<td>5 h</td>
+<td>Rauschen 4 · Wind 4 · Rauschen 4 · Funken 4 · Rauschen 5 · Wind 5</td>
+<td>–</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lautsprecher</td>
+<td>Echoes &amp; Encores</td>
+<td>IV-4</td>
+<td>6 h</td>
+<td>Wind 4 · Rauschen 4 · Nässe 4 · Wind 5 · Rauschen 5 · Höhe 5</td>
+<td>PING 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Netzwerkkarte</td>
+<td>lauscht nach draußen</td>
+<td>IV-4</td>
+<td>6 h</td>
+<td>Rauschen 4 · Dunkel 4 · Funken 4 · Rauschen 5 · Dunkel 5 · Enge 5 · Rauschen 5 + Dunkel 4</td>
+<td>FLICK 5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Anschlüsse</td>
+<td>Rand der Welt</td>
+<td>IV-4</td>
+<td>7 h</td>
+<td>Wind 4 · Hitze 4 · Höhe 4 · Nässe 5 · Wind 5 · Höhe 5 · Wind 5 + Hitze 5</td>
+<td>MORSE 7</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hauptrechner</td>
+<td>Bits &amp; Bolts, höchster Punkt</td>
+<td>V-4</td>
+<td>8 h</td>
+<td>Hitze 5 · Funken 5 · Dunkel 5 · Enge 5 · Rauschen 5 · Hitze 5 + Wind 5 · Funken 5 + Dunkel 5 · Hitze 6</td>
+<td>– (BABELs Stimme)</td>
+</tr>
+<tr>
+<td>Fest</td>
+<td>Frontblende</td>
+<td>von außen sichtbar</td>
+<td>an Festtagen</td>
+<td>1 h</td>
+<td>3 leichte Etappen (Schwelle 1)</td>
+<td>– (Fest-Deko, Postkarte)</td>
+</tr>
+</tbody></table></div>
+<h4 id="562-funde">5.6.2 Funde</h4>
+<p>Seltene Stoffe <strong>je Tag ununterbrochen unterwegs, Team aus 1 Roboter, Ring-Faktor eingerechnet</strong> (Ring 0–1 ×1, 2 ×0,5,
+3 ×0,4, 4 ×0,3, 5 ×0,25, 6 ×0,2). Je weiterer Roboter +25 %, HEXA +25 %. Gewöhnliche und knappe Teile je Stunde.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Gebiet</th>
+<th>Gewöhnlich je h</th>
+<th>Knapp je h</th>
+<th>Gold/Tag</th>
+<th>Quarz/Tag</th>
+<th>Glimmer/Tag</th>
+<th>Seltenerde/Tag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kabelschacht</td>
+<td>6 Kupfer, 6 Draht</td>
+<td>0,5 Lötzinn</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Schraubenhalde</td>
+<td>6 Schrauben, 6 Metall</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Steckkarten</td>
+<td>6 Draht, 3 Blech</td>
+<td>0,5 Lötzinn</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Lüftergang</td>
+<td>6 Metall, 3 Blech, 1 Spule</td>
+<td>0,3 Magnet</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Grafikkarte</td>
+<td>6 Draht, 1 Lötzinn</td>
+<td>0,3 Chip, 0,2 Magnet</td>
+<td>–</td>
+<td>–</td>
+<td><strong>3,0 (ab IV-4)</strong></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Chipsatz</td>
+<td>6 Kupfer, 1,5 Spulen</td>
+<td>0,3 Magnet, 0,2 Chip</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>BIOS-Chip</td>
+<td>8 Draht, 1,5 Spulen, 1 Lötzinn</td>
+<td>0,3 Chip</td>
+<td>–</td>
+<td>0,75</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Netzteil</td>
+<td>8 Kupfer, 1 Lötzinn</td>
+<td>0,5 Magnet, 0,1 Chip</td>
+<td>1,25</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Spannungswandler</td>
+<td>8 Kupfer, 2 Spulen</td>
+<td>0,5 Magnet</td>
+<td>1,0</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Lüftergrund</td>
+<td>6 Staub, 2 Wasser, 2 Moos, 1 Öl</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Flachbandkabel</td>
+<td>6 Kabel, 6 Kunststoff, 2 Platinen</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>CD-Laufwerk</td>
+<td>8 Kunststoff, 2 Platinen</td>
+<td>0,15 Motor</td>
+<td>–</td>
+<td>0,8</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Diskettenlaufwerk</td>
+<td>4 Platinen, 4 Kabel</td>
+<td>0,3 Magnet</td>
+<td>0,4</td>
+<td>0,6</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Festplatte</td>
+<td>8 Metall</td>
+<td>0,5 Magnet, 0,15 Chip, 0,1 Motor</td>
+<td>0,4</td>
+<td>0,2</td>
+<td>–</td>
+<td><strong>1,0</strong></td>
+</tr>
+<tr>
+<td>Knopfzelle</td>
+<td>10 Kupfer, 1 Lötzinn</td>
+<td>–</td>
+<td>0,9</td>
+<td>0,15</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>RAM-Bänke</td>
+<td>6 Platinen, 4 Kabel</td>
+<td>0,3 Chip</td>
+<td>0,3</td>
+<td>0,9</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Soundkarte</td>
+<td>10 Kupfer, 6 Kabel</td>
+<td>–</td>
+<td>–</td>
+<td>0,5</td>
+<td>0,4</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Lautsprecher</td>
+<td>8 Kabel</td>
+<td>0,8 Magnet</td>
+<td>–</td>
+<td>0,25</td>
+<td>0,25</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td>Netzwerkkarte</td>
+<td>8 Kabel</td>
+<td>0,3 Chip</td>
+<td>0,25</td>
+<td>–</td>
+<td>0,6</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Anschlüsse</td>
+<td>10 Kabel</td>
+<td>0,1 Motor</td>
+<td>0,6</td>
+<td>–</td>
+<td>0,5</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Hauptrechner</td>
+<td>10 Kabel</td>
+<td>0,3 Chip</td>
+<td>0,6</td>
+<td>0,6</td>
+<td>0,4</td>
+<td>–</td>
+</tr>
+</tbody></table></div>
+<p>Etwa 1–2 seltene Stoffe je Team und Tag (mit 2–3 Robotern im Team).</p>
+<p><strong>Blaupläne, Deko, Fundstücke je Gebiet</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Gebiet</th>
+<th>Blaupläne</th>
+<th>Deko</th>
+<th>Fundstücke</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kabelschacht</td>
+<td>Lötstation, Kühlpad</td>
+<td>Kabelbinder-Girlande</td>
+<td>Taschenlampe, Kofferradio</td>
+</tr>
+<tr>
+<td>Schraubenhalde</td>
+<td>Rucksack</td>
+<td>Schraubenglas</td>
+<td>Taschenlampe, Wecker</td>
+</tr>
+<tr>
+<td>Steckkarten</td>
+<td>Kletterhaken, Drahtzieher III</td>
+<td>Steckkarten-Regal</td>
+<td>Kofferradio, Alte Platine</td>
+</tr>
+<tr>
+<td>Lüftergang</td>
+<td>Magnetisierer, Ladebank II, Sortierer III, Wickler III, Kompass</td>
+<td>Lüfterflügel-Ventilator</td>
+<td>Kofferradio, Mini-Lüfter</td>
+</tr>
+<tr>
+<td>Grafikkarte</td>
+<td>Chipfräse, Kühlkörper-Panzer, Drehbank III, Kamera</td>
+<td>RGB-Lichtstreifen</td>
+<td>Alte Platine, Steckernetzteil</td>
+</tr>
+<tr>
+<td>Chipsatz</td>
+<td>Stanze III, Drahtzieher III</td>
+<td>Wegweiser „Alle Bahnen“</td>
+<td>Alte Platine, Kofferradio</td>
+</tr>
+<tr>
+<td>BIOS-Chip</td>
+<td>Presse III</td>
+<td>BIOS-Batterie-Lampe</td>
+<td>Alte Platine, Uhrenquarz</td>
+</tr>
+<tr>
+<td>Netzteil</td>
+<td>Sortierer III, Stanze III, Presse III, Montagetisch III</td>
+<td>Netzteil-Heizofen</td>
+<td>Steckernetzteil, Mini-Lüfter</td>
+</tr>
+<tr>
+<td>Spannungswandler</td>
+<td>Großakku, Montagetisch III</td>
+<td>Spulen-Hocker</td>
+<td>Steckernetzteil, Mini-Lüfter</td>
+</tr>
+<tr>
+<td>Lüftergrund</td>
+<td>Regencape, Saat Ölkraut</td>
+<td>Staubflocken-Kissen</td>
+<td>Mini-Lüfter, Kofferradio</td>
+</tr>
+<tr>
+<td>Flachbandkabel</td>
+<td>Lötstation III</td>
+<td>Flachband-Teppich</td>
+<td>Alte Platine, Fernbedienung</td>
+</tr>
+<tr>
+<td>CD-Laufwerk</td>
+<td>Chipfräse III</td>
+<td>CD-Mobile</td>
+<td>Fernbedienung, Walkman</td>
+</tr>
+<tr>
+<td>Diskettenlaufwerk</td>
+<td>Glücksschraube</td>
+<td>Diskettenstapel</td>
+<td>Diskette, Walkman</td>
+</tr>
+<tr>
+<td>Festplatte</td>
+<td>Meisterbrief</td>
+<td>Plattenteller-Tisch</td>
+<td>Steckernetzteil, Alte Platine</td>
+</tr>
+<tr>
+<td>Knopfzelle</td>
+<td>Spritzguss III</td>
+<td>Knopfzellen-Nachtlicht</td>
+<td>Uhrenquarz, Wecker</td>
+</tr>
+<tr>
+<td>RAM-Bänke</td>
+<td>Datenschreiber III</td>
+<td>RAM-Riegel-Bücherregal</td>
+<td>Alte Platine, Steckernetzteil</td>
+</tr>
+<tr>
+<td>Soundkarte</td>
+<td>Entstörer</td>
+<td>Spieldosen-Walze</td>
+<td>Kofferradio, Walkman</td>
+</tr>
+<tr>
+<td>Lautsprecher</td>
+<td>–</td>
+<td>Membran-Trommel</td>
+<td>Kofferradio, Lautsprecherchen</td>
+</tr>
+<tr>
+<td>Netzwerkkarte</td>
+<td>Funkgerät</td>
+<td>LED-Lichterkette</td>
+<td>Router-Antenne, Alte Platine</td>
+</tr>
+<tr>
+<td>Anschlüsse</td>
+<td>–</td>
+<td>Stecker-Garderobe</td>
+<td>Router-Antenne, Fernbedienung</td>
+</tr>
+<tr>
+<td>Hauptrechner</td>
+<td>–</td>
+<td>Kern-Splitter (leuchtet)</td>
+<td>Steckernetzteil, Uhrenquarz</td>
+</tr>
+<tr>
+<td>Frontblende</td>
+<td>–</td>
+<td>Fest-Deko, Postkarte von draußen</td>
+<td>–</td>
+</tr>
+</tbody></table></div>
+<p><strong>Fundstücke (Werkbank)</strong></p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Fundstück</th>
+<th>Rätsel-Stufe</th>
+<th>Beute bei 1 Stern</th>
+<th>Neu?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Taschenlampe</td>
+<td>1</td>
+<td>6 Draht, 3 Blech, 1 Lötzinn</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Kofferradio</td>
+<td>1</td>
+<td>8 Kupfer, 2 Spulen, 1 Lötzinn</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Mini-Lüfter</td>
+<td>2</td>
+<td>4 Kugellager, 1 Magnet, 4 Blech</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Alte Platine</td>
+<td>2</td>
+<td>3 Lötzinn, 8 Draht, 1 Chip (oder Datenschreiber III: 20 Daten)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Steckernetzteil</td>
+<td>3</td>
+<td>2 Magnete, 4 Spulen, <strong>1 Gold</strong></td>
+<td>–</td>
+</tr>
+<tr>
+<td>Wecker</td>
+<td>1</td>
+<td>8 Schrauben, 2 Kugellager, 1 Spule</td>
+<td>neu</td>
+</tr>
+<tr>
+<td>Fernbedienung</td>
+<td>1</td>
+<td>6 Kunststoff, 2 Platinen, 4 Kupfer</td>
+<td>neu</td>
+</tr>
+<tr>
+<td>Diskette</td>
+<td>1</td>
+<td>4 Kunststoff, 1 Magnet, 6 Daten</td>
+<td>neu</td>
+</tr>
+<tr>
+<td>Uhrenquarz</td>
+<td>2</td>
+<td>6 Draht, 1 Chip, 1 Magnet</td>
+<td>neu</td>
+</tr>
+<tr>
+<td>Walkman</td>
+<td>2</td>
+<td>1 Motor, 1 Magnet, 4 Kunststoff</td>
+<td>neu</td>
+</tr>
+<tr>
+<td>Lautsprecherchen</td>
+<td>2</td>
+<td>2 Magnete, 4 Kabel, 2 Spulen</td>
+<td>neu</td>
+</tr>
+<tr>
+<td>Router-Antenne</td>
+<td>3</td>
+<td>8 Kabel, 2 Chips, 2 Platinen</td>
+<td>neu</td>
+</tr>
+</tbody></table></div>
+<p>Neue Fundstücke geben nie seltene Stoffe (nicht in der Simulation).</p>
+<h3 id="57-hindernisse-9">5.7 Hindernisse (9)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Hindernis</th>
+<th>Wert</th>
+<th>Geht einfach durch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Enge</td>
+<td>Greifer</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Spalt</td>
+<td>Greifer</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>Höhe</td>
+<td>Greifer</td>
+<td>EDGE</td>
+</tr>
+<tr>
+<td>Funken</td>
+<td>Panzer</td>
+<td>AMP</td>
+</tr>
+<tr>
+<td>Hitze</td>
+<td>Panzer</td>
+<td>REX</td>
+</tr>
+<tr>
+<td>Wind</td>
+<td>Panzer</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Nässe</td>
+<td>Panzer</td>
+<td>LUNA</td>
+</tr>
+<tr>
+<td>Dunkel</td>
+<td>Sensor</td>
+<td>DIMM</td>
+</tr>
+<tr>
+<td>Rauschen</td>
+<td>Sensor</td>
+<td>FUZZ</td>
+</tr>
+</tbody></table></div>
+<h3 id="58-ladebank-werte-1-→-5">5.8 Ladebank (Werte 1 → 5)</h3>
+<p>Grundteile je Stufe plus ein Schlüsselteil je Wert (wie <code>werk.gd</code>). Stufe 4–5 brauchen den Blauplan <strong>Ladebank II</strong>,
+Panzer 5 zusätzlich den <strong>Kühlkörper-Panzer</strong>.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Grundteile</th>
+<th>Akku</th>
+<th>Panzer</th>
+<th>Greifer</th>
+<th>Sensor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>3 Schrauben, 2 Blech</td>
+<td>1 Draht</td>
+<td>1 Blech</td>
+<td>1 Schraube</td>
+<td>1 Kupfer</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4 Blech, 2 Draht</td>
+<td>2 Spulen</td>
+<td>4 Schrauben</td>
+<td>2 Kugellager</td>
+<td>4 Draht</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3 Blech, 2 Spulen</td>
+<td>2 Magnete</td>
+<td>2 Lötzinn</td>
+<td>2 Magnete</td>
+<td>2 Chips</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4 Blech, 2 Kugellager</td>
+<td>1 Gold, 2 Magnete</td>
+<td>1 Quarz, 2 Lötzinn</td>
+<td>1 Gold, 2 Magnete</td>
+<td>1 Quarz, 2 Chips</td>
+</tr>
+</tbody></table></div>
+<h3 id="59-ausrüstung-14-hält-eine-reise-eine-je-roboter">5.9 Ausrüstung (14, hält eine Reise, eine je Roboter)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ausrüstung</th>
+<th>Kosten</th>
+<th>Wirkung</th>
+<th>Woher</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Akku</td>
+<td>1 Spule, 1 Blech</td>
+<td>Reichweite +1</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Großakku</td>
+<td>3 Spulen, 1 Magnet</td>
+<td>Reichweite +2</td>
+<td>Blauplan Spannungswandler</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lampe</td>
+<td>2 Draht, 1 Blech</td>
+<td>Sensor +1 bei Dunkel</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Entstörer</td>
+<td>2 Kabel, 1 Chip</td>
+<td>Sensor +2 bei Rauschen</td>
+<td>Blauplan Soundkarte</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Seil</td>
+<td>4 Draht</td>
+<td>Greifer +1 bei Enge, Spalt, Höhe</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Kletterhaken</td>
+<td>6 Schrauben, 1 Kugellager</td>
+<td>Greifer +2 nur bei Höhe</td>
+<td>Blauplan Steckkarten</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Kühlpad</td>
+<td>2 Blech, 2 Kupfer</td>
+<td>Panzer +1 bei Funken, Hitze, Wind</td>
+<td>Blauplan Kabelschacht</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Regencape</td>
+<td>3 Kunststoff</td>
+<td>Panzer +2 bei Nässe</td>
+<td>Blauplan Lüftergrund</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Ölkanne</td>
+<td>2 Öl</td>
+<td>niemand kommt angeschlagen heim</td>
+<td>Garten</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Rucksack</td>
+<td>2 Blech, 2 Draht</td>
+<td>Kiste +2 Sorten</td>
+<td>Blauplan Schraubenhalde</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Kompass</td>
+<td>1 Magnet, 2 Draht</td>
+<td>erste gelbe Etappe zählt als grün</td>
+<td>Blauplan Lüftergang</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Funkgerät</td>
+<td>2 Spulen, 1 Chip</td>
+<td>Zurückrufen ohne Heimweg, Tagebuch live</td>
+<td>Blauplan Netzwerkkarte</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Glücksschraube</td>
+<td>1 Gold</td>
+<td>letzte Etappe: Zufallsfund dreimal (nur gewöhnliche Teile)</td>
+<td>Blauplan Diskettenlaufwerk</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Kamera</td>
+<td>1 Platine, 1 Quarz</td>
+<td>Erinnerungsfoto + Postkarte des Gebiets</td>
+<td>Blauplan Grafikkarte</td>
+</tr>
+</tbody></table></div>
+<p>Wirkt nur, wenn sie passt (die Vorschau zeigt Unpassendes grau).</p>
+<h3 id="510-alle-akte-und-reparaturen-endgültige-mengen-nach-05">5.10 Alle Akte und Reparaturen (endgültige Mengen nach 05)</h3>
+<p>Spielzeit: Tag am Ende des Akts (Simulation) für <strong>täglich 1× 20 min / täglich 2× 5 min / alle 3 Tage</strong>, nur Werkstatt.</p>
+<h4 id="akt-i--mainboard-wackelkontakte-ende-tag-3--2--9">Akt I – Mainboard „Wackelkontakte“ (Ende Tag 3 / 2 / 9)</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Reparatur</th>
+<th>Teilaufträge</th>
+<th>Sichtbar</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>I-1</td>
+<td>Steckkartenkontakte</td>
+<td>16 Draht · 12 Schrauben</td>
+<td>Grüne LEDs der Steckkarten gehen an</td>
+<td>Feinwerk, Labor, Rolltor, Wickler, Drehbank; Gebiete Kabelschacht, Schraubenhalde, Steckkarten, Lüftergang, Grafikkarte</td>
+</tr>
+<tr>
+<td>I-2</td>
+<td>Rohrpost-Leitung</td>
+<td>40 Draht · 20 Blech · 4 Spulen</td>
+<td>Rohre zischen, die erste Kapsel fliegt</td>
+<td>Rohrpost, Tagesbrief</td>
+</tr>
+<tr>
+<td>I-3</td>
+<td>Lastenlift an die BABEL-Verbindung</td>
+<td>20 Spulen · 60 Draht · 30 Blech</td>
+<td>blaue Lampe am Lift</td>
+<td>Lieferungen (vorher gesammelt)</td>
+</tr>
+<tr>
+<td>I-4 Herz</td>
+<td>CPU-Lüfterlager</td>
+<td>80 Kugellager · 60 Spulen · 60 Blech · Rätsel</td>
+<td>Der große Lüfter dreht, Staub tanzt, Tropfen fallen</td>
+<td>Etage 2, Lüftergarten, Montagetisch, Wasser; Gebiete Chipsatz, BIOS-Chip, Netzteil; Tier II; Lager II</td>
+</tr>
+</tbody></table></div>
+<h4 id="akt-ii--netzteil-brummen-und-flackern-ende-tag-10--7--15">Akt II – Netzteil „Brummen und Flackern“ (Ende Tag 10 / 7 / 15)</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Reparatur</th>
+<th>Teilaufträge</th>
+<th>Sichtbar</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>II-1</td>
+<td>Kondensator</td>
+<td>9 Magnete · 60 Spulen · 5 Gold</td>
+<td>Licht flackert nicht mehr, wird warm</td>
+<td>Lötkammer, Lötstation, Magnetisierer (mit Blauplan); Gebiete Spannungswandler, Lüftergrund</td>
+</tr>
+<tr>
+<td>II-2</td>
+<td>Spannungsregler</td>
+<td>75 Kugellager · 90 Draht · 12 Lötzinn</td>
+<td>„12 V“ am Pult wird grün</td>
+<td>Lager Ausbau III</td>
+</tr>
+<tr>
+<td>II-3</td>
+<td>Netzteil-Lüfter</td>
+<td>5 Motoren · 30 Blech · 15 Kugellager</td>
+<td>warmer Luftzug, Pflanzen wiegen sich</td>
+<td>Garten +10 %</td>
+</tr>
+<tr>
+<td>II-4 Herz</td>
+<td>Kabelbaum</td>
+<td>90 Draht · 18 Lötzinn · 5 Gold · 60 Blech · Rätsel</td>
+<td>Netzteil leuchtet grün durch die Wand</td>
+<td>Etage 3; Gebiete Festplatte, Flachbandkabel, CD-Laufwerk; Tier III; Rolltor II; Grobwerk III</td>
+</tr>
+</tbody></table></div>
+<h4 id="akt-iii--festplatte-sie-vergisst-dinge-ende-tag-16--12--30">Akt III – Festplatte „Sie vergisst Dinge“ (Ende Tag 16 / 12 / 30)</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Reparatur</th>
+<th>Teilaufträge</th>
+<th>Sichtbar</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>III-1</td>
+<td>Lesekopf</td>
+<td>30 Platinen · 4 Motoren · 5 Seltenerde</td>
+<td>Klackern hört auf, alte Bilder im Pult</td>
+<td>Chipfräse (mit Blauplan); Gebiet Diskettenlaufwerk; BABELs alte Bilder im Album</td>
+</tr>
+<tr>
+<td>III-2</td>
+<td>Plattenmotor</td>
+<td>8 Motoren · 10 Magnete · 7 Seltenerde</td>
+<td>tiefes, ruhiges Surren</td>
+<td>Blauplan Magnetisierer III</td>
+</tr>
+<tr>
+<td>III-3</td>
+<td>Spindellager</td>
+<td>30 Kugellager · 12 Öl · 20 Kunststoff</td>
+<td>Bilder hängen gerade</td>
+<td>Spritzguss</td>
+</tr>
+<tr>
+<td>III-4 Herz</td>
+<td>Kaputte Sektoren</td>
+<td>40 Kabel · 30 Platinen · 10 Gold · 6 Chips · Rätsel</td>
+<td>BABEL murmelt erste Wörter</td>
+<td>Ölstube; Gebiete RAM-Bänke, Knopfzelle; Tier IV; Rolltor III; Ausbau III für Feinwerk, Garten, Ladestation</td>
+</tr>
+</tbody></table></div>
+<h4 id="akt-iv--ram-vergisst-mitten-im-satz-ende-tag-25--22--42">Akt IV – RAM „Vergisst mitten im Satz“ (Ende Tag 25 / 22 / 42)</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Reparatur</th>
+<th>Teilaufträge</th>
+<th>Sichtbar</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IV-1</td>
+<td>Lockere Riegel</td>
+<td>30 Platinen · 30 Schrauben · 7 Gold · 7 Quarz</td>
+<td>Lichtband über Etage 3 läuft</td>
+<td>Reparatur Ausbau III</td>
+</tr>
+<tr>
+<td>IV-2</td>
+<td>Oxidierte Kontakte</td>
+<td>12 Gold · 15 Lötzinn · 10 Öl · 20 Kabel</td>
+<td>keine Funken mehr im Schacht</td>
+<td>Bestücker</td>
+</tr>
+<tr>
+<td>IV-3</td>
+<td>Speicherbausteine</td>
+<td>20 Chips · 10 Lötzinn · 5 Quarz</td>
+<td>kleine Lichter zählen in der Wand</td>
+<td>Speicherkammer, Datenschreiber, Kristallzieher</td>
+</tr>
+<tr>
+<td>IV-4 Herz</td>
+<td>RAM-Timing</td>
+<td>6 Taktkristalle · 60 Daten · 10 Gold · Rätsel</td>
+<td>BABEL spricht ganze Sätze, schreibt Rohrpost</td>
+<td>Etage 4; Gebiete Soundkarte, Lautsprecher, Netzwerkkarte, Anschlüsse, tiefer Teil der Grafikkarte (Glimmer); Tier V; Labor III</td>
+</tr>
+</tbody></table></div>
+<h4 id="akt-v--grafikkarte-das-bild-flimmert-ende-tag-35--31--51">Akt V – Grafikkarte „Das Bild flimmert“ (Ende Tag 35 / 31 / 51)</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Reparatur</th>
+<th>Teilaufträge</th>
+<th>Sichtbar</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V-1</td>
+<td>Grafikspeicher</td>
+<td>20 Chips · 60 Daten · 30 Kabel</td>
+<td>Bildschirm am Pult zeigt ein Bild, schwarzweiß</td>
+<td>Lackiererei, Lackmischer, Farbblume</td>
+</tr>
+<tr>
+<td>V-2</td>
+<td>Kartenlüfter</td>
+<td>6 Motoren · 20 Öl · 11 Glimmer</td>
+<td>zweiter Lüfter dreht, kühleres Licht</td>
+<td>–</td>
+</tr>
+<tr>
+<td>V-3</td>
+<td>Spannungswandler der Karte</td>
+<td>4 Steuerplatinen · 13 Glimmer · 11 Gold</td>
+<td>kein Flimmern mehr</td>
+<td>Lötkammer III, Speicherkammer III</td>
+</tr>
+<tr>
+<td>V-4 Herz</td>
+<td>Kühlkörper</td>
+<td>40 Moos · 20 Wärmeleitpaste · 16 Glimmer · 11 Gold · Rätsel</td>
+<td><strong>Farbe</strong>: BABEL in Farbe, alle Farben satter</td>
+<td>Gebiet Hauptrechner; Tier VI (mit Meisterbrief); Ölstube III</td>
+</tr>
+</tbody></table></div>
+<h4 id="akt-vi--cpu-das-herz-ende-tag-48--45--57">Akt VI – CPU „Das Herz“ (Ende Tag 48 / 45 / 57)</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Reparatur</th>
+<th>Teilaufträge</th>
+<th>Sichtbar</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VI-1</td>
+<td>Wärmeleitpaste erneuern</td>
+<td>30 Wärmeleitpaste · 20 Öl · 10 Moos</td>
+<td>CPU dampft nicht mehr</td>
+<td>Lackiererei III</td>
+</tr>
+<tr>
+<td>VI-2</td>
+<td>Verbogene Pins</td>
+<td>12 Gold · 30 Kabel · 6 Steuerplatinen</td>
+<td>Wellen am Pult, Pins in Reih und Glied</td>
+<td>–</td>
+</tr>
+<tr>
+<td>VI-3</td>
+<td>CPU-Kühler</td>
+<td>8 Motoren · 4 Kühler · 30 Moos</td>
+<td>größter Lüfter dreht, Blätter flattern</td>
+<td>+1 Beet je Garten</td>
+</tr>
+<tr>
+<td>VI-4 Herz</td>
+<td>Der Kern</td>
+<td>10 Taktkristalle · 8 Steuerplatinen · 100 Daten · 9 Gold · Rätsel</td>
+<td>BABEL ist wach: Augen am Bildschirm, spricht mit jedem</td>
+<td>Etage 5</td>
+</tr>
+</tbody></table></div>
+<h4 id="akt-vii--der-start-babel-fährt-hoch-ende-tag-60--55--72">Akt VII – Der Start „BABEL fährt hoch“ (Ende Tag 60 / 55 / 72)</h4>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Reparatur</th>
+<th>Teilaufträge</th>
+<th>Sichtbar</th>
+<th>Frei</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VII-1</td>
+<td>BIOS-Batterie</td>
+<td>16 Seltenerde · 20 Lötzinn · 10 Gold</td>
+<td>Die Uhr im PC läuft: Tag und Nacht im ganzen Schacht</td>
+<td>Kalender an der Tafel (Feste des Jahres vorab)</td>
+</tr>
+<tr>
+<td>VII-2</td>
+<td>BIOS neu schreiben</td>
+<td>150 Daten · 6 Steuerplatinen · 13 Quarz</td>
+<td>Textzeilen laufen über den Bildschirm</td>
+<td>–</td>
+</tr>
+<tr>
+<td>VII-3</td>
+<td>Startknopf und Frontkabel</td>
+<td>40 Kabel · 6 Motoren · 20 Lack</td>
+<td>Startknopf leuchtet durchs Gehäuse</td>
+<td>BABEL-Lack; Mausi findet heim</td>
+</tr>
+<tr>
+<td>VII-4 Herz</td>
+<td>Der erste Start</td>
+<td>10 Taktkristalle · 16 Gold · 16 Glimmer · 100 Daten · Rätsel (größtes)</td>
+<td><strong>BABEL fährt vollständig hoch</strong>: Startbild, alle Lüfter, alle Lichter, Abspann</td>
+<td>Wartung, Abzeichen für alle BABEL-Spiele</td>
+</tr>
+</tbody></table></div>
+<p><strong>Summe seltene Teile:</strong> Gold 118 · Glimmer 56 · Seltenerde 28 · Quarz 25 (+ etwa 150 Quarz über Chips, Taktkristalle,
+Paste).</p>
+<h3 id="511-rohrpost-absender-14-bewohner-keine-crew">5.11 Rohrpost-Absender (14 Bewohner, keine Crew)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Absender</th>
+<th>Wo</th>
+<th>Art</th>
+<th>Ab</th>
+<th>Briefkette (bei 3 Herzen)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Strippe</td>
+<td>Kabelschacht</td>
+<td>Kabel-Schlange, plaudert</td>
+<td>I-2</td>
+<td>„Strippe will tanzen“ (4) → Möbel Tanzfläche</td>
+</tr>
+<tr>
+<td>Die Bits (Null und Eins)</td>
+<td>Mainboard</td>
+<td>Zwillinge, streiten</td>
+<td>I-2</td>
+<td>„Die Bits streiten“ (3) → Foto „Ganz zusammen“</td>
+</tr>
+<tr>
+<td>Oma Bios</td>
+<td>BIOS-Chip</td>
+<td>erinnert sich an alles</td>
+<td>I-2</td>
+<td>„Oma Bios’ Erinnerungen“ (5) → Hinweis auf Akt VII</td>
+</tr>
+<tr>
+<td>Familie Staubhase</td>
+<td>Lüftergang</td>
+<td>wuschelig, gemütlich</td>
+<td>I-4</td>
+<td>„Staubhasen-Hochzeit“ (4) → kleines Fest im Garten</td>
+</tr>
+<tr>
+<td>Kurt Kondensator</td>
+<td>Netzteil</td>
+<td>brummig, gutes Herz</td>
+<td>II-1</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Die Funken</td>
+<td>Netzteil</td>
+<td>Elektronen-Schwarm, ungeduldig</td>
+<td>II-1</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Mausi</td>
+<td>USB-Anschluss</td>
+<td>Gast von draußen</td>
+<td>II-4</td>
+<td>„Mausi will heim“ (4) → findet heim mit VII-3, besucht danach als Gast</td>
+</tr>
+<tr>
+<td>Leo Lesekopf</td>
+<td>Festplatte</td>
+<td>verträumt</td>
+<td>III-1</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Cachey</td>
+<td>Zwischenspeicher</td>
+<td>vergisst, was sie bestellt hat</td>
+<td>III-4</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Herr Takt</td>
+<td>Quarz bei der CPU</td>
+<td>pünktlich</td>
+<td>IV-1</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Pixel</td>
+<td>Grafikkarte</td>
+<td>Malerin</td>
+<td>V-1</td>
+<td>„Pixels großes Bild“ (5) → Wandbild in der Ölstube mit allen Geweckten</td>
+</tr>
+<tr>
+<td>Frau Wärme</td>
+<td>Kühlkörper</td>
+<td>mütterlich</td>
+<td>V-4</td>
+<td>–</td>
+</tr>
+<tr>
+<td>BYTE</td>
+<td>Werkstatt</td>
+<td>trocken, selten</td>
+<td>I-2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>BABEL</td>
+<td>überall</td>
+<td>Rückblicke, Hinweise</td>
+<td>IV-4</td>
+<td>–</td>
+</tr>
+</tbody></table></div>
+<h3 id="512-feste">5.12 Feste</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Fest</th>
+<th>Wann</th>
+<th>Was man macht</th>
+<th>Lohn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Neustart</td>
+<td>1. Januar</td>
+<td>Funken wie Feuerwerk, jeder Roboter sagt einen Vorsatz</td>
+<td>Funkenrakete</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Frühjahrsputz-Woche</td>
+<td>erste Märzwoche</td>
+<td>Staub in allen Räumen wegwischen</td>
+<td>Staubflocken-Bonsai</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Uhrenstellen</td>
+<td>Zeitumstellung (März, Oktober)</td>
+<td>Knopfzellen-Uhr stellen, alle kurz verwirrt</td>
+<td>Knopfzellen-Uhr</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lüfterfest</td>
+<td>21. Juni</td>
+<td>Windräder, Papierschnipsel im Lüftergang</td>
+<td>Lüfter-Windrad</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Funkenschauer</td>
+<td>um den 12. August</td>
+<td>LED-Sternschnuppen fangen (ohne Zeitdruck)</td>
+<td>Glimmglas, Sticker</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Bytetag</td>
+<td>256. Tag (13.9., Schaltjahr 12.9.)</td>
+<td>BYTEs Torte mit 8 Kerzen</td>
+<td>Byte-Torte, Abzeichen „1 Byte“</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Moosernte</td>
+<td>ein Wochenende Anfang Oktober</td>
+<td>Ernte um die Wette, großer Korb</td>
+<td>Moos-Erntekorb, Saatgut</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Nullnacht</td>
+<td>31. Oktober</td>
+<td>Roboter verkleiden sich als Fehlermeldung, Gäste wollen Schrauben</td>
+<td>Lüfterkürbis, Gespenster-Lack</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Lichterkette</td>
+<td>vier Adventssonntage</td>
+<td>jeden Sonntag eine LED mehr</td>
+<td>Ladekabel-Kranz</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Bitnacht</td>
+<td>24.–26. Dezember</td>
+<td>Roboter beschenken sich per Rohrpost, Kabelbinder-Baum</td>
+<td>Kabelbinder-Baum, Schneekugel mit Mini-BABEL</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Einschalttag</td>
+<td>Jahrestag des Spielstarts</td>
+<td>Fotowand mit den ersten Bildern</td>
+<td>gerahmtes erstes Foto</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Großer Reparaturtag</td>
+<td>wenn ein Akt fertig wird</td>
+<td>alle versammeln sich, Licht geht an, Foto</td>
+<td>Akten-Plakette</td>
+</tr>
+<tr>
+<td>+</td>
+<td>Wecktage</td>
+<td>Jahrestag des Weckens eines Roboters</td>
+<td>Hütchen, Spruch, Freunde kommen</td>
+<td>Geburtstagsfoto, Lieblingsding</td>
+</tr>
+</tbody></table></div>
+<h3 id="513-deko-kategorien">5.13 Deko-Kategorien</h3>
+<p>Quelle: H Bastelbank, E Expedition/Fundstück, F Fest, R Rohrpost/Wunsch, W Wanderhändler, G Gast, S anderes Spiel (immer
+auch mit Werkstatt-Weg, meist beim Wanderhändler).</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Kategorie</th>
+<th>Beispiele (Quelle)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sitzen &amp; Liegen</td>
+<td>Kronkorken-Hocker (Erfolg) · Kühlkörper-Sofa (H) · Ladekabel-Hängematte (H) · Disketten-Stuhl (H) · Lüfterrad-Sessel (E) · Sitzsack aus Verpackungsschaum (R) · Spulen-Hocker (E)</td>
+</tr>
+<tr>
+<td>Tische &amp; Regale</td>
+<td>Steckkarten-Regal (H/E) · Gehäusedeckel-Tisch (H) · Disketten-Regal (W) · Laufwerks-Schubladen (H) · Werkzeugwand (H/Erfolg) · Handbücher-Stapel (E) · Plattenteller-Tisch (E) · RAM-Riegel-Bücherregal (E)</td>
+</tr>
+<tr>
+<td>Licht (zählt für „Gemütlich“)</td>
+<td>LED-Lichterkette (H/E) · Sicherungs-Lampe (H) · Batterie-Lavalampe (W) · Radioröhren-Lampe (E) · Glimmglas (F) · Klemmlampe (H) · BIOS-Batterie-Lampe (E) · Knopfzellen-Nachtlicht (E) · RGB-Lichtstreifen (E)</td>
+</tr>
+<tr>
+<td>Wand</td>
+<td>Alte Platine als Bild (E) · BABEL-Lageplan-Poster · Kassetten-Wand (W) · Fotorahmen (H) · Knopfzellen-Uhr (F) · Akten-Plakette (F) · Postkartenwand (Erfolg)</td>
+</tr>
+<tr>
+<td>Boden</td>
+<td>Mauspad-Teppich (H) · Tastenkappen-Mosaik (H) · Antistatik-Matte (H) · Kabel-Flickenteppich (R) · Flachband-Teppich (E)</td>
+</tr>
+<tr>
+<td>Pflanzen</td>
+<td>Moos im Kondensatorbecher (Garten) · Kabelfarn (Garten) · Kupferblume (E) · Staubflocken-Bonsai (F)</td>
+</tr>
+<tr>
+<td>Technik-Krimskrams</td>
+<td>Kofferradio, Taschenlampe, Mini-Lüfter, Steckernetzteil (E, aufgestellte Fundstücke) · Röhrenmonitor-Aquarium (W) · CD-Mobile (H/E) · Lochkarten-Spieldose (G) · Lüfterflügel-Ventilator (E)</td>
+</tr>
+<tr>
+<td>Kapsel &amp; Roboter</td>
+<td>Kapsel-Kissen (H/Erfolg) · Namensschild (H) · Ladekabel-Kranz (F) · Lieblingsdinge der Roboter (R, Wunsch) · Andenken (Herz 4)</td>
+</tr>
+<tr>
+<td>Fest-Deko</td>
+<td>Funkenrakete · Lüfter-Windrad · Byte-Torte · Moos-Erntekorb · Lüfterkürbis · Kabelbinder-Baum · Schneekugel</td>
+</tr>
+<tr>
+<td>Aus den Einsätzen</td>
+<td>Bernstein-LED-Tafel (Bits &amp; Bolts) · Bootsektor-Wimpel (Bots &amp; Boots) · Rauschfilter-Antenne (Amps &amp; Arcs) · Kleiner Lautsprecher (Echoes &amp; Encores) · Platinen-Modell (Lines &amp; Loads)</td>
+</tr>
+</tbody></table></div>
+<p>Ziel: etwa <strong>120</strong> Stücke im Katalog, zum Start mindestens 60 (8.13). Möbelplätze siehe 4.3.</p>
+<h3 id="514-erfolge-40-nur-kosmetik">5.14 Erfolge (40, nur Kosmetik)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Erfolg</th>
+<th>Bedingung</th>
+<th>Lohn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Aufgeräumt</td>
+<td>erstes Gerümpel weg</td>
+<td>Kronkorken-Hocker</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Es läuft</td>
+<td>erste Maschine</td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Guten Morgen</td>
+<td>ersten Roboter geweckt</td>
+<td>Kapsel-Kissen</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Post ist da</td>
+<td>erste Rohrpost erfüllt</td>
+<td>–</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ab in den Schacht</td>
+<td>erste Expedition zurück</td>
+<td>–</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hält schon</td>
+<td>erste Reparatur</td>
+<td>Rahmen „Klebeband“</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Zehn Briefe</td>
+<td>10 Rohrposten</td>
+<td>Briefkasten-Lack</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Postbote</td>
+<td>100 Rohrposten</td>
+<td>Abzeichen „Rohrpost“</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Akte zu</td>
+<td>erster Akt fertig</td>
+<td>Akten-Plakette</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Halb wach</td>
+<td>BABEL 50 %</td>
+<td>Lack „Halbleiter“</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Hochgefahren</td>
+<td>BABEL 100 %</td>
+<td><strong>Kupferlack + Kupferglut</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Volles Haus</td>
+<td>alle 37 Crew-Roboter geweckt</td>
+<td>Abzeichen „Crew“</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Retter</td>
+<td>erster geretteter Roboter</td>
+<td>Seil-Deko</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Ganzer Schacht</td>
+<td>alle 12 Raumarten gebaut</td>
+<td>Werkzeugwand</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Ganz oben</td>
+<td>ein Raum auf Stufe III</td>
+<td>–</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Doppelt hält besser</td>
+<td>erste Doppelkammer</td>
+<td>–</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Tier 6</td>
+<td>eine Maschine auf Tier VI</td>
+<td>Glow „Werkbank“</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Kartograf</td>
+<td>alle Gebiete ganz erkundet</td>
+<td>Lageplan-Poster in Gold</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Tiefgang</td>
+<td>Festplatte ganz erkundet</td>
+<td>–</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Wohnlich</td>
+<td>erster Raum „Gemütlich“</td>
+<td>Lichterkette</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Zuhause</td>
+<td>erster Raum „Zuhause“</td>
+<td>–</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Überall gemütlich</td>
+<td>alle gebauten Räume „Zuhause“</td>
+<td>Lack „Kuschel“</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Sammler</td>
+<td>50 Deko-Stücke im Katalog</td>
+<td>Vitrine</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Museum</td>
+<td>100 Deko-Stücke im Katalog</td>
+<td>–</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Vitrine voll</td>
+<td>alle Fundstücke</td>
+<td>Glow „Fundstück“</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Fotograf</td>
+<td>10 eigene Fotos</td>
+<td>Rahmen „Polaroid“</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Album voll</td>
+<td>100 Fotos und Erinnerungen</td>
+<td>–</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Beste Freunde</td>
+<td>erstes Band „Beste Freunde“</td>
+<td>Doppelrahmen</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Wunschzettel</td>
+<td>20 Wünsche erfüllt</td>
+<td>–</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Kenne ich</td>
+<td>alle Lieblingsdinge eines Roboters entdeckt</td>
+<td>Abzeichen „Vertraut“</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Gastgeber</td>
+<td>10 Gäste (Nachbarn zählen)</td>
+<td>Gästebuch-Deko</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Stammgast</td>
+<td>ein Gast 10× da</td>
+<td>–</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Postkartenwand</td>
+<td>15 Postkarten</td>
+<td>Postkartenwand-Deko</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Festlich</td>
+<td>erstes Fest</td>
+<td>–</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Ein Jahr im PC</td>
+<td>alle 12 Feste einmal</td>
+<td>Lack „Kalender“</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Einschalttag</td>
+<td>Spiel ein Jahr alt</td>
+<td>Glow „Jahresring“</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Stempelkarte</td>
+<td>erste Besuchskarte voll</td>
+<td>–</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Händlerfreund</td>
+<td>10× beim Wanderhändler gekauft</td>
+<td>Händler-Mütze</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Wetterfest</td>
+<td>jedes PC-Wetter einmal</td>
+<td>–</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Sieben Mal</td>
+<td>Logo 7× antippen</td>
+<td>Werkstatt-Geheimer (Platz 43)</td>
+</tr>
+</tbody></table></div>
+<h3 id="515-lieferungen-je-spiel">5.15 Lieferungen je Spiel</h3>
+<p>Je Spiel höchstens 25 Teile am Tag (Mischung des Spiels), 1 seltener Stoff (alle zusammen höchstens 2), jeden 4. Tag ein
+Fundstück, dazu Roboter-Kapseln, Nachrichten und Gäste.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Spiel</th>
+<th>Ort</th>
+<th>25 Teile am Tag (Mischung)</th>
+<th>Selten</th>
+<th>Fundstück</th>
+<th>Extra (nur Komfort oder Bild)</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bits &amp; Bolts</td>
+<td>Prozessor</td>
+<td>10 Kupfer, 10 Draht, 5 Spulen</td>
+<td>Quarz</td>
+<td>Alte Platine</td>
+<td>gelöste Rätsel werden Tagebuchseiten („BABEL erinnert sich an …“)</td>
+<td>läuft</td>
+</tr>
+<tr>
+<td>Bots &amp; Boots</td>
+<td>Boot-Weg</td>
+<td>8 Metall, 7 Blech, 6 Schrauben, 4 Kugellager</td>
+<td>Seltenerde</td>
+<td>Steckernetzteil</td>
+<td>gesicherte Abschnitte: Reisen ins Netzteil −25 % Dauer (Funde je Stunde bleiben gleich)</td>
+<td>läuft</td>
+</tr>
+<tr>
+<td>Amps &amp; Arcs</td>
+<td>Grafikkarte, Soundkarte</td>
+<td>10 Kabel, 5 Magnete, 10 Lötzinn</td>
+<td>Glimmer</td>
+<td>Mini-Lüfter</td>
+<td>Licht in einem Raum flackert nicht mehr (Bild)</td>
+<td>pausiert</td>
+</tr>
+<tr>
+<td>Echoes &amp; Encores</td>
+<td>Lautsprecher</td>
+<td>10 Platinen, 10 Kunststoff, 5 Daten</td>
+<td>Quarz</td>
+<td>Kofferradio</td>
+<td>Spieldose lernt eine Melodie (tanzende Noten)</td>
+<td>pausiert</td>
+</tr>
+<tr>
+<td>Lines &amp; Loads</td>
+<td>Leiterbahnen, Laufwerke</td>
+<td>8 Lötzinn, 9 Platinen, 8 Kabel</td>
+<td>Glimmer</td>
+<td>Alte Platine</td>
+<td>Platinen-Modell als Deko</td>
+<td>pausiert</td>
+</tr>
+</tbody></table></div>
+<p>Hinweis: Glimmer, Kabel, Platinen, Daten aus Lieferungen kommen auch dann, wenn sie in der Werkstatt noch nicht herstellbar
+sind. Sie liegen dann bereit (kleiner Vorsprung, gewollt).</p>
+<hr>
+<h2 id="6-bildschirme-und-bedienung">6. Bildschirme und Bedienung</h2>
+<p>Kurzfassung von 04. Alle Maße in Geräte-Pixeln bei <strong>1080×2340</strong> (Entwurf-px × 2).</p>
+<p><img src="bilder/entwurf_a_querschnitt_karte_expedition.jpg" alt="Entwurf A: Querschnitt, Roboter-Karte, Expedition und Tagebuch"></p>
+<p><img src="bilder/entwurf_b_akte_einrichten_lift.jpg" alt="Entwurf B: Liste von BABEL / Akte, Einrichten, Lift mit Lieferungen"></p>
+<p>Die Entwürfe zeigen noch 2 Spalten und eine Laune-Leiste. Gültig ist: <strong>3 Kammern je Etage</strong> (waagerecht wischen) und
+<strong>Stimmungs-Wort statt Laune-Leiste</strong>. Die Lift-Anzeige heißt „Heute 42/100 · Selten 1/2“.</p>
+<h3 id="61-drei-bedien-entscheidungen">6.1 Drei Bedien-Entscheidungen</h3>
+<ol>
+<li><strong>Ein Rundgang-Knopf erledigt das Tägliche</strong> (unten Mitte, Amber, Ø 200, Zahl der wartenden Dinge).</li>
+<li><strong>Welt oben, Bedienung unten.</strong> Oben nur Anzeige (Querschnitt, Stoffleiste, Strom). Alles zum Drücken im unteren
+Drittel. Hauptknopf jedes Fensters ganz unten, volle Breite.</li>
+<li><strong>Tippen geht immer, Ziehen ist die Abkürzung.</strong> Jede Zieh-Aktion geht auch mit zwei Tipps.</li>
+</ol>
+<h3 id="62-raster">6.2 Raster</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Band</th>
+<th>y</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Statusleiste</td>
+<td>0–80</td>
+<td>Android, nichts Wichtiges</td>
+</tr>
+<tr>
+<td>Kopf</td>
+<td>80–260</td>
+<td>Ort (VT323 60 px), Einstellungen; Stoffleiste: Strom + Schrott, Metall, Kupfer, Draht</td>
+</tr>
+<tr>
+<td>Inhalt</td>
+<td>260–2080</td>
+<td>Querschnitt oder Fenster</td>
+</tr>
+<tr>
+<td>BYTE-Tipp</td>
+<td>1888–1988</td>
+<td>eine Zeile, antippen = hinfahren</td>
+</tr>
+<tr>
+<td>Leiste</td>
+<td>2080–2300</td>
+<td>Roboter · Liste · <strong>Rundgang</strong> · Expedition · Bauen</td>
+</tr>
+<tr>
+<td>Gestenleiste</td>
+<td>2300–2340</td>
+<td>frei</td>
+</tr>
+</tbody></table></div>
+<p>Tippfläche mindestens 126×126. Schrift VT323: Text 42–46, klein 36–38 (nie kleiner), Überschrift 60–68. Sheets höchstens
+bis y 600 (oben bleibt Welt sichtbar). VT323 hat keine Pfeile, Sterne, Herzen, Haken: diese sind immer Pixel-Bilder.</p>
+<h3 id="63-bildschirm-fluss">6.3 Bildschirm-Fluss</h3>
+<pre><code>Startseite (Weiter / Neu, Crew, Spruch) → „Während du weg warst“ (Rundgang starten / Schließen)
+  └─ QUERSCHNITT (Hauptbildschirm)
+       ├─ ↑↓ Etagen · ‹ › Nachbarkammer · Etagen-Leiste rechts
+       ├─ Kammer doppelt tippen → NAHANSICHT (Maschine → Rezept-Sheet · Roboter → Karte · Einrichten · Ausbauen)
+       ├─ Roboter → ROBOTER-KARTE → Zuteilen / Lack / Foto
+       ├─ Blase → einsammeln (kein Fenster)
+       ├─ Rohrpost-Rohr → ROHRPOST · Lift → LIFT · Stoffleiste → LAGER · Werkbank → RÄTSEL
+       ├─ Leiste: Roboter (Crew/Album) · Liste (Akte) · Rundgang · Expedition · Bauen
+       └─ Zahnrad → EINSTELLUNGEN
+</code></pre>
+<p>Höchstens 2 Ebenen unter dem Querschnitt. Zurück: Pfeil, Android-Zurück, Sheet nach unten wischen.</p>
+<h3 id="64-die-bildschirme-kurzfassung">6.4 Die Bildschirme (Kurzfassung)</h3>
+<ul>
+<li><strong>Querschnitt:</strong> Kammer 1008×380, 4 Etagen sichtbar, Raumschild („FEINWERK II 3/4“), Roboter 1,8-fach (≈200×230),
+Fertig-Blasen (Amber Fertiges, Grün Ernte, Cyan Rohrpost, Lila Lieferung), Etagen-Leiste mit Punkten.</li>
+<li><strong>Nahansicht:</strong> Kammer in 3/4-Draufsicht (12×9 Felder zu 90 px), Raum-Leiste (Ausbauen, Einrichten, Roboter hier,
+Zurück). Hier zeigen Roboter alle Animationen.</li>
+<li><strong>Roboter-Karte (Sheet):</strong> Porträt 2,5-fach, Name, Chips (Exp.-Art, Lack, Herzen), Stimmungs-Wort, Ladung, fünf
+Talente mit Sternen, Regel (ein Satz ≤ 60 Zeichen), Persönlichkeit, Spruch, Lieblingsraum, bis 3 Bänder, Knöpfe
+Zuteilen / Lack / Foto. <strong>Zuteilen:</strong> Plätze leuchten grün ★★★, gelb ★★, grau ★, mit Zahl („+100 %“). Knopf
+„Vorschlag“ im Raum setzt freie Roboter auf ihre besten Plätze.</li>
+<li><strong>Maschine (Sheet):</strong> Rezept groß (Ein › Aus), Balken und Restzeit, ab Tier III zwei Rezept-Reiter, Roboter mit Wirkung,
+Abholen, Aufrüsten, Pause, Abreißen.</li>
+<li><strong>Lager (Vollbild):</strong> Reiter Rohstoffe / Bauteile / Funde / Deko, Kacheln mit Balken; Antippen zeigt wo herstellen, wo
+finden, wofür gebraucht (jede Zeile ein Sprung).</li>
+<li><strong>Liste von BABEL:</strong> Akt-Reiter, „BABEL fährt hoch 23 %“, großer Auftrag mit Teil-Zeilen („Wickler: 12 min“, „bereit“,
+„Fund: Netzteil“), „Danach:“ in Lila, <strong>Einbauen</strong> (grau mit Grund, bis alles da ist).</li>
+<li><strong>Rohrpost (Sheet):</strong> Absender mit Bild, Brief, Wunsch, Lohn, „neuer Brief in 1:42“. Abgeben, Später, Ablehnen.</li>
+<li><strong>Expedition:</strong> Unterwegs (Kacheln, Tagebuch als Zeitleiste) · Neue Fahrt (Gebiets-Karte, bis 3 Team-Plätze,
+Hindernis-Kacheln grün/Amber mit Ausrüstungs-Vorschlag, Wiederholen-Chips 1 Reise / 4 h / 8 h / bis ich rufe,
+mögliche Funde, „kein Verlust“) · Losschicken.</li>
+<li><strong>Einrichten:</strong> Feld-Raster in Cyan, Vorschau mit grünem Schein, Werkzeug-Pille „Drehen · Lagern · OK“, Gemütlich-
+Anzeige (8 Segmente, Marken bei 2/5/8), Fächer nach Kategorien, Rückgängig, Fertig, Foto ohne Oberfläche.</li>
+<li><strong>Lift:</strong> Schacht-Bild, „Heute 42/100 · Selten 1/2“, eine Kachel je Spiel (Logo, was geschah, Stoff-Chips), Gast- und
+Brief-Kacheln, <strong>Alles auspacken</strong>. Nicht verbundene Spiele: „noch keine Lieferung“.</li>
+<li><strong>Einstellungen:</strong> Benachrichtigungen (Haupt + einzeln, Ruhezeit), Bedienung (Ziehen an/aus, Linkshänder, Vibration),
+Anzeige (Schrift groß +15 %, Bewegung reduzieren, Tageszeit-Licht), Halbkugel, BABEL-Verbindung, Spielstand, Sprache,
+Lizenzen (VT323 OFL).</li>
+</ul>
+<h3 id="65-gesten-und-rückmeldung-ohne-ton">6.5 Gesten und Rückmeldung ohne Ton</h3>
+<p>Tippen · Wischen ↑↓ (Etagen, rastet ein) · Wischen ‹ › (Nachbarkammer, Gebiet) · Doppeltippen (Nahansicht) · zwei Finger
+(nur zusätzlich) · lange drücken 0,35 s + ziehen (Abkürzung) · Sheet nach unten · Android-Zurück. Kein Wischen am Rand.</p>
+<p>Rückmeldung über <strong>Bild, Bewegung, optional Vibration</strong> (15 ms, abschaltbar): Stoffe fliegen zur Leiste, Zahl zählt
+hoch; volle Lager lassen die Blase stehen; Roboter freuen sich sichtbar. Farben: Amber = jetzt tun / Fertiges, Grün =
+passt, Cyan = Info / Regel / Rohrpost, Lila = Gemütlich / Freundschaft / Seltenes / Lieferung. Rot nur für „besetzt“
+beim Einrichten und die Zahl am Rundgang-Knopf. Ein grauer Knopf ohne Grund ist verboten.</p>
+<h3 id="66-look">6.6 Look</h3>
+<ul>
+<li><strong>Welt:</strong> Hi-Bit-Pixel aus <code>assets/hibit/</code> (aus 3D-Formen gerendert, Licht oben links), warm, Hängelampen, Vignette,
+Staub im Licht, viel Kleinzeug. Licht folgt der echten Uhrzeit. Kaputte Räume sind dunkel, nach der Reparatur geht
+das Licht an.</li>
+<li><strong>Oberfläche:</strong> BABEL-Lichtkasten (Glas-Kacheln #1B212B, Rand #2E3644, Hintergrund #0A0C10, Text #ECE4D4, VT323),
+gleich wie die anderen BABEL-Apps (<code>addons/babel_look</code>).</li>
+<li><strong>Pixel-Größen:</strong> Empfehlung ist ein eigener Querschnitt-Satz in Zielgröße (Roboter 200×230, Maschinen 105×262,
+Felder 90 px) aus <code>tools/hibit/</code>. Bis dahin Filter „nearest“, ganzzahlig.</li>
+</ul>
+<hr>
+<h2 id="7-simulation-balance-ziele-risiken">7. Simulation, Balance-Ziele, Risiken</h2>
+<p>Grundlage: <code>sim/werkstatt_sim.py</code> (Python, deterministisch, Schritt 10 min, bis 260 Tage). Aufruf
+<code>python sim/werkstatt_sim.py</code> (neu), <code>… alt</code> (01/02 wörtlich), <code>… neu prot</code> (Tagesprotokoll).</p>
+<h3 id="71-ergebnisse-werte-dieses-dokuments">7.1 Ergebnisse (Werte dieses Dokuments)</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Profil</th>
+<th>Spiele</th>
+<th>Ende Akt I–VII (Tag)</th>
+<th>Wochen</th>
+<th>Leerlauf-Tage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>täglich 2× 5 min</td>
+<td>nur Werkstatt</td>
+<td>2 · 7 · 12 · 22 · 31 · 45 · 55</td>
+<td><strong>7,9</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>täglich 2× 5 min</td>
+<td>+ B&amp;B, Bots &amp; Boots</td>
+<td>2 · 6 · 10 · 18 · 26 · 36 · 43</td>
+<td>6,1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>täglich 2× 5 min</td>
+<td>alle 5</td>
+<td>2 · 6 · 10 · 18 · 25 · 36 · 43</td>
+<td>6,2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>täglich 1× 20 min</td>
+<td>nur Werkstatt</td>
+<td>3 · 10 · 16 · 25 · 35 · 48 · 60</td>
+<td><strong>8,6</strong></td>
+<td>1</td>
+</tr>
+<tr>
+<td>täglich 1× 20 min</td>
+<td>+ B&amp;B, Bots &amp; Boots</td>
+<td>3 · 8 · 12 · 20 · 28 · 39 · 46</td>
+<td>6,6</td>
+<td>0</td>
+</tr>
+<tr>
+<td>täglich 1× 20 min</td>
+<td>alle 5</td>
+<td>3 · 7 · 11 · 19 · 27 · 36 · 45</td>
+<td>6,5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>alle 3 Tage</td>
+<td>nur Werkstatt</td>
+<td>9 · 15 · 30 · 42 · 51 · 57 · 72</td>
+<td><strong>10,3</strong></td>
+<td>1</td>
+</tr>
+<tr>
+<td>alle 3 Tage</td>
+<td>+ B&amp;B, Bots &amp; Boots</td>
+<td>6 · 15 · 24 · 33 · 45 · 57 · 66</td>
+<td>9,5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>alle 3 Tage</td>
+<td>alle 5</td>
+<td>6 · 15 · 21 · 39 · 48 · 51 · 60</td>
+<td>8,6</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p>Roboter wach am Akt-Ende (1× 20 min): 11 / 24 / 29 / 33 / 34 / 34 / 36.
+Engpässe je Akt (1× 20 min): I Spule, Kugellager, Blech · II Gold, Blech, Motor · III Seltenerde, Gold, Kunststoff ·
+IV Gold, Taktkristall, Daten · V Paste, Gold, Glimmer · VI Gold, Taktkristall, Paste · VII Quarz, Gold, Seltenerde.
+Herkunft (1× 20 min, nur Werkstatt): Gold 91 Expedition + 40 Werkbank · Quarz 46 Expedition + 50 Päckchen · Glimmer 105
+Expedition + 12 Rohrpost · Seltenerde 15 Expedition + 11 Rohrpost.</p>
+<h3 id="72-balance-ziele">7.2 Balance-Ziele</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Ziel</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>6–10 Wochen nur Werkstatt, täglich</td>
+<td>7,9 / 8,6 Wochen, erreicht</td>
+</tr>
+<tr>
+<td>Mit allen Spielen höchstens ~30 % schneller</td>
+<td>−22 % / −25 % / −17 %, erreicht</td>
+</tr>
+<tr>
+<td>Kein Stillstand</td>
+<td>0 in 9 Haupt- und 78 Belastungsläufen</td>
+</tr>
+<tr>
+<td>Leerlauf-Tage</td>
+<td>0–1 je Spiel</td>
+</tr>
+<tr>
+<td>Gute vs. zufällige Verteilung 1,5–2× je Maschine</td>
+<td>1,63× (+122 % vs. +75 %), erreicht</td>
+</tr>
+<tr>
+<td>Fair für „alle 3 Tage“</td>
+<td>10,3 Wochen mit 25 Besuchen = 2,4-mal so viel je Besuch</td>
+</tr>
+<tr>
+<td>Ende Akt I</td>
+<td>Tag 2–3 täglich, Tag 6–9 alle 3 Tage</td>
+</tr>
+</tbody></table></div>
+<h3 id="73-risiken">7.3 Risiken</h3>
+<ol>
+<li><strong>Roboter-Verteilung ändert die Spieldauer nicht</strong> (60 / 59 / 59 Tage gut / zufällig / ohne Boni). Der Takt kommt
+fast nur aus den seltenen Stoffen. Ab Akt II fehlen an vielen Tagen nur noch seltene Stoffe (2× 5 min: 32 von 56
+Tagen). Gegenmittel: 8.1.</li>
+<li><strong>Gold hängt zu einem Drittel an der Werkbank</strong> (Steckernetzteil). Beobachten, Gegenmittel 8.3.</li>
+<li><strong>Rohrpost-Päckchen sind die größte Quarz-Quelle</strong> (50 von 96). Gewollt, im Spieltest beobachten.</li>
+<li><strong>„Alle 3 Tage + Spiele“ gewinnt nur 17 %</strong> wegen der Lift-Kiste. Wer das großzügiger will: Kiste 2 / Lager III 3.</li>
+<li><strong>Nicht simuliert:</strong> Hindernisse, Ausrüstung, Umkehr, die meisten Roboter-Regeln (SHIFT, QUAD, QUBIT, CHROMA, ROOT,
+CLUMP, SYM, XOR, SWAP, GLITCH, DIMM), Herzen, Geheime, Bastelbank, Wanderhändler, Wochenauftrag, Feste, Gäste,
+Lift-Fund, Willkommenskiste, neue Fundstücke. Alle sind so festgelegt, dass sie keine seltenen Stoffe bringen (außer
+Wanderhändler: 1/Woche). Nach dem Bau mit dem Godot-Sim-Spieler nachmessen.</li>
+<li><strong>Menge der Pixelarbeit:</strong> 43 Roboter in Zielgröße, 15 Maschinen mit Zuständen, 12 Räume × 3 Stufen, ~120 Deko,
+22 Gebiets-Bilder.</li>
+<li><strong>Lesbarkeit des Querschnitts</strong> mit Wischen in zwei Richtungen. Bild-Probe und Spieltest nötig.</li>
+<li><strong>Überforderung für Gelegenheitsspieler</strong> (viele Systeme). Gegenmittel: Rundgang, höchstens 3 offene Ziele auf der
+Tafel, ein neuer Raum je Sitzung in den ersten Tagen, „Vorschlag“-Knopf.</li>
+<li><strong>Spielstände 0.6.x</strong> (siehe 8.7).</li>
+</ol>
+<hr>
+<h2 id="8-offene-entscheidungen-für-den-auftraggeber">8. Offene Entscheidungen für den Auftraggeber</h2>
+<p>Jede mit Empfehlung. Ohne Antwort gilt die Empfehlung.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Frage</th>
+<th>Empfehlung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8.1</td>
+<td><strong>Sollen Roboter auch auf Expeditionsfunde wirken?</strong> (Vorschlag aus 05: Teams mit passenden Werten bis +50 % seltene Funde.)</td>
+<td><strong>Ja.</strong> Regel: Jede Etappe des Gebiets, die das Team <strong>grün</strong> schafft (nicht gelb), gibt +10 % auf die seltenen Funde, höchstens +50 %. Dazu die Grundraten aus 5.6.2 um etwa 20 % senken und neu simulieren. Dann zählen Ladebank, Ausrüstung und Teamwahl im Kalender, das Rolltor wird zum Herz der Planung.</td>
+</tr>
+<tr>
+<td>8.2</td>
+<td><strong>Name und Form des Werkstatt-Geheimen (Platz 43)</strong></td>
+<td>Kleine <strong>Kupfer-Katze</strong> (passt zu Kupferlack/Kupferglut), Name <strong>TABBY</strong> (getigerte Katze und Tabulator-Taste). Regel „Meister“ wie in 5.5.1. Dazu: <strong>LILY</strong> kommt laut <code>BABEL.md</code> aus <strong>Bots &amp; Buddies</strong>, 02 schreibt Bots &amp; Boots. Empfehlung: Quelle wie <code>BABEL.md</code>; falls Bots &amp; Buddies nicht mehr zur Reihe gehört, übernimmt Bots &amp; Boots LILY.</td>
+</tr>
+<tr>
+<td>8.3</td>
+<td><strong>Gold als Lieferung?</strong></td>
+<td><strong>Nein, nie direkt</strong> (Gold ist der Takt von Akt IV und VI). Steckernetzteil bleibt bei 1 Gold ab 1 Stern. Wenn der Spieltest zeigt, dass Gold zu sehr an der Werkbank hängt: 1 Gold erst ab 2 Sternen.</td>
+</tr>
+<tr>
+<td>8.4</td>
+<td><strong>Maschinen ohne Roboter ×1 oder ×0,5?</strong></td>
+<td><strong>×1.</strong> Offline-Spiel, am Anfang gibt es kaum Roboter, und die Simulation zeigt, dass es die Spieldauer nicht ändert. Roboter sollen sich lohnen, nicht fehlen. Neu prüfen, falls 8.1 abgelehnt wird.</td>
+</tr>
+<tr>
+<td>8.5</td>
+<td><strong>Starthilfe:</strong> ×4 für 2 h Echtzeit oder „Erst-Läufe sofort fertig“?</td>
+<td><strong>×4 für 2 h Echtzeit</strong> (gemessen: I-1 in der ersten Sitzung, Akt I an Tag 2–3).</td>
+</tr>
+<tr>
+<td>8.6</td>
+<td><strong>Pixelstil final</strong></td>
+<td><strong>Hi-Bit</strong> (alle Entwürfe und vorhandenen Sprites sind Hi-Bit), dazu ein <strong>eigener Querschnitt-Satz in Zielgröße</strong> aus <code>tools/hibit/</code>.</td>
+</tr>
+<tr>
+<td>8.7</td>
+<td><strong>Umzug alter Spielstände</strong> (Code-Stand <code>werk.gd</code> Version 2; App 0.6.1, AABs 0.6.0/0.6.1 liegen in <code>release/</code>)</td>
+<td><strong>Sanfter Neustart statt Umbau:</strong> Die Regeln und Zeitmaßstäbe sind zu verschieden (Sekunden → Minuten, 6 Räume → Schacht, 18 → 28 Reparaturen). Wer einen alten Stand hat, bekommt eine <strong>Dankeschön-Kiste</strong> (geweckte Roboter starten wach in ihren Kapseln, Deko „Alte Werkbank“, Erinnerungsfoto, Lack-Probe). Der alte Stand bleibt als <code>werkstatt.save.alt</code> liegen. Den Umbau aus 01 (Maschinen in Hallen, Liste nach Namen) nur, wenn schon viele Spieler im Store sind.</td>
+</tr>
+<tr>
+<td>8.8</td>
+<td><strong>Wanderhändler: wer?</strong></td>
+<td>Ein <strong>eigener Bewohner</strong> (keine Crew, keine Regel): „Der Trödler“, ein alter Lautsprecher auf Rädern. So bleibt die Crew-Zahl gleich und die Geheimen bleiben Gäste.</td>
+</tr>
+<tr>
+<td>8.9</td>
+<td><strong>Ladung spürbarer machen?</strong></td>
+<td><strong>Nein</strong>, Selbstversorgung reicht (Bild und Ladestation-Sinn, kein Druck).</td>
+</tr>
+<tr>
+<td>8.10</td>
+<td><strong>Abzeichen in allen Spielen zeigen?</strong></td>
+<td>Zuerst <strong>nur in der Werkstatt</strong>, Feld in <code>babel_link</code> schon vorsehen. Später die anderen Spiele, wenn sie sowieso angefasst werden.</td>
+</tr>
+<tr>
+<td>8.11</td>
+<td><strong>Orte von Amps &amp; Arcs, Echoes &amp; Encores, Lines &amp; Loads</strong></td>
+<td>Wie in 2.1 und 5.6.1 (A&amp;A Grafikkarte/Soundkarte/Anschlüsse, E&amp;E Lautsprecher, L&amp;L Leiterbahnen und Laufwerke). Mit dem aktuellen Stand dieser Spiele abgleichen, bevor ihre Lieferungen gebaut werden.</td>
+</tr>
+<tr>
+<td>8.12</td>
+<td><strong>Akt VII „Der Start“ als Ende</strong> (passt das zur Bootsequenz-Geschichte von Bots &amp; Boots?)</td>
+<td><strong>Ja.</strong> Der Boot-Weg ist das Thema von Bots &amp; Boots, Akt VII spielt dort, Oma Bios’ Briefkette führt hin.</td>
+</tr>
+<tr>
+<td>8.13</td>
+<td><strong>Deko-Umfang zum Start</strong></td>
+<td><strong>60 Stücke</strong> zum Start, Rest mit Festen und Updates.</td>
+</tr>
+<tr>
+<td>8.14</td>
+<td><strong>Bewohner der Rohrpost mit Bild?</strong></td>
+<td>Ja, <strong>kleines Porträt</strong> je Bewohner (14), zuerst als Stempel-Symbol, Porträts nachliefern.</td>
+</tr>
+<tr>
+<td>8.15</td>
+<td><strong>Bots &amp; Boots-Crew (12 Roboter):</strong> dieselben Namen wie hier?</td>
+<td><strong>Ja, dieselben</strong> (dann gilt nur die Kapsel-Abkürzung per Lift).</td>
+</tr>
+<tr>
+<td>8.16</td>
+<td><strong>LOOP</strong> wohnt an der Knopfzelle, wird aber in der Festplatte gefunden</td>
+<td><strong>Lassen</strong>, eine Tagebuch-Geschichte erklärt es („hat sich verlaufen, dreimal im Kreis“).</td>
+</tr>
+<tr>
+<td>8.17</td>
+<td><strong>Einsammeln im Rundgang automatisch?</strong></td>
+<td><strong>Nein</strong>, das Einsammeln mit fliegenden Stoffen ist der kleine tägliche Genuss.</td>
+</tr>
+<tr>
+<td>8.18</td>
+<td><strong>Seltene Funde bei Umkehr</strong> (hier festgelegt: anteilig nach Etappen)</td>
+<td><strong>So lassen.</strong> Einfach zu verstehen, belohnt bessere Teams, wirkt mit 8.1 zusammen.</td>
+</tr>
+<tr>
+<td>8.19</td>
+<td><strong>Freundschaft zu Bewohnern</strong> (hier festgelegt: 1 Herz je 3 erfüllte Wünsche)</td>
+<td><strong>So lassen</strong>, nach Spieltest feinjustieren.</td>
+</tr>
+<tr>
+<td>8.20</td>
+<td><strong>Feste und Halbkugel</strong></td>
+<td><strong>Umstellung in den Einstellungen</strong> reicht.</td>
+</tr>
+<tr>
+<td>8.21</td>
+<td><strong>Lift-Kiste großzügiger</strong> (1 / Lager III: 2)</td>
+<td><strong>So lassen</strong> (hält „alle 3 Tage + Spiele“ bei −17 %).</td>
+</tr>
+<tr>
+<td>8.22</td>
+<td><strong>DIMM und Handy-Uhr</strong></td>
+<td>Schutz aus <code>werk.gd</code> (Zeit läuft nie zurück) reicht.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="9-bauplan-für-godot">9. Bauplan für Godot</h2>
+<h3 id="91-was-bleibt-was-umgebaut-wird">9.1 Was bleibt, was umgebaut wird</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Heute</th>
+<th>Künftig</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>core/safe_save.gd</code></td>
+<td>sicheres Speichern (.tmp, .bak, .kaputt), gleich in allen BABEL-Spielen</td>
+<td><strong>bleibt unverändert</strong></td>
+</tr>
+<tr>
+<td><code>addons/babel_link</code></td>
+<td>teilt Lacke, Glows, freigeschaltete Roboter; Lieferungen als Gesamtsumme, gebucht wird der Unterschied</td>
+<td><strong>bleibt</strong>. Neue Felder ohne neue Version: <code>abzeichen</code>, Werkstatt-Lacke, <code>kapseln</code> (welche Roboter wach). Lieferungs-Format bleibt (Summen je Spiel), Grenzen nur in der Werkstatt</td>
+</tr>
+<tr>
+<td><code>addons/babel_look</code></td>
+<td>Lichtkasten, VT323</td>
+<td><strong>bleibt</strong> (Oberfläche)</td>
+</tr>
+<tr>
+<td><code>assets/hibit/</code> + <code>tools/hibit/</code></td>
+<td>Sprites (Roboter, Maschinen, Räume, Effekte, UI-Symbole) und Render-Werkzeug</td>
+<td><strong>bleibt</strong>. Neu: Querschnitt-Satz in Zielgröße, fehlende Roboter, neue Maschinen und Räume</td>
+</tr>
+<tr>
+<td><code>core/leitungen.gd</code> + Tests</td>
+<td>Rätsel „Leitungen drehen“</td>
+<td><strong>bleibt</strong> als Werkbank- und Herzstück-Rätsel</td>
+</tr>
+<tr>
+<td><code>ui/werkstatt_intro.gd</code></td>
+<td>Start-Intro (PATCH schaltet den Tower ein)</td>
+<td><strong>bleibt</strong>, Schluss zeigt PATCH entladen in Kapsel 1 (2.4)</td>
+</tr>
+<tr>
+<td><code>world/licht.gdshader</code></td>
+<td>Licht-Shader (Grundlicht × Lampen)</td>
+<td><strong>bleibt</strong>, für Querschnitt und Nahansicht</td>
+</tr>
+<tr>
+<td><code>core/werk.gd</code> (1682 Zeilen, Version 2)</td>
+<td>ganze Logik in einer Datei</td>
+<td><strong>Aufbau bleibt</strong> (reiner Stand als Dictionary, <code>laufen()</code> bis 3 Tage in groben Schritten, Halbvoll, Abholen, Strom, Abreißen ohne Verlust, Tiers, Blaupläne/Splitter, Herzstück-Reservierung, Garten, Lift/Haufen, Lieferungen buchen, Expedition mit festem Zufall, Retten, Ladebank, Ausrüstung, Fundstück-Kiste, <code>umziehen()</code>). <strong>Umbau:</strong> Version 3; Daten in eigene Dateien; Räume → Schacht; 8×8-Raster → Maschinenplätze; Zeiten in Minuten; Liste → 28 Reparaturen mit stückweiser Abgabe; 43 Roboter mit Talenten und Boni-Summe; Ladung, Schwung, Freundschaft, Bänder; 22 Gebiete mit Funden je Stunde; Rohrpost-Brett; Lieferungs-Grenzen; Tagesgrenze ab 5 Uhr Ortszeit (heute UTC-Tag <code>jetzt / 86400</code>)</td>
+</tr>
+<tr>
+<td><code>scenes/main.gd</code> (2436 Zeilen, Kopf sagt noch „0.2.0“)</td>
+<td>ein Raum je Bildschirm, Fenster, Tipp, Zettel, Meldungen, Hilfe, Startseite, Bildschirmfoto-Schalter</td>
+<td><strong>bleibt:</strong> Startseite, Zettel (+ „Rundgang starten“), Meldungs-Warteschlange, Hilfe „?“, BYTE-Tipp, Fenster-Technik (wird Sheet/Vollbild), Foto-Schalter für Tests. <strong>Neu:</strong> Querschnitt, Etagen-Leiste, 5er-Leiste mit Rundgang, Zuteilen-Ansicht, Einrichten, Album, Lift-Seite, Einstellungen. Die Datei wird in Szenen aufgeteilt</td>
+</tr>
+<tr>
+<td><code>world/raeume.gd</code></td>
+<td>vier Räume nebeneinander</td>
+<td>wird zur <strong>Nahansicht</strong> einer Kammer</td>
+</tr>
+<tr>
+<td><code>project.godot</code></td>
+<td>Basis 1080×1920, Version 0.6.1</td>
+<td>Basis <strong>1080×2340</strong> (04), <code>canvas_items</code>/<code>expand</code> bleibt; Version 0.7.0 für den Prototyp</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td><code>werk_tests</code>, <code>bedienung_tests</code>, <code>leitungen_tests</code>, <code>balance_sim</code> + <code>sim_spieler</code></td>
+<td>alle auf die neuen Regeln umstellen; <code>balance_sim</code> misst dieselben Größen wie <code>werkstatt_sim.py</code> (Tag je Akt, Leerlauf, Engpass)</td>
+</tr>
+</tbody></table></div>
+<h3 id="92-vorgeschlagene-aufteilung">9.2 Vorgeschlagene Aufteilung</h3>
+<pre><code>core/
+  werk.gd          Stand, laufen(), Lager, Strom, Tagwechsel, umziehen()   (bleibt, schlanker)
+  daten/           stoffe.gd, maschinen.gd, raeume.gd, liste.gd, roboter.gd, gebiete.gd, ausruestung.gd,
+                   rohrpost.gd, deko.gd, feste.gd, erfolge.gd   (nur Konstanten, aus diesem Dokument)
+  schacht.gd       Etagen, Kammern, Bauen, Ausbau, Zusammenwachsen, Plätze
+  herstellung.gd   Maschinen, Rezepte, Tiers, Tempo-Formel (4.6.2)
+  crew.gd          Wecken, Zuteilen, Talente, Ladung, Schwung, Freundschaft, Bänder
+  expedition.gd    Teams, Etappen, Farben, Funde je Stunde, Wiederholen, Bericht
+  post.gd          Rohrpost, Tagesbrief, Wochenauftrag, Lieferungen, Lift
+  gemuet.gd        Deko, Gemütlichkeit, Anlässe, Feste, Erfolge, Album
+  safe_save.gd, leitungen.gd   (bleiben)
+scenes/  main (Rahmen), querschnitt, nahansicht, sheets/*, vollbild/*, rundgang
+</code></pre>
+<h3 id="93-prototyp-umfang-akt-i">9.3 Prototyp-Umfang (Akt I)</h3>
+<ul>
+<li><strong>Schacht:</strong> Etagen 0–2, Räume Lager, Reparatur, Rolltor, Grobwerk, Ladestation, Feinwerk, Labor, Lüftergarten;
+Bauen, Ausbau I–II, Zusammenwachsen, Umbauen.</li>
+<li><strong>Herstellung:</strong> Sortierer, Stanze, Drahtzieher, Presse, Wickler, Drehbank, Montagetisch; Tier I–II; Garten (Moos,
+Ölkraut, Lötlilie), Kühler, Lift 1–3, Schrotthaufen, Gerümpel, Starthilfe.</li>
+<li><strong>Liste:</strong> Prolog + I-1 bis I-4 mit stückweiser Abgabe und Herzstück-Rätsel.</li>
+<li><strong>Roboter:</strong> BYTE + 8 Kapsel-Roboter + Ring 0–1 (GLITCH, EDGE, HEXA, CHROMA, SHIFT, SWAP, XOR) = 16. Talente,
+Boni-Summe, Ladung, Schwung, Freundschaft (bis Herz 3), Bänder, Roboter-Karte, Zuteilen, „Vorschlag“.</li>
+<li><strong>Expeditionen:</strong> 6 Gebiete Ring 0–1 (+ Netzteil, Chipsatz, BIOS-Chip als „offen ab I-4“), Rolltor I, Ausrüstung
+Akku, Lampe, Seil, Kühlpad, Ölkanne, Rucksack, Kompass, Kletterhaken; Funde je Stunde; Wiederholen.</li>
+<li><strong>Post:</strong> Rohrpost mit 5 Absendern, Tagesbrief, Lieferungen von Bits &amp; Bolts und Bots &amp; Boots mit allen Grenzen.</li>
+<li><strong>Bedienung:</strong> Querschnitt, Nahansicht, Rundgang, Liste, Lager, Lift, Expedition, Einstellungen (Grundlage).</li>
+<li><strong>Gemütlich:</strong> 15 Deko-Stücke, Einrichten, Gemütlich-Stufen, Besuchskarte, Willkommenskiste, Benachrichtigung
+„Expedition zurück“.</li>
+<li><strong>Nicht im Prototyp:</strong> Akte II–VII, Lötkammer und spätere Räume, Feste, Wanderhändler, Gäste, Album komplett,
+Erfolge bei Google Play, Geheime.</li>
+</ul>
+<h3 id="94-schritte">9.4 Schritte</h3>
+<ol>
+<li><strong>Daten:</strong> alle Tabellen aus Kapitel 5 als Konstanten in <code>core/daten/</code> (einmal, ohne Logik), mit einem Test, der Summen
+prüft (z. B. Gold 118 in der Liste, 37 Crew, 22 Gebiete).</li>
+<li><strong>Kern v3:</strong> <code>werk.gd</code> + <code>schacht.gd</code> + <code>herstellung.gd</code> mit Offline-Rechnung; Tests für Halbvoll, Staub, Deckel
++200 %, Starthilfe, nie festfahren (3 Tage weg).</li>
+<li><strong>Abgleich mit der Python-Simulation:</strong> Godot-Sim-Spieler spielt Akt I–II, Tage am Akt-Ende sollen ±1 Tag zu
+<code>werkstatt_sim.py</code> passen.</li>
+<li><strong>Querschnitt-Satz rendern</strong> (Zielgröße), Querschnitt und Nahansicht bauen, Wischen in zwei Richtungen; Bild-Probe.</li>
+<li><strong>Crew:</strong> Wecken, Karte, Zuteilen (Tippen und Ziehen), Ladung, Schwung, Freundschaft, Bänder.</li>
+<li><strong>Rundgang</strong> und „Während du weg warst“.</li>
+<li><strong>Expedition</strong> (Ansicht, Funde je Stunde, Wiederholen, Bericht, Tagebuch).</li>
+<li><strong>Rohrpost, Lift, Lieferungen</strong> (mit <code>babel_link</code>, Tagesgrenze ab 5 Uhr).</li>
+<li><strong>Einrichten</strong> und Gemütlich-Stufen, Besuchskarte, Willkommenskiste.</li>
+<li><strong>Spielstand v2 → v3</strong> (8.7), dann Spieltest Akt I auf dem Handy.</li>
+<li>Danach Akt für Akt (II–VII) mit den Räumen und Robotern des Akts, jeweils Sim-Abgleich.</li>
+<li>Zum Schluss Feste, Gäste, Wanderhändler, Album, Erfolge, Store-Texte und Bilder.</li>
+</ol>
+<hr>
+<h2 id="anhang-a-vereinheitlicht-und-umbenannt">Anhang A: Vereinheitlicht und umbenannt</h2>
+<p><strong>Zahlen an 05 angeglichen</strong></p>
+<ul>
+<li>Lieferungen: „60 je Tag, Seltenes 6“ (00, 03, 04, Code) und „25 je Spiel, selten 2 / 8“ (01) → <strong>25 je Spiel, 100
+gesamt, selten 1 je Spiel / 2 gesamt, nie Gold, Fundstück jeden 4. Tag, Lift 1 Tageskiste (Lager III: 2)</strong>. Lift-Anzeige
+aus 04 „42/60 · Seltenes 1/3“ → „42/100 · Selten 1/2“.</li>
+<li>Rohrpost „alle 2 h“ (03, Code) → <strong>alle 3 h</strong>, Brett 3 (4). ASKI „jede Stunde statt alle 2 h“ → alle 1,5 h statt 3 h.</li>
+<li>Boni: „×1 / ×1,5 / passende Art ×2 / Freunde +10 %“ (01) und „höchstens +300 %“ (02) → <strong>Summe, Deckel +200 %</strong>,
+Talent-Sterne ersetzen die Regel-Arten aus 01, vom Band zählt nur das beste.</li>
+<li>Seltene Funde „je Reise / je Etappe“ (02) → <strong>je Stunde unterwegs</strong>, Tabelle 5.6.2. Gewöhnliche Funde 2–8 je Etappe →
+~12–20/h. Fundstücke je Reise → <strong>höchstens 1 je Tag</strong>. Deko „1 aus 5 Reisen“ → höchstens 1 je Tag.</li>
+<li>Reparaturliste aus 01 mit den Faktoren aus 05 (Akt I ×2, Akt II ×1,5, seltene je Akt) auf alle 28 Einträge
+ausgerechnet; Spielzeiten je Akt aus 01 4.4 durch die gemessenen ersetzt.</li>
+<li>Maschinenplätze 2/3/4 → <strong>3/4/5</strong> (+1 je Anbau, Doppel 7/9/11, Dreifach 11/14/17). Möbelplätze 2/5/8 → <strong>6/8/10,
+10/13/16, 14/18/22</strong>, Ölstube 8/10/12.</li>
+<li>Sortierer III: 2 Metall → <strong>1 Metall</strong>. Garten bauen: 10 Moos → <strong>20 Staub</strong>. Netzteil (Gebiet) öffnet mit <strong>I-4</strong>.
+Rolltor III <strong>nach Akt III</strong>. Starthilfe „2 h Spielzeit“ → <strong>2 h Echtzeit</strong>. Kein Wickler vor I-1.</li>
+<li>Kapseln „Ladestation 4/6/8“ → <strong>Kapselwand ohne Grenze</strong>, Ladestation-Stufe = Ladezeit 60/45/30 min. Die „Ladeplätze“
+aus 05 sind hier die Plätze Ladebank und Kapsel-Pfleger.</li>
+<li>Ende Akt I „Tag 4“ (01) / „Tag 7 mit Glück“ (03) → <strong>Tag 2–3</strong>. Erste Woche in 3.5 entsprechend neu geordnet.</li>
+</ul>
+<p><strong>Widersprüche aus 01–04 hier entschieden</strong></p>
+<ul>
+<li>Räume: 02 benutzt die alten Namen aus <code>werk.gd</code> (Werkstatt, Garten, Rolltor im Lager) → Namen aus 01 (Grobwerk,
+Feinwerk, Lötkammer …, Lüftergarten, Rolltor als eigene feste Kammer). Lieblingsräume in 5.5.2 umgesetzt: „Werkstatt“
+→ Feinwerk (PATCH, PROBE, QUAD), Grobwerk (STEP, DAEMON, AMP, PARI), Lackiererei (CHROMA); „Garten“ → Lüftergarten.</li>
+<li>Regel-Arten aus 01 (Schrauber, Tüftler, Löter, Sammler, Bastler, Rechner, Pfleger, Künstler, Gärtner, Späher, Träger)
+→ durch die 5 Talente aus 02 ersetzt (Zuordnung in 4.6.1). „Irgendein Roboter trägt alle 30 min ins Lager“ (01)
+entfällt (Träger, Laufband).</li>
+<li>Querschnitt: 04 „2 Spalten, 6 feste Räume“ und 01 „3 Kammern zu je 360 px“ → <strong>18 Kammern, jede volle Breite, 3
+Spalten</strong>.</li>
+<li>Wege der Crew: 02 schreibt „Start 3 + Kapsel 6“ und zugleich „8 in Kapseln“ → <strong>1 wach (BYTE) + 8 Kapseln + 28
+Expedition = 37</strong>.</li>
+<li>Grafikkarte: offen ab I-1 (02, 05), Glimmer und PIXA erst im <strong>tiefen Teil ab IV-4</strong> (05 schlägt 02s „nach Akt V“).</li>
+<li>Gebiete „CPU-Sockel“ (V-4) und „Boot-Weg“ (VI-4) aus 01 gibt es in 02 nicht → V-4 öffnet den <strong>Hauptrechner</strong>, VI-4
+öffnet nur Etage 5 (der Boot-Weg ist schon in BIOS-Chip, Spannungswandler, Netzteil).</li>
+<li>Ausbau-Freigaben: „Ladestation III“ bei V-2 (01-Text) gegen „(Akt III)“ (01-Tabelle, Simulation) → nach Akt III; V-2
+gibt keinen Ausbau mehr. „Rolltor III“ bei III-2 → nach Akt III. „Ladestation Ausbau II“ bei II-2 entfällt (II hat
+keine Bedingung). Lager II nach Akt I (Simulation).</li>
+<li>„Tier II erforschbar“ bei I-1 (01) widersprach „Tier II nach Akt I“ (01 3.5, 05) → Tier II erst mit Akt I.</li>
+<li>Erste 30 Minuten (03): erste Rohrpost in Minute 12 ging nicht (Rohrpost erst mit I-2), Expedition in Minute 16 ging
+nicht (Rolltor erst mit I-1), erste Reparatur mit „Draht, Spule, Zinn“ passte nicht zu I-1 → neu geordnet (3.4).
+Der Kronkorken-Hocker kommt jetzt aus dem Erfolg „Aufgeräumt“ (wie 03 4.3).</li>
+<li>Expeditionsdauer in 03 (Lüftergang 15 min, Grafikkarte 12 min) → Dauern aus 02 (30 / 45 min). Die Dauer-Chips aus 04
+wählen jetzt, <strong>wie lange wiederholt</strong> wird.</li>
+<li>Laune: 04 zeigt 5 Laune-Segmente, 02 entscheidet „kein Laune-Wert“ → Stimmungs-Wort. 04 „bei leer arbeitet der Roboter
+langsamer“ → 02: er geht laden, die Maschine läuft mit ×1. Lieblingsraum-Vorteil „+1 Laune“ → +1 Freundschaft je 4 h.</li>
+<li>Gemütlich-Wirkung „laden schneller / Laune“ (03) → Ladezeit −25 % (02). Gemütlich-Anzeige „10 Segmente“ (04) → 8.
+„Zuhause“: Lieblingsding auch von Robotern mit diesem Lieblingsraum (damit Lager, Reparatur, Rolltor es schaffen).</li>
+<li>Bastelbank (03 „Raum aus 01“) gab es in 01 nicht → Station in der Reparatur. Lackierplatz (03, Möbel) und Lackiererei
+(01, Raum) → beides: Platz zum Lackieren ab Start, Raum stellt Lack her.</li>
+<li>Fotoalbum frei mit III-1 (01) gegen Album ab Minute 24 (03) → Album ab Start, III-1 bringt BABELs alte Bilder.</li>
+<li>„Feste nach Kalender“ erst ab VII-1 (01) gegen Feste ab Start (03) → Feste ab Start, VII-1 zeigt den Kalender vorab.</li>
+<li>„BABEL fährt hoch“-Meilensteine 10/25/50/75 % (03) passten nicht zu den Reparaturen aus 01 → die sichtbaren Schritte
+kommen nur von den Reparaturen. VII-4 = Abspann, 100 % = Vollständig-Erfolg.</li>
+<li>Lift-Fund „etwas Seltenes“ (03) → Fundstück (nie Steckernetzteil), Deko oder Splitter (keine ungerechneten seltenen
+Stoffe). Willkommenskiste und Mitbringsel nie selten. Wanderhändler höchstens 1 seltener Stoff, nie Gold.</li>
+<li>Lines &amp; Loads „Ersatzteile zählen direkt für die Festplatte“ (03) entfällt, Lieferungen sind normale Stoffe.</li>
+<li>Lieferungs-Mischung je Spiel: 01 und 03 unterschieden sich → 01 (so in der Simulation).</li>
+<li>MORSE „+20 je Tag“ → je Spiel +4, gesamt +20 (sonst wirkungslos bei wenigen Spielen).</li>
+<li>NIBBLE „Lift doppelt (III: dreifach)“ hätte mit K★★★ schon ×3 ergeben → Regel +50 % (III: +100 %) zusätzlich.</li>
+<li>QUAD „2×2-Block“ (es gibt kein Raster mehr) → vier verschiedene Maschinen im selben Raum.</li>
+<li>LUNA „1 Seltenes (Lötzinn, Magnet oder Quarz)“ → Lötzinn, Magnet oder <strong>Chip</strong> (Quarz ist jetzt seltener Stoff).</li>
+<li>HEXA bekommt zur halben Dauer +25 % Funde (05), weil die Dauer die Funde nicht mehr ändert.</li>
+<li>Tier-VI-Nebenprodukt der Chipfräse: 1 Quarz (Code) → <strong>1 Chip</strong> (keine seltenen Nebenprodukte). Nebenprodukte für
+die 5 neuen Maschinen ergänzt. Tier-Tempo VI: 2,5 (Code) → 2 (Simulation, 01).</li>
+<li>Talente der 5 Maschinen ohne Eintrag (05): Spritzguss, Kristallzieher, Lackmischer = F; Bestücker, Datenschreiber = Kö.</li>
+<li>Zweitrezept-Blaupläne ohne Fundort (Lötstation III, Chipfräse III, Spritzguss III, Datenschreiber III) auf Gebiete
+ohne Pläne verteilt; Magnetisierer III über III-2.</li>
+<li>Neue Fundstücke aus 02 haben jetzt Rätsel-Stufe und Beute (5.6.2), nie selten.</li>
+<li>Rohrpost-Freundschaft zu Bewohnern hatte keine Regel → 1 Herz je 3 erfüllte Wünsche.</li>
+<li>Erfolg 14 „Sechs Wände“ (aus der Zeit mit 6 Räumen) → <strong>„Ganzer Schacht“</strong> (alle 12 Raumarten). Erfolg 28 → erstes Band
+„Beste Freunde“. Erfolg 12 zählt die 37 Crew-Roboter.</li>
+<li>Benachrichtigungs-Arten aus 03 und 04 zusammengelegt (6 Arten), Regel „2 je Tag, Expedition ausgenommen, gebündelt“.</li>
+<li>Wochenauftrag (Montag) und Wanderhändler (ein Tag je Woche) kommen in der ersten Woche an Tag 7, danach im Takt.</li>
+<li>Rohrpost-Beispielbriefe: Päckchen geben <strong>genau 1</strong> seltenen Stoff, Briefe keinen → Brief 10 (Herr Takt) 1 Quarz statt
+2, Brief 19 (Kurt Kondensator) 1 Glimmer + 1 Splitter statt 2 Glimmer, Brief 16 (Die Bits, Brief) Fundstück statt
+1 Quarz.</li>
+</ul>
+<p><strong>Sonst aufgefallen</strong></p>
+<ul>
+<li><code>project.godot</code> hat Basis 1080×1920, das Konzept rechnet mit 1080×2340.</li>
+<li><code>scenes/main.gd</code> nennt im Kopf noch 0.2.0, die App ist 0.6.1.</li>
+<li>Lieferungen buchen den Tag heute in UTC (<code>jetzt / 86400</code>), das Konzept will 5 Uhr Ortszeit.</li>
+<li>LILY: <code>BABEL.md</code> nennt Bots &amp; Buddies als Quelle, 02 Bots &amp; Boots (8.2). Bots &amp; Buddies steht nicht in der Spieleliste
+aus 00.</li>
+</ul>
+<h2 id="anhang-b-textbausteine-die-unverändert-aus-den-teilkonzepten-gelten">Anhang B: Textbausteine, die unverändert aus den Teilkonzepten gelten</h2>
+<ul>
+<li>Alle Roboter-Sprüche: <code>02_roboter_expeditionen.md</code> 1.4.</li>
+<li>Beispiel-Gespräche der Lieblingspaare und 17 Tagebuch-Geschichten: 02 3.3 und 4.6.</li>
+<li>26 Rohrpost-Beispielbriefe: <code>01_raeume_herstellung_reparatur.md</code> 5.3 (mit den drei Korrekturen aus Anhang A) und
+die Briefketten 01 5.4.</li>
+<li>Erste Sätze je Raum: BYTEs <code>ERSTER_SATZ</code> in <code>core/werk.gd</code>, ergänzt um die neuen Räume.</li>
+<li>Quellen der Vorbilder-Recherche: Quellenlisten in 01, 02, 03.</li>
+</ul>
+</main>
+
+
+</body></html>
