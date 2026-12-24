@@ -37,12 +37,13 @@ h1,h2,h3,h4{font-family:VT323,monospace;font-weight:400;line-height:1.05}
 #doc th,#doc td{border:1px solid var(--li);padding:6px 9px;vertical-align:top}
 #doc tr:nth-child(even) td{background:#0e1117}
 #lade{color:var(--dim);padding:20px 0}
+del{opacity:.55;text-decoration-thickness:2px}
 </style></head><body>
 <nav style="padding:10px max(5vw,16px);font-family:VT323,monospace;font-size:22px"><a style="color:#5CD6FF" href="../">‹ Alle Konzepte</a></nav>
 <header class="hero"><div class="in">
 <h1>Bits &amp; Bolts · Bots &amp; Boots</h1>
-<div class="sub">Durchsicht · Stand 24.12.2026 · aktualisiert mit Bits &amp; Bolts 1.4.1</div>
-<p>Beide Spiele komplett durchgegangen: Code, Tests, Messungen, Store-Texte und Verlauf. Je Spiel: Ist-Stand, ehrliche Bewertung, priorisierte Verbesserungen und offene Entscheidungen. Neu: Die kleinen Punkte K1–K6 von Bits &amp; Bolts sind in Version 1.4.1 umgesetzt (Abschnitt C.4).</p>
+<div class="sub">Durchsicht · Stand 24.12.2026 · aktualisiert mit Bits &amp; Bolts 1.4.1 (veröffentlicht)</div>
+<p>Beide Spiele komplett durchgegangen: Code, Tests, Messungen, Store-Texte und Verlauf. Je Spiel: Ist-Stand, ehrliche Bewertung, priorisierte Verbesserungen und offene Entscheidungen. Neu: Die kleinen Punkte K1–K6 von Bits &amp; Bolts sind in Version 1.4.1 umgesetzt (Abschnitt C.4). <b>Durchgestrichen = erledigt</b>, daneben steht, in welcher Version es kam.</p>
 <div class="kacheln">
 <div><b>1.4.1</b><span>K1–K6 umgesetzt</span></div><div><b>2053</b><span>B&amp;B-Logiktests grün</span></div><div><b>18</b><span>B&amp;B-Verbesserungen</span></div><div><b>11</b><span>B&amp;B-Entscheidungen</span></div><div><b>~80 %</b><span>Bots &amp; Boots = StS-Ablauf</span></div><div><b>4</b><span>Wege zur Eigenständigkeit</span></div><div><b>10</b><span>Bots-&amp;-Boots-Entscheidungen</span></div>
 </div>
@@ -1237,43 +1238,43 @@ Tagebuchseiten“ – geliefert wird eine andere Mischung nach Stufe (C.5).</li>
 <td>Höhepunkt</td>
 </tr>
 <tr>
-<td>K1</td>
-<td>README, Kommentare, toter Code (Fossil)</td>
+<td><del>K1</del></td>
+<td><del>README, Kommentare, toter Code (Fossil)</del> <strong>erledigt in 1.4.1</strong></td>
 <td>klein</td>
 <td>S</td>
 <td>Ordnung</td>
 </tr>
 <tr>
-<td>K2</td>
-<td>Fortschritt „Meisterlacke 12/37“ in der Roboterwahl</td>
+<td><del>K2</del></td>
+<td><del>Fortschritt „Meisterlacke 12/37“ in der Roboterwahl</del> <strong>erledigt in 1.4.1</strong></td>
 <td>klein</td>
 <td>S</td>
 <td>Ziel sichtbar</td>
 </tr>
 <tr>
-<td>K3</td>
-<td>Spielzeit je Rätsel lokal messen (für Balance)</td>
+<td><del>K3</del></td>
+<td><del>Spielzeit je Rätsel lokal messen (für Balance)</del> <strong>erledigt in 1.4.1</strong></td>
 <td>klein</td>
 <td>S</td>
 <td>echte Zahlen statt „Last“</td>
 </tr>
 <tr>
-<td>K4</td>
-<td>Ergebnis teilen (Text mit Emoji-Raster wie Wordle/Tango)</td>
+<td><del>K4</del></td>
+<td><del>Ergebnis teilen (Text mit Emoji-Raster wie Wordle/Tango)</del> <strong>erledigt in 1.4.1</strong></td>
 <td>klein</td>
 <td>S</td>
 <td>Mundpropaganda</td>
 </tr>
 <tr>
-<td>K5</td>
-<td>Doppelte Erfolge (22/37) im Archiv zusammenfassen</td>
+<td><del>K5</del></td>
+<td><del>Doppelte Erfolge (22/37) im Archiv zusammenfassen</del> <strong>erledigt in 1.4.1</strong></td>
 <td>klein</td>
 <td>S</td>
 <td>Klarheit</td>
 </tr>
 <tr>
-<td>K6</td>
-<td>Endlos ab Etage 1 wählbar „Start ab 31“ für Profis</td>
+<td><del>K6</del></td>
+<td><del>Endlos ab Etage 1 wählbar „Start ab 31“ für Profis</del> <strong>erledigt in 1.4.1</strong></td>
 <td>klein</td>
 <td>S</td>
 <td>weniger Aufwärmen</td>
@@ -1384,16 +1385,16 @@ Tages-Run gibt es noch nicht. K6 zählt die übersprungenen Etagen in der Rangli
 Erfolgen und Werkstatt-Lieferung. Das Teilen auf Android ist noch nicht auf dem Handy geprüft.</p>
 </blockquote>
 <ul>
-<li><strong>K1</strong> README auf 1.4.0 bringen (42 Roboter, 32 Erfolge, Lichtkasten, Lieferung), Kommentare PING/PROBE berichtigen,
-Fossil-Code entfernen oder als „nur für REX in A&amp;A“ markieren.</li>
-<li><strong>K2</strong> In der Roboterwahl je Roboter ein kleines Abzeichen „Stufe 5 ✓“ und oben „Meisterlacke 12/37 · Erinnerungen
-40/111“.</li>
-<li><strong>K3</strong> Je Rätsel lokal Zeit, Kurzschlüsse, Tipps speichern (nur im Verlauf, nie gesendet) und in <code>tools/</code> auswerten. So
-bekommt die Balance echte Spielzeiten statt der „Last“.</li>
-<li><strong>K4</strong> Teilen-Knopf am Run-Ende und im Tages-Run (Android Share-Intent, nur Text).</li>
-<li><strong>K5</strong> Im Archiv die Erfolge „alle Roboter 22“ und „37“ als Stufen eines Erfolgs zeigen.</li>
-<li><strong>K6</strong> Endlos: wer Etage 50 schon einmal erreicht hat, darf ab Etage 31 starten (zählt in der Rangliste gleich, weil
-Etagen gezählt werden; alternativ eigene Liste).</li>
+<li><strong>erledigt in 1.4.1:</strong> <del>K1 README auf 1.4.0 bringen (42 Roboter, 32 Erfolge, Lichtkasten, Lieferung), Kommentare PING/PROBE berichtigen,
+Fossil-Code entfernen oder als „nur für REX in A&amp;A“ markieren.</del></li>
+<li><strong>erledigt in 1.4.1:</strong> <del>K2 In der Roboterwahl je Roboter ein kleines Abzeichen „Stufe 5 ✓“ und oben „Meisterlacke 12/37 · Erinnerungen
+40/111“.</del></li>
+<li><strong>erledigt in 1.4.1:</strong> <del>K3 Je Rätsel lokal Zeit, Kurzschlüsse, Tipps speichern (nur im Verlauf, nie gesendet) und in <code>tools/</code> auswerten. So
+bekommt die Balance echte Spielzeiten statt der „Last“.</del></li>
+<li><strong>erledigt in 1.4.1:</strong> <del>K4 Teilen-Knopf am Run-Ende und im Tages-Run (Android Share-Intent, nur Text).</del></li>
+<li><strong>erledigt in 1.4.1:</strong> <del>K5 Im Archiv die Erfolge „alle Roboter 22“ und „37“ als Stufen eines Erfolgs zeigen.</del></li>
+<li><strong>erledigt in 1.4.1:</strong> <del>K6 Endlos: wer Etage 50 schon einmal erreicht hat, darf ab Etage 31 starten (zählt in der Rangliste gleich, weil
+Etagen gezählt werden; alternativ eigene Liste).</del></li>
 </ul>
 <h3 id="c5-abgleich-mit-den-anderen-babel-konzepten">C.5 Abgleich mit den anderen BABEL-Konzepten</h3>
 <p>Gelesen: <code>BABEL-Werkstatt/docs/konzept/WERKSTATT_KONZEPT.md</code>, Abschnitte 1.5, 4.11, 5.5.1, 5.15.</p>
@@ -1465,8 +1466,8 @@ Etagen gezählt werden; alternativ eigene Liste).</li>
 Tages-Run (G3) könnte in der Werkstatt als „Rohrpost-Brief von BYTE“ angekündigt werden (nur Hinweis, kein Lohn).</p>
 <h3 id="c6-vorschlag-für-die-reihenfolge">C.6 Vorschlag für die Reihenfolge</h3>
 <ol>
-<li><strong>Sofort (1.4.x):</strong> K1, K2, M1, M7, M3 (erst 3–4 Probespiele), M6.</li>
-<li><strong>1.5 „Tag für Tag“:</strong> M5 + G3 + K4 (Tages-Run mit Wertung und Teilen).</li>
+<li><strong>Sofort (1.4.x):</strong> <del>K1, K2</del> (erledigt in 1.4.1), M1, M7, M3 (erst 3–4 Probespiele), M6.</li>
+<li><strong>1.5 „Tag für Tag“:</strong> M5 + G3 + <del>K4</del> (Teilen erledigt in 1.4.1; Tages-Run mit Wertung und Teilen).</li>
 <li><strong>1.6 „Wege“:</strong> G1 + G2 zusammen (Werkbank-Stationen geben Module), M4, M2 mit Nachmessung.</li>
 <li><strong>1.7 „Übertakten“:</strong> G4 + M8.</li>
 </ol>
