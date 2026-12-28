@@ -218,6 +218,10 @@ Ein Fehler muss sofort weg: Nach jedem Neustart der App gelten alle Erfolge als 
   'K5': 'In Menüs und ruhiger Bauphase 30 Bilder je Sekunde, nach einer Berührung und in der Welle 60. Am Handy noch nicht gemessen.',
   'A4': 'Bits & Bolts und WACHT zeigen im Vorspann dieselben vier Spiele: Bits & Bolts, Bots & Boots, Amps & Arcs und BABEL Werkstatt. Bots & Boots und die Werkstatt zeigen jetzt denselben Vorspann. Der Store-Text ist angepasst, aber noch nicht hochgeladen. Offen: die Seite zu Amps & Arcs auf der Website, sie beschreibt noch das alte Spiel.',
   'A8': 'WACHT sagt jetzt auch „Run“, „Errungenschaften“ und „Run abbrechen“ und schreibt das Datum gleich.',
+  'S8': 'Welle 6–9, 11–14 und 15–19 haben je ein Thema: PANZER, LUFT oder SCHWARM. Die Reihenfolge wechselt von Run zu Run und steht vorher über dem Brett. Neu ist ein zweiter Endboss, der Hitzestau: Er bremst Türme im Umkreis 2. Im Test gewann der gute Bot gegen beide Bosse gleich oft (je 60 von 87 Runs). Der geführte erste Run bleibt, wie er ist.',
+  'G9': 'Gegner, Eliten und Bosse haben auf dem Brett gleich große Bildpunkte, auch ihre Kreise und Schilder sind aus Pixeln. Eliten sind glatter vergrößerte Bilder ihrer Grundform, noch keine eigenen Zeichnungen.',
+  'A6': 'Der Titel ist rot wie im Vorspann und auf der Website.',
+  'K7': 'Die Datenschutzseite hat einen Abschnitt zum neuen Spiel ab Version 0.30. Der Text zur heutigen Store-Fassung bleibt, bis die neue erscheint.',
   'K10': 'Die Tests zeichnen jetzt im richtigen Moment, die 1637 Fehlerzeilen sind weg. In den Einstellungen der Testversion gibt es „spielen wie im Store“, dann gilt die echte Freischaltung.'},
  "zuerst_text": "In dieser Reihenfolge. Die ersten vier Punkte sind klein und lassen sich zusammen beheben.",
  "zuerst": [
