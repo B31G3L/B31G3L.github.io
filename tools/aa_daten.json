@@ -420,7 +420,7 @@
 		"isolator": "Schild 15 für alle im Umkreis 1.",
 		"knaeuel": "Zerfällt beim Tod in 3 Staubflocken.",
 		"krabbler": "Keine Eigenschaft. Der Maßstab für alles.",
-		"kurz": "Sprengt die erste Sperre seiner Spur.",
+		"kurz": "Macht 40 Schaden an der ersten Sperre seiner Spur.",
 		"motte": "Fliegt gerade vom Lufteinlass zum Kern.",
 		"mottenmutter": "Elite. Fliegt und legt Motten ab.",
 		"rauschen": "Endboss. Erreicht er den Kern, ist der Run verloren. Schaltet Netze ab, teilt sich.",
@@ -471,7 +471,7 @@
 		},
 		"schwarm": {
 			"name": "SCHWARM",
-			"text": "Viele kleine Gegner: Türme, die mehrere treffen."
+			"text": "Viele kleine Störungen: Türme, die mehrere treffen."
 		}
 	},
 	"roboter": {
@@ -488,7 +488,7 @@
 			"kern": 35,
 			"spruch": "Schauen wir nach. Was soll schon schiefgehen.",
 			"stil": "Allrounder",
-			"text": "Kern 35 · erstes NEU je Bauphase gratis",
+			"text": "Kern 35 · erstes Neu-Würfeln je Bauphase gratis",
 			"ziel": ""
 		},
 		"CLUMP": {
@@ -505,13 +505,13 @@
 			"schrott": 40,
 			"spruch": "Einsen gehören zusammen. Du auch. Rück mal.",
 			"stil": "Viertel",
-			"text": "Viertel schon ab 2/4/6 · Haken: allein stehend −25 %",
+			"text": "Viertel schon ab 2/4/6 · Nachteil: allein stehend −25 %",
 			"ziel": ""
 		},
 		"GATE": {
 			"aufladung": 1,
 			"bauplan": "schott",
-			"f_text": "Spur antippen: Bodengegner 4 s Stopp",
+			"f_text": "Spur antippen: alle am Boden 4 s Stopp (Bosse 2 s)",
 			"faehigkeit": "Zutritt verweigert",
 			"frei": [
 				"sperren",
@@ -522,7 +522,7 @@
 			"schrott": 40,
 			"spruch": "Hier kommt keiner durch. Du fast auch nicht.",
 			"stil": "Sperren",
-			"text": "Sperren +50 % Leben · Gegner auf Sperren +2 je Treffer",
+			"text": "Sperren +50 % Leben · Störungen auf Sperren +2 je Treffer",
 			"ziel": "spur"
 		},
 		"HEXA": {
@@ -544,7 +544,7 @@
 		"LOOP": {
 			"aufladung": 1,
 			"bauplan": "haken",
-			"f_text": "Spur antippen: alle dort 2 Felder zurück",
+			"f_text": "Spur antippen: alle dort 2 Felder zurück (Bosse 1)",
 			"faehigkeit": "Zurückspulen",
 			"frei": [
 				"laeufe",
@@ -577,7 +577,7 @@
 		"NULL": {
 			"aufladung": 2,
 			"bauplan": "lanze",
-			"f_text": "stärkster Gegner −50 % Leben, Panzer weg",
+			"f_text": "stärkste Störung −50 % Leben, Panzer weg (Boss −15 %, Panzer halb)",
 			"faehigkeit": "Auf Null",
 			"frei": [
 				"siege",
@@ -587,13 +587,13 @@
 			"kern": 15,
 			"spruch": "Ich war die ganze Zeit schon da.",
 			"stil": "Risiko",
-			"text": "Grundeinkommen 10, ohne Kern-Schaden +4 · Haken: Kern 15",
+			"text": "Grundeinkommen 10, ohne Kern-Schaden +4 · Nachteil: Kern 15",
 			"ziel": ""
 		},
 		"OKTA": {
 			"aufladung": 1,
 			"bauplan": "sammler",
-			"f_text": "8 s lang +2 Schrott je besiegtem Gegner, höchstens 12",
+			"f_text": "8 s lang +2 Schrott je besiegter Störung, höchstens 12",
 			"faehigkeit": "Acht Arme",
 			"frei": [
 				"gespart",
@@ -609,7 +609,7 @@
 		"PATCH": {
 			"aufladung": 1,
 			"bauplan": "kleber",
-			"f_text": "alle Sperren voll, 6 s unverwundbar",
+			"f_text": "alle Sperren voll, zerstörte halb, 6 s unverwundbar",
 			"faehigkeit": "Notflicken",
 			"frei": [
 				"",
@@ -626,7 +626,7 @@
 		"REX": {
 			"aufladung": 2,
 			"bauplan": "kleber",
-			"f_text": "Bodengegner 2 s Stopp, Flieger 1 s für alle Türme treffbar",
+			"f_text": "alle am Boden 2 s Stopp (Bosse 1 s), Flieger 1 s für alle Türme treffbar",
 			"faehigkeit": "Stampfen",
 			"frei": [
 				"rex",
@@ -637,7 +637,7 @@
 			"schrott": 40,
 			"spruch": "ROAAR! Kleine Arme, große Füße.",
 			"stil": "Sperren",
-			"text": "Gegner auf Sperren nehmen 3 Schaden/s",
+			"text": "Störungen auf Sperren nehmen 3 Schaden/s",
 			"ziel": ""
 		},
 		"SHIFT": {
@@ -676,7 +676,7 @@
 		"XOR": {
 			"aufladung": 1,
 			"bauplan": "verteiler",
-			"f_text": "Gegner antippen: seine Art 6 s doppelter Schaden",
+			"f_text": "Störung antippen: ihre Art 6 s doppelter Schaden",
 			"faehigkeit": "Ausschluss",
 			"frei": [
 				"xor",
@@ -687,14 +687,14 @@
 			"schrott": 40,
 			"spruch": "Entweder so oder so. Bei mir nie beides.",
 			"stil": "Mischung",
-			"text": "+15 % je fremder Familie daneben · Haken: Viertel halb",
+			"text": "+15 % je fremder Familie daneben · Nachteil: Viertel halb",
 			"ziel": "typ"
 		}
 	},
 	"saetze": {
 		"netz": "NETZE verstärken die Gebäude daneben.",
 		"sperre": "SPERREN stehen auf der Spur und bremsen.",
-		"wacht": "TÜRME schießen auf Gegner in Reichweite.",
+		"wacht": "TÜRME schießen auf Störungen in Reichweite.",
 		"werk": "WERKE bringen nach jeder Welle Schrott."
 	},
 	"stufen": [
@@ -706,7 +706,7 @@
 		{
 			"leben": 1.06,
 			"name": "Vorhut",
-			"regel": "Eine Elite führt Spur A an. Flicken wird jedes Mal teurer."
+			"regel": "Eine Elite führt Spur A an. Den Kern heilen wird jedes Mal teurer."
 		},
 		{
 			"leben": 1.12,
@@ -716,7 +716,7 @@
 		{
 			"leben": 1.18,
 			"name": "Dritte Spur früh",
-			"regel": "Spur C bekommt schon ab Welle 6 Gegner."
+			"regel": "Spur C bekommt schon ab Welle 6 Störungen."
 		},
 		{
 			"leben": 1.24,

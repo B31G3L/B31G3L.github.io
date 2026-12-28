@@ -408,7 +408,7 @@ def amps_and_arcs():
 
     <h2>Ein Run im Detail</h2>
     <ul class="babel-list">
-      <li><b>Das Brett:</b> eine Steckkarte aus Sechsecken. Über bis zu drei Kupferbahnen laufen Störungen zum Chip in der Mitte. Kommt eine durch, verliert der Kern Leben.</li>
+      <li><b>Das Brett:</b> eine Steckkarte aus Sechsecken. Über bis zu drei Kupferbahnen laufen Störungen zum Kern in der Mitte. Kommt eine durch, verliert der Kern Leben.</li>
       <li><b>Bauen:</b> Karten aus dem Laden auf ein freies Feld ziehen. Das Spiel zeigt vorher, was das Gebäude dort bringt. Ausbauen geht bis Stufe III, drei Türme dürfen auf Stufe IV.</li>
       <li><b>Nachbarn zählen:</b> Netze verstärken, was neben ihnen steht. Drei Gleiche nebeneinander werden ein Viertel und geben einen Bonus.</li>
       <li><b>Die Welle</b> läuft von selbst. Du kannst zusehen, das Tempo ändern, Ziele umstellen und die Fähigkeit deines Roboters einsetzen.</li>
@@ -424,7 +424,7 @@ def amps_and_arcs():
     <h2>Drei Steckkarten</h2>
     <ul class="babel-list">
       <li><b>Soundkarte:</b> zwei lange Schlangen, die dritte Spur kommt spät dazu. Hier fängst du an.</li>
-      <li><b>Netzwerkkarte:</b> Die Spuren laufen kurz vor dem Kern zusammen, die Gegner kommen in Paketen. Frei, sobald du Welle 10 erreicht hast.</li>
+      <li><b>Netzwerkkarte:</b> Die Spuren laufen kurz vor dem Kern zusammen, die Störungen kommen in Paketen. Frei, sobald du Welle 10 erreicht hast.</li>
       <li><b>Grafikkarte:</b> Löcher im Brett und ein Lüfter, der Flieger schneller macht. Frei mit einem Sieg auf der Netzwerkkarte.</li>
     </ul>
 
@@ -452,7 +452,7 @@ def amps_and_arcs():
     <h2>Dazu</h2>
     <ul class="babel-list">
       <li><b>{d["erfolge"]} Errungenschaften,</b> viele schalten neue Abmachungen und Chips frei.</li>
-      <li><b>Archiv, Verlauf und Statistik.</b> Gebäude und Gegner erscheinen im Archiv, sobald du sie gesehen hast.</li>
+      <li><b>Archiv, Verlauf und Statistik.</b> Gebäude und Störungen erscheinen im Archiv, sobald du sie gesehen hast.</li>
       <li><b>Lacke und Glows</b> gelten in allen B.A.B.E.L.-Spielen auf deinem Gerät. Jeder Run bringt Rohstoffe für die BABEL Werkstatt.</li>
       <li><b>Wer das alte Amps &amp; Arcs gespielt hat,</b> behält Sprache, Lacke, Glows und passende Errungenschaften.</li>
       <li>Alles ist ohne Ton zu verstehen. Deutsch und Englisch.</li>
