@@ -460,7 +460,61 @@ def amps_and_arcs():
 """
 
 
-EXTRA = {"bits-and-bolts": bits_and_bolts, "bots-and-buddies": bots_and_buddies, "amps-and-arcs": amps_and_arcs}
+# ── Lines & Loads ────────────────────────────────────────────────────────────
+## Das Werk (28.12.2026). Bilder aus Lines-and-Loads/store/de/screenshots, Stand der Ziele aus core/werk/kampagne.gd
+LL_SHOTS = ["Kleine Roboter, dein Programm", "Programmieren mit Bausteinen", "LOOP erklärt die Schleife", "Im CD-Laufwerk",
+            "Im Diskettenlaufwerk", "Vor der Frontblende", "Herausforderungen", "Startseite"]
+LL_BOTS = [("BYTE", "Reihenfolge", "Eine Zeile nach der anderen, unten angekommen wieder von vorn."),
+           ("LOOP", "Schleifen", "Zweimal abbauen, dann erst loslaufen. Das spart Wege."),
+           ("GATE", "Bedingungen", "Nur laden, wenn der Akku leer wird. Erst schauen, dann laufen."),
+           ("OKTA", "Zettel", "Ein Bit merkt sich eine Zahl, eine Sorte oder einen Ort."),
+           ("PATCH", "Eigene Bausteine", "Einmal bauen, überall benutzen. Eine Änderung gilt für alle."),
+           ("ASKI", "Listen", "Aufträge von oben nach unten abarbeiten."),
+           ("MORSE", "Signale", "Ein Bit läutet, ein anderes kommt.")]
+
+
+def lines_and_loads():
+    src = os.path.join(OUT, "..", "Lines-and-Loads", "store", "de", "screenshots")
+    if os.path.isdir(src):
+        from PIL import Image
+        for i in range(len(LL_SHOTS)):
+            Image.open(os.path.join(src, f"{i + 1:02d}.png")).convert("RGB").resize((360, 720), Image.LANCZOS).save(
+                os.path.join(IMG, f"ll_{i + 1:02d}.jpg"), quality=82)
+    shots = "\n".join(f'        <figure><img src="../img/ll_{i + 1:02d}.jpg" alt="{t}" width="180" height="360" loading="lazy"><figcaption>{t}</figcaption></figure>'
+                      for i, t in enumerate(LL_SHOTS))
+    bots = "\n".join(f'        <li class="babel-bot" style="--bc:#{COLORS.get(b, "9AA5A0")}">{bot_img(b)}<div><b>{b}</b> <span class="babel-tag">{was}</span><p>{text}</p></div></li>'
+                     for b, was, text in LL_BOTS)
+    wege = table(["Abschnitt", "Ziele", "Was du dort lernst"], [
+        ["Festplatte", "8", "Reihenfolge, Schleifen, erste Bedingungen"],
+        ["CD-Laufwerk", "9", "Über die Werkstatt Bescheid wissen: Ist die Maschine voll? Fehlt etwas?"],
+        ["Diskettenlaufwerk", "7", "Zettel und eigene Bausteine, ein Programm für viele Bits"],
+        ["Frontblende", "8", "Listen, Signale und Bits, die Bits bauen"]])
+    return f"""
+    <h2>Bilder</h2>
+    <div class="babel-shots">
+{shots}
+    </div>
+
+    <h2>Vier Laufwerke, 32 Ziele</h2>
+    {wege}
+    <p>Manche Ziele haben eigene Regeln: höchstens zwei Lieferanten, bunt gemischte Ware oder nur kurze Programme.</p>
+
+    <h2>Wer was erklärt</h2>
+    <ul class="babel-bots">
+{bots}
+    </ul>
+
+    <h2>Dazu</h2>
+    <ul class="babel-list">
+      <li><b>11 Herausforderungen.</b> Kleine Aufgaben zum Tüfteln: Geht es mit weniger Bausteinen, geht es schneller?</li>
+      <li><b>Schritt für Schritt testen</b> und sehen, warum ein Bit wartet.</li>
+      <li><b>Programme weitergeben.</b> Als Text kopieren und bei jemand anderem einlegen.</li>
+      <li>Alles ist ohne Ton zu verstehen. Bisher nur auf Deutsch.</li>
+    </ul>
+"""
+
+
+EXTRA = {"bits-and-bolts": bits_and_bolts, "bots-and-buddies": bots_and_buddies, "amps-and-arcs": amps_and_arcs, "lines-and-loads": lines_and_loads}
 
 
 def extra(slug):

@@ -62,16 +62,17 @@ GAMES = [
                "Ein Run führt über vier Abschnitte, Roboter helfen mit ihrer Eigenart."],
          places=["Soundkarte", "Kabel zur Front", "PC-Lautsprecher"],
          links=[]),
-    dict(slug="lines-and-loads", letter="L", name="Lines &amp; Loads", color="#4de8ff", category="Aufbau &amp; Automatisierung",
-         status=("proto", "Prototyp"),
+    dict(slug="lines-and-loads", letter="L", name="Lines &amp; Loads", color="#4de8ff", category="Programmieren &amp; Automatisieren",
+         status=("dev", "In Arbeit"),
          where="Laufwerke",
-         pitch="Ein Automatisierungsspiel. In den halb erwachten Laufwerken bauen die Roboter eine Fabrik: Schächte holen Schrott herauf, "
-               "Flachbandkabel tragen ihn weiter, Maschinen machen daraus Module und fertige Ausrüstung.",
-         play=["Maschinen setzen und mit Förderbändern verbinden, in sauberen Verhältnissen.",
-               "Dieselben wenigen Maschinen bauen alles. Was herauskommt, hängt davon ab, was hineinkommt.",
-               "Laufwerk für Laufwerk reparieren, die Roboter arbeiten mit."],
-         places=["Festplatte", "CD-Laufwerk", "Flachbandkabel", "später Diskettenlaufwerk und Frontblende"],
-         links=[]),
+         pitch="Du programmierst kleine Roboter mit Bausteinen und baust mit ihnen eine Fabrik in den Laufwerken. "
+               "Aus Schrott und Kupfer werden Bleche, Federn, Chips und Tasten, bis der PC vorn wieder leuchtet.",
+         play=["BYTE schleppt am Anfang selbst. Bald baust du Bits, kleine Helfer mit eigenem Programm.",
+               "GEHE ZU, BAUE AB, LEGE AB: Bausteine antippen, fertig. Das Bit arbeitet sie von oben nach unten ab, immer wieder.",
+               "Jedes Ziel bringt etwas Neues, von der Schleife bis zu Signalen zwischen den Bits.",
+               "Keine Uhr, kein Verlieren. Anhalten, zuschauen, umbauen."],
+         places=["Festplatte", "CD-Laufwerk", "Diskettenlaufwerk", "Frontblende"],
+         links=[("Datenschutz / Privacy", "../../lines-and-loads/")]),
 ]
 
 BADGE = {"live": "badge-live", "dev": "badge-dev", "proto": "badge-dev", "plan": "badge-plan"}

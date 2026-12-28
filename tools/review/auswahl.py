@@ -278,7 +278,7 @@ Ein Fehler muss sofort weg: Nach jedem Neustart der App gelten alle Erfolge als 
 
 Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Roboter lässt sich nicht bauen, weil der Knopf fehlt. BYTE steckt nach einem falschen Tipp für immer fest. Und nach jedem Neustart der App bleiben Roboter stehen. Die ersten beiden sind schnell behoben. Danach kommen der Programm-Editor und die Frage, wie das Spiel das Programmieren mehr belohnt.
 
-**Nachtrag 28.12.2026:** Die drei kritischen Fehler sind behoben und getestet. Durchgestrichen heißt: im Spiel geändert. Die Noten stammen von vor den Änderungen.""",
+**Nachtrag 28.12.2026:** Die drei kritischen Fehler und alle hohen Funde sind behoben und getestet, bis auf das doppelte L (A3), das drei andere Spiele betrifft. Ein Spieltest auf dem Handy fehlt noch. Durchgestrichen heißt: geändert. Die Noten stammen von vor den Änderungen.""",
  "bereiche": [
   {"kz": "B", "datei": "ll_bugs", "name": "Fehlersuche", "note": 5, "kurz": "Kein Absturz bei 16.000 Zufallstipps. Feststecken und Laden sind kaputt."},
   {"kz": "E", "datei": "ll_neuling", "name": "Einstieg: die erste Stunde", "note": 4, "kurz": "Starke erste 20 Sekunden, dann fehlt der Knopf für den ersten Roboter."},
@@ -327,7 +327,27 @@ Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Ro
   "E1": "Die Montage steht auf „Bit“, sobald der Bauplan frei ist. Damit ist „Bit bauen“ da, auch in alten Spielständen. Ein neuer Test spielt bis zum ersten Roboter und drückt dabei den echten Knopf.",
   "B1": "BYTE hat die Taste „Ablegen“. Rohstoffe legt es zurück, alles andere liegt als Haufen daneben und lässt sich wieder aufheben. Der Haufen versperrt nie einen Weg.",
   "B2": "Programmstelle, laufende Arbeit und besetzte Plätze werden mitgespeichert. Im Test lief eine geladene Fabrik an 120 Speicherpunkten genauso weiter wie ohne Neustart. In alten Spielständen machen einfache Programme mit vollen Händen beim Ablegen weiter.",
-  "E7": "BYTE sagt jetzt, wenn niemand seine Ware braucht, und nennt den Ausweg."},
+  "E7": "BYTE sagt jetzt, wenn niemand seine Ware braucht, und nennt den Ausweg.",
+  "B3": "SCHRITT und TEST enden sauber. Ein neues Programm leert vorher die Hände des Roboters, die Ware liegt daneben.",
+  "B4": "BYTE trägt einen leeren Roboter zum Strom, dort bekommt er eine kleine Starthilfe. Die Taste heißt „Zum Strom tragen“.",
+  "B5": "Der Besuch wartet, bis der Editor zu ist. Der offene Entwurf wird laufend mitgespeichert und ist nach einem Neustart noch da.",
+  "B6": "Wer auf einem zugebauten Feld steht, darf es verlassen. Auf ein Feld, zu dem gerade ein Roboter läuft, kann man nicht mehr bauen.",
+  "B7": "Beim Speichern wird die neue Datei erst geprüft, die vorige bleibt als Sicherung liegen. Unlesbare Dateien werden umbenannt und nie überschrieben, und das Spiel sagt es.",
+  "E3": "Übungen zählen jede Lösung, auch wenn man mit „Test“ und „Weiter“ gearbeitet hat.",
+  "E5": "Auch für Roboter gilt: Vor einem neuen Programm werden die Hände geleert.",
+  "E6": "Der Pfeil führt jetzt vom ersten Schrott bis in den Editor des ersten Roboters, BYTE sagt zu jedem Schritt einen Satz. Ein Test folgt nur dem Pfeil: 23 Tipper, gut eine Minute.",
+  "T2": "Hinter jeder Schleife steht eine Zeile „Ende“. Antippen, und es geht dahinter weiter.",
+  "T3": "Zeilen und Tasten im Editor sind deutlich höher, und knapp danebengetippt zählt auch. Auf einem echten Handy noch nicht geprüft.",
+  "T4": "Zurück und Abbrechen fragen nach: Übernehmen, Verwerfen oder Weiter bearbeiten.",
+  "G1": "Wartende Roboter stehen nebeneinander und in einer Schlange statt übereinander.",
+  "S1": "Das zweite Ziel dürfen nur Roboter beliefern, und BYTE trägt im ersten Abschnitt 2 statt 4. Gemessen am dritten Ziel: von Hand 370 Takte, mit drei Robotern 326. Vorher war die Hand mit 218 schneller.",
+  "S3": "Fünf Ziele haben eigene Regeln, bei denen Zettel, eigene Bausteine, Listen und Signale klar helfen: höchstens zwei Lieferanten, gemischte Ware, höchstens fünf Zeilen, Aufträge an der Wand, eine Klappe mit Glocke. Ob es sich gut anfühlt, muss ein Spieltest zeigen.",
+  "S4": "Späte Ziele wollen weniger Sorten und größere Mengen. Angefangene Ziele in alten Spielständen bleiben, wie sie waren.",
+  "A1": "Texte, acht Bilder und Feature-Grafik zeigen das heutige Spiel, auf Deutsch und Englisch. Hochgeladen ist noch nichts.",
+  "A2": "Die Seite von Lines & Loads ist neu geschrieben, mit acht aktuellen Bildern.",
+  "A5": "Text im Store-Paket und Seite auf der Website passen zum heutigen Spiel.",
+  "A9": "Das heutige Spiel steht oben, die älteren Fassungen dahinter.",
+  "K2": "Das Android-Modul ist dasselbe wie in den anderen Spielen und nennt seine Android-Version. Das fertige Paket ist noch nicht geprüft, dafür braucht es einen neuen Build."},
  "zuerst_text": "In dieser Reihenfolge. Die ersten drei Punkte entscheiden, ob man das Spiel überhaupt spielen kann. Erst danach lohnt sich ein Spieltest.",
  "zuerst": [
   (["E1"], "Knopf „Bit bauen“ zeigen", "Die Montage gleich auf „Bit“ stellen, sobald der Bauplan frei ist. Dazu ein Test, der den Knopf wirklich antippt."),
@@ -349,8 +369,6 @@ Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Ro
 - **Ruhig.** Keine Uhr, kein Verlieren, Rohstoffe gehen nie aus.
 - **Ohne Ton spielbar.** Fehler, Warten und leerer Akku haben eigene Zeichen.""",
  "entscheiden": """- **Das L in B.A.B.E.L.** (A3): Auf der Website gehört es Lines & Loads, im Vorspann der anderen Spiele der BABEL Werkstatt. Empfehlung: L für Lines & Loads, die Werkstatt ist das Zuhause in der Mitte ohne eigenen Buchstaben.
-- **Tragen von Hand** (S1): Soll BYTE schwächer werden oder das zweite Ziel größer? Empfehlung: das Ziel größer machen, dann bleibt BYTE angenehm schnell.
-- **Zweite Hälfte** (S3, S4): Ziele umbauen, damit neue Bausteine gebraucht werden? Empfehlung: ja, aber erst nach den Fehlern und einem Spieltest.
 - **Strom** (S11): Nebensache oder echte Aufgabe? Empfehlung: Nebensache lassen und nur ein Ziel ausdrücklich zur Strom-Prüfung machen.
 - **Geheime Roboter** (A8): DUO, LILY, REX und LUNA laufen hier offen mit. Empfehlung: austauschen und DUO als Belohnung für das Ende aufheben.
 - **Namen der Roboter** (A13): „Bit 1“ oder „HEXA“? Empfehlung: Name und Nummer zusammen.""",
