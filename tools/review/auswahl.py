@@ -188,6 +188,8 @@ Ein Fehler muss sofort weg: Nach jedem Neustart der App gelten alle Erfolge als 
   'T12': 'Siehe G1.',
   'K1': 'Das Spiel merkt sich die Abdeckung und rechnet nur neu, wenn sich auf dem Brett etwas ändert. Mit 26 Gebäuden am PC: 0,02 statt 3,3 Millisekunden je Bild für diesen Teil. Am Handy noch nicht gemessen.',
   'K6': 'Am Wellenende werden die Zähler einmal gespeichert statt 19-mal.',
+  'S3': 'Neu ist Ausbau IV: 70 Schrott, 60 % mehr Schaden, nur Türme, höchstens drei zugleich. Ab Stufe 1 wird Flicken jedes Mal 10 teurer, und die Gegner in Welle 11 bis 19 haben 30 % mehr Leben. Beim guten Bot auf Stufe 1 traf danach in 9 von 134 dieser Wellen etwas den Kern, vorher in 1 von 135. Stufe 0 ist nur durch Ausbau IV und die Karten verändert.',
+  'S4': 'Spur C auf der Soundkarte ist 8 statt 4 Felder lang, die Grafikkarte hat 14 Löcher. Der Anfänger-Bot gewinnt auf Stufe 0 jetzt 13 von 47 Runs auf Karte 1, 29 von 45 auf Karte 2 und 17 von 67 auf Karte 3. Die Grafikkarte ist damit wirklich die schwerste, die Soundkarte aber für Anfänger noch fast so schwer. BAULAND kommt nur noch, wenn das Brett Löcher hat.',
   'A4': 'Bits & Bolts und WACHT zeigen im Vorspann dieselben vier Spiele: Bits & Bolts, Bots & Boots, Amps & Arcs und BABEL Werkstatt. Bots & Boots und die Werkstatt zeigen jetzt denselben Vorspann. Der Store-Text ist angepasst, aber noch nicht hochgeladen. Offen: die Seite zu Amps & Arcs auf der Website, sie beschreibt noch das alte Spiel.',
   'A8': 'WACHT sagt jetzt auch „Run“, „Errungenschaften“ und „Run abbrechen“ und schreibt das Datum gleich.',
   'K10': 'Die Tests zeichnen jetzt im richtigen Moment, die 1637 Fehlerzeilen sind weg. In den Einstellungen der Testversion gibt es „spielen wie im Store“, dann gilt die echte Freischaltung.'},
