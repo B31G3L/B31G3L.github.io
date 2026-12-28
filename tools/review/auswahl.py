@@ -278,7 +278,9 @@ Ein Fehler muss sofort weg: Nach jedem Neustart der App gelten alle Erfolge als 
 
 Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Roboter lässt sich nicht bauen, weil der Knopf fehlt. BYTE steckt nach einem falschen Tipp für immer fest. Und nach jedem Neustart der App bleiben Roboter stehen. Die ersten beiden sind schnell behoben. Danach kommen der Programm-Editor und die Frage, wie das Spiel das Programmieren mehr belohnt.
 
-**Nachtrag 28.12.2026:** Die drei kritischen Fehler und alle hohen Funde sind behoben und getestet, bis auf das doppelte L (A3), das drei andere Spiele betrifft. Ein Spieltest auf dem Handy fehlt noch. Durchgestrichen heißt: geändert. Die Noten stammen von vor den Änderungen.""",
+**Nachtrag 28.12.2026:** Die drei kritischen Fehler und alle hohen Funde sind behoben und getestet, bis auf das doppelte L (A3), das auch andere Spiele betrifft.
+
+**Nachtrag 29.12.2026:** Auch die mittleren Funde sind bearbeitet, der Flug durch das Gehäuse im Vorspann (A10) wartet auf das L. Offen sind außerdem die kleinen Funde. Ein Spieltest auf dem Handy fehlt noch. Durchgestrichen heißt: geändert. Die Noten stammen von vor den Änderungen.""",
  "bereiche": [
   {"kz": "B", "datei": "ll_bugs", "name": "Fehlersuche", "note": 5, "kurz": "Kein Absturz bei 16.000 Zufallstipps. Feststecken und Laden sind kaputt."},
   {"kz": "E", "datei": "ll_neuling", "name": "Einstieg: die erste Stunde", "note": 4, "kurz": "Starke erste 20 Sekunden, dann fehlt der Knopf für den ersten Roboter."},
@@ -347,7 +349,45 @@ Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Ro
   "A2": "Die Seite von Lines & Loads ist neu geschrieben, mit acht aktuellen Bildern.",
   "A5": "Text im Store-Paket und Seite auf der Website passen zum heutigen Spiel.",
   "A9": "Das heutige Spiel steht oben, die älteren Fassungen dahinter.",
-  "K2": "Das Android-Modul ist dasselbe wie in den anderen Spielen und nennt seine Android-Version. Das fertige Paket ist noch nicht geprüft, dafür braucht es einen neuen Build."},
+  "K2": "Das Android-Modul ist dasselbe wie in den anderen Spielen und nennt seine Android-Version. Das fertige Paket ist noch nicht geprüft, dafür braucht es einen neuen Build.",
+  "B8": "Ein fertiger oder schon abgerissener Bauplatz lässt sich nicht noch einmal abreißen.",
+  "B9": "Der Roboter sagt, in welcher Zeile der Ort fehlt.",
+  "B11": "Wer auf ein abgerissenes Gebäude wartet, meldet das und bleibt nicht mehr still stehen.",
+  "B12": "Entwürfe ungelöster Herausforderungen bleiben erhalten. Wer mitten im Lauf umprogrammiert, bekommt dafür keine Wertung.",
+  "E8": "Der Grund steht bei BYTE im Blatt und als Zeichen auf der Karte.",
+  "E9": "Die Aufgabe steht immer über der Karte, auch beim Programmieren.",
+  "E10": "Jeder Lehrer erklärt sein Thema in einem Satz, und einige Neuheiten kommen später statt alle auf einmal.",
+  "S6": "Am vierten Ziel der Frontblende darf BYTE die Montage nicht mehr beliefern.",
+  "S7": "Die Energie-Aufgabe braucht jetzt so viel Kupfer, dass es ohne Strom nicht reicht.",
+  "S8": "Die Richtwerte sind neu gesetzt und in Tests erreicht.",
+  "S9": "Die langen Ziele wollen weniger Ware. Gemessen bei einfachem Tempo mit den Testprogrammen: Das längste dauert noch gut 17 Minuten.",
+  "S10": "Bausteine und ein Lehrerbesuch sind auf mehrere Ziele verteilt.",
+  "S11": "Strom bleibt Nebensache, wie empfohlen. Ein Ziel im Diskettenlaufwerk kündigt sich als Strom-Prüfung an.",
+  "S12": "Nach dem letzten Ziel gibt es in jedem Laufwerk Endlos-Aufträge, die immer schneller werden, mit Rekord.",
+  "G2": "Rund um das Spielfeld ist Platz, das Ziel ist ganz zu sehen und beschriftet.",
+  "G3": "Blasen stehen neben der Ware statt darüber.",
+  "G4": "Texte brechen an Wortgrenzen um, in den Kacheln stehen kurze Zustände.",
+  "G5": "Die Karte startet in einer Größe, in der jeder Bildpunkt sauber sitzt.",
+  "G6": "Jede Kachel nennt den Zustand mit Wort und Zeichen, auch bei 24 Robotern.",
+  "G7": "Kleine Spielfelder werden bis doppelt so groß gezeigt und stehen in der Mitte.",
+  "T5": "„Beispiel“ geht an einen Roboter ohne Programm. Hat jeder eins, fragt das Spiel nach.",
+  "T6": "Ein × schließt die Auswahl, ein zweiter Tipp auch, und die Zurück-Taste geht Schritt für Schritt.",
+  "T7": "„Übernehmen“ holt ein Programm von einem anderen Roboter, „Verteilen“ gibt es an mehrere. Lang auf + oder − drücken zählt weiter.",
+  "T8": "Was nicht in die Tastenreihen passt, steht unter „Mehr …“. Ein Test prüft das für vier Arten von Bedingungen, auch mit UND.",
+  "T9": "Auf der Seite „Roboter“ erklärt jeder Lehrer sein Thema noch einmal. Lang auf einen Baustein drücken erklärt ihn.",
+  "T10": "Beim Auswählen eines Orts bleibt die Kamera stehen.",
+  "T11": "Schriften sind größer, lange Texte brechen um. Auf einem echten Handy noch nicht geprüft.",
+  "A4": "Neues Icon: drei Programmzeilen und ein Roboter mit Ladung, im Chip-Rahmen der Familie. Auch im Store-Paket und auf der Website.",
+  "A6": "Die Taste heißt „Anhalten“, das Menü hat ein eigenes Zeichen.",
+  "A7": "Startseite, Vorspann, Icon und Website haben dasselbe helle Cyan.",
+  "A8": "DUO, LILY, REX und LUNA arbeiten nicht mehr mit. DUO zieht nach dem letzten Ziel ein und wird den anderen Spielen gemeldet.",
+  "A10": "Die Schächte stehen in der Reihenfolge des Lageplans, mit der beleuchteten Werkstatt dazwischen. Der Flug durch das Gehäuse fehlt noch, er hängt am L (A3).",
+  "A11": "Hintergrund und Tests sind auf dem Stand von Bits & Bolts. Die gemeinsame Vorspann-Datei folgt mit dem L (A3).",
+  "K4": "Höchstens 60 Bilder in der Sekunde im Spiel, 30 auf Seiten, in Menüs und bei angehaltenem Spiel. Unter Menüs steht die Karte still. Der Verbrauch auf einem Handy ist nicht gemessen.",
+  "K7": "Version 0.2.0, Code 16.",
+  "K8": "Das alte Spiel und seine Bilder sind nicht mehr im Paket. Ein Probe-Export startet fehlerfrei am PC, ein Android-Paket ist noch nicht gebaut.",
+  "K9": "Gespeichert wird nur bei Änderungen, gepackt und nebenher. Am PC hält es das Bild noch 12 statt 58 ms auf, die Datei ist 7 statt 465 KB groß.",
+  "K10": "Aus einer Datei mit 4100 Zeilen sind sechs geworden, die größte hat 1370."},
  "zuerst_text": "In dieser Reihenfolge. Die ersten drei Punkte entscheiden, ob man das Spiel überhaupt spielen kann. Erst danach lohnt sich ein Spieltest.",
  "zuerst": [
   (["E1"], "Knopf „Bit bauen“ zeigen", "Die Montage gleich auf „Bit“ stellen, sobald der Bauplan frei ist. Dazu ein Test, der den Knopf wirklich antippt."),
@@ -369,8 +409,8 @@ Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Ro
 - **Ruhig.** Keine Uhr, kein Verlieren, Rohstoffe gehen nie aus.
 - **Ohne Ton spielbar.** Fehler, Warten und leerer Akku haben eigene Zeichen.""",
  "entscheiden": """- **Das L in B.A.B.E.L.** (A3): Auf der Website gehört es Lines & Loads, im Vorspann der anderen Spiele der BABEL Werkstatt. Empfehlung: L für Lines & Loads, die Werkstatt ist das Zuhause in der Mitte ohne eigenen Buchstaben.
-- **Strom** (S11): Nebensache oder echte Aufgabe? Empfehlung: Nebensache lassen und nur ein Ziel ausdrücklich zur Strom-Prüfung machen.
-- **Geheime Roboter** (A8): DUO, LILY, REX und LUNA laufen hier offen mit. Empfehlung: austauschen und DUO als Belohnung für das Ende aufheben.
+- ~~**Strom** (S11)~~: erledigt wie empfohlen, bleibt Nebensache mit einer Strom-Prüfung.
+- ~~**Geheime Roboter** (A8)~~: erledigt wie empfohlen, DUO ist die Belohnung am Ende.
 - **Namen der Roboter** (A13): „Bit 1“ oder „HEXA“? Empfehlung: Name und Nummer zusammen.""",
  "belege": {"G1": [("02_stapel_und_blasen.webp", "Mehrere Roboter auf einem Feld, die Blasen verdecken Ware und Gesichter.")], "G2": [("01_herausforderung_abgeschnitten.webp", "Unten links ist das blaue Ziel halb abgeschnitten.")],
   "G4": [("03_texte_abgeschnitten.webp", "LOOP und ASKI enden mitten im Satz, in den Kacheln fehlt das Wortende.")], "G5": [("04_cd_karte_unscharf.webp", "Links das unscharfe CD-Laufwerk, rechts die scharfe Frontblende.")],
