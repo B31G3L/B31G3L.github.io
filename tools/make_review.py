@@ -16,6 +16,7 @@ def inline(t):
     t = re.sub(r"`([^`]+)`", lambda m: codes.append(m[1]) or f"\0{len(codes) - 1}\0", t)
     t = html.escape(t, quote=False)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"~~(.+?)~~", r"<del>\1</del>", t)
     return re.sub(r"\0(\d+)\0", lambda m: "<code>" + html.escape(codes[int(m[1])], quote=False) + "</code>", t)
 
 
@@ -102,21 +103,28 @@ def seite(spiel):
     unbekannt = [k for k in list(S["titel"]) + list(S["doppelt"].values()) + S["geprueft"] if k not in ids]
     assert not unbekannt, unbekannt
     einzeln = [f for f in alle if not f["doppelt"]]
-    zahl = {s: sum(f["schwere"] == s for f in einzeln) for s in SCHWERE}
+    fertig = S.get("erledigt", {})
+    assert not [k for k in fertig if k not in ids]
+    weg = lambda k: k in fertig or next((f["doppelt"] for f in alle if f["id"] == k), None) in fertig
+    offen = [f for f in einzeln if not weg(f["id"])]
+    zahl = {s: sum(f["schwere"] == s for f in offen) for s in SCHWERE}
+    st = lambda k, t: f"<del>{t}</del>" if weg(k) else t
     link = lambda k: f'<a href="#{k}">{k}</a>'
     o = []
     # Kopf
     o.append(f'<header class="hero"><div class="in"><h1>{S["name"]}</h1><div class="sub">Review · {A.DATUM} · {S["stand"]}</div>')
     o.append(md(S["urteil"]))
     o.append('<div class="kacheln">' + "".join(f'<div class="s-{s}"><b>{zahl[s]}</b><span>{s}</span></div>' for s in SCHWERE)
-             + f"<div><b>{len(einzeln)}</b><span>Funde ohne Doppelte</span></div></div></div></header>")
+             + f"<div><b>{len(offen)}</b><span>Funde offen</span></div>" + (f'<div class="s-klein"><b>{len(einzeln) - len(offen)}</b><span>erledigt</span></div>' if fertig else "") + "</div></div></header>")
     o.append('<main id="doc" class="in">')
     o.append('<nav class="inhalt">' + "".join(f'<a href="#{a}">{t}</a>' for a, t in
              [("zuerst", "Zuerst beheben"), ("noten", "Noten"), ("gut", "Was gut ist"), ("entscheiden", "Entscheidungen"), ("liste", "Alle Funde")]
              + [("b-" + b["kz"], b["name"]) for b in S["bereiche"]] + [("bilder", "Bilder"), ("pruefung", "So wurde geprüft")]) + "</nav>")
     o.append('<h2 id="zuerst">Zuerst beheben</h2>' + md(S["zuerst_text"]) + '<ol class="zuerst">')
     for ks, titel, text in S["zuerst"]:
-        o.append(f"<li><strong>{inline(titel)}</strong><p>{inline(text)}</p><span class=\"ref\">{' · '.join(link(k) for k in ks)}</span></li>")
+        zu = all(weg(k) for k in ks)
+        t1, t2 = (f"<del>{inline(x)}</del>" if zu else inline(x) for x in (titel, text))
+        o.append(f"<li{' class=fertig' if zu else ''}><strong>{t1}</strong>{' <span class=\"s ok\">erledigt</span>' if zu else ''}<p>{t2}</p><span class=\"ref\">{' · '.join(link(k) for k in ks)}</span></li>")
     o.append("</ol>")
     o.append('<h2 id="noten">Noten je Bereich</h2><div class="tab"><table><tr><th>Bereich</th><th>Note</th><th>Kurz</th></tr>'
              + "".join(f'<tr><td><a href="#b-{b["kz"]}">{b["name"]}</a></td><td class="note">{b["note"]}/10</td><td>{inline(b["kurz"])}</td></tr>' for b in S["bereiche"])
@@ -128,10 +136,10 @@ def seite(spiel):
     o.append('<h2 id="liste">Alle Funde</h2><p>Die Kürzel führen zum ausführlichen Eintrag. ✔ = beim Zusammenstellen noch einmal selbst nachgeprüft.</p><div class="filterbox">')
     o.append("".join(f'<input type="radio" name="f" id="f-{s}"{" checked" if s == "alle" else ""}><label for="f-{s}">{s}</label>' for s in ["alle"] + SCHWERE))
     o.append('<div class="tab"><table><tr><th>Nr.</th><th>Schwere</th><th>Fund</th><th>Bereich</th><th>Aufwand</th></tr>')
-    for f in sorted(einzeln, key=lambda f: SCHWERE.index(f["schwere"])):
+    for f in sorted(einzeln, key=lambda f: (weg(f["id"]), SCHWERE.index(f["schwere"]))):
         auch = f' <small>auch {", ".join(link(k) for k in f["auch"])}</small>' if f["auch"] else ""
-        o.append(f'<tr class="z-{f["schwere"]}"><td>{link(f["id"])}</td><td><span class="s s-{f["schwere"]}">{f["schwere"]}</span></td>'
-                 f'<td>{inline(f["titel"])}{" ✔" if f["id"] in S["geprueft"] else ""}{auch}</td><td>{f["bereich"]["name"]}</td><td>{inline(re.split(r"[ ,.(]", f.get("Aufwand", "–"))[0])}</td></tr>')
+        o.append(f'<tr class="z-{f["schwere"]}{" fertig" if weg(f["id"]) else ""}"><td>{link(f["id"])}</td><td><span class="s s-{f["schwere"]}">{f["schwere"]}</span></td>'
+                 f'<td>{st(f["id"], inline(f["titel"]))}{" ✔" if f["id"] in S["geprueft"] else ""}{auch}</td><td>{f["bereich"]["name"]}</td><td>{inline(re.split(r"[ ,.(]", f.get("Aufwand", "–"))[0])}</td></tr>')
     o.append("</table></div><p><small>Aufwand: S = klein, M = mittel, L = groß.</small></p></div>")
     # Bereiche
     for b in S["bereiche"]:
@@ -149,9 +157,13 @@ def seite(spiel):
             marken = f'<span class="s s-{f["schwere"]}">{f["schwere"]}</span><span class="s">{f["kopf"]["Art"]}</span><span class="s">{inline(f["kopf"]["Status"])}</span>'
             if f["id"] in S["geprueft"]:
                 marken += '<span class="s ok">✔ nachgeprüft</span>'
-            o.append(f'<details class="fund r-{f["schwere"]}" id="{f["id"]}"{" open" if f["schwere"] in ("kritisch", "hoch") and not f["doppelt"] else ""}><summary><b>{f["id"]}</b> {inline(f["titel"])}<br>{marken}</summary>')
+            if weg(f["id"]):
+                marken += '<span class="s ok">erledigt</span>'
+            o.append(f'<details class="fund r-{f["schwere"]}" id="{f["id"]}"{" open" if f["schwere"] in ("kritisch", "hoch") and not f["doppelt"] and not weg(f["id"]) else ""}><summary><b>{f["id"]}</b> {st(f["id"], inline(f["titel"]))}<br>{marken}</summary>')
             if f["doppelt"]:
                 o.append(f'<p class="hin">Derselbe Punkt wie {link(f["doppelt"])}, von einem zweiten Prüfer gefunden.</p>')
+            if f["id"] in fertig:
+                o.append('<div class="hin">' + md("**Erledigt am 28.12.2026:** " + fertig[f["id"]]) + "".join(bild(spiel, d, t) for d, t in S.get("danach", {}).get(f["id"], [])) + "</div>")
             if f["id"] in S.get("nachtrag", {}):
                 o.append('<div class="hin">' + md(S["nachtrag"][f["id"]]) + "</div>")
             for feld in FELDER:

@@ -10,9 +10,9 @@ SPIELE = {
 "bnb": {
  "name": "Bits & Bolts", "slug": "review-bits-and-bolts", "anderes": "wacht", "marke": "B&B", "check": "Bits & Bolts",
  "stand": "Stand nach 1.5.0, mit Wegen, Modulen und Übertakten",
- "urteil": """Bits & Bolts ist ein gutes, stabiles Spiel mit eigenem Gesicht. Das Rätsel, die Tipps und die Roboter tragen es. Vor dem nächsten Update müssen aber zwei ältere Fehler weg, die auch in der Store-Version 1.5.0 stecken: Manche Endgegner-Rätsel frieren das Spiel ein, und ein gelöstes Rätsel kann doppelt zählen.
+ "urteil": """Bits & Bolts ist ein gutes, stabiles Spiel mit eigenem Gesicht. Das Rätsel, die Tipps und die Roboter tragen es. Die Prüfung fand zwei ältere Fehler, die auch in der Store-Version 1.5.0 stecken: Manche Endgegner-Rätsel frieren das Spiel ein, und ein gelöstes Rätsel kann doppelt zählen.
 
-Der neue Teil läuft sauber. Die Wahl des Weges ist aber noch keine echte Wahl, weil die besondere Station fast immer die bessere ist.""",
+**Stand 28.12.2026:** Alle kritischen und hohen Funde sind behoben, bis auf die Website (A3). Durchgestrichen heißt: im Spiel geändert und getestet. Im Store ist es erst mit dem nächsten Update. Die Noten stammen von vor den Änderungen.""",
  "bereiche": [
   {"kz": "B", "datei": "bnb_bugs", "name": "Fehlersuche", "note": 7, "kurz": "431 Neustarts mitten im Spiel ohne verlorenen Stand. Ein Rätsel kann doppelt zählen."},
   {"kz": "S", "datei": "bnb_design", "name": "Spieldesign und Balance", "note": 6, "kurz": "Starker Kern. Wege fast ohne Preis, Raten lohnt sich zu sehr, ein Bauplan friert ein."},
@@ -49,14 +49,24 @@ Der neue Teil läuft sauber. Die Wahl des Weges ist aber noch keine echte Wahl, 
   "S1": "**Nachgemessen:** Beide genannten Fälle hängen auch in der Store-Version 1.5.0 gleich lang (55 und 154 Sekunden am PC). Eine zweite Stichprobe mit je 12 betroffenen Runs auf Stufe 3 und 5: 23 von 24 brauchten über 5 Sekunden, 15 von 24 waren nach 45 Sekunden noch nicht fertig. Die Läufe liefen gleichzeitig, einzeln wären sie etwas schneller.",
   "G1": "**Dazu:** Die Zeile wurde am 27.12. schon einmal verkürzt. Sobald der Roboter eine Bestmarke hat, kommt aber eine Zeile dazu und schiebt sie wieder unter den Rand.",
   "K10": "**Dazu:** Der Prüfer konnte zwei Testläufe unter Last nicht beenden. In Teilen und parallel ausgeführt waren am 27.12. alle grün: 2750 Kern-, 24930 Oberflächen- und 43 Effekt-Tests."},
- "zuerst_text": "In dieser Reihenfolge. Die ersten beiden Punkte betreffen auch Spieler der Store-Version.",
+ "erledigt": {
+  "S1": "MIRA steht nie mehr in einem Spiegel-Sektor. Beim Nachmessen hingen auch SHIFT und FLICK, sie sind ebenfalls ausgenommen. Zusätzlich gibt die Suche auf, sobald es kein passendes Raster gibt, so laufen auch angefangene Runs weiter. Vorher bis zu 156 Sekunden, jetzt höchstens rund 5 am PC.",
+  "B1": "Jede Station und jeder Sektor zählt nur noch einmal. Tests spielen den Fall nach.",
+  "S2": "Das Rätsel an einer Gabelung bringt ohne Kurzschluss 1 Ladung, bei vollem Akku 1 Tipp. Ab Stufe 3 hat die Störung zwei Ereignisse und bringt Modul und Tipp, und die Werkbank ist so knifflig wie andere Rätsel. Höchstens vier von sechs besonderen Stationen liegen auf einem Weg. Im Modell (Profil „Geübt“, wenige Runs): Stufe 3 gerader Weg 54 → 65 %, besonderer Weg 91 → 78 %. Stufe 5: 14 → 17 % und 55 → 31 %. Zusammen mit S3 gerechnet.",
+  "S3": "Ab Stufe 2 kostet der zweite und jeder weitere Kurzschluss im selben Rätsel 1 Ladung mehr. Der erste sagt das an. Endlos bleibt gleich, damit die Rangliste vergleichbar ist. Wer nur rät und besondere Wege nimmt, gewinnt im Modell auf Stufe 2 noch 59 statt 86 %, auf Stufe 3 noch 31 statt 66 % (zusammen mit S2).",
+  "G1": "Die Zeile steht jetzt fest über „Run starten“ und ist mit Erklärung ganz zu sehen, auch auf kurzen Bildschirmen. Die Robotergalerie ist dafür etwas kürzer.",
+  "T1": "„Fortschritt löschen“ und „Run abbrechen“ öffnen ein eigenes Fenster. „Behalten“ steht vorn, die rote Taste ist kurz gesperrt, und die Zurück-Taste behält alles.",
+  "T2": "Symbole und Text der Karte kommen aus einer gemeinsamen Liste mit allen Regeln. Ein Test vergleicht sie mit den gebauten Rätseln."},
+ "danach": {"G1": [("n_uebertakten.webp", "Nachher: Übertakten steht fest über dem Startknopf.")], "T1": [("n_loeschen.webp", "Nachher: eigenes Fenster.")], "T2": [("n_karte.webp", "Nachher: Karte mit allen Regeln und dem Lohn für das Rätsel.")]},
+ "zuerst_text": "In dieser Reihenfolge. Die ersten beiden Punkte betreffen auch Spieler der Store-Version. Durchgestrichen = erledigt.",
  "zuerst": [
-  (["S1", "B2"], "Einfrieren beim Endgegner beheben", "MIRA darf nicht in einen Spiegel-Sektor. Dazu eine Zeitgrenze beim Rätselbau, und das Spiel soll beim Warten nicht stehen bleiben."),
+  (["S1"], "Einfrieren beim Endgegner beheben", "MIRA darf nicht in einen Spiegel-Sektor. Dazu eine Grenze beim Rätselbau."),
   (["B1"], "Doppeltes Zählen sperren", "Eine geschaffte Station darf nur einmal zählen. Sonst stimmen Rangliste, Punkte und Freischaltungen nicht."),
   (["T1"], "Löschen richtig absichern", "„Fortschritt löschen“ und „Run abbrechen“ brauchen ein eigenes Fenster statt zweimal Tippen auf dieselbe Stelle."),
   (["T2"], "Alle Regeln auf der Karte zeigen", "Bei 37 % der Rätsel-Stationen fehlt eine Regel. Ohne diese Angabe kann man den Weg nicht sinnvoll wählen."),
   (["G1"], "Übertakten ganz sichtbar machen", "Das neue Ziel für Profis ist abgeschnitten oder gar nicht zu sehen."),
   (["S2", "S3"], "Wege und Raten ausbalancieren", "Das normale Rätsel braucht einen eigenen Lohn. Der zweite Kurzschluss im selben Rätsel sollte mehr kosten."),
+  (["B2"], "Beim Rätselbau nicht stehen bleiben", "Große Rätsel brauchen weiter einige Sekunden. In dieser Zeit soll das Bild nicht einfrieren."),
   (["T5", "T4", "T9"], "Texte angleichen", "Stufenbeschreibungen, die zwei „Werkstatt“-Seiten und die Erinnerungen am Speicher."),
   (["A3", "K7"], "Website nachziehen", "Neues Icon, neue Bilder, 42 Roboter und ein vollständiger Datenschutztext.")],
  "gut": """- **Die Rätsel sind sauber.** 437 neue Rätsel gebaut: alle nur mit den Tipps lösbar, kein falscher Tipp.
@@ -66,7 +76,7 @@ Der neue Teil läuft sauber. Die Wahl des Weges ist aber noch keine echte Wahl, 
 - **Viel Abwechslung.** 98 verschiedene Wegfolgen in 400 Karten, 42 Roboter, ein guter Sammelbogen.
 - **Übersetzung vollständig.** 1561 Texte auf Deutsch und Englisch, keiner fehlt.""",
  "entscheiden": """- **Wartung und Punkte** (B3): als Station mitzählen oder den Abzug auf der Karte nennen? Empfehlung: mitzählen.
-- **Kurzschluss teurer** (S3): ab Stufe 2 der zweite Kurzschluss im selben Rätsel +1 Ladung? Empfehlung: ja, zusammen mit S2.
+- ~~**Kurzschluss teurer** (S3)~~: erledigt, ab Stufe 2 kostet der zweite im selben Rätsel 1 mehr.
 - **Übertakten neu ordnen** (S5): spürbare Schritte nach vorn? Empfehlung: ja, solange es noch nicht im Store ist.
 - **Welche Spiele gehören zur Familie** (A4)? Website, Store und Vorspann nennen verschiedene.""",
  "belege": {"G1": [("b1_uebertakten_abgeschnitten.webp", "Die Tasten − und + sind unten abgeschnitten, die Erklärung fehlt.")], "G4": [("b2_karte_pixel_linien.webp", "Karte vergrößert: kleine, blasse Schrift bei den kommenden Stationen.")],

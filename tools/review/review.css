@@ -53,6 +53,8 @@ th,td{border:1px solid var(--li);padding:7px 9px;vertical-align:top}
 .feld>span{color:var(--dim);font-size:14px;padding-top:2px}
 .feld p{margin:0 0 6px}.feld ul,.feld ol{margin:0 0 6px;padding-left:20px}
 .hin{border-left:3px solid var(--gr);padding:2px 12px;margin:6px 0 10px}
+del{color:var(--dim);text-decoration-thickness:2px;text-decoration-color:var(--gr)}
+.zuerst li.fertig::before{color:var(--gr)}
 figure{margin:12px 0}
 figure img{display:block;max-width:100%;height:auto;border:1px solid var(--li)}
 .fund figure img{max-height:620px}
