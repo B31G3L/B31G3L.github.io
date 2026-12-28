@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amps & Arcs: WACHT: Review</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:VT323;src:url(/babel/fonts/VT323-Regular.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--bg:#0A0C10;--fl:#12161D;--fl2:#1B212B;--li:#2E3644;--tx:#ECE4D4;--dim:#A8A196;--am:#FFB000;--rot:#FF6B6B;--gr:#5BE37D;--cy:#5CD6FF;--or:#FF9A4D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+h1,h2,h3{font-family:VT323,monospace;font-weight:400;line-height:1.05}
+a{color:var(--cy)}
+.oben{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding:10px max(5vw,16px);font-family:VT323,monospace;font-size:22px}
+.in{max-width:1000px;margin:0 auto}
+.hero{padding:clamp(24px,4vw,48px) max(5vw,16px);border-bottom:1px solid var(--li);background:linear-gradient(#0f1520,#0A0C10)}
+.hero h1{font-size:clamp(44px,7vw,72px);color:var(--am);margin:0}
+.sub{font-family:VT323,monospace;font-size:26px;color:var(--cy);margin:6px 0 14px}
+.hero p{font-size:18px;max-width:70ch}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:20px}
+.kacheln div{background:var(--fl);border:1px solid var(--li);padding:10px 12px}
+.kacheln b{display:block;font:400 38px/1 VT323,monospace;color:var(--tx)}
+.kacheln span{font-size:14px;color:var(--dim)}
+.kacheln .s-kritisch b{color:var(--rot)}.kacheln .s-hoch b{color:var(--or)}.kacheln .s-mittel b{color:var(--am)}.kacheln .s-klein b{color:var(--gr)}
+#doc{padding:10px max(5vw,16px) 60px}
+.inhalt{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.inhalt a{background:var(--fl);border:1px solid var(--li);padding:8px 12px;text-decoration:none;font-size:15px}
+h2{font-size:clamp(34px,4.5vw,44px);color:var(--am);border-top:1px solid var(--li);padding-top:26px;margin:44px 0 12px}
+h3{font-size:28px;color:var(--cy);margin:26px 0 8px}
+.noteh{color:var(--tx);font-size:.75em;margin-left:8px}
+code{background:var(--fl2);padding:1px 5px;font-size:14px;overflow-wrap:anywhere}
+li{margin:5px 0}
+.zuerst{padding-left:0;list-style:none;counter-reset:z}
+.zuerst li{counter-increment:z;background:var(--fl);border:1px solid var(--li);padding:14px 16px 12px 58px;margin:10px 0;position:relative}
+.zuerst li::before{content:counter(z);position:absolute;left:18px;top:8px;font:400 40px/1 VT323,monospace;color:var(--am)}
+.zuerst p{margin:4px 0}
+.ref{font-size:14px;color:var(--dim)}
+.tab{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th{background:var(--fl2);color:var(--am);text-align:left;font-weight:600}
+th,td{border:1px solid var(--li);padding:7px 9px;vertical-align:top}
+.note{font:400 24px/1.2 VT323,monospace;white-space:nowrap}
+.s{display:inline-block;font-size:13px;line-height:1.4;border:1px solid var(--li);color:var(--dim);padding:1px 8px;margin:4px 6px 0 0}
+.s.s-kritisch{color:#0A0C10;background:var(--rot);border-color:var(--rot)}.s.s-hoch{color:var(--or);border-color:var(--or)}
+.s.s-mittel{color:var(--am);border-color:var(--am)}.s.s-klein{color:var(--gr);border-color:var(--gr)}.s.ok{color:var(--gr)}
+.filterbox input{position:absolute;opacity:0}
+.filterbox label{display:inline-block;border:1px solid var(--li);background:var(--fl);padding:10px 16px;margin:0 6px 6px 0;cursor:pointer}
+.filterbox input:checked+label{border-color:var(--tx);background:var(--fl2)}
+.filterbox input:focus-visible+label{outline:2px solid var(--cy)}
+#f-kritisch:checked~.tab tr[class]:not(.z-kritisch),#f-hoch:checked~.tab tr[class]:not(.z-hoch),#f-mittel:checked~.tab tr[class]:not(.z-mittel),#f-klein:checked~.tab tr[class]:not(.z-klein){display:none}
+.fund{background:var(--fl);border:1px solid var(--li);margin:10px 0;padding:0 16px}
+.fund.r-kritisch{border-color:var(--rot)}
+.fund summary{cursor:pointer;padding:12px 0;font-size:17px}
+.fund summary b{color:var(--cy);margin-right:4px}
+.fund[open]{padding-bottom:12px}
+.fund:target{outline:2px solid var(--cy)}
+.feld{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;border-top:1px solid var(--li);padding:8px 0}
+.feld>span{color:var(--dim);font-size:14px;padding-top:2px}
+.feld p{margin:0 0 6px}.feld ul,.feld ol{margin:0 0 6px;padding-left:20px}
+.hin{border-left:3px solid var(--gr);padding:2px 12px;margin:6px 0 10px}
+figure{margin:12px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--li)}
+.fund figure img{max-height:620px}
+figcaption{font-size:14px;color:var(--dim);margin-top:4px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:16px}
+.galerie figure{margin:0}.galerie img{width:100%}
+@media(max-width:640px){.feld{grid-template-columns:1fr}.zuerst li{padding-left:46px}.zuerst li::before{left:12px}}
+</style></head><body>
+<nav class="oben"><a href="../">‹ Alle Konzepte</a><a href="../review-bits-and-bolts/">Bits & Bolts: Review ›</a></nav>
+<header class="hero"><div class="in"><h1>Amps & Arcs: WACHT</h1><div class="sub">Review · 28.12.2026 · Testversion, noch nicht im Store</div>
+<p>WACHT hat das bessere Brett und das Zeug zu einem starken Spiel: eigene Handschrift, klare Karten, ein stabiler Regelkern. Es ist aber noch nicht reif für den Store.</p>
+<p>Ein Fehler muss sofort weg: Nach jedem Neustart der App gelten alle Erfolge als nicht geschafft. Danach zählen drei Dinge am meisten: das Tempo in der Bauphase, der Endboss, den man nie besiegen muss, und Texte, die etwas anderes sagen als die Regeln tun.</p>
+<div class="kacheln"><div class="s-kritisch"><b>1</b><span>kritisch</span></div><div class="s-hoch"><b>19</b><span>hoch</span></div><div class="s-mittel"><b>33</b><span>mittel</span></div><div class="s-klein"><b>15</b><span>klein</span></div><div><b>68</b><span>Funde ohne Doppelte</span></div></div></div></header>
+<main id="doc" class="in">
+<nav class="inhalt"><a href="#zuerst">Zuerst beheben</a><a href="#noten">Noten</a><a href="#gut">Was gut ist</a><a href="#entscheiden">Entscheidungen</a><a href="#liste">Alle Funde</a><a href="#b-B">Fehlersuche</a><a href="#b-S">Spieldesign und Balance</a><a href="#b-G">Grafik und Stil</a><a href="#b-T">Bedienung und Texte</a><a href="#b-A">Stil nach außen</a><a href="#b-K">Technik und Veröffentlichung</a><a href="#bilder">Bilder</a><a href="#pruefung">So wurde geprüft</a></nav>
+<h2 id="zuerst">Zuerst beheben</h2><p>In dieser Reihenfolge. Die ersten vier Punkte sind klein und lassen sich zusammen beheben.</p><ol class="zuerst">
+<li><strong>Erfolge überleben den Neustart nicht</strong><p>Zahlen kommen aus der Datei als Kommazahlen zurück und werden nicht mehr erkannt. Eine kleine Umwandlung beim Laden reicht.</p><span class="ref"><a href="#B1">B1</a></span></li>
+<li><strong>Zurück-Taste öffnet Pause statt die App zu schließen</strong><p>Eine Zeile fehlt, in Bits &amp; Bolts ist sie schon da.</p><span class="ref"><a href="#B2">B2</a></span></li>
+<li><strong>Bauphase schnell machen</strong><p>Die Abdeckung merken statt in jedem Bild neu zu rechnen. Am Wellenende nur einmal speichern.</p><span class="ref"><a href="#K1">K1</a> · <a href="#K6">K6</a></span></li>
+<li><strong>Wellenende und Kern-Anzeige</strong><p>Nach dem Wechsel kurz keine Tipps annehmen. Der Kern muss während der Welle sichtbar Leben verlieren.</p><span class="ref"><a href="#B3">B3</a> · <a href="#B4">B4</a></span></li>
+<li><strong>Dem Endboss Bedeutung geben</strong><p>Über Spur A schicken, und wenn er durchkommt, ist der Lauf verloren. Im Versuch blieb die Siegquote auf Stufe 0 fast gleich.</p><span class="ref"><a href="#S1">S1</a></span></li>
+<li><strong>Fairer Start</strong><p>Sechs Roboter bekommen 10 Schrott mehr. Auf Stufe 0 gibt es einen Zuschuss, wenn Spur B aufgeht.</p><span class="ref"><a href="#S2">S2</a> · <a href="#S5">S5</a></span></li>
+<li><strong>Regeln zeigen, Texte richtigstellen</strong><p>Kartenregeln beim Start, eine zweite Seite Anleitung, vertauschte Zahlen im Englischen, wirkungslose Chips.</p><span class="ref"><a href="#T2">T2</a> · <a href="#T3">T3</a> · <a href="#T4">T4</a> · <a href="#T5">T5</a></span></li>
+<li><strong>Farben und Bilder vereinheitlichen</strong><p>Gold nur für „Werk“, ein heller Rahmen für „gewählt“, überall dieselben Maschinenbilder.</p><span class="ref"><a href="#G1">G1</a> · <a href="#G2">G2</a> · <a href="#G3">G3</a></span></li>
+<li><strong>Vor dem Store: der Weg vom alten zum neuen Spiel</strong><p>Alten Spielstand übernehmen, REX und Lacke, ein Name, neue Website, neue Versionsnummer.</p><span class="ref"><a href="#K3">K3</a> · <a href="#K2">K2</a> · <a href="#A2">A2</a> · <a href="#A1">A1</a> · <a href="#K8">K8</a></span></li>
+</ol>
+<h2 id="noten">Noten je Bereich</h2><div class="tab"><table><tr><th>Bereich</th><th>Note</th><th>Kurz</th></tr><tr><td><a href="#b-B">Fehlersuche</a></td><td class="note">6/10</td><td>Kein Absturz in fast 900 Wellen. Erfolge gehen beim Neustart verloren.</td></tr><tr><td><a href="#b-S">Spieldesign und Balance</a></td><td class="note">6/10</td><td>Nicht zu schwer. Endboss läuft durch, die zweite Hälfte ist zu ruhig.</td></tr><tr><td><a href="#b-G">Grafik und Stil</a></td><td class="note">7/10</td><td>Starkes Brett. Gold und Rot haben zu viele Bedeutungen.</td></tr><tr><td><a href="#b-T">Bedienung und Texte</a></td><td class="note">6/10</td><td>Gute Bau-Vorschau. Wichtige Regeln stehen nirgends, einige Texte sind falsch.</td></tr><tr><td><a href="#b-A">Stil nach außen</a></td><td class="note">6/10</td><td>Menüs passen zu Bits &amp; Bolts. Name, Farbe und Website nicht.</td></tr><tr><td><a href="#b-K">Technik und Veröffentlichung</a></td><td class="note">5/10</td><td>Bauphase rechnet zu viel, der Weg vom alten Spiel zum neuen fehlt.</td></tr></table></div>
+<h2 id="gut">Was gut ist</h2><ul><li><strong>Stabil.</strong> 108 Läufe mit Zufallstasten, alle Roboter, Karten und Stufen: kein Absturz, keine endlose Welle.</li><li><strong>Das Brett ist der Star.</strong> Platine, Kupferbahnen und kleine Maschinen haben eine eigene Handschrift. Die drei Karten verwechselt man nicht.</li><li><strong>Bauen fühlt sich durchdacht an.</strong> Das Gebäude schwebt über dem Finger, unpassende Felder werden dunkel, unten steht die Rechnung.</li><li><strong>Die Stufen steigen gleichmäßig.</strong> Ein vernünftiger Bot gewinnt von Stufe 0 bis 5 zu 87, 87, 81, 73, 62 und 39 %.</li><li><strong>Die Länge passt.</strong> Geschätzt rund 20 Minuten je Lauf, mit etwa acht Entscheidungen je Welle.</li><li><strong>Ohne Ton spielbar</strong>, und Englisch ist in allen geprüften Bildschirmen vollständig.</li></ul>
+<h2 id="entscheiden">Das musst du entscheiden</h2><ul><li><strong>Name</strong> (A2): groß „Amps &amp; Arcs“ auf der Startseite, „WACHT“ nur intern? Empfehlung: ja, dann passt es zu App, Store und dem Wort BABEL.</li><li><strong>Farbe</strong> (A6): Rot wie im Vorspann oder Grün wie auf der Startseite? Empfehlung: Rot, weil Grün auf der Website für Bots &amp; Buddies steht.</li><li><strong>Endboss</strong> (S1): verloren, wenn er durchkommt? Empfehlung: ja, zusammen mit Spur A.</li><li><strong>Alter Spielstand</strong> (K3): was sollen Spieler von 0.21.1 behalten? Empfehlung: Sprache, Lacke und passende Erfolge, mit einem Hinweisblatt.</li><li><strong>Google-Rangliste</strong> (K8): gleich zum Start oder später? Empfehlung: später, wenn die Balance steht.</li></ul>
+<h2 id="liste">Alle Funde</h2><p>Die Kürzel führen zum ausführlichen Eintrag. ✔ = beim Zusammenstellen noch einmal selbst nachgeprüft.</p><div class="filterbox">
+<input type="radio" name="f" id="f-alle" checked><label for="f-alle">alle</label><input type="radio" name="f" id="f-kritisch"><label for="f-kritisch">kritisch</label><input type="radio" name="f" id="f-hoch"><label for="f-hoch">hoch</label><input type="radio" name="f" id="f-mittel"><label for="f-mittel">mittel</label><input type="radio" name="f" id="f-klein"><label for="f-klein">klein</label>
+<div class="tab"><table><tr><th>Nr.</th><th>Schwere</th><th>Fund</th><th>Bereich</th><th>Aufwand</th></tr>
+<tr class="z-kritisch"><td><a href="#B1">B1</a></td><td><span class="s s-kritisch">kritisch</span></td><td>Nach jedem Neustart sind alle Erfolge weg ✔</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#B2">B2</a></td><td><span class="s s-hoch">hoch</span></td><td>Die Zurück-Taste beendet die App ✔ <small>auch <a href="#T1">T1</a></small></td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#B3">B3</a></td><td><span class="s s-hoch">hoch</span></td><td>Tipps am Wellenende treffen falsche Tasten</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#B4">B4</a></td><td><span class="s s-hoch">hoch</span></td><td>Die Kern-Anzeige steht während der Welle still ✔</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#S1">S1</a></td><td><span class="s s-hoch">hoch</span></td><td>Der Endboss läuft durch, und man gewinnt trotzdem</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#S2">S2</a></td><td><span class="s s-hoch">hoch</span></td><td>Der Start-Bauplan entscheidet fast allein</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#S3">S3</a></td><td><span class="s s-hoch">hoch</span></td><td>Leerlauf in Welle 11–19</td><td>Spieldesign und Balance</td><td>M</td></tr>
+<tr class="z-hoch"><td><a href="#S4">S4</a></td><td><span class="s s-hoch">hoch</span></td><td>Die Lern-Karte ist für Anfänger die schwerste</td><td>Spieldesign und Balance</td><td>M</td></tr>
+<tr class="z-hoch"><td><a href="#S5">S5</a></td><td><span class="s s-hoch">hoch</span></td><td>Die Wand für Einsteiger ist Welle 5–8</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#G1">G1</a></td><td><span class="s s-hoch">hoch</span></td><td>Werk-Karten sehen immer ausgewählt aus ✔ <small>auch <a href="#T12">T12</a></small></td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#G2">G2</a></td><td><span class="s s-hoch">hoch</span></td><td>Dieselbe Sache hat verschiedene Bilder</td><td>Grafik und Stil</td><td>M</td></tr>
+<tr class="z-hoch"><td><a href="#T2">T2</a></td><td><span class="s s-hoch">hoch</span></td><td>Die Sonderregeln der Karten stehen nirgends ✔</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#T3">T3</a></td><td><span class="s s-hoch">hoch</span></td><td>Im Englischen sind Zahlen vertauscht ✔</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#T4">T4</a></td><td><span class="s s-hoch">hoch</span></td><td>Mehrere Chips tun weniger, als da steht <small>auch <a href="#B8">B8</a></small></td><td>Bedienung und Texte</td><td>M</td></tr>
+<tr class="z-hoch"><td><a href="#T5">T5</a></td><td><span class="s s-hoch">hoch</span></td><td>Zinsen, Sicht, Ausbau und Viertel werden nie erklärt</td><td>Bedienung und Texte</td><td>M</td></tr>
+<tr class="z-hoch"><td><a href="#A1">A1</a></td><td><span class="s s-hoch">hoch</span></td><td>Die Website zeigt noch das alte Spiel</td><td>Stil nach außen</td><td>M</td></tr>
+<tr class="z-hoch"><td><a href="#A2">A2</a></td><td><span class="s s-hoch">hoch</span></td><td>Ein Spiel, mehrere Namen</td><td>Stil nach außen</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#K1">K1</a></td><td><span class="s s-hoch">hoch</span></td><td>Die Bauphase wird immer langsamer ✔</td><td>Technik und Veröffentlichung</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#K2">K2</a></td><td><span class="s s-hoch">hoch</span></td><td>Roboter und Lacke werden nicht mehr an Bits &amp; Bolts gemeldet</td><td>Technik und Veröffentlichung</td><td>M</td></tr>
+<tr class="z-hoch"><td><a href="#K3">K3</a></td><td><span class="s s-hoch">hoch</span></td><td>Der alte Spielstand wird beim Update nicht gelesen ✔</td><td>Technik und Veröffentlichung</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#B5">B5</a></td><td><span class="s s-mittel">mittel</span></td><td>NEU kostet im ersten Lauf Schrott und bringt nichts <small>auch <a href="#T6">T6</a></small></td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#B6">B6</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Freischaltung der Wartung geht wieder verloren</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#B7">B7</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Ziel-Taste wirkt in der laufenden Welle nicht</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#B9">B9</a></td><td><span class="s s-mittel">mittel</span></td><td>BIOS BAULAND ist ein reiner Nachteil</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#B10">B10</a></td><td><span class="s s-mittel">mittel</span></td><td>Gerostete Netze verstärken weiter</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#B11">B11</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Anleitung hält die Welle nicht an</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#B12">B12</a></td><td><span class="s s-mittel">mittel</span></td><td>RÜCKGÄNGIG stellt nicht alles her</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#B13">B13</a></td><td><span class="s s-mittel">mittel</span></td><td>PANZERGLAS verfällt still</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#B14">B14</a></td><td><span class="s s-mittel">mittel</span></td><td>Nach App-Ende auf dem Sieg-Blatt ist Endlos weg</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#S6">S6</a></td><td><span class="s s-mittel">mittel</span></td><td>Der Bolzer ist Pflicht, Netze und Sperren sind Beiwerk</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#S7">S7</a></td><td><span class="s s-mittel">mittel</span></td><td>OKTA ist zu stark</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#S8">S8</a></td><td><span class="s s-mittel">mittel</span></td><td>Jeder Lauf hat dieselben Wellen und Bosse</td><td>Spieldesign und Balance</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#G3">G3</a></td><td><span class="s s-mittel">mittel</span></td><td>Rot heißt zu vieles</td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#G4">G4</a></td><td><span class="s s-mittel">mittel</span></td><td>Texte liegen übereinander ✔</td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#G5">G5</a></td><td><span class="s s-mittel">mittel</span></td><td>Der Lufteinlass stößt mit anderem zusammen</td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#G6">G6</a></td><td><span class="s s-mittel">mittel</span></td><td>Viele Spieltexte sind sehr klein <small>auch <a href="#A7">A7</a></small></td><td>Grafik und Stil</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#G7">G7</a></td><td><span class="s s-mittel">mittel</span></td><td>Bei Farbenblindheit fallen Familien zusammen</td><td>Grafik und Stil</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#G8">G8</a></td><td><span class="s s-mittel">mittel</span></td><td>Gegner sind klein und werden verdeckt</td><td>Grafik und Stil</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#G9">G9</a></td><td><span class="s s-mittel">mittel</span></td><td>Pixelgrößen mischen sich</td><td>Grafik und Stil</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#T7">T7</a></td><td><span class="s s-mittel">mittel</span></td><td>Hinweise passen nicht zum Bild</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#T8">T8</a></td><td><span class="s s-mittel">mittel</span></td><td>Viele Tippflächen sind zu klein</td><td>Bedienung und Texte</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#T9">T9</a></td><td><span class="s s-mittel">mittel</span></td><td>Der Rechenkarte fehlt bei starken Türmen das Ergebnis</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#T10">T10</a></td><td><span class="s s-mittel">mittel</span></td><td>BIOS und Vorschau stimmen nicht überein</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#T11">T11</a></td><td><span class="s s-mittel">mittel</span></td><td>Pause → Menü → Weiter setzt eine schlechte Welle zurück</td><td>Bedienung und Texte</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#T13">T13</a></td><td><span class="s s-mittel">mittel</span></td><td>Falsche Werte auf Karten</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#A4">A4</a></td><td><span class="s s-mittel">mittel</span></td><td>Drei Fassungen der BABEL-Familie</td><td>Stil nach außen</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#A5">A5</a></td><td><span class="s s-mittel">mittel</span></td><td>BYTE sieht dreimal anders aus</td><td>Stil nach außen</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#A6">A6</a></td><td><span class="s s-mittel">mittel</span></td><td>Rot im Vorspann, grün auf der Startseite</td><td>Stil nach außen</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#A8">A8</a></td><td><span class="s s-mittel">mittel</span></td><td>Gleiche Dinge heißen in beiden Spielen anders</td><td>Stil nach außen</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#K5">K5</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Bildrate wird in Ruhe nicht gesenkt</td><td>Technik und Veröffentlichung</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#K6">K6</a></td><td><span class="s s-mittel">mittel</span></td><td>Am Wellenende wird 19-mal gespeichert</td><td>Technik und Veröffentlichung</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#K7">K7</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Datenschutzseite beschreibt das alte Spiel</td><td>Technik und Veröffentlichung</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#K8">K8</a></td><td><span class="s s-mittel">mittel</span></td><td>Version und Google-Teil stammen vom alten Spiel <small>auch <a href="#A11">A11</a></small></td><td>Technik und Veröffentlichung</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#B15">B15</a></td><td><span class="s s-klein">klein</span></td><td>Falsches Ende-Blatt nach Aufgeben</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#B16">B16</a></td><td><span class="s s-klein">klein</span></td><td>Kleine Lücken beim Speichern</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#B17">B17</a></td><td><span class="s s-klein">klein</span></td><td>Gesammelte Kleinigkeiten in den Regeln</td><td>Fehlersuche</td><td>M</td></tr>
+<tr class="z-klein"><td><a href="#S9">S9</a></td><td><span class="s s-klein">klein</span></td><td>Chips und BIOS sind ungleich stark</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#G10">G10</a></td><td><span class="s s-klein">klein</span></td><td>Kleinere Farbbrüche</td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#G11">G11</a></td><td><span class="s s-klein">klein</span></td><td>Der Kartenname liegt auf der Spur</td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#G12">G12</a></td><td><span class="s s-klein">klein</span></td><td>Blätter sind schlecht gefüllt</td><td>Grafik und Stil</td><td>M</td></tr>
+<tr class="z-klein"><td><a href="#T14">T14</a></td><td><span class="s s-klein">klein</span></td><td>Das Gegner-Blatt läuft in die Tasten</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#T15">T15</a></td><td><span class="s s-klein">klein</span></td><td>Ungenaue Beschreibungen</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#T16">T16</a></td><td><span class="s s-klein">klein</span></td><td>Begriffe schwanken</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#T17">T17</a></td><td><span class="s s-klein">klein</span></td><td>Verkaufen geht zu leicht</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#A9">A9</a></td><td><span class="s s-klein">klein</span></td><td>Die Kopfzeile ist nachgebaut, aber nicht gleich</td><td>Stil nach außen</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#A10">A10</a></td><td><span class="s s-klein">klein</span></td><td>Verlauf und Tasten wirken wie eine andere Handschrift</td><td>Stil nach außen</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#A12">A12</a></td><td><span class="s s-klein">klein</span></td><td>Welt ohne Feinde, Texte mit Gegnern</td><td>Stil nach außen</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#K10">K10</a></td><td><span class="s s-klein">klein</span></td><td>1637 Fehlerzeilen verdecken echte Testfehler</td><td>Technik und Veröffentlichung</td><td>S</td></tr>
+</table></div><p><small>Aufwand: S = klein, M = mittel, L = groß.</small></p></div>
+<h2 id="b-B">Fehlersuche <span class="noteh">6/10</span></h2>
+<p>Der Kern des Spiels ist stabil: Kein Absturz, keine endlose Welle, kein negativer Schrott in 591 Wellen über die echte Oberfläche und gut 300 reinen Logik-Wellen. Die Fehler sitzen am Rand: Erfolge gehen beim App-Neustart verloren, die Zurück-Taste schließt die App, Tipps am Wellenende treffen falsche Tasten. Dazu tun einige Chips, BIOS und Gebäude nicht das, was ihr Text sagt.</p>
+<h3>Gut</h3><ul><li><strong>Stabil</strong> – 108 Läufe mit Zufallstasten, Ziehen und Doppeltipps, alle 12 Roboter, alle Karten und Stufen, bis Welle 41: 0 Skriptfehler. Längste Welle 77 s.</li><li><strong>Keine Gelddruckmaschine gefunden</strong> – Schrott blieb immer ≥ 0; Kauf und Verkauf in einer Bauphase geben genau 100 % zurück.</li><li><strong>Speichern in Bauphase und bei offener Wahl</strong> – jeder geprüfte Stand war nach dem Laden inhaltlich gleich, auch mit float statt int.</li><li><strong>Kaputte Datei</strong> – leer, halb, <code>null</code>, alte Version: Das Spiel landet sauber auf der Startseite.</li><li><strong>Gleicher Seed</strong> – gleicher Laden, gleiche BIOS-Karten, gleiche Wellen (6 Wellen verglichen).</li><li><strong>Testmeldungen geklärt</strong> – alle 1637 Meldungen „Drawing is only allowed…“ kommen nur daher, dass <code>test_startseite</code> und <code>test_statistik_entdecken</code> die <code>_zeichne_*</code>-Funktionen direkt aufrufen. In rund 43 000 echten Bildern kam keine einzige.</li></ul><h3>Funde</h3>
+<details class="fund r-kritisch" id="B1" open><summary><b>B1</b> Nach jedem Neustart sind alle Erfolge weg<br><span class="s s-kritisch">kritisch</span><span class="s">Bug</span><span class="s">nachgestellt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="hin"><p><strong>Nachgestellt:</strong> Vor dem Neustart steht <code>[2, 14]</code> im Speicher, danach <code>[2.0, 14.0]</code>. Die Abfrage nach Erfolg 2 ergibt dann „nein“.</p></div>
+<div class="feld"><span>Was</span><div><p>Nach einem App-Neustart sind alle Erfolge wieder verschlossen. JSON macht aus <code>[2, 14]</code> <code>[2.0, 14.0]</code>, und <code>[2.0].has(2)</code> ist in Godot falsch.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>wacht_bildschirm.gd:229–240</code>, <code>:431–437</code>, <code>_archiv_alle</code> (<code>haben.has(int(e.id))</code>). Kopie mit <code>is_debug_build()</code> = false: vor dem Neustart 2 Erfolge im Archiv und BIOS-Pool 20, danach 0 und 19. Nach der nächsten Welle werden dieselben Erfolge neu gemeldet, die Liste wächst: <code>[2.0, 2.0, 2, 14.0, …]</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Archiv leer, Banner immer wieder. In der Store-Version fehlen die Belohnungen (11 BIOS, 10 Chips) nach jedem Neustart. Im Test-Build ist der Pool-Teil verdeckt (alles frei).</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>in <code>meta()</code> nach dem Lesen die Liste auf int umwandeln und Doppelte entfernen; Test mit echtem Datei-Umlauf.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-hoch" id="B2" open><summary><b>B2</b> Die Zurück-Taste beendet die App<br><span class="s s-hoch">hoch</span><span class="s">Bug</span><span class="s">nachgestellt (ohne Fenster, nicht am Handy)</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Android-Zurück-Taste beendet die App, statt Pause zu öffnen.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>quit_on_go_back</code> steht nirgends auf false (gemessen: true). Signal <code>go_back_requested</code> ausgelöst: Programm endet. Bits &amp; Bolts setzt es in <code>scenes/main.gd:69</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>App zu; die laufende Welle beginnt von vorn.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p><code>get_tree().quit_on_go_back = false</code> in <code>_ready</code>.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-hoch" id="B3" open><summary><b>B3</b> Tipps am Wellenende treffen falsche Tasten<br><span class="s s-hoch">hoch</span><span class="s">Bedienung</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die 150-ms-Tippsperre am Wellenende (Konzept 4.13) fehlt, und die Tasten wechseln an derselben Stelle ihre Bedeutung.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>tippen</code>/<code>_gui_input</code>. Tipp auf die Stelle der Fähigkeits-Taste gleich nach Welle 7: Chip-Wahl weg, dafür +5 Schrott. Tipp auf die Tempo-Stelle nach Welle 3: Welle 4 läuft sofort. Doppeltipp auf LOS (linker Teil): BYTEs Notstrom ist verbraucht.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Chip, Bauphase oder Fähigkeit verloren, nicht umkehrbar.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>nach jedem Phasenwechsel 300–400 ms sperren, Drücken vor dem Wechsel verwerfen; Chip-Ablehnen mit zweitem Tipp.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-hoch" id="B4" open><summary><b>B4</b> Die Kern-Anzeige steht während der Welle still<br><span class="s s-hoch">hoch</span><span class="s">Bedienung</span><span class="s">belegt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Kern-Anzeige oben und das Leuchten des Kerns ändern sich während der Welle nicht. Fällt der Kern auf 0, läuft die Welle weiter.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>_zeichne_kopf</code> und <code>_zeichne_kern</code> lesen <code>lauf.kern</code>; der ändert sich erst in <code>welle_fertig</code>. Nur unten steht „−N“, und das verschwindet, wenn ein Gebäude gewählt ist. Gemessen: NULL, Welle 12, ohne Türme: Kern leer nach 19 s, Ende-Blatt nach 38 s.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Gefahr kaum sichtbar, man schaut einer verlorenen Welle zu.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p><code>lauf.kern − welle.kern_schaden</code> zeigen; bei 0 Welle beenden (Chip Zweiter Kern beachten).</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="B5"><summary><b>B5</b> NEU kostet im ersten Lauf Schrott und bringt nichts<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Im geführten ersten Lauf kostet NEU in Welle 3 Schrott und bringt dieselben vier Karten.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>wuerfeln()</code> gibt immer <code>FUEHRUNG_LADEN[3]</code>; der Knopf ist nur bis Welle 2 versteckt. 2× NEU: 50 → 45 Schrott, Laden gleich.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Neulinge halten NEU für kaputt.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>festen Laden nur beim Start der Bauphase geben.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="B6"><summary><b>B6</b> Die Freischaltung der Wartung geht wieder verloren<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Freischaltung der Wartung (20 Sperren flicken) geht wieder verloren.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>_freischalt_zaehlen</code>: <code>repariert_alt</code> wird nur am regulären Laufende gesetzt. 20 geflickt, Menü, neuer Lauf, Welle 1: Zähler 0, Wartung wieder gesperrt.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Fortschritt weg nach jedem Aufgeben oder Neustart eines Laufs.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>beim Flicken direkt hochzählen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="B7"><summary><b>B7</b> Die Ziel-Taste wirkt in der laufenden Welle nicht<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Ziel-Taste wirkt in der laufenden Welle nicht.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>aktion("ziel")</code> ändert nur <code>lauf.bauten</code>; der Turm in der Welle behält „erster“, die Taste zeigt „Stärkster“.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Umstellen gegen Boss oder Heiler tut nichts.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p><code>welle.tuerme</code> mitändern.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="B8"><summary><b>B8</b> Chips und Kondensator wirken nicht wie beschrieben<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<p class="hin">Derselbe Punkt wie <a href="#T4">T4</a>, von einem zweiten Prüfer gefunden.</p>
+<div class="feld"><span>Was</span><div><p>Chips und ein Gebäude wirken nicht wie beschrieben.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Schaden in 20 Schuss:</p>
+<ul><li>Spannungsspitze („jedes Turms“) und Nachhall („jeder Schuss“): bei Puls, Bogenspule, Stampfer 0 Wirkung (<code>_ein_schuss</code>, nur der letzte Zweig).</li><li>Langer Atem und Kondensator: 0 Wirkung bei LOOP, SHIFT, HEXA, NULL (Konzept: +50 % Stärke).</li><li>Zinseszins bei OKTA: 0 Wirkung (Konzept: 1 je 6).</li><li>Schnelllader: nur BYTE und NULL haben etwas davon. So im Konzept, für 10 Roboter trotzdem leer.</li></ul></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>verschenkte Chip-Wahl oder 16 Schrott.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Wirkung nachziehen, wirkungslose Karten nicht anbieten.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="B9"><summary><b>B9</b> BIOS BAULAND ist ein reiner Nachteil<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>BIOS BAULAND ist ein reiner Nachteil: Keine der drei Karten hat noch Löcher.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>bebaubar vorher/nachher 43/43, 42/42, 65/65; Löcher entstehen nur durch SCHROTTFUND.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>+10 % Gegnerleben für nichts.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>neuer Vorteil, z. B. Schrotthaufen bebaubar, oder nur mit Loch anbieten.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="B10"><summary><b>B10</b> Gerostete Netze verstärken weiter<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Gerostete Netze verstärken weiter, obwohl das Spiel „bis Wellenende aus“ sagt.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>bestes_netz</code> prüft <code>bauten[c].rost</code>, das niemand setzt; die Welle merkt sich <code>gerostet</code>. Takt mit gerostetem Kühler: weiter 1,25.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Rost ist bei Netzen harmlos, die Anzeige falsch.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p><code>gerostet</code> wie <code>stumm</code> behandeln.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="B11"><summary><b>B11</b> Die Anleitung hält die Welle nicht an<br><span class="s s-mittel">mittel</span><span class="s">Bedienung</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>„?“ in der Welle deckt den Bildschirm zu, die Welle läuft weiter.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>_process</code> prüft nur <code>pause</code>; 5 s Anleitung = 5 s Welle bei Tempo 1.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Wer nachliest, verliert Kern-Leben.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>bei <code>legende</code> anhalten.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="B12"><summary><b>B12</b> RÜCKGÄNGIG stellt nicht alles her<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>RÜCKGÄNGIG stellt nicht alles her.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>als_dict()</code> teilt <code>laden</code> und <code>stats</code> mit dem Lauf. Verkaufen, Karte bauen, RÜCKGÄNGIG: Geld zurück, gekaufte Karte fehlt im Laden. <code>verkauft</code> bleibt 1.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Karte weg; Erfolg „Ohne Rückweg“ verloren.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p><code>duplicate(true)</code>; RÜCKGÄNGIG nach der nächsten Aktion löschen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="B13"><summary><b>B13</b> PANZERGLAS verfällt still<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>PANZERGLAS („auch über das Maximum“) verfällt still.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>38/30, nächste BIOS-Wahl → 30/30. Pufferzelle („aufgefüllt“) senkt 38 auf 35.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>bis zu 8 Kern-Leben weg.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>nur bei GLASKANONE kappen, Pufferzelle nie senken.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="B14"><summary><b>B14</b> Nach App-Ende auf dem Sieg-Blatt ist Endlos weg<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>App-Ende auf dem Sieg-Blatt: ENDLOS WEITER ist weg.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>_ready</code> lädt nur Stände mit leerem <code>vorbei</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Der seltene Sieg lässt sich nicht fortsetzen.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Sieg-Stand laden und Blatt zeigen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="B15"><summary><b>B15</b> Falsches Ende-Blatt nach Aufgeben<br><span class="s s-klein">klein</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Falsches Ende-Blatt nach Aufgeben.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>letzte_lieferung</code> wird nicht geleert: Es zeigt die Stoffe des vorigen Laufs. Endlos, Rekord 40, Aufgabe in Welle 23: „NEUER REKORD!“.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>falsche Angaben.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>beides zurücksetzen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="B16"><summary><b>B16</b> Kleine Lücken beim Speichern<br><span class="s s-klein">klein</span><span class="s">Technik</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Speicherlücken.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>NEU, Halten, Ziel, BIOS-Neuwurf und LOS speichern nicht; nach App-Ende in der Welle sind sie zurückgesetzt. In <code>_welle_ende</code> wird erst die Meta-Datei, zuletzt der Lauf geschrieben: Abbruch dazwischen (simuliert) zählt Sieg und Lieferung doppelt. Nach dem Laden ist die Gebäude-Reihenfolge sortiert: 94 von 260 Wellen liefen leicht anders, ab Stufe 2 wackelt teils ein anderes Gebäude.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>selten spürbar.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>bei LOS speichern, <code>JSON.stringify(…, "", false)</code>, Lauf zuerst schreiben.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="B17"><summary><b>B17</b> Gesammelte Kleinigkeiten in den Regeln<br><span class="s s-klein">klein</span><span class="s">Bug</span><span class="s">nachgestellt/belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Kleinigkeiten.</p></div></div>
+<div class="feld"><span>Beleg</span><div><ul><li>GEDRÄNGE: Vorschau Welle 11 zeigt 23 Gegner, es kommen 35.</li><li>HEXA wird frei, auch wenn der Zwischenboss durchläuft.</li><li>Das Rauschen gibt 0 statt 40 Beute.</li><li>Der verbrauchte Zweite Kern wird wieder angeboten.</li><li>SCHWARZMARKT + Lagerhalle: 6 statt höchstens 5 Angebote.</li><li><code>ersetzen</code> bleibt beim Laufwechsel stehen: Die nächste Wahl zeigt zuerst das Ersetzen-Blatt.</li><li>Episch-Garantie, Sicht-Hilfe und Tauschregeln für Karte 2/3 aus dem Konzept fehlen.</li></ul></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>einzeln wenig.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>gesammelt beheben.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<h2 id="b-S">Spieldesign und Balance <span class="noteh">6/10</span></h2>
+<p>Das Spiel ist nicht zu schwer, der alte Bot ist zu dumm: Ein vernünftiger Spieler-Bot gewinnt Stufe 0 zu 87 %, der alte 1 von 12. Der Kern (bauen, Nachbarn, Laden) trägt, und die Stufen steigen sauber an. Der Spannungsbogen ist aber kaputt: Entschieden wird in Welle 5–10, Welle 11–19 passiert fast nichts, und der Endboss läuft auf Karte 1 und 2 immer durch, trotzdem gewinnt man.</p>
+<p><strong>Bots:</strong> „klug“ = baut nach Wirkung je Schrott, reagiert auf die letzte Welle, rechnet nicht voraus. „Laie“ = kauft Zufälliges, stellt Türme an die Spur, kennt keine Boni. Klammer = 95-%-Bereich.</p>
+<div class="tab"><table><tr><th>klug, BYTE, 3 Karten</th><th>St. 0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>Siege</td><td>87 % (73–94)</td><td>87 % (73–94)</td><td>81 % (66–91)</td><td>73 % (57–85)</td><td>62 % (46–76)</td><td>39 % (25–55)</td></tr><tr><td>Aus bis W10 / W11–19 / W20</td><td>1/2/2</td><td>2/1/2</td><td>3/1/3</td><td>6/2/2</td><td>8/2/4</td><td>17/1/4</td></tr></table></div>
+<p>(je 36–38 Läufe)</p>
+<div class="tab"><table><tr><th></th><th>Karte 1</th><th>Karte 2</th><th>Karte 3</th></tr><tr><td>klug, alle Stufen (72–79 Läufe)</td><td>67 % (56–76)</td><td>65 % (54–75)</td><td><strong>83 % (73–90)</strong></td></tr><tr><td>Laie, Stufe 0, alle Roboter (je 168)</td><td><strong>16 % (11–22)</strong></td><td>37 % (30–44)</td><td>23 % (17–30)</td></tr></table></div>
+<p><strong>Ziele aus Konzept 7.1:</strong> Anfänger 50–65 %: Laie 25 % (22–29), verfehlt. Solide 85–95 %: 87 %, erreicht. Profi Stufe 5 25–40 %: schon „klug“ schafft 39 %, ein echter Profi also eher mehr. Ohne Werke verlieren: 23 % statt 67 % (Stufe 3), passt.</p>
+<h3>Gut</h3><ul><li><strong>Stufen</strong> – die Siegquote fällt gleichmäßig von 87 auf 39 %, kein Sprung.</li><li><strong>Werke lohnen sich, sind aber nicht alles</strong> – ohne Werke 7 von 30 Siegen statt 20 von 30.</li><li><strong>Viele Entscheidungen</strong> – rund 170 Käufe, Ausbauten und Würfe je Lauf, etwa 8 je Welle.</li><li><strong>Länge passt</strong> – gemessen 8,5 Minuten Wellenzeit bei Tempo 1. Mit geschätzt 4 s je Entscheidung rund 20 Minuten (Ziel 20–25).</li></ul><h3>Funde</h3>
+<details class="fund r-hoch" id="S1" open><summary><b>S1</b> Der Endboss läuft durch, und man gewinnt trotzdem<br><span class="s s-hoch">hoch</span><span class="s">Balance</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Das Rauschen ist auf Karte 1 und 2 praktisch nicht zu besiegen, und man muss es auch nicht.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>272 Läufe erreichten dort Welle 20: 0-mal wurde der Boss besiegt, 189-mal trotzdem gewonnen. Grund: Er kommt über Spur C (<code>wacht_daten.gd:190</code>), die nur 4 bzw. 3 Felder lang ist, also 11 bzw. 9 s bis zum Kern. Spur A hat 18 Felder (51 s). Er macht 20 Schaden, der Kern hat 30–35, und Flicken füllt vorher auf. Auf Karte 3 (alle Spuren 6 Felder) fiel er 82-mal in 113 Läufen.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Das Finale endet mit einem Boss, der einfach durchläuft. Wer unter 21 Kern hat, verliert ohne Gegenmittel.  <strong>Vorschlag (gegengeprüft):</strong> Boss über Spur A schicken; erreicht er den Kern, ist der Lauf verloren. Leben 3600 bleiben.</p>
+<div class="tab"><table><tr><th>Versuch, gleiche Seeds</th><th>klug St. 0 (18)</th><th>Laie St. 0 (90)</th><th>Boss besiegt K1+K2 (klug)</th></tr><tr><td>heute</td><td>67 %</td><td>24 %</td><td>0/14</td></tr><tr><td>nur „Durchbruch = verloren“</td><td>39 %</td><td>8 %</td><td>0/14</td></tr><tr><td>dazu Boss nur 2000 Leben, weiter Spur C</td><td>44 %</td><td>12 %</td><td>0/14</td></tr><tr><td><strong>Spur A + Durchbruch = verloren</strong></td><td><strong>61 %</strong></td><td><strong>21 %</strong></td><td><strong>10/14</strong></td></tr></table></div>
+<p>Die Siegquote bleibt fast gleich, aber der Sieg ist verdient. Auf Stufe 3 sank sie von 44 auf 22 % (nur 18 Läufe): dort nachmessen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-hoch" id="S2" open><summary><b>S2</b> Der Start-Bauplan entscheidet fast allein<br><span class="s s-hoch">hoch</span><span class="s">Balance</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Der Start-Bauplan entscheidet ab Stufe 1 fast allein.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Stufe 3, klug: Start mit Turm (BYTE, HEXA, LOOP, SHIFT) 40/56 = 71 % (59–82). Start mit Klebefeld, Schott, Kühler, Verteiler, Presse oder Zufall (PATCH, GATE, VOLT, XOR, CLUMP, MIRA) 21/83 = 25 % (17–36), davon 45-mal Aus bis Welle 7. NULL (3/13) und OKTA (11/14) sind eigene Fälle.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Die halbe Roboter-Auswahl fühlt sich ab Stufe 1 wie eine Strafe an.  <strong>Vorschlag (gegengeprüft):</strong> Diese sechs starten mit 40 statt 30 Schrott (= ein Bolzer). Gleiche Seeds: 20/72 (28 %) → 40/72 (56 %), Aus bis Welle 7: 39 → 20.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-hoch" id="S3" open><summary><b>S3</b> Leerlauf in Welle 11–19<br><span class="s s-hoch">hoch</span><span class="s">Balance</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Leerlauf in Welle 11–19.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>klug: nur 99 von 1631 dieser Wellen mit Kern-Treffer (6 %). Einkommen 160–240 je Welle, vor Welle 20 liegen im Schnitt 218 Schrott herum, beim Laien 438. Zinsen (höchstens 5) sind dann etwa 2 % des Einkommens, also egal.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Eine halbe Laufzeit ohne Spannung, Geld ohne Zweck.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Mehr Leben allein hilft nicht: W19 ×2,8 statt ×1,9 ändert beim klugen Bot nichts (72 → 72 %) und trifft eher den Laien (24 → 18 %, innerhalb der Streuung). Besser: (a) höhere Leben erst ab Stufe 1, (b) eine Ausgabe für viel Geld, z. B. Ausbau IV für 60–80 Schrott, höchstens 3 je Lauf, (c) Flicken jedes Mal +10 teurer.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-hoch" id="S4" open><summary><b>S4</b> Die Lern-Karte ist für Anfänger die schwerste<br><span class="s s-hoch">hoch</span><span class="s">Balance</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Lern-Karte ist für Anfänger die schwerste, die „schwerste Karte“ für gute Spieler die leichteste.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Tabelle oben; <code>wacht_daten.gd:226</code> und <code>:258</code>. Karte 3 hat 65 Bauplätze (K1 43, K2 42), und dort hat Spur C keine Abkürzung. Für Laien ist sie nur früh hart (105 von 168 Aus bis W10).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Der Einstieg ist härter als nötig, die Belohnungs-Karte enttäuscht Könner.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Auf Karte 1 Spur C auf mindestens 8 Felder verlängern. Karte 3: 12–15 Felder zu Löchern machen (dann hat auch BIOS BAULAND wieder einen Sinn).</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-hoch" id="S5" open><summary><b>S5</b> Die Wand für Einsteiger ist Welle 5–8<br><span class="s s-hoch">hoch</span><span class="s">Balance</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Wand für Einsteiger ist Welle 5–8, nicht der Zwischenboss.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Stufe 0: Welle 1–4 fast ohne Schaden, dann öffnet Spur B. In der Laien-Teilmessung (214 Läufe) treffen in Welle 5 plötzlich 78 % der Läufe den Kern, Welle 5–8 kosten zusammen rund 16 Kern. 35 % der Laien sind bis Welle 10 raus. Der Notfall-Puffer (+10 Kern) half auf Karte 1 kaum messbar: 21/120 gegen 3/28.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Erst zu leicht, dann ein Schlag ohne Vorwarnung.  <strong>Vorschlag (gegengeprüft):</strong> Stufe 0: 20 Schrott Zuschuss, wenn Spur B aufgeht. Der Laie erreicht Welle 20 dann in 51 statt 34 von 90 Läufen; die Siegquote steigt erst, wenn er auch den Boss schafft (21 → 24 %).</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="S6"><summary><b>S6</b> Der Bolzer ist Pflicht, Netze und Sperren sind Beiwerk<br><span class="s s-mittel">mittel</span><span class="s">Balance</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Der Bolzer ist Pflicht, Netze und Sperren sind Beiwerk.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Stufe 3, je 30 Läufe (Bereich etwa ±17 Punkte):</p>
+<div class="tab"><table><tr><th>alles</th><th>ohne Bolzer</th><th>ohne Werke</th><th>ohne Netze</th><th>ohne Schott</th><th>ohne Sperren</th></tr><tr><td>67 %</td><td><strong>10 %</strong></td><td>23 %</td><td>60 %</td><td>70 %</td><td>73 %</td></tr></table></div>
+<p>Voll ausgebaut kostet der Bolzer 44 Schrott und macht mindestens so viel Schaden wie jeder andere Turm (40 % vom Gesamtschaden). Puls kostet 53 und macht ein Drittel davon.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Zwei von vier Familien wirken freiwillig.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Bolzer III Schaden 13 → 11; Puls 3/5/8 → 4/7/11; Kühler 25/35/50 → 30/45/65 %. Nicht simuliert.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="S7"><summary><b>S7</b> OKTA ist zu stark<br><span class="s s-mittel">mittel</span><span class="s">Balance</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>OKTA ist zu stark.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Laie 26/42 = 62 % (47–75), alle anderen zusammen 101/462 = 22 %. Einkommen Welle 1–10: 600 gegen 260–400. Die Fähigkeit gibt jede Welle +2 Schrott je Tod, ungekürzt.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Die Roboterwahl ist entschieden.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>+1 statt +2 je Tod, höchstens 10 je Welle.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="S8"><summary><b>S8</b> Jeder Lauf hat dieselben Wellen und Bosse<br><span class="s s-mittel">mittel</span><span class="s">Idee</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Jeder Lauf hat dieselben 20 Wellen und dieselben zwei Bosse, auf allen Karten.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>WELLENPLAN</code> ist eine feste Liste (<code>wacht_daten.gd:170</code>); der Zufall steckt nur in Karte, Laden, BIOS und Chips.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Nach etwa zehn Läufen kennt man alles auswendig.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Für Welle 6–9, 11–14 und 15–19 je drei Pakete (Panzer / Luft / Schwarm), zu Beginn gezogen und angezeigt; dazu ein zweiter Endboss.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-klein" id="S9"><summary><b>S9</b> Chips und BIOS sind ungleich stark<br><span class="s s-klein">klein</span><span class="s">Balance</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Chips und BIOS sind ungleich stark.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Laie mit Zufallswahl, Läufe ab W14: mit Zweiter Kern +57 Punkte Siegquote, aber der Chip ersetzt bei 0 Kern genau den fehlenden Boss-Puffer (hängt an F1). PANZERGLAS +28 aus demselben Grund. Bei den übrigen Chips ist der Unterschied nicht sicher (±7).</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>nach F1 neu messen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<h2 id="b-G">Grafik und Stil <span class="noteh">7/10</span></h2>
+<p>Das Brett ist der stärkste Teil: Platine, Kupferbahnen, Klötze und kleine Maschinen haben eine eigene Handschrift, und die drei Karten sind sofort zu unterscheiden. Unfertig wirkt es dort, wo noch Reste des alten Looks stehen (Kürzel „BOL“, Pfeil-Symbole, Strichgesicht) und wo Texte übereinander liegen. Die Farben sind schön, haben aber mehrere Bedeutungen; Gold und Rot stören beim Spielen am meisten.</p>
+<h3>Gut</h3><ul><li><strong>Karten 1–3</strong> – Lila, Blau, Grau mit Kupferkante, dazu eigene Buchsen (Klinke, RJ45, VGA) und eigene Lichtpunkte. Keine Verwechslung möglich (<code>w5_welle</code>, <code>karte2_welle</code>, <code>karte3_welle</code>).</li><li><strong>Lila gegen Magenta</strong> – funktioniert. Der Krabbler läuft auf fast schwarzem Lack (Kontrast 5,7:1), nicht auf den lila Feldern. Auf einem Feld wären es nur 2,0:1.</li><li><strong>Kern</strong> – einziges grünes Feld mit Schein, in der Mitte, wird bei wenig Leben rot (<code>x1</code>).</li><li><strong>Leer, Schrott, Gebäude, Weg</strong> – leere Felder sind glatt, Schrott hat eine gedämpfte Kiste, Gebäude eine helle Kante und eine leuchtende Maschine. Auch in Welle 13 klar (<code>x0</code>–<code>x2</code>).</li><li><strong>Familien auf dem Brett</strong> – der ganze Klotz trägt die Farbe, dazu hat jede Maschine eine eigene Form.</li><li><strong>Platzieren</strong> – unpassende Felder werden dunkel statt neuer bunter Ränder (<code>f3_banner</code>, <code>w3_laden</code>). Ruhig und klar.</li><li><strong>Menü, Statistik, Einstellungen</strong> – gleiche Abstände, nichts abgeschnitten, auch in 9:16 und Englisch.</li></ul><h3>Funde</h3>
+<details class="fund r-hoch" id="G1" open><summary><b>G1</b> Werk-Karten sehen immer ausgewählt aus<br><span class="s s-hoch">hoch</span><span class="s">Grafik</span><span class="s">belegt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="feld"><span>Was</span><div><p>Gold heißt „ausgewählt“ und zugleich „Werk“. Jede bezahlbare Werk-Karte sieht dauerhaft ausgewählt aus. In <code>w3_laden</code> haben Stachelmatte (wirklich gewählt) und Sicherung (nicht gewählt) denselben dicken Rahmen. Auch das Infofeld von Werken und das Chip-Blatt bekommen ihn.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>wacht_bildschirm.gd:933-938</code> (reines Amber = dicker Rahmen), Hand-Karten in <code>_zeichne_hand</code>; im Archiv ist es mit <code>_nicht_amber</code> (Z. 1191) schon gelöst. Bild <code>2_amber_werk_oder_gewaehlt.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Man sieht zwei gewählte Karten; nur das leichte Anheben (16 px) hilft.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p><code>_nicht_amber</code> auch in Hand, Infofeld und Chip-Blatt. Besser: „gewählt“ überall heller Rahmen (TEXT), wie bei der Roboterwahl.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+<figure><a href="bilder/2_amber_werk_oder_gewaehlt.webp"><img loading="lazy" src="bilder/2_amber_werk_oder_gewaehlt.webp" alt="Goldener Rahmen: einmal gewählt, einmal nur ein Werk."></a><figcaption>Goldener Rahmen: einmal gewählt, einmal nur ein Werk.</figcaption></figure></details>
+<details class="fund r-hoch" id="G2" open><summary><b>G2</b> Dieselbe Sache hat verschiedene Bilder<br><span class="s s-hoch">hoch</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Zwei Bildsprachen für dieselbe Sache. Der Bolzer ist auf Brett und Karte eine Maschine, in Archiv, Infofeld und Legende ein roter Pfeil, beim Ziehen nur das Kürzel „BOL“. Die Legende zeigt eine dicke Kupferbahn und einen durchgehenden roten Rand; im Spiel sind es drei dünne Bahnen und ein gestrichelter Rand. BYTE ist im geführten Lauf ein Strichgesicht statt des Pixel-Roboters.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Z. 2698, 2572, 1204, 2826-2841, 2795-2803; Bild <code>6_zwei_bildsprachen.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Gerade im ersten Lauf passt das Erklärte nicht zum Gesehenen.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>überall <code>_maschine_pixel</code> und das echte BYTE-Bild; in der Legende Ausschnitte wie auf dem Brett.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+<figure><a href="bilder/6_zwei_bildsprachen.webp"><img loading="lazy" src="bilder/6_zwei_bildsprachen.webp" alt="Kürzel, Maschine und Pfeil für Türme, zwei Fassungen von BYTE."></a><figcaption>Kürzel, Maschine und Pfeil für Türme, zwei Fassungen von BYTE.</figcaption></figure></details>
+<details class="fund r-mittel" id="G3"><summary><b>G3</b> Rot heißt zu vieles<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Rot heißt eigener Turm, Reichweite, Lücke ohne Turm, Gegner, zu teuer und Abriss. Beim Ziehen eines Turms ist die rote Fläche gut (Reichweite), direkt danach ist die rote Fläche auf der Spur schlecht (Lücke). Beide nutzen <code>FAM.wacht</code> mit fast gleicher Deckkraft (0,12–0,14 und 0,13).</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Z. 1829, 1837, 1992; <code>v3_ziehen</code> gegen <code>v4_gesetzt</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Die wichtigste Warnung ist nicht eindeutig.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Reichweite hell/weiß zeigen, Rot auf dem Brett außer Türmen nur für Gefahr.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="G4"><summary><b>G4</b> Texte liegen übereinander<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">belegt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="feld"><span>Was</span><div><p>Texte liegen übereinander.</p>
+<ul><li>Akku: „max 5)“ und der Wert „+0“ stehen aufeinander. Das Wort hat rund 362 px, Platz sind 340. „Bremsspule daneben: gegen Gebremste“ ist noch länger (Verdacht, kein Bild).</li><li>Sammler: „+1 Schrott“ verdeckt „+6 je Welle“.</li><li>Endblatt: Der Titel ragt 28 px über die Blattkante (Titel ab y 1122, Blatt ab 1150).</li></ul></div></div>
+<div class="feld"><span>Beleg</span><div><p>Z. 2583-2597, 745, 1899/1914; <code>g2_akku</code>, <code>v5_pfeile</code>, <code>e1_sieg</code>; Bild <code>1_text_ueberlappt.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Werte unlesbar, wirkt unfertig.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Wert rechtsbündig ans Spaltenende, lange Wörter kürzen; Ertrag bei Auswahl nur im Infofeld; Ende mit <code>y + 10</code> statt <code>y - 30</code>.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+<figure><a href="bilder/1_text_ueberlappt.webp"><img loading="lazy" src="bilder/1_text_ueberlappt.webp" alt="Akku, Schrottsammler und Endblatt mit übereinander liegenden Texten."></a><figcaption>Akku, Schrottsammler und Endblatt mit übereinander liegenden Texten.</figcaption></figure></details>
+<details class="fund r-mittel" id="G5"><summary><b>G5</b> Der Lufteinlass stößt mit anderem zusammen<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Der Lufteinlass kollidiert mit anderem. Auf Karte 3 liegt er auf einem Baufeld: Steht dort ein Gebäude, verschwindet das Gitter, und „LUFT“ klebt auf dem Kühler. Auf Karte 2 steht das „B“ der Spur mitten im Luftgitter.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>karte3_bau</code>, <code>karte2_bau</code>; Z. 1819; Bild <code>3_luft_und_kartenname.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Woher Flieger kommen, ist auf Karte 3 nicht mehr zu sehen.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Gitter an den Plattenrand außerhalb der Felder setzen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+<figure><a href="bilder/3_luft_und_kartenname.webp"><img loading="lazy" src="bilder/3_luft_und_kartenname.webp" alt="„LUFT“ klebt auf dem Kühler, der Kartenname liegt auf dem Brett."></a><figcaption>„LUFT“ klebt auf dem Kühler, der Kartenname liegt auf dem Brett.</figcaption></figure></details>
+<details class="fund r-mittel" id="G6"><summary><b>G6</b> Viele Spieltexte sind sehr klein<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Viele Spieltexte sind sehr klein: WACKELT, STOPP und Panzerzahl 22 px (8,4 dp), Wirkungspfeile, Schaden und Kartennamen bei fünf Karten 26 px (9,9 dp), Gegnertexte 28 px (10,7 dp). Der Baukasten nennt 44 px als kleinste Größe; WACHT benutzt 24 feste Größen von 22 bis 130.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Auszählung aller <code>_text</code>-Aufrufe; <code>babel_look/README.md</code>. Graue Schrift hat meist 5–6:1, der Spruch auf dem Lichtkegel nur 4,3:1, der Buchstabe einer geschlossenen Spur 1,4:1.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Auf dem Handy anstrengend, Schadenszahlen kaum lesbar.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>nichts unter 30 px (11,4 dp), auf fünf bis sechs Größen beschränken.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="G7"><summary><b>G7</b> Bei Farbenblindheit fallen Familien zusammen<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Farbenblindheit (Simulation): Türme und Sperren fallen bei Rotblindheit fast zusammen (Farbabstand der Klötze 7 statt 30), Netz und Schrottfeld bei Grünblindheit (4 statt 33). Das Warnrot der Lücke wird zu dunklem Oliv.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Messung in <code>w5_welle</code>; Bild <code>5_farbenblind_normal_deutan_protan.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Es bleibt spielbar, weil die Maschinen verschieden aussehen, aber die Familie ist nicht mehr auf einen Blick da.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Klötze stärker in der Helligkeit trennen oder je Familie ein kleines Eckzeichen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+<figure><a href="bilder/5_farbenblind_normal_deutan_protan.webp"><img loading="lazy" src="bilder/5_farbenblind_normal_deutan_protan.webp" alt="Normal, Grünschwäche, Rotschwäche (nachgerechnet)."></a><figcaption>Normal, Grünschwäche, Rotschwäche (nachgerechnet).</figcaption></figure></details>
+<details class="fund r-mittel" id="G8"><summary><b>G8</b> Gegner sind klein und werden verdeckt<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Gegner sind klein und werden von ihren Schildern verdeckt. Normale Gegner sind höchstens 48 px (18 dp) breit; darauf liegen das Eigenschafts-Zeichen (28 px), die Panzerzahl (24 px) und ein Lebensbalken. Der Rostfleck hat fast die Farbe der Kupferbahn (Abstand 14, Kontrast 1,2:1; Krabbler: 79).</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Z. 2204-2242, 2368; <code>karte2_welle</code>; Bild <code>4_gegner_pixelgroessen.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>In Gruppen erkennt man eher Schilder als Gegner.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Panzerzahl nur bei Auswahl oder als Umriss, Zeichen über den Lebensbalken, Rostfleck dunkler mit hellem Rand.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+<figure><a href="bilder/4_gegner_pixelgroessen.webp"><img loading="lazy" src="bilder/4_gegner_pixelgroessen.webp" alt="Gegner mit Schildern und verschieden großen Pixeln."></a><figcaption>Gegner mit Schildern und verschieden großen Pixeln.</figcaption></figure></details>
+<details class="fund r-mittel" id="G9"><summary><b>G9</b> Pixelgrößen mischen sich<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Pixelgrößen mischen sich. Regel: 1 Pixel = 4 px. Maschinen und Krabbler halten sie ein, Staubflocken haben 2, Eliten 6, Bosse 8, Symbole 2 bis 5. Dazu kommen glatte Kreise, dünne Linien und ein Haken aus einer glatten Ersatzschrift.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Z. 2219, 860, 2235, 1202; <code>f2_liste</code>; Bild <code>4_gegner_pixelgroessen.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Eliten und Schilder wirken aufgeklebt.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Eliten als eigenes, größeres 4er-Bild; Symbole nur mit 2 oder 4; Schilder und Haken als Pixelbild.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-klein" id="G10"><summary><b>G10</b> Kleinere Farbbrüche<br><span class="s s-klein">klein</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Kleinere Farbbrüche. „Sperren“ ist bei den Robotern grün, sonst stahlgrau (Z. 1387 gegen 20). Die Fähigkeit ist in der Auswahl violett, in der Welle cyan (Z. 876). Ausbaustufe II ist grün, Schwierigkeit 2 cyan. Das Klebefeld nutzt schon auf Stufe I das Grün von Stufe II.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>s1_wahl</code>, <code>w5_welle</code>, <code>wacht_maschinen.gd:15-25</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Farben lassen sich schlechter lernen.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>eine Farbtabelle festlegen; Schwierigkeit neutral färben.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="G11"><summary><b>G11</b> Der Kartenname liegt auf der Spur<br><span class="s s-klein">klein</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Kartenname und „SPUR C OFFEN“ liegen 2,5–3 s mitten auf der Spur und verdecken bis zu drei Felder; Lichtscheine brennen durch die Schrift (<code>karte3_bau</code>: „GRAFIKKARTE“). Dass der Name in den Bildern noch in Welle 9 steht, kommt vom Bildwerkzeug.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Z. 447, 535, 653; Bild <code>3_luft_und_kartenname.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>kurz verdeckte Sicht.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>in den freien Streifen über dem Brett (y 260–345) setzen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="G12"><summary><b>G12</b> Blätter sind schlecht gefüllt<br><span class="s s-klein">klein</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Blätter sind schlecht gefüllt: BIOS 39 % leer, Gegnerliste 47 %, während deren Text klein ist. Gegnerbilder kleben am Rand (x 22, Blatt beginnt bei 20). „KARTE“, „EPISCH“ stehen weder rechtsbündig noch am Rand. Aktive Reiter sehen auf drei Seiten verschieden aus.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>w6_bios</code>, <code>karte2_gegnerinfo</code>, <code>a_gebaeude</code>, <code>stat</code>, <code>wahl</code>; Z. 709, 2654, 1703.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>wirkt nicht ganz fertig.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Blatthöhe nach Inhalt oder größere Schrift; Bilder 30 px einrücken; ein Reiter-Stil.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<h2 id="b-T">Bedienung und Texte <span class="noteh">6/10</span></h2>
+<p>Bauen, Vorschau und Auswertung sind gut gedacht, und das Spiel kommt ohne Ton aus. Der größte Fehler: Die Zurück-Taste schließt die App. Danach kommen Regeln, die nirgends stehen (Karten, Zinsen, Sicht), vertauschte Zahlen im Englischen und Chips, die weniger tun als ihr Text sagt.</p>
+<h3>Gut</h3><ul><li><strong>Ziehen mit verdecktem Finger ist gelöst</strong> – das Gebäude schwebt 1,3 Felder über dem Finger, passende Felder bleiben hell, unten steht die Rechnung oder der Grund, warum es nicht geht (<code>v3_ziehen</code>, wacht_bildschirm.gd:2662 ff.). Abbrechen wird erklärt.</li><li><strong>Stumm spielbar</strong> – im Spielcode ist kein Ton. Kern-Treffer zeigen roten Rand und Vibration, dazu Warnpfeile am Kern.</li><li><strong>Nehmen braucht zwei Schritte</strong> – BIOS/Chip erst markieren, dann NEHMEN; „BRETT“ klappt die Wahl ein.</li><li><strong>Lücken sieht man vorher</strong> – roter gestrichelter Rand plus Zahl an LOS (<code>v2_start</code>).</li><li><strong>Niederlage nennt Gegner und Spur</strong> (<code>e3_ende</code>).</li><li><strong>Englisch ist vollständig</strong> – in 4 Bot-Läufen und allen BIOS-/Chip-Wahlen kein fehlender Text; nur ein Text ragt fast an den Rand (Nullpunkt in der Info-Liste).</li></ul><h3>Funde</h3>
+<details class="fund r-hoch" id="T1"><summary><b>T1</b> Zurück-Taste schließt die App<br><span class="s s-hoch">hoch</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<p class="hin">Derselbe Punkt wie <a href="#B2">B2</a>, von einem zweiten Prüfer gefunden.</p>
+<div class="feld"><span>Was</span><div><p>Android-Zurück beendet die App, statt Pause zu öffnen oder ein Blatt zu schließen.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>quit_on_go_back</code> ist true und wird nirgends abgeschaltet (Bits &amp; Bolts tut es in scenes/main.gd:69). Signal kopflos ausgelöst (nicht am Gerät): App endet; mit <code>false</code> läuft sie weiter. <code>zurueck_taste()</code> (:3120) ist fertig, hilft so aber nicht.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Eine Wischgeste wirft ihn hinaus, die laufende Welle ist weg.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p><code>get_tree().quit_on_go_back = false</code> in <code>_ready</code>; auf der Startseite bewusst beenden.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-hoch" id="T2" open><summary><b>T2</b> Die Sonderregeln der Karten stehen nirgends<br><span class="s s-hoch">hoch</span><span class="s">Bedienung</span><span class="s">belegt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Sonderregeln der Karten werden nie gezeigt.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>eigen</code> in wacht_daten.gd:226/242/258 wird in <code>ui/</code> nirgends benutzt; beim Start steht nur „GRAFIKKARTE“ (<code>karte3_anfang</code>). Im Gegner-Blatt steht Tempo 1.0, obwohl Boden dort 20 % langsamer und Flieger 20 % schneller sind.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Lüfter-Sog, Dreier-Pakete und doppelte Schrotthaufen bleiben unbekannt.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Beim Start eine kleine Karte mit Name und Regel, später über „K2/K3“ antippbar.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-hoch" id="T3" open><summary><b>T3</b> Im Englischen sind Zahlen vertauscht<br><span class="s s-hoch">hoch</span><span class="s">Text</span><span class="s">nachgestellt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="feld"><span>Was</span><div><p>Im Englischen sind Zahlen vertauscht, weil sie nur der Reihe nach eingesetzt werden.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>wacht_sprache.gd <code>_suche</code>. Ausgabe: OKTA „+8 scrap per defeated glitch for 2 s“ (richtig +2, 8 s); VORSCHUSS „−5 scrap after each of the 7 waves“ (richtig −7, 5 Wellen); Funkenspringer „Jumps 3 tiles ahead every 2 s“ (richtig 2 Felder, 3 s).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Falsche Entscheidungen.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Sätze gleich herum bauen oder #1/#2 erlauben; Test, der Zahlenreihenfolge prüft.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-hoch" id="T4" open><summary><b>T4</b> Mehrere Chips tun weniger, als da steht<br><span class="s s-hoch">hoch</span><span class="s">Text</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Mehrere Chips tun weniger, als da steht.</p></div></div>
+<div class="feld"><span>Beleg</span><div><ul><li>Schnelllader: bei 10 von 12 Robotern ohne Wirkung (nur BYTE und NULL laden 2 Wellen).</li><li>Spannungsspitze „jeder 10. Schuss jedes Turms“ und Nachhall „jeder Schuss“: bei Puls, Stampfer und Bogenspule gleicher Schaden wie ohne (60-s-Messung; wacht_welle.gd:617).</li><li>Laut Code auch tot: Zinseszins bei OKTA, Leiterbahn bei CLUMP, Langer Atem und Kondensator bei LOOP, SHIFT, HEXA, NULL.</li></ul></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Er nimmt einen Chip und bekommt nichts.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Wirkung auf alle Türme ausweiten; tote Chips je Roboter nicht anbieten.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-hoch" id="T5" open><summary><b>T5</b> Zinsen, Sicht, Ausbau und Viertel werden nie erklärt<br><span class="s s-hoch">hoch</span><span class="s">Bedienung</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Wichtige Regeln stehen nirgends: Zinsen (1 je 10 Schrott, höchstens 5), Verkauf 50 %, Halten im Laden, Ausbau, Viertel ab 3/5/7, Sicht gegen Geisterbilder (jedes Netz gibt sie im Umkreis 1).</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Legende (:2812) und Hinweise (:2745) nennen sie nicht. „Zins-Grenze 5 → 10“ setzt sie voraus.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>In <code>e3_ende</code> ist Geisterbild der Haupttreffer, aber niemand sagt, dass ein Netz an der Spur hilft.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Zweite Seite der Anleitung („Schrott“, „Ausbau und Viertel“, „Gegner-Tricks“), am Ende ein Tipp je Gegner.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="T6"><summary><b>T6</b> Der Würfel bringt im geführten Lauf dieselben Karten<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<p class="hin">Derselbe Punkt wie <a href="#B5">B5</a>, von einem zweiten Prüfer gefunden.</p>
+<div class="feld"><span>Was</span><div><p>Im geführten Lauf bringt der Würfel in Welle 3 dieselben Karten und kostet Schrott.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>4× gewürfelt: Laden gleich, Schrott 20 → 11 (erster Wurf gratis). <code>wuerfeln()</code> gibt bei Führung den festen Laden zurück, die Taste ist nur bis Welle 2 versteckt (:3009).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Der erste Versuch mit dem Würfel wirkt kaputt.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Fester Laden nur beim ersten Angebot.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="T7"><summary><b>T7</b> Hinweise passen nicht zum Bild<br><span class="s s-mittel">mittel</span><span class="s">Bedienung</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Hinweise passen nicht zum Bild.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>„Tipp WELLE 1 LOS“ – Taste heißt „LOS“. „Tipp NOTSTROM“ – dort sind nur Kopf und Balken ohne Wort; bei PATCH heißt die Fähigkeit Notflicken, der Hinweis bleibt. „Die Linien zeigen, wer schießt“ – es sind Punkte. Die Sprechblase verdeckt die Vorschau „NÄCHSTE“ (<code>v2_start</code>).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Der Neuling sucht Tasten, die es nicht gibt.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Texte angleichen, Zieltaste pulsieren lassen, Fähigkeitsname auf die Taste.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="T8"><summary><b>T8</b> Viele Tippflächen sind zu klein<br><span class="s s-mittel">mittel</span><span class="s">Bedienung</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Viele Tippziele sind zu klein.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Pause und „?“ 30×30 dp, Schilder für BIOS/Chips 17 dp hoch, Laden-Griff 15 dp, Vorschau-Zeile 27 dp, Sechseck 46 dp breit. Auf 9:16 schrumpft alles auf 82 % (Zeichenfläche 1316×2340): Sechseck etwa 38 dp, Pause etwa 25 dp. Schrift: Rechenkarte 30 px = 11 dp, Pfeiltexte 26 px = 10 dp, „WACKELT“ 22 px = 8 dp.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Dicke Finger und schwache Augen haben Mühe.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Tippflächen unsichtbar auf 48 dp vergrößern, Schrift mindestens 12 dp; auf 9:16 die Breite fest lassen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="T9"><summary><b>T9</b> Der Rechenkarte fehlt bei starken Türmen das Ergebnis<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Der Rechenkarte fehlt bei starken Türmen das Ergebnis.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Platz für 8 Zeilen; Bolzer III mit 5 Nachbarn hat 11, weggelassen werden „= Schaden“, „× Takt“, „= Schaden/s“. Bei Akku (<code>g2_akku</code>) und Magnet überdecken sich Wort und Zahl.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Gerade beim besten Turm fehlt die wichtigste Zahl.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Ergebnis groß in die Kopfzeile, Rest darunter.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="T10"><summary><b>T10</b> BIOS und Vorschau stimmen nicht überein<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>BIOS und Vorschau stimmen nicht überein.</p></div></div>
+<div class="feld"><span>Beleg</span><div><ul><li>BLINDFLUG: Tipp auf die Vorschau öffnet trotzdem die volle Gegnerliste.</li><li>GEDRÄNGE: Vorschau Welle 8 zeigt 19, es kommen 31.</li><li>NEBENLEITUNG vor Welle 11: Spur C ist zu, die Zusatzgegner laufen über A, „Beute auf Spur C ×3“ greift nicht.</li></ul></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Nachteile umgehbar oder versteckt.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Eine gemeinsame Zählfunktion; NEBENLEITUNG erst mit offener Spur C anbieten.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="T11"><summary><b>T11</b> Pause → Menü → Weiter setzt eine schlechte Welle zurück<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Pause → Menü → Weiter setzt eine schlechte Welle zurück.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Nach 5 Kern-Schaden mitten in Welle 2: Kern wieder 20, Welle neu.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Schummeln möglich; wer nur kurz ins Menü will, verliert die Welle ohne Warnung.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Welle im Speicher behalten oder Hinweis „Welle beginnt neu“.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="T12"><summary><b>T12</b> Werk-Karten sehen gewählt aus<br><span class="s s-mittel">mittel</span><span class="s">Bedienung</span><span class="s">belegt</span></summary>
+<p class="hin">Derselbe Punkt wie <a href="#G1">G1</a>, von einem zweiten Prüfer gefunden.</p>
+<div class="feld"><span>Was</span><div><p>Werk-Karten sehen immer „gewählt“ aus.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Schrottsammler mit vollem Bernstein-Rahmen neben der wirklich gewählten Karte (<code>karte3_anfang</code>). Im Archiv ist das schon gelöst.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Unklar, welche Karte gesetzt wird.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p><code>_nicht_amber</code> auch in Hand und Laden-Blatt.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="T13"><summary><b>T13</b> Falsche Werte auf Karten<br><span class="s s-mittel">mittel</span><span class="s">Text</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Falsche Werte auf Karten.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Linse und Scheinwerfer zeigen „1%“ (gemeint: +1 Reichweite, −1 Panzer), Magnet und Tresor „+0“, Entlader Takt „0“. Beim Ziehen steht bei allen 14 freischaltbaren Gebäuden „?“, weil <code>KURZ</code> sie nicht kennt.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Gute Karten wirken nutzlos.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Eigene Kurzwerte; beim Ziehen das Gebäudebild zeigen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="T14"><summary><b>T14</b> Das Gegner-Blatt läuft in die Tasten<br><span class="s s-klein">klein</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Das Gegner-Blatt läuft in Welle 16, 17 und 19 in die Tastenleiste (13 Arten, letzte Zeile 66 px unter dem Blatt-Ende).</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>:2628 ff.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Letzte Art nicht lesbar.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Zeilenhöhe nach Anzahl.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="T15"><summary><b>T15</b> Ungenaue Beschreibungen<br><span class="s s-klein">klein</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Beschreibungen sind ungenau.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Kurzschluss „sprengt die erste Sperre“, macht aber 40 Schaden (Schott II behält 50/90). Notflicken „alle Sperren voll“, zerstörte nur halb. LOOP, GATE und NULL wirken bei Bossen schwächer, ohne es zu sagen. Halbe Sätze im Archiv: „Takt +%“, „Panzer dort −“.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Falsche Erwartung.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Texte nachziehen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="T16"><summary><b>T16</b> Begriffe schwanken<br><span class="s s-klein">klein</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Begriffe schwanken.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>„Flicken“ meint Kern, Sperren und Notflicken; „Lücke“ ist im Bau ein ungedecktes Feld, am Ende der Schaden je Spur; „Haken:“ (Nachteil) klingt wie der Lufthaken; Aufgeben meldet „KERN AUS“. Chip = Kern und Chip = Bonus. Englisch: Viertel = „quarter“ und „district“, Karte = „map“ und „card“, Stufe = „tier“ und „level“, „every 3th shot“.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Verwirrung.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Wortliste festlegen: „Nachteil:“, „Kern“ statt „Chip in der Mitte“.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="T17"><summary><b>T17</b> Verkaufen geht zu leicht<br><span class="s s-klein">klein</span><span class="s">Bedienung</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Verkaufen geht mit einem Tipp, direkt neben Ausbau; zurücknehmen nur 3 s lang über eine 27 dp hohe Taste.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>:2516, :3380.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Fehltipp kostet ein Gebäude.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Rücknahme bis LOS.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<h2 id="b-A">Stil nach außen <span class="noteh">6/10</span></h2>
+<p>In den Menüs passt WACHT gut zu Bits &amp; Bolts, der Baukasten ist derselbe. Ungeklärt sind Name und Farbe: Der Vorspann sagt rot „Amps &amp; Arcs“, die Startseite grün „Wacht“. Die Website zeigt noch das alte Spiel.</p>
+<h3>Gut</h3><ul><li><strong>Startseite fast deckungsgleich</strong> – gleiche Knöpfe an gleicher Stelle. Die LED-Leisten von fünf der sieben Knöpfe weichen höchstens 1 Farbwert ab (z. B. Rangliste #bc89f2 / #bc89f1), Höhenlage höchstens 2 Bildpunkte Unterschied. Bild 1.</li><li><strong>Baukasten nicht auseinandergelaufen</strong> – <code>babel_look.gd</code>, <code>gehaeuse.gd</code>, <code>glas_box.gd</code> sind byte-gleich. <code>babel_link</code> ist bis auf Zeilenenden gleich, das <code>.aar</code> ebenso. WACHT fehlen nur <code>babel_vorspann.gd</code>, <code>babel_welt.gd</code> und <code>look_tests.gd</code>.</li><li><strong>Dieselben Roboter</strong> – acht verglichene Bilder (BYTE, OKTA, GATE, HEXA, MIRA, NULL, VOLT, XOR) sind byte-gleich.</li><li><strong>App-Icons sind Geschwister</strong> – gleicher Chip, gleicher Aufbau, und beide zeigen das heutige Spiel (LED-Raster, Sechsecke).</li><li><strong>Store-Bilder von B&amp;B</strong> – aktueller Look, 42 Roboter, passend zu 1.5.0.</li><li><strong>Darf verschieden bleiben</strong> – Titelfarbe je Spiel, Suchscheinwerfer statt Lichtstrahl, lila Platine, Sechseck-Bühne, Symbole statt Wörter als Archiv-Reiter, „Üben“ gegen „Anleitung“ (es sind verschiedene Dinge).</li></ul><h3>Funde</h3>
+<details class="fund r-hoch" id="A1" open><summary><b>A1</b> Die Website zeigt noch das alte Spiel<br><span class="s s-hoch">hoch</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Website-Seite Amps &amp; Arcs beschreibt und zeigt das alte Spiel: zwölf Wellen, vier Steckkarten, 27 Roboter als Türme, Funken, Bahnen von Kupfer bis Graphen. Heute sind es 20 Wellen, 3 Karten, 12 Roboter, Gebäude auf Sechsecken und Schrott.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>babel/amps-and-arcs/index.html</code>, <code>babel/img/aa_01–08.jpg</code> (Stand 08.12.), Bild 5. „Wacht“ steht nur unter <code>konzepte/</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Wer die Seite liest, erwartet ein anderes Spiel. Noch passt sie zur Store-Fassung 0.21.1, mit dem Update ist alles falsch.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Neue Seite vorbereiten und am Tag des Updates tauschen. Bis dahin ein Satz: „Wird gerade neu gebaut“. Die Datenschutzseite gleich mitprüfen: Sie nennt Google-Rangliste und Lacke, beides hat WACHT noch nicht.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+<figure><a href="bilder/5_website_wacht.webp"><img loading="lazy" src="bilder/5_website_wacht.webp" alt="Links die Website mit dem alten Spiel, rechts das Spiel heute."></a><figcaption>Links die Website mit dem alten Spiel, rechts das Spiel heute.</figcaption></figure></details>
+<details class="fund r-hoch" id="A2" open><summary><b>A2</b> Ein Spiel, mehrere Namen<br><span class="s s-hoch">hoch</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Drei Namen für ein Spiel. App-Name, Vorspann, Website und B&amp;B sagen „Amps &amp; Arcs“, die Startseite sagt „Wacht“, Konzept und README „WACHT“.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>export_presets.cfg:44</code>, <code>ui/babel_intro.gd:25</code>, <code>wacht_bildschirm.gd:1285</code>; Englisch bleibt „Wacht“ (<code>wacht_sprache_en.gd:160</code>); Bild 3.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Man tippt auf „Amps &amp; Arcs“, sieht im Vorspann „Amps &amp; Arcs“ und landet bei „Wacht“. Auf Englisch sagt das Wort nichts. Ohne „A“ geht auch das Wort BABEL nicht auf.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Auf der Startseite groß „Amps &amp; Arcs“, darunter „Tower-Defense mit kleinen Robotern“. „WACHT“ nur als interner Arbeitsname. Auch <code>"title": "Wacht"</code> in Zeile 415 anpassen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+<figure><a href="bilder/3_name.webp"><img loading="lazy" src="bilder/3_name.webp" alt="Vorspann „Amps &amp; Arcs“ in Rot, Startseite „Wacht“ in Grün."></a><figcaption>Vorspann „Amps &amp; Arcs“ in Rot, Startseite „Wacht“ in Grün.</figcaption></figure></details>
+<details class="fund r-mittel" id="A4"><summary><b>A4</b> Drei Fassungen der BABEL-Familie<br><span class="s s-mittel">mittel</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Es gibt drei Fassungen der Familie. Website: fünf Spiele mit „Bots &amp; Buddies“, ohne Bots &amp; Boots und ohne Werkstatt als Spiel. Store-Text und Vorspann von B&amp;B: drei Spiele (B&amp;B, Bots &amp; Boots, Werkstatt). Vorspann von WACHT: die alten fünf, B&amp;B mit altem grünen Logo.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>babel/index.html</code>; <code>listing.md</code> „Ein alter PC, drei Spiele“; <code>addons/babel_look/babel_welt.gd:26</code>; <code>Amps-and-Arcs/ui/babel_intro.gd:22–32</code>; Bild <code>wacht/v_6200.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Wer zwei Spiele hat, sieht zwei verschiedene BABEL-Welten. In der von B&amp;B kommt Amps &amp; Arcs nicht vor.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Eine Liste festlegen (Vorschlag: B&amp;B, Bots &amp; Boots, Amps &amp; Arcs, Werkstatt), in <code>babel_welt.gd</code> eintragen und diese Datei auch in WACHT benutzen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="A5"><summary><b>A5</b> BYTE sieht dreimal anders aus<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>BYTE sieht in einem Spiel dreimal anders aus: im Vorspann die alte breite Figur, als Sprecher im ersten Lauf ein Strichkopf, sonst die heutige Figur.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Bild 4; <code>assets/babel/byte.png</code> ist nicht <code>assets/robots/byte.png</code>; <code>wacht_bildschirm.gd:2796–2804</code>. B&amp;B nimmt im Vorspann die heutige Figur (<code>babel_intro.gd:89</code>).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Gerade in den ersten Minuten erkennt man die Hauptfigur nicht wieder.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>An beiden Stellen <code>assets/robots/byte.png</code> nehmen. <code>_robo_kopf</code> (Zeile 1524) wird nirgends aufgerufen und kann weg.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+<figure><a href="bilder/4_byte.webp"><img loading="lazy" src="bilder/4_byte.webp" alt="BYTE im Vorspann und als Sprecher im ersten Lauf."></a><figcaption>BYTE im Vorspann und als Sprecher im ersten Lauf.</figcaption></figure></details>
+<details class="fund r-mittel" id="A6"><summary><b>A6</b> Rot im Vorspann, grün auf der Startseite<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Welche Farbe hat das Spiel? Vorspann, Website und BABEL-Karte in B&amp;B: Rot (#FF5252). Startseite und Icon-Beinchen: Grün. Grün steht auf der Website für Bots &amp; Buddies.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Bild 3; <code>Bits-and-Bolts/core/babel.gd:10</code>; <code>wacht_bildschirm.gd:1285</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Der Vorspann wirkt wie von einem anderen Spiel, rotes Leuchten um einen grünen Chip.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Rot als Titelfarbe und für die Beinchen; Grün bleibt für Start-Knopf und Kern. Alternativ überall Grün, dann auch in B&amp;B und Website.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="A7"><summary><b>A7</b> WACHT schreibt kleiner als die Reihe<br><span class="s s-mittel">mittel</span><span class="s">Bedienung</span><span class="s">belegt</span></summary>
+<p class="hin">Derselbe Punkt wie <a href="#G6">G6</a>, von einem zweiten Prüfer gefunden.</p>
+<div class="feld"><span>Was</span><div><p>WACHT schreibt kleiner als die Reihe. Der Baukasten nennt 44 als „klein“. In WACHT stehen etwa 100 von 144 gezählten Schriftgrößen darunter, bis hinab zu 22. B&amp;B nutzt seine festen Größen 44/56/84/124.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Zählung mit <code>arbeit/stil_aussen/mess.py</code>; <code>addons/babel_look/README.md</code>; <code>Bits-and-Bolts/ui/style.gd:249</code>. Bild 2: Beschreibungen 36, Spruch 34.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Texte sind auf dem Handy mühsamer zu lesen, obwohl in der Roboterwahl unten viel Platz frei ist.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Menüs auf 44/56/84 bringen, im Spiel mindestens 32.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="A8"><summary><b>A8</b> Gleiche Dinge heißen in beiden Spielen anders<br><span class="s s-mittel">mittel</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Gleiche Sache, andere Wörter: Run/Lauf, „Run abbrechen“/„Lauf aufgeben“, Errungenschaften/Erfolge, „28.12. 00:49“/„2026-12-27“. Auf Englisch heißt es in beiden „Run“.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>de.json:193, 329, 599</code>; <code>wacht_bildschirm.gd:1308, 2861, 1080</code>; <code>bnb/05_verlauf.png</code>, <code>wacht/verlauf.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Kleine Stolperer, besonders auf sonst gleichen Seiten.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>„Run“ für beide (steht im Store von B&amp;B), dazu „Errungenschaften“, „abbrechen“ und das Datum wie in B&amp;B.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="A9"><summary><b>A9</b> Die Kopfzeile ist nachgebaut, aber nicht gleich<br><span class="s s-klein">klein</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Kopfzeile ist nachgebaut, aber nicht gleich: Taste 120 statt 132, Titel 76 statt 84, Rubrik 40 statt 44, Seitenrand 40 statt 56. Am PC sitzt sie rund 40 höher. Die Leiste der Zurück-Taste leuchtet heller (156 gegen 88). In WACHT selbst ist der Rand mal 40, mal 54.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>wacht_bildschirm.gd:793–804, 1299</code>; <code>main.gd:7–8, 1813</code>; <code>style.gd:249–255</code>; Bild 2.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Fällt nur beim Wechsel zwischen den Spielen auf.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Werte von B&amp;B übernehmen, Rand überall 56.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="A10"><summary><b>A10</b> Verlauf und Tasten wirken wie eine andere Handschrift<br><span class="s s-klein">klein</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Im Verlauf ist ein Sieg grün mit Leiste, in B&amp;B Bernstein mit Rahmen. Im Lauf stehen Tasten in Großbuchstaben (LOS, NEHMEN, BRETT), in den Menüs und in B&amp;B normal.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>wacht/verlauf.png</code>, <code>wacht/w7_chip.png</code>, <code>bnb/16_modulwahl.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Menü und Spiel wirken in WACHT wie zwei Handschriften.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Normale Schreibweise überall, Sieg in Bernstein.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="A11"><summary><b>A11</b> Die Version ist noch die des alten Spiels<br><span class="s s-klein">klein</span><span class="s">Technik</span><span class="s">belegt</span></summary>
+<p class="hin">Derselbe Punkt wie <a href="#K8">K8</a>, von einem zweiten Prüfer gefunden.</p>
+<div class="feld"><span>Was</span><div><p>Die Einstellungen zeigen „Version 0.21.1“, dieselbe Nummer wie das alte Spiel im Store. Auch der Code 47 ist gleich.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>project.godot:15</code>, <code>export_presets.cfg:41</code>, Tag <code>archiv/licht</code>; <code>wacht/e1_einstellungen.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Rückmeldungen lassen sich nicht zuordnen. Ein Upload mit Code 47 würde abgelehnt.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Eigene Nummer, zum Beispiel 1.0.0-test.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="A12"><summary><b>A12</b> Welt ohne Feinde, Texte mit Gegnern<br><span class="s s-klein">klein</span><span class="s">Idee</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Welt sagt „Keine Bedrohung. Kein Feind“, Störungen sind „wie Wetter“. WACHT spricht von „Gegner“, „Kampf“, „Gefährlichster Gegner“. Auf Englisch heißt es passend „Glitches“.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>babel/index.html</code>, <code>wacht_sprache_en.gd:89–116</code>, <code>wacht/stat.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Weniger gemütlich als nötig.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>„Störung“ statt „Gegner“, wo es kurz genug bleibt.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<h3>Passt der Stil zur Welt?</h3><p>Ja. Dunkles Gehäuse, Lampenlicht, Leiterbahnen und Pixel-Roboter erzählen in beiden Spielen denselben alten PC. B&amp;B ist ruhiger, weil der Roboter immer mitspielt. In WACHT sind die Roboter auf der Startseite stark, im Lauf bleibt nur ein kleines Bild auf der Fähigkeits-Taste. Etwas mehr Roboter im Lauf würde die Reihe stärken.</p>
+<h2 id="b-K">Technik und Veröffentlichung <span class="noteh">5/10</span></h2>
+<p>WACHT ist noch nicht reif. Die Bauphase rechnet in jedem Bild viel zu viel. Beim Update stünden alte Spieler ohne ihren Fortschritt da, und neue Spieler kämen in Bits &amp; Bolts über dieses Spiel nicht mehr an REX.</p>
+<h3>Gut</h3><ul><li><strong>Die Wellen rechnen schnell.</strong> Welle 80 mit 26 Türmen: im Mittel 1,3 ms je Schritt am PC.</li><li><strong>Unterbrechungen schaden nicht.</strong> Nach einer Pause der App springt die Welle nicht vor.</li><li><strong>Sicheres Speichern.</strong> Erst eine Nebendatei schreiben, prüfen, die alte als Sicherung behalten.</li><li><strong>Sparsame Rechte.</strong> Im alten Store-Paket 0.21.1 nur Vibration und die BABEL-Verbindung. Ein Paket von WACHT wurde nicht geprüft.</li></ul><h3>Funde</h3>
+<details class="fund r-hoch" id="K1" open><summary><b>K1</b> Die Bauphase wird immer langsamer<br><span class="s s-hoch">hoch</span><span class="s">Technik</span><span class="s">nachgestellt (Handywert geschätzt)</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="hin"><p><strong>Nachgeprüft</strong> ist der Aufruf im Code: Die Abdeckung wird beim Zeichnen des Bretts und noch einmal für die Tasten gerechnet. Die Zeiten hat der Prüfer gemessen, am Handy ist nichts gemessen.</p></div>
+<div class="feld"><span>Was</span><div><p>Die Bauphase wird immer langsamer, je mehr steht. Die Abdeckung aller Spurfelder wird in jedem Bild zweimal neu berechnet, auch wenn nichts passiert.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Zeit je <code>_draw</code> am PC: Welle 1 3,4 ms, Welle 10 8,3 ms, Welle 15 17 ms, Welle 20 21 ms, Welle 30 27 ms. Eine Abdeckung kostet dann 10,9 ms. Aufgerufen in <code>wacht_bildschirm.gd:1731</code> (Brett) und <code>:3016</code> (<code>luecken()</code> für die Tasten).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Schätzung für ein Handy (2- bis 4-mal langsamer als der PC): ab Welle 15 etwa 15–30 Bilder je Sekunde, ab Welle 30 etwa 10–20. Ziehen ruckelt, der Akku leert sich.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Abdeckung, Viertel und Lücken merken und nur nach Setzen, Ausbau, Verkauf, Schieben oder neuer Welle neu rechnen. Spart rund 22 von 27 ms.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-hoch" id="K2" open><summary><b>K2</b> Roboter und Lacke werden nicht mehr an Bits &amp; Bolts gemeldet<br><span class="s s-hoch">hoch</span><span class="s">Technik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>WACHT teilt über die BABEL-Verbindung nur noch die Lieferung, keine Roboter und Lacke. Es überschreibt damit die Datei des alten Spiels.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>wacht_bildschirm.gd:415</code> schickt nur <code>game</code>, <code>title</code>, <code>lieferung</code>. Das alte Spiel schickte <code>bots</code>, <code>lacke</code>, <code>glows</code> (Tag archiv/licht, <code>autoload/game.gd</code>, <code>babel_own</code>). B&amp;B zeigt REX nur, wenn ein anderes Spiel ihn meldet (<code>core/run_logic.gd:667-671</code>).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Wer nach dem Tausch neu anfängt, bekommt REX und die Amps-&amp;-Arcs-Lacke in B&amp;B nicht mehr über dieses Spiel. Wer sie schon übernommen hat, behält sie.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Vor dem Tausch REX und Lacke in WACHT einbauen und melden, mindestens die alten Werte aus <code>amps.json</code> weiter melden.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-hoch" id="K3" open><summary><b>K3</b> Der alte Spielstand wird beim Update nicht gelesen<br><span class="s s-hoch">hoch</span><span class="s">Technik</span><span class="s">belegt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="feld"><span>Was</span><div><p>Der alte Spielstand wird beim Update nicht gelesen. Er bleibt unbenutzt liegen.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Alt <code>user://amps.json</code>, neu <code>user://wacht.save</code> und <code>user://wacht_meta.save</code> (<code>wacht_bildschirm.gd:9-10</code>). Kein Code liest <code>amps.json</code>. Das Konzept (8.4, 9.1) sieht die Übernahme von Lacken, Einstellungen und Erfolgen vor.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Nach dem Update sind Roboter, Erfolge, Lacke, Verlauf, Sprache und Vibrationswahl weg, ohne Erklärung.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Beim ersten Start einmal lesen: Sprache, Vibration, Röhrenbild, Lacke, passende Erfolge. Dazu ein Blatt „Neues Spiel, das bleibt“.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="K5"><summary><b>K5</b> Die Bildrate wird in Ruhe nicht gesenkt<br><span class="s s-mittel">mittel</span><span class="s">Technik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>In Ruhe wird die Bildrate nicht gesenkt.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Kein <code>max_fps</code> und kein <code>low_processor_usage_mode</code> in beiden Repos, gemessen 0 und aus. WACHT zeichnet in jedem Bild alles neu, auch in Pause und Menüs (<code>wacht_bildschirm.gd:512</code>). In B&amp;B laufen Staub und Roboter der Startseite dauernd.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Mehr Wärme und Akku als nötig.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>In Menüs und ruhiger Bauphase 30 Bilder je Sekunde, nach einer Berührung und in der Welle 60.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="K6"><summary><b>K6</b> Am Wellenende wird 19-mal gespeichert<br><span class="s s-mittel">mittel</span><span class="s">Technik</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Am Ende einer Welle wird die Fortschrittsdatei viele Male hintereinander geschrieben.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>19 Aufrufe von <code>meta_setzen</code> in einem <code>_welle_ende</code>, zusammen 317 ms am PC. Jeder Aufruf schreibt die ganze Datei (<code>wacht_bildschirm.gd:208-213</code>). Auch mitten in der Welle wird bei jeder neuen Gegnerart geschrieben (<code>_entdecken</code>). Rückgabewerte von <code>SafeSave.write</code> werden in beiden Spielen nicht beachtet.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Ein kurzer Hänger am Wellenende. Bei vollem Speicher geht Fortschritt still verloren.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Werte sammeln und einmal schreiben, bei Fehlschlag eine Meldung zeigen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="K7"><summary><b>K7</b> Die Datenschutzseite beschreibt das alte Spiel<br><span class="s s-mittel">mittel</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Datenschutzseiten passen nicht mehr genau.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Beide Seiten nennen bei der BABEL-Verbindung nur Lackierungen. B&amp;B teilt auch freigeschaltete Roboter und Rohstoffe (<code>autoload/game.gd</code>, <code>babel_own</code>), WACHT Rohstoffe. Die Amps-&amp;-Arcs-Seite beschreibt außerdem eine Google-Rangliste, Musik und „im Spiel den Spielstand löschen“. In WACHT gibt es das alles nicht.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Kein Datenabfluss, alles bleibt auf dem Gerät. Der Text muss aber stimmen, auch die Angaben in der Play Console.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Roboter und Rohstoffe in beiden Sprachen ergänzen (auch <code>store/privacy.md</code>), die Amps-&amp;-Arcs-Seite zusammen mit dem Tausch ändern, nicht vorher.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="K8"><summary><b>K8</b> Version und Google-Teil stammen vom alten Spiel<br><span class="s s-mittel">mittel</span><span class="s">Technik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Version und Google-Teil stammen noch vom alten Spiel.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>export_presets.cfg</code> und <code>project.godot</code> stehen auf 0.21.1, Code 47. Dieser Code ist vergeben, der Play Store lehnt ihn ab. <code>data/play_games.json</code> fehlt, das Google-Addon ist im Paket, wird aber nie gestartet. Die alte Endlos-Liste zählte Takt × 100 + Roboter und passt nicht zu Wellen.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>In den Einstellungen steht „Version 0.21.1“. Alte und neue Bestwerte dürfen nicht in dieselbe Liste.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Neue Nummer ab Code 48. Neue Bestenlisten anlegen, die alte ausblenden.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S (Nummer), M (Rangliste)</p></div></div>
+</details>
+<details class="fund r-klein" id="K10"><summary><b>K10</b> 1637 Fehlerzeilen verdecken echte Testfehler<br><span class="s s-klein">klein</span><span class="s">Technik</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Tests helfen weniger, als sie könnten.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>WACHT: 594 bestanden in 25 s, aber 1637 Fehlerzeilen „Drawing is only allowed…“, darin gehen echte Fehler unter. B&amp;B: 43 Effekt-Tests bestanden, aber <code>run_tests</code> und <code>run_ui_tests</code> waren unter Last nach je 280 s nicht fertig und wurden abgebrochen, ihr Ergebnis ist hier offen. Test-Versionen haben in WACHT alles frei (<code>OS.is_debug_build</code>), die echte Freischaltung sieht man erst im fertigen Paket.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Keine direkte.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Schnelle und lange Tests trennen, eine Zeitgrenze für <code>_draw</code> prüfen, einen Schalter „wie im Store“ für Test-Versionen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<h3>Checkliste bis zur Veröffentlichung</h3><ul><li>F1 und F6 beheben, dann am Handy bei Welle 20 und 30 messen</li><li>Alten Spielstand übernehmen, Hinweisblatt (F3)</li><li>REX, Lacke und Meldung an B&amp;B (F2)</li><li>Entscheiden: Rangliste und Erfolge bei Google jetzt oder später (F8)</li><li>Version, Code ab 48, Datenschutzseite, Store-Texte und Bilder, README</li><li>Fertiges Paket (nicht Debug) auf einem Handy mit altem 0.21.1-Stand testen, erst interner Test</li></ul>
+<h2 id="bilder">Bilder vom heutigen Stand</h2><div class="galerie"><figure><a href="bilder/start.webp"><img loading="lazy" src="bilder/start.webp" alt="Startseite"></a><figcaption>Startseite</figcaption></figure><figure><a href="bilder/wahl.webp"><img loading="lazy" src="bilder/wahl.webp" alt="Roboter wählen"></a><figcaption>Roboter wählen</figcaption></figure><figure><a href="bilder/w3_laden.webp"><img loading="lazy" src="bilder/w3_laden.webp" alt="Bauphase mit Laden"></a><figcaption>Bauphase mit Laden</figcaption></figure><figure><a href="bilder/v3_ziehen.webp"><img loading="lazy" src="bilder/v3_ziehen.webp" alt="Ziehen mit Vorschau"></a><figcaption>Ziehen mit Vorschau</figcaption></figure><figure><a href="bilder/w5_welle.webp"><img loading="lazy" src="bilder/w5_welle.webp" alt="Welle auf Karte 1"></a><figcaption>Welle auf Karte 1</figcaption></figure><figure><a href="bilder/karte2_welle.webp"><img loading="lazy" src="bilder/karte2_welle.webp" alt="Karte 2: Netzwerkkarte"></a><figcaption>Karte 2: Netzwerkkarte</figcaption></figure><figure><a href="bilder/karte3_bau.webp"><img loading="lazy" src="bilder/karte3_bau.webp" alt="Karte 3: Grafikkarte"></a><figcaption>Karte 3: Grafikkarte</figcaption></figure><figure><a href="bilder/w6_bios.webp"><img loading="lazy" src="bilder/w6_bios.webp" alt="BIOS-Meldung"></a><figcaption>BIOS-Meldung</figcaption></figure><figure><a href="bilder/e3_ende.webp"><img loading="lazy" src="bilder/e3_ende.webp" alt="Niederlage"></a><figcaption>Niederlage</figcaption></figure><figure><a href="bilder/stat.webp"><img loading="lazy" src="bilder/stat.webp" alt="Statistik"></a><figcaption>Statistik</figcaption></figure></div>
+<h2 id="pruefung">So wurde geprüft</h2><p>Zehn Prüfer haben unabhängig voneinander gearbeitet, vier je Spiel und zwei für beide. Es waren KI-Agenten, keine Menschen. Sie haben Code, Texte und aktuelle Bilder gelesen und das Spiel mit eigenen Skripten ohne Fenster laufen lassen. Geändert wurde nichts.</p>
+<p>Die mit ✔ markierten Funde wurden beim Zusammenstellen noch einmal geprüft: am Code, am Bild oder durch einen eigenen Lauf. Alle anderen stehen hier so, wie der Prüfer sie belegt hat.</p>
+<p><strong>Wichtig:</strong> Niemand hat das Spiel auf einem echten Handy geprüft. Angaben zu Tempo und Akku am Handy sind Schätzungen, Siegquoten kommen von Bots oder aus Rechenmodellen.</p>
+<details class="fund"><summary>Fehlersuche: Vorgehen und was nicht geprüft wurde</summary><ul><li>Eigene Skripte in <code>arbeit/wacht_bugs</code>: Zufallsspieler über <code>_gui_input</code> (Tippen, Ziehen, Halten, Zurück, Neuladen), Logik-Läufe mit Speichervergleich vor jeder Welle, gezielte Nachstellungen, Speicherdatei mit fehlenden und falschen Feldern (fehlt ein Pflichtfeld: Lauf weg, kein Absturz).</li><li>Store-Verhalten in einer Kopie mit <code>is_debug_build()</code> = false.</li><li>Viele Läufe hatten künstlich viel Kern und Schrott, um weit zu kommen: keine Aussage zur Balance.</li><li>NICHT geprüft: echtes Handy, echte Release-APK, App-Wechsel unter Android, jede der 30 BIOS und 34 Chips einzeln mit Messwert (Rest nur im Code gelesen), Schaffbarkeit aller Erfolge, englische Texte, Tempo auf dem Gerät.</li></ul></details>
+<details class="fund"><summary>Spieldesign und Balance: Vorgehen und was nicht geprüft wurde</summary><ul><li>Kopie von <code>core/wacht</code> im Arbeitsordner, Zahlen zur Laufzeit änderbar gemacht, sonst gleiche Regeln. Rund 2100 Läufe ohne Fenster.</li><li>Alter Bot in der Kopie: 1 von 12 Siegen, wie bekannt.</li><li><strong>Vorsicht:</strong> Bots sind keine Menschen. „Klug“ kennt die nächsten zwei Wellen und sucht genau; der Laie kauft spät zu wenig ein. Vergleiche zwischen Varianten sind verlässlicher als die Prozentzahlen selbst. Vorschläge ohne „gegengeprüft“ sind geschätzt.</li><li>Nicht geprüft: die 14 freischaltbaren Gebäude, gesperrte BIOS/Chips, Endlos, SHIFTs Verschieben und Versetzen, Zielwahl der Türme, echte Spieler. Der vorausrechnende „Profi“ lief nur 8-mal auf Stufe 0 (8 Siege).</li></ul></details>
+<details class="fund"><summary>Grafik und Stil: Vorgehen und was nicht geprüft wurde</summary><ul><li>Alle Bilder in <code>rev/wacht</code> einzeln angesehen; die sechs Zeichen-Skripte und den Baukasten gelesen, <code>wacht_bildschirm.gd</code> in den betroffenen Teilen.</li><li>Kontraste, Farbabstände (CIE76) und Farbenblindheit (Machado) mit PIL gemessen: <code>arbeit/wacht_grafik/mess.py</code>. Messungen am Bild enthalten Röhreneffekt und Rundung; dp gilt für 1080 px = 411 dp.</li><li>Bildbelege: <code>arbeit/wacht_grafik/belege/</code>.</li><li>NICHT geprüft: echtes Handy, Bewegung und Flackern, „glatter“ Look, Gebäude ab Stufe III, volle Welle auf Karte 2/3, Bosse außer einem, Kampf in 9:16, Spieltexte auf Englisch. Godot nicht gestartet.</li></ul></details>
+<details class="fund"><summary>Bedienung und Texte: Vorgehen und was nicht geprüft wurde</summary><ul><li>Bildschirm-, Lauf-, Wellen- und Datencode sowie die Sprachdateien gelesen, rund 25 Bilder angesehen.</li><li>Eigene Skripte in <code>arbeit/wacht_bedienung/</code>: Zurück-Taste mit Gegenprobe, Laden, Chips, BIOS, Rechenkarte, Tippziele, Textbreiten (de und en).</li><li>„Ring offen“ steht nur noch im Code und in der Sprachdatei; ohne Ringe erscheint es nicht.</li><li>NICHT geprüft: echtes Handy, echte Finger, Farbenblind-Simulation, Endlos, hohe Stufen im Spiel. Der Bot kam nur bis Welle 16. dp gerechnet mit 1080 px = 411 dp.</li></ul></details>
+<details class="fund"><summary>Stil nach außen: Vorgehen und was nicht geprüft wurde</summary><ul><li>Bilder gleich groß gerechnet und nebeneinander verglichen (Start, Einstellungen, Roboterwahl, Archiv, Statistik, Verlauf, Spiel, Auswahlblatt); Farben und Lagen an den Bildern gemessen, Maße im Code gelesen.</li><li><code>addons/</code> beider Repos und die Logos über Prüfsummen verglichen.</li><li>Website und Store-Ordner im lokalen Stand gelesen, Bilder angesehen.</li><li>Pause: B&amp;B hat keinen eigenen Pause-Bildschirm unter den Bildern, daher kein Vergleich. Rangliste und Werkstatt nur über Übersicht und Code.</li><li>NICHT geprüft: Live-Website, echter Play-Store-Eintrag, Handy, englische Außentexte, Vorspann von B&amp;B in Bewegung (nur Code), Store-Video.</li><li>Die Kartenansicht im Store-Bild 4 von B&amp;B ist noch ohne Wege. Das ist richtig, solange die neue Karte nicht veröffentlicht ist; danach neu aufnehmen.</li></ul></details>
+<details class="fund"><summary>Technik und Veröffentlichung: Vorgehen und was nicht geprüft wurde</summary><ul><li>Ohne Fenster mit Godot 4.7.2: Zeichenzeit nach Welle, Wellenschritte bis Welle 80 (Bot, Kern künstlich gefüllt), Speichern, Rätselbau, Laden, Verhalten nach Pause. Die Zeichenzeiten enthalten nur die Rechenarbeit, nicht die Grafikkarte.</li><li>Zeiten entstanden, während andere Prüfungen liefen. Skripte: <code>arbeit/technik/</code>.</li><li>1.5.0 aus Git ausgepackt und Runs mit dem heutigen Stand verglichen.</li><li><strong>Nicht geprüft:</strong> echtes Handy (Bildrate, Akku, Start, Speicher), echte Installation über die alte Version, Angaben in der Play Console, 32-Bit-Geräte (beide Spiele liefern nur 64 Bit).</li></ul></details>
+</main>
+</body></html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bits & Bolts: Review</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:VT323;src:url(/babel/fonts/VT323-Regular.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--bg:#0A0C10;--fl:#12161D;--fl2:#1B212B;--li:#2E3644;--tx:#ECE4D4;--dim:#A8A196;--am:#FFB000;--rot:#FF6B6B;--gr:#5BE37D;--cy:#5CD6FF;--or:#FF9A4D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+h1,h2,h3{font-family:VT323,monospace;font-weight:400;line-height:1.05}
+a{color:var(--cy)}
+.oben{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding:10px max(5vw,16px);font-family:VT323,monospace;font-size:22px}
+.in{max-width:1000px;margin:0 auto}
+.hero{padding:clamp(24px,4vw,48px) max(5vw,16px);border-bottom:1px solid var(--li);background:linear-gradient(#0f1520,#0A0C10)}
+.hero h1{font-size:clamp(44px,7vw,72px);color:var(--am);margin:0}
+.sub{font-family:VT323,monospace;font-size:26px;color:var(--cy);margin:6px 0 14px}
+.hero p{font-size:18px;max-width:70ch}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:20px}
+.kacheln div{background:var(--fl);border:1px solid var(--li);padding:10px 12px}
+.kacheln b{display:block;font:400 38px/1 VT323,monospace;color:var(--tx)}
+.kacheln span{font-size:14px;color:var(--dim)}
+.kacheln .s-kritisch b{color:var(--rot)}.kacheln .s-hoch b{color:var(--or)}.kacheln .s-mittel b{color:var(--am)}.kacheln .s-klein b{color:var(--gr)}
+#doc{padding:10px max(5vw,16px) 60px}
+.inhalt{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.inhalt a{background:var(--fl);border:1px solid var(--li);padding:8px 12px;text-decoration:none;font-size:15px}
+h2{font-size:clamp(34px,4.5vw,44px);color:var(--am);border-top:1px solid var(--li);padding-top:26px;margin:44px 0 12px}
+h3{font-size:28px;color:var(--cy);margin:26px 0 8px}
+.noteh{color:var(--tx);font-size:.75em;margin-left:8px}
+code{background:var(--fl2);padding:1px 5px;font-size:14px;overflow-wrap:anywhere}
+li{margin:5px 0}
+.zuerst{padding-left:0;list-style:none;counter-reset:z}
+.zuerst li{counter-increment:z;background:var(--fl);border:1px solid var(--li);padding:14px 16px 12px 58px;margin:10px 0;position:relative}
+.zuerst li::before{content:counter(z);position:absolute;left:18px;top:8px;font:400 40px/1 VT323,monospace;color:var(--am)}
+.zuerst p{margin:4px 0}
+.ref{font-size:14px;color:var(--dim)}
+.tab{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th{background:var(--fl2);color:var(--am);text-align:left;font-weight:600}
+th,td{border:1px solid var(--li);padding:7px 9px;vertical-align:top}
+.note{font:400 24px/1.2 VT323,monospace;white-space:nowrap}
+.s{display:inline-block;font-size:13px;line-height:1.4;border:1px solid var(--li);color:var(--dim);padding:1px 8px;margin:4px 6px 0 0}
+.s.s-kritisch{color:#0A0C10;background:var(--rot);border-color:var(--rot)}.s.s-hoch{color:var(--or);border-color:var(--or)}
+.s.s-mittel{color:var(--am);border-color:var(--am)}.s.s-klein{color:var(--gr);border-color:var(--gr)}.s.ok{color:var(--gr)}
+.filterbox input{position:absolute;opacity:0}
+.filterbox label{display:inline-block;border:1px solid var(--li);background:var(--fl);padding:10px 16px;margin:0 6px 6px 0;cursor:pointer}
+.filterbox input:checked+label{border-color:var(--tx);background:var(--fl2)}
+.filterbox input:focus-visible+label{outline:2px solid var(--cy)}
+#f-kritisch:checked~.tab tr[class]:not(.z-kritisch),#f-hoch:checked~.tab tr[class]:not(.z-hoch),#f-mittel:checked~.tab tr[class]:not(.z-mittel),#f-klein:checked~.tab tr[class]:not(.z-klein){display:none}
+.fund{background:var(--fl);border:1px solid var(--li);margin:10px 0;padding:0 16px}
+.fund.r-kritisch{border-color:var(--rot)}
+.fund summary{cursor:pointer;padding:12px 0;font-size:17px}
+.fund summary b{color:var(--cy);margin-right:4px}
+.fund[open]{padding-bottom:12px}
+.fund:target{outline:2px solid var(--cy)}
+.feld{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;border-top:1px solid var(--li);padding:8px 0}
+.feld>span{color:var(--dim);font-size:14px;padding-top:2px}
+.feld p{margin:0 0 6px}.feld ul,.feld ol{margin:0 0 6px;padding-left:20px}
+.hin{border-left:3px solid var(--gr);padding:2px 12px;margin:6px 0 10px}
+figure{margin:12px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--li)}
+.fund figure img{max-height:620px}
+figcaption{font-size:14px;color:var(--dim);margin-top:4px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:16px}
+.galerie figure{margin:0}.galerie img{width:100%}
+@media(max-width:640px){.feld{grid-template-columns:1fr}.zuerst li{padding-left:46px}.zuerst li::before{left:12px}}
+</style></head><body>
+<nav class="oben"><a href="../">‹ Alle Konzepte</a><a href="../review-wacht/">Amps & Arcs: WACHT: Review ›</a></nav>
+<header class="hero"><div class="in"><h1>Bits & Bolts</h1><div class="sub">Review · 28.12.2026 · Stand nach 1.5.0, mit Wegen, Modulen und Übertakten</div>
+<p>Bits &amp; Bolts ist ein gutes, stabiles Spiel mit eigenem Gesicht. Das Rätsel, die Tipps und die Roboter tragen es. Vor dem nächsten Update müssen aber zwei ältere Fehler weg, die auch in der Store-Version 1.5.0 stecken: Manche Endgegner-Rätsel frieren das Spiel ein, und ein gelöstes Rätsel kann doppelt zählen.</p>
+<p>Der neue Teil läuft sauber. Die Wahl des Weges ist aber noch keine echte Wahl, weil die besondere Station fast immer die bessere ist.</p>
+<div class="kacheln"><div class="s-kritisch"><b>1</b><span>kritisch</span></div><div class="s-hoch"><b>7</b><span>hoch</span></div><div class="s-mittel"><b>23</b><span>mittel</span></div><div class="s-klein"><b>17</b><span>klein</span></div><div><b>48</b><span>Funde ohne Doppelte</span></div></div></div></header>
+<main id="doc" class="in">
+<nav class="inhalt"><a href="#zuerst">Zuerst beheben</a><a href="#noten">Noten</a><a href="#gut">Was gut ist</a><a href="#entscheiden">Entscheidungen</a><a href="#liste">Alle Funde</a><a href="#b-B">Fehlersuche</a><a href="#b-S">Spieldesign und Balance</a><a href="#b-G">Grafik und Stil</a><a href="#b-T">Bedienung und Texte</a><a href="#b-A">Stil nach außen</a><a href="#b-K">Technik und Veröffentlichung</a><a href="#bilder">Bilder</a><a href="#pruefung">So wurde geprüft</a></nav>
+<h2 id="zuerst">Zuerst beheben</h2><p>In dieser Reihenfolge. Die ersten beiden Punkte betreffen auch Spieler der Store-Version.</p><ol class="zuerst">
+<li><strong>Einfrieren beim Endgegner beheben</strong><p>MIRA darf nicht in einen Spiegel-Sektor. Dazu eine Zeitgrenze beim Rätselbau, und das Spiel soll beim Warten nicht stehen bleiben.</p><span class="ref"><a href="#S1">S1</a> · <a href="#B2">B2</a></span></li>
+<li><strong>Doppeltes Zählen sperren</strong><p>Eine geschaffte Station darf nur einmal zählen. Sonst stimmen Rangliste, Punkte und Freischaltungen nicht.</p><span class="ref"><a href="#B1">B1</a></span></li>
+<li><strong>Löschen richtig absichern</strong><p>„Fortschritt löschen“ und „Run abbrechen“ brauchen ein eigenes Fenster statt zweimal Tippen auf dieselbe Stelle.</p><span class="ref"><a href="#T1">T1</a></span></li>
+<li><strong>Alle Regeln auf der Karte zeigen</strong><p>Bei 37 % der Rätsel-Stationen fehlt eine Regel. Ohne diese Angabe kann man den Weg nicht sinnvoll wählen.</p><span class="ref"><a href="#T2">T2</a></span></li>
+<li><strong>Übertakten ganz sichtbar machen</strong><p>Das neue Ziel für Profis ist abgeschnitten oder gar nicht zu sehen.</p><span class="ref"><a href="#G1">G1</a></span></li>
+<li><strong>Wege und Raten ausbalancieren</strong><p>Das normale Rätsel braucht einen eigenen Lohn. Der zweite Kurzschluss im selben Rätsel sollte mehr kosten.</p><span class="ref"><a href="#S2">S2</a> · <a href="#S3">S3</a></span></li>
+<li><strong>Texte angleichen</strong><p>Stufenbeschreibungen, die zwei „Werkstatt“-Seiten und die Erinnerungen am Speicher.</p><span class="ref"><a href="#T5">T5</a> · <a href="#T4">T4</a> · <a href="#T9">T9</a></span></li>
+<li><strong>Website nachziehen</strong><p>Neues Icon, neue Bilder, 42 Roboter und ein vollständiger Datenschutztext.</p><span class="ref"><a href="#A3">A3</a> · <a href="#K7">K7</a></span></li>
+</ol>
+<h2 id="noten">Noten je Bereich</h2><div class="tab"><table><tr><th>Bereich</th><th>Note</th><th>Kurz</th></tr><tr><td><a href="#b-B">Fehlersuche</a></td><td class="note">7/10</td><td>431 Neustarts mitten im Spiel ohne verlorenen Stand. Ein Rätsel kann doppelt zählen.</td></tr><tr><td><a href="#b-S">Spieldesign und Balance</a></td><td class="note">6/10</td><td>Starker Kern. Wege fast ohne Preis, Raten lohnt sich zu sehr, ein Bauplan friert ein.</td></tr><tr><td><a href="#b-G">Grafik und Stil</a></td><td class="note">7/10</td><td>Eigenständiger Look. Farben bedeuten je Bildschirm etwas anderes.</td></tr><tr><td><a href="#b-T">Bedienung und Texte</a></td><td class="note">7/10</td><td>Gute Einführung. Löschen geht zu leicht, die Karte verschweigt Regeln.</td></tr><tr><td><a href="#b-A">Stil nach außen</a></td><td class="note">8/10</td><td>App und Store stimmig, die Website zeigt einen alten Stand.</td></tr><tr><td><a href="#b-K">Technik und Veröffentlichung</a></td><td class="note">8/10</td><td>Fast bereit. Ladezeit auf hohen Stufen und Datenschutztext sind offen.</td></tr></table></div>
+<h2 id="gut">Was gut ist</h2><ul><li><strong>Die Rätsel sind sauber.</strong> 437 neue Rätsel gebaut: alle nur mit den Tipps lösbar, kein falscher Tipp.</li><li><strong>Der Spielstand hält.</strong> 431 Neustarts mitten im Spiel, kein verlorener Stand. Runs aus 1.5.0 laufen unverändert weiter.</li><li><strong>Tipps erklären das Warum.</strong> Die Einführung führt Schritt für Schritt, und das Spiel geht ganz ohne Ton.</li><li><strong>Eigener Look.</strong> Dunkles Gehäuse, eine Schrift, klare Roboter. 0 und 1 erkennt man auch ohne Farbe.</li><li><strong>Viel Abwechslung.</strong> 98 verschiedene Wegfolgen in 400 Karten, 42 Roboter, ein guter Sammelbogen.</li><li><strong>Übersetzung vollständig.</strong> 1561 Texte auf Deutsch und Englisch, keiner fehlt.</li></ul>
+<h2 id="entscheiden">Das musst du entscheiden</h2><ul><li><strong>Wartung und Punkte</strong> (B3): als Station mitzählen oder den Abzug auf der Karte nennen? Empfehlung: mitzählen.</li><li><strong>Kurzschluss teurer</strong> (S3): ab Stufe 2 der zweite Kurzschluss im selben Rätsel +1 Ladung? Empfehlung: ja, zusammen mit S2.</li><li><strong>Übertakten neu ordnen</strong> (S5): spürbare Schritte nach vorn? Empfehlung: ja, solange es noch nicht im Store ist.</li><li><strong>Welche Spiele gehören zur Familie</strong> (A4)? Website, Store und Vorspann nennen verschiedene.</li></ul>
+<h2 id="liste">Alle Funde</h2><p>Die Kürzel führen zum ausführlichen Eintrag. ✔ = beim Zusammenstellen noch einmal selbst nachgeprüft.</p><div class="filterbox">
+<input type="radio" name="f" id="f-alle" checked><label for="f-alle">alle</label><input type="radio" name="f" id="f-kritisch"><label for="f-kritisch">kritisch</label><input type="radio" name="f" id="f-hoch"><label for="f-hoch">hoch</label><input type="radio" name="f" id="f-mittel"><label for="f-mittel">mittel</label><input type="radio" name="f" id="f-klein"><label for="f-klein">klein</label>
+<div class="tab"><table><tr><th>Nr.</th><th>Schwere</th><th>Fund</th><th>Bereich</th><th>Aufwand</th></tr>
+<tr class="z-kritisch"><td><a href="#S1">S1</a></td><td><span class="s s-kritisch">kritisch</span></td><td>Endgegner mit MIRA friert das Spiel ein ✔</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#B1">B1</a></td><td><span class="s s-hoch">hoch</span></td><td>Ein gelöstes Rätsel kann doppelt zählen, auch für die Rangliste ✔</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#S2">S2</a></td><td><span class="s s-hoch">hoch</span></td><td>Die besondere Station ist fast immer besser</td><td>Spieldesign und Balance</td><td>M</td></tr>
+<tr class="z-hoch"><td><a href="#S3">S3</a></td><td><span class="s s-hoch">hoch</span></td><td>Raten ist billiger als Denken</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#G1">G1</a></td><td><span class="s s-hoch">hoch</span></td><td>Die Übertakten-Zeile ist abgeschnitten ✔ <small>auch <a href="#T3">T3</a></small></td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#T1">T1</a></td><td><span class="s s-hoch">hoch</span></td><td>Ein Doppeltipp löscht den ganzen Fortschritt ✔</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#T2">T2</a></td><td><span class="s s-hoch">hoch</span></td><td>Die Karte verschweigt Regeln ✔</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-hoch"><td><a href="#A3">A3</a></td><td><span class="s s-hoch">hoch</span></td><td>Die Website zeigt altes Icon, alten Look und 22 statt 42 Roboter ✔</td><td>Stil nach außen</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#B2">B2</a></td><td><span class="s s-mittel">mittel</span></td><td>Standbild beim Betreten, wenn das Rätsel noch nicht fertig gebaut ist <small>auch <a href="#K4">K4</a></small></td><td>Fehlersuche</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#B3">B3</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Wartung kostet Punkte, ohne dass es dort steht</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#B4">B4</a></td><td><span class="s s-mittel">mittel</span></td><td>Ein bezahlter Tipp geht beim Antippen eines Moduls verloren</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#S4">S4</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Stufen wachsen ungleich</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#S5">S5</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Hälfte der Übertakten-Schritte merkt man kaum</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#S6">S6</a></td><td><span class="s s-mittel">mittel</span></td><td>Module sind sehr ungleich stark</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#G2">G2</a></td><td><span class="s s-mittel">mittel</span></td><td>Farben haben keine feste Bedeutung</td><td>Grafik und Stil</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#G3">G3</a></td><td><span class="s s-mittel">mittel</span></td><td>Symbole in den Regel-Pillen sind nur halb so groß wie geplant</td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#G4">G4</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Wegkarte ist zu klein und zu blass</td><td>Grafik und Stil</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#G5">G5</a></td><td><span class="s s-mittel">mittel</span></td><td>Pixelgrößen mischen sich</td><td>Grafik und Stil</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#G6">G6</a></td><td><span class="s s-mittel">mittel</span></td><td>Das Raster springt, wenn ein Tipp aufgeht</td><td>Grafik und Stil</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#G8">G8</a></td><td><span class="s s-mittel">mittel</span></td><td>Bei Farbenblindheit fallen Arten und Stufen zusammen</td><td>Grafik und Stil</td><td>S–M</td></tr>
+<tr class="z-mittel"><td><a href="#T4">T4</a></td><td><span class="s s-mittel">mittel</span></td><td>„Roboter“ und „Werkstatt“ öffnen beide eine „Werkstatt“ <small>auch <a href="#G7">G7</a></small></td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#T5">T5</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Stufenbeschreibungen sind veraltet <small>auch <a href="#S8">S8</a></small></td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#T6">T6</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Zurück-Taste tut in vielen Fenstern nichts</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#T7">T7</a></td><td><span class="s s-mittel">mittel</span></td><td>Vom Üben führt der Pfeil an die falsche Stelle</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#T8">T8</a></td><td><span class="s s-mittel">mittel</span></td><td>Mehrere Tippflächen sind zu klein</td><td>Bedienung und Texte</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#T9">T9</a></td><td><span class="s s-mittel">mittel</span></td><td>Texte zu Erinnerungen kennen die Station Speicher nicht</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#A4">A4</a></td><td><span class="s s-mittel">mittel</span></td><td>Drei Fassungen der BABEL-Familie</td><td>Stil nach außen</td><td>M</td></tr>
+<tr class="z-mittel"><td><a href="#A8">A8</a></td><td><span class="s s-mittel">mittel</span></td><td>Gleiche Dinge heißen in beiden Spielen anders</td><td>Stil nach außen</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#K5">K5</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Bildrate wird in Ruhe nicht gesenkt</td><td>Technik und Veröffentlichung</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#K7">K7</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Datenschutzseite nennt nicht alles</td><td>Technik und Veröffentlichung</td><td>S</td></tr>
+<tr class="z-mittel"><td><a href="#K9">K9</a></td><td><span class="s s-mittel">mittel</span></td><td>Die Hauptdatei lädt lange</td><td>Technik und Veröffentlichung</td><td>M</td></tr>
+<tr class="z-klein"><td><a href="#B5">B5</a></td><td><span class="s s-klein">klein</span></td><td>Der Sortierer kann Ladung kosten</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#B6">B6</a></td><td><span class="s s-klein">klein</span></td><td>Die Spürnase zeigt auf gestörte Zellen</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#B7">B7</a></td><td><span class="s s-klein">klein</span></td><td>Übertakten 4 bringt nicht immer ein Ereignis mehr</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#B8">B8</a></td><td><span class="s s-klein">klein</span></td><td>Ein beschädigter Run bleibt hängen, statt sauber zu enden</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#B9">B9</a></td><td><span class="s s-klein">klein</span></td><td>Text zur Überspannung stimmt mit Kühler nicht</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#B10">B10</a></td><td><span class="s s-klein">klein</span></td><td>Kondensator lässt beim Tausch eine Ladung zurück</td><td>Fehlersuche</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#S7">S7</a></td><td><span class="s s-klein">klein</span></td><td>Fünf Roboter hängen in einer langen Freischalt-Kette</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#S9">S9</a></td><td><span class="s s-klein">klein</span></td><td>Endlos misst bei sehr guten Spielern vor allem Ausdauer</td><td>Spieldesign und Balance</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#G9">G9</a></td><td><span class="s s-klein">klein</span></td><td>Der volle Akku von ERROR sieht nach Gefahr aus</td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#G10">G10</a></td><td><span class="s s-klein">klein</span></td><td>Punkte bei den Erinnerungen passen nicht zum Pixelstil</td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#G11">G11</a></td><td><span class="s s-klein">klein</span></td><td>Kleinschrift liegt auf Lichtschlitzen</td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#G12">G12</a></td><td><span class="s s-klein">klein</span></td><td>Kleine Unfertigkeiten</td><td>Grafik und Stil</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#T10">T10</a></td><td><span class="s s-klein">klein</span></td><td>Dinge heißen uneinheitlich</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#T11">T11</a></td><td><span class="s s-klein">klein</span></td><td>Der Endlos-Text widerspricht sich</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#T12">T12</a></td><td><span class="s s-klein">klein</span></td><td>Antippen einer leeren Zelle sagt nichts</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#T13">T13</a></td><td><span class="s s-klein">klein</span></td><td>Reste und Kleinkram in den Texten</td><td>Bedienung und Texte</td><td>S</td></tr>
+<tr class="z-klein"><td><a href="#K10">K10</a></td><td><span class="s s-klein">klein</span></td><td>Die Tests dauern lange</td><td>Technik und Veröffentlichung</td><td>S</td></tr>
+</table></div><p><small>Aufwand: S = klein, M = mittel, L = groß.</small></p></div>
+<h2 id="b-B">Fehlersuche <span class="noteh">7/10</span></h2>
+<p>Der neue Teil vom 27.12. ist technisch stabil: In 24 automatisch gespielten Runs mit 431 Neustarts mittendrin gab es keinen Absturz, keinen verlorenen Stand und kein unlösbares Rätsel. Alle 16 Module tun im Kern, was ihr Text sagt. Der wichtigste Fehler ist älter und steckt auch in 1.5.0: Ein gelöstes Rätsel lässt sich doppelt zählen, auch für die Endlos-Rangliste. Dazu kommen Wartezeiten beim Rätselbau und Punkte, die durch die Wartung sinken.</p>
+<h3>Gut</h3><ul><li><strong>Speichern hält</strong> – 431 Neustarts an zufälligen Stellen (im Rätsel, vor der Gabelung, in der Belohnungs- und Modulwahl, zwischen Sektoren). Raster, Fristen, Notizenzahl und Modulangebot waren danach gleich, Modulplätze und Akku nie über der Grenze. (Akku im Test auf 60 gesetzt, damit die Runs lang genug sind.)</li><li><strong>Alte Spielstände und Endlos unverändert</strong> – 37 Runs mit Regelstand 1 und 2 (Stand 2 auf allen Stufen) und 60 Endlos-Rätsel (Etage 1 bis 190) mit dem Code von 1.5.0 (9af5f20) verglichen: alle gleich. Je ein Run mit Stand 1 und 2 lief mit Neustarts bis zum Sieg durch.</li><li><strong>Rätsel sind sauber</strong> – 437 neue Rätsel gebaut: alle nur mit den Tipps lösbar, kein falscher Tipp, keine Lösung verletzt eine Regel. 410 unabhängig durchgezählt: genau eine Lösung (4 Zählungen zu lang, 23 mit falscher Vorgabe nicht gezählt).</li><li><strong>Karte stimmt</strong> – 1500 Karten: keine Sackgasse, jede Station erreichbar, Werkbank immer 6×6 ohne Ereignis, Störung immer mit Ereignis, Übertakten 3 und 6 wirken wie beschrieben.</li><li><strong>Module mit Zähler</strong> – Nachlader (jedes 2. Rätsel), Prüfspitze (jeder 3. Tipp), Prüfgerät (2 freie Verdachte), Taschenlampe (6 statt 4 Ziffern), Kühler, Notstrom und Doppeltipp einzeln gemessen: richtig.</li></ul><h3>Funde</h3>
+<details class="fund r-hoch" id="B1" open><summary><b>B1</b> Ein gelöstes Rätsel kann doppelt zählen, auch für die Rangliste<br><span class="s s-hoch">hoch</span><span class="s">Bug</span><span class="s">nachgestellt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="feld"><span>Was</span><div><p>Ein gelöstes Rätsel kann durch eine bestimmte schnelle Tippfolge zweimal gezählt werden. (Die genaue Folge steht nur in den internen Notizen, solange die Store-Version betroffen ist.)</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>scenes/main.gd</code> <code>_run_solved</code> prüft nicht, ob die Station schon fertig ist. Nachgestellt am Zwischenrechner 10 von 10, an der Werkbank und im Endlos-Modus je 3 von 3. Speicherbank und Hauptrechner blieben richtig. Der Code ist in 1.5.0 gleich.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Endlos-Rangliste, Punkte, Freischaltungen, Erfolge und die Werkstatt-Lieferung können falsch hoch sein. Aus Versehen passiert es selten.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>In <code>_run_solved</code> abbrechen, wenn die Station schon als geschafft gilt (beim Hauptrechner: wenn der Sektor schon weiter ist), und „Zurück“ sperren, solange das Rätsel fertig ist. Dazu ein Test.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="B2"><summary><b>B2</b> Standbild beim Betreten, wenn das Rätsel noch nicht fertig gebaut ist<br><span class="s s-mittel">mittel</span><span class="s">Technik</span><span class="s">nachgestellt (PC), Verdacht (Handy)</span></summary>
+<div class="feld"><span>Was</span><div><p>Beim Betreten steht das Spiel still, wenn das Rätsel noch nicht fertig gebaut ist. Es wartet im Hauptthread. An einer Gabelung baut nur ein Hintergrund-Thread beide Seiten nacheinander. Außerdem ist ein Rätsel nach dem Herausnehmen aus dem Vorrat weg: Verlassen und Wiederkommen baut dasselbe Rätsel neu.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>core/puzzle_cache.gd</code> <code>wait_for()</code> (<code>wait_to_finish</code>) und <code>take()</code> (löscht). Gemessen auf Stufe 5+10, Betreten 1 s nach der Gabelung: 0,5 bis 4,6 s, Wiederbetreten 0,8 bis 5,2 s. 8×8 bauen: mittlerer Wert rund 1 s, längster 6,8 s. Der PC war durch andere Prüfungen belastet.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Die Anzeige „lädt“ friert ein. Auf einem Handy dauert es vermutlich länger, dann droht die Android-Meldung „App reagiert nicht“.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Mit <code>await</code> je Bild auf den Thread warten statt zu blockieren, auch den Neubau in den Thread legen und das laufende Rätsel im Vorrat behalten. Danach auf dem Pixel messen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="B3"><summary><b>B3</b> Die Wartung kostet Punkte, ohne dass es dort steht<br><span class="s s-mittel">mittel</span><span class="s">Balance</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Wartung kostet Punkte. Sie hat kein Rätsel, die Wertung zählt aber gelöste Rätsel. Auch der Fortschritt im Verlauf rechnet mit der vollen Rätselzahl.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>core/run_logic.gd</code> <code>score_parts()</code> und <code>total_puzzles()</code>. Sieg auf Stufe 5 mit 0/1/2 Wartungen: 9630 / 9095 / 8560 Punkte. Verlust im letzten Sektor: 92 / 85 / 77 % Fortschritt. Jede Karte hat 1 oder 2 Wartungen.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Wer Hilfe nimmt, verliert bis zu 11 % Punkte, und nirgends steht warum. Mit alten Bestmarken ist das nicht direkt vergleichbar.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Entscheiden: Wartung als Station mitzählen oder den Abzug auf der Karte nennen. Den Fortschritt nach Etagen rechnen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="B4"><summary><b>B4</b> Ein bezahlter Tipp geht beim Antippen eines Moduls verloren<br><span class="s s-mittel">mittel</span><span class="s">Bedienung</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Ein bezahlter Tipp geht verloren, wenn man danach ein Modul in der Leiste antippt, um den Text zu lesen. Die nächste Tipp-Taste kostet für denselben Schritt wieder einen Tipp. Dasselbe gilt nach Verlassen und Wiederkommen.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>ui/play_screen.gd</code> <code>module_info()</code> überschreibt <code>_tip</code>, <code>snapshot()</code> speichert ihn nicht. Test: Tipps 3 → 2 (Tipp offen), Modul angetippt, Tipp-Taste: 1.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Ein Tipp ohne Gegenwert, bei 3 Start-Tipps spürbar.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Offenen Tipp merken und nach „OK“ wieder zeigen, im Spielstand den bezahlten Schritt ablegen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="B5"><summary><b>B5</b> Der Sortierer kann Ladung kosten<br><span class="s s-klein">klein</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Der Sortierer kann Ladung kosten. Seine drei Ziffern zählen als drei Züge, dadurch läuft ein Auftrag (DAEMON) ab.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>ui/play_screen.gd</code> <code>_fill_cells()</code> → <code>_place()</code> → <code>_count_move()</code>. Bei höchstens 2 Ziffern Restfrist: 4 von 8 Versuchen mit −1 Ladung. Laut Code zählen auch Stromausfall und Ansteckung mit (nicht einzeln getestet).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Eine Hilfe bestraft, bei 1 Ladung kann der Run enden.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Von Modulen gesetzte Ziffern nicht als Züge zählen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="B6"><summary><b>B6</b> Die Spürnase zeigt auf gestörte Zellen<br><span class="s s-klein">klein</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Spürnase kann auf eine Zelle im Störsignal zeigen, in die man gerade nichts eintragen kann.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>_sure_cell()</code> beachtet <code>_static</code> nicht. 2 von 14 FUZZ-Rätseln direkt beim Start. Die Lupe nutzt dieselbe Funktion, LUNA dieselbe Rechnung (dort nur gelesen).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Das Modul ist verbraucht, der Hinweis nützt nichts.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Solche Zellen überspringen und verdeckte Vorgaben nicht mitrechnen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="B7"><summary><b>B7</b> Übertakten 4 bringt nicht immer ein Ereignis mehr<br><span class="s s-klein">klein</span><span class="s">Bug</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Übertakten 4 verspricht „1 Ereignis mehr in jedem Sektor“, manchmal kommt keins dazu.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>3200 Sektoren verglichen: in 155 (5 %) gleich viele Ereignisse. Vermutliche Ursache: Das Zusatz-Ereignis Nebel wird neben „Einzigartig“ wieder gestrichen (<code>_plan()</code>).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Kaum zu merken.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Nebel in einzigartigen Sektoren gar nicht erst auswählen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="B8"><summary><b>B8</b> Ein beschädigter Run bleibt hängen, statt sauber zu enden<br><span class="s s-klein">klein</span><span class="s">Technik</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Ein beschädigter Run macht das Weiterspielen unmöglich, statt sauber zu enden.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Von Hand verändert: unbekannte Station in <code>panel</code> oder <code>at</code>, fehlende <code>map</code>, <code>run: null</code> oder unbekannte Art der Wahl → Skriptfehler, kein Rätsel und keine Karte. Fehlt <code>settings.lang</code>, bricht <code>load_game()</code> ab (<code>autoload/game.gd:114</code>). Fehlende oder kaputte <code>board</code>-Felder, fehlendes <code>rv</code> und eine Wahl ohne Art werden dagegen gut aufgefangen.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Im normalen Spiel nicht aufgetreten. Nach einem künftigen Umbau der Karte könnte ein Run hängen.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Beim Laden kurz prüfen, einen unlesbaren Run beenden und das sagen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="B9"><summary><b>B9</b> Text zur Überspannung stimmt mit Kühler nicht<br><span class="s s-klein">klein</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Mit dem Kühler sagt das Ereignis weiter „Ein Kurzschluss kostet 2 Ladungen statt 1“, abgezogen wird 1.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>i18n/de.json:335</code>, gemessen 5 → 4.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Wirkt, als täte das Modul nichts.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Eigene Kurzzeile mit Kühler.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="B10"><summary><b>B10</b> Kondensator lässt beim Tausch eine Ladung zurück<br><span class="s s-klein">klein</span><span class="s">Balance</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Der Kondensator lässt beim Tausch seine Ladung zurück: 2/5 → einbauen 3/6 → ausbauen 3/5.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>core/modules.gd</code> <code>take()</code>/<code>drop()</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Kleiner Vorteil von 1 Ladung je Tausch.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>So lassen oder beim Ausbau 1 Ladung abziehen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<h2 id="b-S">Spieldesign und Balance <span class="noteh">6/10</span></h2>
+<p>Das Rätsel, die Ereignisse und der Sammelteil tragen über viele Runs. Der neue Run-Teil (Wege, Module) sieht nach Entscheidungen aus, hat aber kaum welche: Die besondere Station ist fast immer besser, und man kann immer alle sechs nehmen. Dazu kommt ein schwerer Fehler: Manche Hauptrechner-Sektoren von MIRA lassen das Spiel minutenlang einfrieren.</p>
+<h3>Gut</h3><ul><li><strong>Viel Abwechslung zwischen Runs</strong> – 98 verschiedene Stationsfolgen in 400 Karten ab Stufe 1 (Stufe 0: 21).</li><li><strong>Kaum tote Angebote</strong> – nur 0–6 % der angebotenen Module sind im Rest der Karte nutzlos.</li><li><strong>Schwerer wird es ohne Uhr</strong> – Stufe 0→5 verdoppelt die Last je Rätsel (40 → 81) und bringt mehr Vorausdenken (8 → 36 Schritte je Run).</li><li><strong>Guter Sammelbogen</strong> – gewinnt man die Hälfte der Runs, sind nach 10 Runs etwa 10–22 Roboter frei, alle 37 und alle Erinnerungen nach 71–126 Runs (Simulation). Am Run-Ende steht ein nächstes Ziel.</li><li><strong>Punkte ohne Farm-Trick</strong> – es zählt die Bestmarke je Roboter, der Stufenfaktor belohnt Schweres. Ein Umweg über die Wartung kostet Punkte (Stufe 5: 9000 → 8500).</li></ul><h3>Funde</h3>
+<details class="fund r-kritisch" id="S1" open><summary><b>S1</b> Endgegner mit MIRA friert das Spiel ein<br><span class="s s-kritisch">kritisch</span><span class="s">Bug</span><span class="s">nachgestellt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="hin"><p><strong>Nachgemessen:</strong> Beide genannten Fälle hängen auch in der Store-Version 1.5.0 gleich lang (55 und 154 Sekunden am PC). Eine zweite Stichprobe mit je 12 betroffenen Runs auf Stufe 3 und 5: 23 von 24 brauchten über 5 Sekunden, 15 von 24 waren nach 45 Sekunden noch nicht fertig. Die Läufe liefen gleichzeitig, einzeln wären sie etwas schneller.</p></div>
+<div class="feld"><span>Was</span><div><p>Kommt MIRA in Sektor 2 oder 4 des Hauptrechners (ab Stufe 3), treffen „Spiegel“, „Einzigartig“ und MIRAs Klammer zusammen. Liegen die zwei Linien nicht genau gegenüber, gibt es kein solches Raster: Spiegel und Klammer erzwingen zwei gleiche Zeilen, Einzigartig verbietet sie. Der Generator sucht trotzdem bis zu 200-mal und das je Bauversuch neu.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>core/generator.gd:163</code>, <code>core/run_logic.gd</code> <code>BOSS_RULES</code>/<code>_plan</code>/<code>_build</code>. Am PC: Seed 100018 Stufe 5, Sektor 4: <strong>156 s</strong>; Seed 100021 Stufe 3, Sektor 2: 54 s (andere Agenten liefen mit). Sind alle Roboter frei, betrifft es <strong>5,2 % der Runs auf Stufe 4 und 5, 5,0 % auf Stufe 3</strong> (je 3000 Seeds), bei weniger freien Robotern mehr. Die Regeln und der Generator sind in 1.5.0 schon gleich, der Fehler ist also im Store.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Oft baut der Hintergrund schon während des Sektors davor. Reicht das nicht, wartet <code>_start_run_puzzle</code> (<code>scenes/main.gd:3112</code>) im Hauptthread: Das Bild steht, Android kann „App reagiert nicht“ melden. Nach einem Neustart beginnt derselbe Bau von vorn. Am Handy nicht gemessen.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>MIRA nie in einen Spiegel-Sektor setzen, sondern in Sektor 1 oder 3 tauschen. „Einzigartig“ nur wegzulassen reicht nicht ganz: Bei 8×8 fand auch dann eine Lage (Zeile 1 und 7) in drei Versuchen keine Lösung. Dazu eine Zeitgrenze im Generator und ein Test, der alle Roboter × Spiegel-Sektoren baut.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-hoch" id="S2" open><summary><b>S2</b> Die besondere Station ist fast immer besser<br><span class="s s-hoch">hoch</span><span class="s">Balance</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die besondere Station gewinnt fast immer gegen das normale Rätsel.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Text im Spiel: „Rätsel: ohne Besonderheit, ohne Lohn“ (<code>node_p_d</code>). Gemessen, besondere Station gegen Rätsel derselben Etage:</p>
+<div class="tab"><table><tr><th>Station</th><th>Last Stufe 2</th><th>Last Stufe 5</th><th>Ereignisse Stufe 5</th><th>Lohn</th></tr><tr><td>Werkbank</td><td>35 statt 40</td><td><strong>38 statt 59</strong></td><td>0 statt 0,5</td><td>Modul</td></tr><tr><td>Wartung</td><td>0 statt 47</td><td>0 statt 68</td><td>0 statt 0,9</td><td>+2/+3 Ladung oder Tipp</td></tr><tr><td>Speicher</td><td>46 statt 46</td><td>73 statt 69</td><td>0,8 statt 0,7</td><td>Erinnerung oder Tipp</td></tr><tr><td>Störung</td><td>48 statt 48</td><td>76 statt 74</td><td>1,1 statt 0,55</td><td>Modul oder Tipp</td></tr></table></div>
+<p>Nur die Störung hat ein Risiko, und ab Übertakten 6 fällt auch das weg (1,09 gegen 1,09 Ereignisse). In 3200 von 3200 Karten führt ein Weg durch <strong>alle sechs</strong> besonderen Stationen; die Verbindungslinien zwingen also nie zu einem Verzicht.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Nach wenigen Runs tippt man immer die besondere Seite an. Im Modell steigt die Siegquote dadurch auf Stufe 3 von 55 auf 91 %, auf Stufe 5 von 14 auf 55 % (Profil „Geübt“).</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>(1) Rätsel an Gabelungen bekommt Lohn: ohne Kurzschluss +1 Ladung, bei vollem Akku +1 Tipp. Das hebt den geraden Weg im Modell auf Stufe 3 von 54 auf 76 %. (2) Werkbank ab Stufe 3 mit normaler Denkstufe. (3) Störung bringt ab Stufe 3 zwei Ereignisse, dafür Modul <strong>und</strong> Tipp. (4) Linien so legen, dass höchstens vier von sechs besonderen Stationen erreichbar sind.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-hoch" id="S3" open><summary><b>S3</b> Raten ist billiger als Denken<br><span class="s s-hoch">hoch</span><span class="s">Balance</span><span class="s">belegt (Quote: Modell)</span></summary>
+<div class="feld"><span>Was</span><div><p>Raten ist billiger als Denken. Bei nur 0 und 1 verrät jeder Kurzschluss die richtige Ziffer, auch wenn sie ab Stufe 2 nicht mehr als Notiz erscheint. Ein Rateversuch kostet im Schnitt eine halbe Ladung, ein Tipp immer einen ganzen Tipp.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>play_screen.gd:1155 ff.</code>. Wer alle einfachen Schritte richtig macht und bei jedem Durchdenken-Schritt erst Tipps nutzt und dann rät, gewinnt mit besonderen Wegen <strong>99 % auf Stufe 1, 86 % auf Stufe 2, 65 % auf Stufe 3</strong>, 17 % auf Stufe 5. Endlos: im Mittel 42 Etagen.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Das Vorausdenken lässt sich bis Stufe 3 überspringen.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Ab Stufe 2 kostet der zweite und jeder weitere Kurzschluss im selben Rätsel 1 mehr. Das wirkt, aber mäßig: Rater auf Stufe 2 von 86 auf 73 %, Geübte auf Stufe 3 von 91 auf 85 %. Mit F2 zusammen angehen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="S4"><summary><b>S4</b> Die Stufen wachsen ungleich<br><span class="s s-mittel">mittel</span><span class="s">Balance</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Stufen wachsen ungleich.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Last je Rätsel, Stufe 0–5: 40,0 · 43,7 · 50,5 · 56,1 · <strong>74,6</strong> · 81,0. Also +9, +16, +11, <strong>+33</strong>, +9 %. Vorausdenken je Run: 8 · 9 · <strong>21</strong> · 27 · 31 · 36.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Sprünge bei 1→2 (Denken) und 3→4 (Zellen), danach ein Plateau.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Stufe 1: ab Etage 4 ohne den Denk-Nachlass. Stufe 4: erste 8×8-Etage erst Etage 8, erster Sektor 6×6. Stufe 5 bleibt.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="S5"><summary><b>S5</b> Die Hälfte der Übertakten-Schritte merkt man kaum<br><span class="s s-mittel">mittel</span><span class="s">Balance</span><span class="s">belegt (Quote: Modell)</span></summary>
+<div class="feld"><span>Was</span><div><p>Von zehn Übertakten-Schritten merkt man etwa die Hälfte kaum.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Siegquote „Geübt“ Schritt 0–10: 56 · 52 · 49 · 47 · <strong>22</strong> · 16 · 15 · <strong>7</strong> · 3 · 2 · 1 %. „Könner“: 98 · 98 · 98 · 98 · 93 · 91 · 90 · <strong>80</strong> · 71 · 65 · 58 %. Schritt 1, 2, 3 und 6 ändern höchstens 4 Punkte. Schritt 6 umgeht man über Werkbank und Wartung.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Drei Schritte passiert wenig, dann kommt eine Wand.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Reihenfolge ändern: 5 (zwei Plätze) auf 1, 8 (4 Ladungen) auf 3, 4 später auf 6. Schritt 6 soll auch für die Werkbank gelten.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="S6"><summary><b>S6</b> Module sind sehr ungleich stark<br><span class="s s-mittel">mittel</span><span class="s">Balance</span><span class="s">Modell</span></summary>
+<div class="feld"><span>Was</span><div><p>Module sind sehr ungleich stark.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Plus an Siegquote mit genau einem Modul ab Start (Stufe 3, „Geübt“, ohne 46 %): Kühler +23, Notstrom +22, Kondensator +15, Lupe +13, Spürnase +12, Sicherung +12 … Prüfgerät +3, Echo +3, Sortierer +2, Doppeltipp +2, Antenne +1. Man bekommt auf besonderen Wegen im Mittel 3,3–3,9 Module bei 3 Plätzen, geraden Weges 0,9–1,8.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Nach wenigen Runs nimmt man immer dieselben. Lupe und Spürnase sind sich sehr ähnlich.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Antenne: Sicht +2. Echo: zwei Notizen. Sortierer: ganze Zeile. Doppeltipp: die nächsten zwei Tipps. Kühler: nur der erste Kurzschluss je Rätsel. Auf der Karte vor der Wahl zeigen, wie viele passende Ereignisse noch kommen („noch 2× Nebel“).</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="S7"><summary><b>S7</b> Fünf Roboter hängen in einer langen Freischalt-Kette<br><span class="s s-klein">klein</span><span class="s">Balance</span><span class="s">Simulation</span></summary>
+<div class="feld"><span>Was</span><div><p>Fünf Roboter hängen in einer langen Kette: HEXA → CHROMA → PIXA → SWAP → CLUMP.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Bei 50 % Siegen und zufälliger Roboterwahl kommen sie im Mittel nach 9, 61, 73, 81 und 91 Runs; alle anderen bis Run 41. Wer gezielt HEXA spielt, ist vermutlich schneller.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>CHROMA 8 statt 15, PIXA, SWAP und CLUMP je 5 statt 10.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="S8"><summary><b>S8</b> Veraltete Stufentexte, Übertakten fehlt als nächstes Ziel<br><span class="s s-klein">klein</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<p class="hin">Derselbe Punkt wie <a href="#T5">T5</a>, von einem zweiten Prüfer gefunden.</p>
+<div class="feld"><span>Was</span><div><p>Die Stufentexte sind veraltet.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>level_fx_4</code> sagt „8x8 ab Etage 8“, gebaut wird ab Etage 7 (<code>BIG_FLOOR_V2</code>). Bei Stufe 3 fehlt das 8×8 auf Etage 7, bei Stufe 1 fehlen die Endgegner-Regeln. <code>goal_memories</code> nennt nur den Hauptrechner, nicht den Speicher. Übertakten taucht als „Nächstes Ziel“ erst auf, wenn alle Roboter, Meisterlacke und Erinnerungen da sind (<code>main.gd:1884–1908</code>).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>falsche Erwartung, Profis übersehen ihr Ziel.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Texte anpassen, Übertakten direkt nach dem ersten Sieg auf Stufe 5 nennen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="S9"><summary><b>S9</b> Endlos misst bei sehr guten Spielern vor allem Ausdauer<br><span class="s s-klein">klein</span><span class="s">Idee</span><span class="s">Modell</span></summary>
+<div class="feld"><span>Was</span><div><p>Endlos misst bei sehr guten Spielern vor allem Ausdauer.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Etagen im Mittel: Einsteiger 9, Geübt 35, Könner 68, Meister 186.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Überstufen ab Etage 101 alle 10 statt 20 Etagen. Das ändert die Vergleichbarkeit der Rangliste.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<h2 id="b-G">Grafik und Stil <span class="noteh">7/10</span></h2>
+<p>Der Look „Lichtkasten“ ist eigenständig und hält auf fast allen Bildschirmen: dunkles Gehäuse, eine Schrift, eine Sorte Rahmen, gute Roboter. Schwach sind drei Dinge: die neue Übertakten-Zeile ist abgeschnitten, Farben bedeuten je Bildschirm etwas anderes, und die eigene Regel „1 Pixel = 4 Bildpunkte“ gilt bei kleinen Bildern nicht. Karte und Modulfenster passen vom Stil her, die Karte ist aber sehr klein gesetzt.</p>
+<p>Größenangaben „px“ meinen die Spielbreite 1080. Die Bilder sind halb so groß.</p>
+<h3>Gut</h3><ul><li><strong>Roboter</strong> – klare Formen, ein Lichtrand, sofort zu unterscheiden, auch in Grau (<code>11_archiv_bots</code>, <code>12_neuer_run</code>).</li><li><strong>Raster gut lesbar, auch ohne Farbe</strong> – 1 = volle helle Scheibe mit Ziffer, 0 = Ring mit Ziffer, leer = dunkel. Die 0 hat Kontrast 12,2:1 (<code>20_raetsel_BYTE</code>).</li><li><strong>Texte zum Lesen sind kräftig</strong> – Tipptext gemessen 11,9:1, normale Tastenschrift 12,8:1, Amber 8,8:1 (aus den Farbwerten).</li><li><strong>Jeder Roboter färbt sein Rätsel</strong> – LEDs, Akku und Hintergrundmotiv ändern sich, der Aufbau bleibt. ERROR bekommt gelbe LEDs, damit Rot nicht wie ein Fehler aussieht (<code>style.gd</code>, <code>LED_OVERRIDE</code>).</li><li><strong>Modulfenster</strong> (<code>16_modulwahl</code>) – Symbol, Name, Wirkung in ruhigen Karten, passt genau zum Rest. Die Modul-Symbole haben dieselben Tonstufen und Umrisse wie die Regel-Symbole.</li></ul><h3>Funde</h3>
+<details class="fund r-hoch" id="G1" open><summary><b>G1</b> Die Übertakten-Zeile ist abgeschnitten<br><span class="s s-hoch">hoch</span><span class="s">Grafik</span><span class="s">belegt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="hin"><p><strong>Dazu:</strong> Die Zeile wurde am 27.12. schon einmal verkürzt. Sobald der Roboter eine Bestmarke hat, kommt aber eine Zeile dazu und schiebt sie wieder unter den Rand.</p></div>
+<div class="feld"><span>Was</span><div><p>Bei Stufe 5 sind die Tasten – und + der Übertakten-Zeile unten abgeschnitten. Die Zeile darunter, die sagt, was der Schritt bringt, ist gar nicht zu sehen.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>13_neuer_run_uebertakten</code> und englisch ebenso; sichtbar sind 45 von 66 Bildpunkten Tastenhöhe (68 %). Ausschnitt <code>b1_uebertakten_abgeschnitten.png</code>. Ursache: Alles über dem Startknopf liegt in einem Scrollfeld (<code>main.gd:1961</code>, <code>_oc_row</code> <code>main.gd:2263</code>). Das passiert schon auf dem hohen Format 1080×2340.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Die Neuheit sieht kaputt aus, und man stellt etwas ein, ohne die Wirkung zu lesen.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Bei Stufe 5 „Zuhause“ und „Keine Zusatzregel“ weglassen oder die Robotergalerie eine Reihe kürzer machen, damit Zeile und Wirkung ganz passen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+<figure><a href="bilder/b1_uebertakten_abgeschnitten.webp"><img loading="lazy" src="bilder/b1_uebertakten_abgeschnitten.webp" alt="Die Tasten − und + sind unten abgeschnitten, die Erklärung fehlt."></a><figcaption>Die Tasten − und + sind unten abgeschnitten, die Erklärung fehlt.</figcaption></figure></details>
+<details class="fund r-mittel" id="G2"><summary><b>G2</b> Farben haben keine feste Bedeutung<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Farben haben keine feste Bedeutung.</p></div></div>
+<div class="feld"><span>Beleg</span><div><ul><li>Rot = Üben (Startseite), Ereignis, Stufe 4, Fehler, Zwischenrechner auf der Karte.</li><li>Amber = Auswahl, Regel, Modul, Stufe 5, Verlauf-Taste.</li><li>Cyan = Archiv-Taste, Hinweis, Stufe 2, Werkbank.</li><li>Ein Modul ist auf der Karte cyan (<code>run_map.gd</code>, <code>_color</code> „b“), im Fenster und im Archiv amber.</li><li>In der Roboterwahl trägt eine Kachel zwei Farben zugleich: Rahmen = höchste geschaffte Stufe, Leiste = Art. OKTA hat einen roten Rahmen (Stufe 4) und eine blaue Leiste (Hinweis), direkt unter dem roten Filter „Ereignis“. Eine Erklärung des Rahmens steht nicht da. Beim gewählten Roboter verschwindet die Stufenfarbe (<code>b3_roboterkacheln.png</code>, <code>robot_gallery.gd</code>, <code>_panel</code>).</li></ul></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Man liest OKTA als Ereignis-Roboter; Farben helfen nicht beim Lernen.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Farbe nur für die Art. Die geschaffte Stufe als kleine Zahl auf die Kachel (die Zahl „+5“ gibt es dort schon). Module überall amber. Auf der Startseite die sechs Nebentasten in einer ruhigen Farbe, nur „Run starten“ grün.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+<figure><a href="bilder/b3_roboterkacheln.webp"><img loading="lazy" src="bilder/b3_roboterkacheln.webp" alt="Rahmen und Leiste nutzen dieselben Farben für zwei verschiedene Dinge."></a><figcaption>Rahmen und Leiste nutzen dieselben Farben für zwei verschiedene Dinge.</figcaption></figure></details>
+<details class="fund r-mittel" id="G3"><summary><b>G3</b> Symbole in den Regel-Pillen sind nur halb so groß wie geplant<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Symbole in den Regel-Pillen über dem Raster sind nur halb so groß wie geplant.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>rule_box.gd</code>, <code>_add</code>: Der Kommentar verspricht 48 px, aber <code>icon_max_width</code> verkleinert nur, und die Textur hat 24 px. Gemessen in <code>22_endgegner</code>: „Zeichen“ 12×11, „Überspannung“ 6×10, „Funkstille“ 8×7 Bildpunkte (mal 2 = px). „Funkstille“ ist nur ein dunkler Fleck, der größte Teil des Symbols ist Umrissfarbe. Ausschnitt <code>b4_symbole_punkte_akku.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Das Symbol aus Archiv und Karte ist im Rätsel nicht wiederzuerkennen, gerade beim Endgegner.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Textur vorher ganzzahlig auf 48 px vergrößern. „Funkstille“ heller zeichnen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+<figure><a href="bilder/b4_symbole_punkte_akku.webp"><img loading="lazy" src="bilder/b4_symbole_punkte_akku.webp" alt="Oben die zu kleinen Symbole, darunter Erinnerungs-Punkte und ERRORs Akku."></a><figcaption>Oben die zu kleinen Symbole, darunter Erinnerungs-Punkte und ERRORs Akku.</figcaption></figure></details>
+<details class="fund r-mittel" id="G4"><summary><b>G4</b> Die Wegkarte ist zu klein und zu blass<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Wegkarte ist zu klein und zu blass gesetzt, und beide Zeilenarten wirken wie zwei Entwürfe.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Stationsnamen an Gabelungen 34 px, in ganzen Zeilen 56 px (<code>run_map.gd</code>, <code>_row</code>). „Rätsel“ ist dort samt Punkten 20 px hoch, auf einem 68 mm breiten Bildschirm rund 1,3 mm. Kontrast der kommenden Stationen: Name 4,7:1, „6x6“ nur 3,9:1. Üblich sind mindestens 4,5. Ausschnitt <code>b2_karte_pixel_linien.png</code>. Dazu bricht die Kopfzeile um und lässt am Ende ein „·“ stehen (<code>14_karte_gabelung</code>).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Die Karte ist zum Planen da, aber genau die kommenden Etagen sind am schlechtesten lesbar.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Gabelungen auf 44 px, Text kommender Stationen heller, die Karte lieber scrollen lassen. Die Gegend aus der Kopfzeile streichen, sie steht schon als Überschrift in der Karte.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+<figure><a href="bilder/b2_karte_pixel_linien.webp"><img loading="lazy" src="bilder/b2_karte_pixel_linien.webp" alt="Karte vergrößert: kleine, blasse Schrift bei den kommenden Stationen."></a><figcaption>Karte vergrößert: kleine, blasse Schrift bei den kommenden Stationen.</figcaption></figure></details>
+<details class="fund r-mittel" id="G5"><summary><b>G5</b> Pixelgrößen mischen sich<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Pixelgrößen mischen sich, teils mit krummen Faktoren.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Regel 1 in <code>addons/babel_look/README.md</code>: 4 Bildpunkte, nur ganzzahlig. Tatsächlich:</p>
+<div class="tab"><table><tr><th>Stelle</th><th>Bildpunkte je Pixel</th></tr><tr><td>Karten-Symbol ganze Zeile / Gabelung</td><td>3 / 2</td></tr><tr><td>Kleine Roboter auf der Karte (40×48 in 32×38)</td><td>0,79</td></tr><tr><td>Modul im Rätsel (24 in 52)</td><td>2,17</td></tr><tr><td>Symbol bei „Neu!“ (24 in 64)</td><td>2,67</td></tr><tr><td>Roboter Galerie / Archiv</td><td>3 / 2</td></tr></table></div>
+<p>Bei 0,79 fällt etwa jede fünfte Pixelreihe weg: MIRAs Augen werden ungleich breit und Umrisse reißen auf (nachgerechnet, <code>b6_roboter_40_auf_32.png</code>).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Kleine Bilder wirken unsauber neben den scharfen großen.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Karten-Roboter als eigener kleiner Kopf in ganzer Größe oder 40×48, Module auf 48 px, „Neu!“ auf 72 px.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+<figure><a href="bilder/b6_roboter_40_auf_32.webp"><img loading="lazy" src="bilder/b6_roboter_40_auf_32.webp" alt="MIRA in voller Größe (links) und verkleinert auf 0,79 (rechts, nachgerechnet)."></a><figcaption>MIRA in voller Größe (links) und verkleinert auf 0,79 (rechts, nachgerechnet).</figcaption></figure></details>
+<details class="fund r-mittel" id="G6"><summary><b>G6</b> Das Raster springt, wenn ein Tipp aufgeht<br><span class="s s-mittel">mittel</span><span class="s">Bedienung</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Das Raster springt, wenn ein Tipp aufgeht.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Oberkante bei GATE 276 → 228 (<code>20_raetsel_GATE</code> / <code>21_tipp_GATE</code>), also 96 px, über die Hälfte eines Rasterschritts. Bei BYTE 243 → 228.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Das Auge verliert die Stelle, und ein schneller Finger kann die Nachbarzelle treffen (Letzteres Verdacht).</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Rasterplatz fest halten und die Blase in den freien Raum darunter legen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="G7"><summary><b>G7</b> Zwei Seiten heißen „Werkstatt“<br><span class="s s-mittel">mittel</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<p class="hin">Derselbe Punkt wie <a href="#T4">T4</a>, von einem zweiten Prüfer gefunden.</p>
+<div class="feld"><span>Was</span><div><p>Zwei Seiten heißen „Werkstatt“. Die Taste „Roboter“ öffnet „Werkstatt“ (Lacke), die Taste „Werkstatt“ öffnet auch „Werkstatt“ (Rohstoffe).</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>08_babel_werkstatt</code>, <code>09_roboter_lacke</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Man weiß nicht, wo man ist.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Die Lackseite „Roboter“ nennen, wie die Taste.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="G8"><summary><b>G8</b> Bei Farbenblindheit fallen Arten und Stufen zusammen<br><span class="s s-mittel">mittel</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Bei Farbenblindheit fallen Arten und Stufen zusammen.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Berechnete Farbabstände (Lab, 100 = groß): Ereignis/Fähigkeit 21 statt über 100 (Grünschwäche), Regel/Fähigkeit 23 (Rotschwäche). Die Leiste unter dem Roboter trägt kein Zeichen, der Stufenrahmen auch nicht (<code>b3_roboterkacheln.png</code>). Auf der Karte unterscheidet sich „geschafft“ nur durch Farbe und Helligkeit.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Die Art ist nur über die Filtertasten mit Wort zu erkennen, das ist ein Umweg.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Vier Formen statt gleicher Leisten (z. B. Strich, zwei Striche, Zacken, Punkte), auf der Karte ein Haken.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S–M</p></div></div>
+</details>
+<details class="fund r-klein" id="G9"><summary><b>G9</b> Der volle Akku von ERROR sieht nach Gefahr aus<br><span class="s s-klein">klein</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>ERRORs voller Akku ist knallrot und sieht nach Gefahr aus.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>20_raetsel_ERROR</code>, <code>b4_symbole_punkte_akku.png</code>; <code>run_hud.gd</code>, <code>_draw_akku</code> nimmt <code>ROBOT_COLORS</code> statt <code>led_color</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Voll wirkt wie fast leer.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p><code>Style.led_color(_run.bot)</code> nehmen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="G10"><summary><b>G10</b> Punkte bei den Erinnerungen passen nicht zum Pixelstil<br><span class="s s-klein">klein</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Bei den Erinnerungen sind gefundene Punkte kleiner als leere und glatt statt pixelig.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Voll 12, leer 20 Bildpunkte breit (<code>b4_symbole_punkte_akku.png</code>). <code>●</code>, <code>○</code> und auch <code>∞</code> fehlen in VT323 (in der Schriftdatei geprüft), es springt eine Ersatzschrift ein. Auf anderen Handys kann das anders aussehen (Verdacht).</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Kleine LEDs wie im Raster zeichnen, <code>∞</code> als Pixelbild.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="G11"><summary><b>G11</b> Kleinschrift liegt auf Lichtschlitzen<br><span class="s s-klein">klein</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Kleinschrift liegt auf Lichtschlitzen und Lichtstrahl, gesperrte Tasten sind blass.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Kopfzeile sonst 6,2:1, über dem Schlitz 3,6:1 (<code>b5_reiter_und_kopfzeile.png</code>, „hast“). Erklärtexte im Strahl 4,4–4,5:1 (<code>04</code>, <code>08</code>). „Wähle deinen Weg“ 3,2:1, obwohl das eine Anweisung ist.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Schlitze weiter rechts beginnen lassen; die Anweisung in normaler Schriftfarbe zeigen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+<figure><a href="bilder/b5_reiter_und_kopfzeile.webp"><img loading="lazy" src="bilder/b5_reiter_und_kopfzeile.webp" alt="„hast“ liegt auf den Lichtschlitzen."></a><figcaption>„hast“ liegt auf den Lichtschlitzen.</figcaption></figure></details>
+<details class="fund r-klein" id="G12"><summary><b>G12</b> Kleine Unfertigkeiten<br><span class="s s-klein">klein</span><span class="s">Grafik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Kleine Unfertigkeiten.</p>
+<ul><li>Archiv-Reiter: fünf graue Symbole, dazu ein farbiger Roboter und eine Plakette mit eigenem Rahmen im Rahmen (<code>b5_reiter_und_kopfzeile.png</code>).</li><li>Die Rohstoffseite ist eine reine Wortliste ohne Bilder, die unteren 46 % sind leer (<code>08_babel_werkstatt</code>).</li><li>Das Abzeichen „+1“ liegt auf der Antenne von GATE (<code>b3_roboterkacheln.png</code>).</li><li>Zwei Regeln heißen „Spiegel“ (<code>11_archiv_rules</code>).</li><li>Schräge Kartenlinien sind glatt gezogen, alles andere hat Pixeltreppen (<code>b2_karte_pixel_linien.png</code>).</li><li>Englisch heißt eine Station „Memory › Memory“ (<code>bnb_en/14_karte_gabelung</code>).</li></ul></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Zuerst Rohstoff-Symbole und einheitliche Reiter.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S je Punkt</p></div></div>
+</details>
+<h2 id="b-T">Bedienung und Texte <span class="noteh">7/10</span></h2>
+<p>Das Rätsel selbst bedient sich gut, die Einführung und die Tipps erklären verständlich. Schwächer sind die neuen Teile rund um Karte und Übertakten: Die Karte verschweigt Regeln, das Übertakten liegt unter dem Bildrand, mehrere Texte stammen noch von vor dem Umbau. Zweimal Tippen auf dieselbe Taste löscht den ganzen Fortschritt.</p>
+<h3>Gut</h3><ul><li><strong>Übersetzung vollständig</strong> – 1561 Schlüssel in de und en, keiner fehlt, keiner doppelt oder leer, alle Platzhalter gleich (Prüfskript <code>keys.py</code>).</li><li><strong>Einführung</strong> – BYTE erklärt Schritt für Schritt und nimmt nur den erklärten Zug an (<code>play_screen.gd</code>, <code>_guide_ok</code>). Vor dem ersten Run erklärt ein Fenster Etagen, Kurzschluss, Akku und Tipps (<code>run_explain</code>). Neue Regeln werden vor dem Rätsel vorgestellt.</li><li><strong>Tipps begründen</strong> – nicht nur die Ziffer, sondern warum (Bild 21_tipp_GATE). Ein offener Tipp kostet beim zweiten Antippen nichts.</li><li><strong>Ohne Ton spielbar</strong> – Kurzschluss, Auftrag, Ansteckung und Stromausfall haben Text und sichtbare Effekte, 0 und 1 stehen als Ziffer in der LED.</li><li><strong>Große Haupttasten</strong> – 132 Einheiten = 50 dp, kleinste übliche Schrift 44 = 17 dp. Belohnungen zeigen den Stand danach („dann 6“).</li><li><strong>Lange Fenster</strong> rollen, ihre Tasten bleiben auch bei 9:16 im Bild (<code>_overlay_fit</code>).</li></ul><h3>Funde</h3>
+<details class="fund r-hoch" id="T1" open><summary><b>T1</b> Ein Doppeltipp löscht den ganzen Fortschritt<br><span class="s s-hoch">hoch</span><span class="s">Bedienung</span><span class="s">nachgestellt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="feld"><span>Was</span><div><p>„Fortschritt löschen“ und „Run abbrechen“ fragen nur, indem die Taste ihren Text wechselt. Ein Doppeltipp auf dieselbe Stelle genügt. Die Frage geht auch nicht von selbst weg.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>main.gd:1456–1461</code>, <code>show_run</code>. Skript: zwei Tipps direkt nacheinander, danach 0 Roboter frei und keine Stufe mehr. „Wirklich abbrechen?“ steht nach 2,5 s noch da, die Taste liegt nur 24 Einheiten (9 dp) unter „Betreten“.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Mit dicken Fingern ist der Run weg, im schlimmsten Fall der ganze Spielstand, ohne Rückweg.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Eigenes Fenster, bei dem „Behalten“ und „Löschen“ an anderer Stelle liegen als die erste Taste. Für den Abbruch mindestens Rücksprung nach 3 s und mehr Abstand.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-hoch" id="T2" open><summary><b>T2</b> Die Karte verschweigt Regeln<br><span class="s s-hoch">hoch</span><span class="s">Bug</span><span class="s">nachgestellt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Karte zeigt bei Stationen nicht alle Regeln. Summe, Paare, Diagonale, Schleife, Quadrat, Stufen, Ränder und Flackern fehlen als Symbol und im Text.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>main.gd</code>, <code>_node_info</code> und <code>_node_text</code> fragen nur unique, marks, regions, sensors und hints ab. Messung über 450 Runs (Stufe 1, 3, 5, alle Roboter frei): 37 % der Rätsel-Stationen haben eine verschwiegene Regel, an Gabelungen 1840 von 4806.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Die Wegwahl beruht auf unvollständigen Angaben, ein „leeres“ Rätsel hat dann doch Zusatzregeln.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Beide Funktionen aus einer gemeinsamen Liste speisen, die alle Regeln des Plans enthält, dazu ein Test.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="T3"><summary><b>T3</b> Übertakten liegt unter dem Bildrand<br><span class="s s-mittel">mittel</span><span class="s">Bedienung</span><span class="s">nachgestellt</span></summary>
+<p class="hin">Derselbe Punkt wie <a href="#G1">G1</a>, von einem zweiten Prüfer gefunden.</p>
+<div class="feld"><span>Was</span><div><p>Die Übertakten-Zeile liegt unter dem Rand des rollenden Bereichs.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Bild 13_neuer_run_uebertakten (–/+ angeschnitten, Erklärung unsichtbar). Messung mit Bestmarke: BYTE rund 60 % sichtbar, OKTA und GATE 0 %, bei 1080×2340 und 1080×1920.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Wer Stufe 5 gewonnen hat, findet das neue Ziel mit den meisten Robotern nicht oder weiß nicht, was der Schritt tut.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Bei Stufe 5 „Zuhause“ und Bestmarke weglassen oder die Roboterliste kürzen, alternativ die Zeile fest über „Run starten“ setzen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="T4"><summary><b>T4</b> „Roboter“ und „Werkstatt“ öffnen beide eine „Werkstatt“<br><span class="s s-mittel">mittel</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>„Roboter“ auf der Startseite öffnet eine Seite namens „Werkstatt“, „Werkstatt“ öffnet eine andere Seite, die auch „Werkstatt“ heißt.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Bilder 02, 08, 09; <code>_workshop_list</code> nutzt <code>btn_workshop</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Man glaubt, falsch getippt zu haben.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Lackierseite „Roboter“ oder „Lackierplatz“ nennen, die andere „BABEL-Werkstatt“.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="T5"><summary><b>T5</b> Die Stufenbeschreibungen sind veraltet<br><span class="s s-mittel">mittel</span><span class="s">Text</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Stufenbeschreibungen sind veraltet.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>level_fx_3/4</code> in de.json:315–316 gegen <code>run_logic.gd</code> (<code>BIG_FLOOR_V2</code>, <code>level_think_v2</code>): Stufe 4 sagt „8x8 ab Etage 8“, es ist Etage 7. Stufe 3 verschweigt den 8x8-Zwischenrechner auf Etage 7. „Schwerere Rätsel ab Etage 4“ bzw. „5“: Der Zuschlag beim Vorausdenken ist auf Stufe 2, 3 und 4 gleich. Stufe 1 verschweigt die Endgegner-Regeln Spiegel und Rückkopplung.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Falsche Erwartung, 8x8 kommt überraschend.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Texte in beiden Sprachen angleichen, Etagenzahlen als Platzhalter aus dem Code füllen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="T6"><summary><b>T6</b> Die Zurück-Taste tut in vielen Fenstern nichts<br><span class="s s-mittel">mittel</span><span class="s">Bedienung</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Zurück-Taste tut in fast allen Fenstern nichts.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>go_back()</code> (<code>main.gd:200</code>) schließt nur Detailfenster. Getestet: „Neu!“, ASCII-Tabelle und Modulwahl bleiben offen, obwohl die Modulwahl selbst „‹ Zurück“ haben kann.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Das Spiel wirkt eingefroren.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p><code>_overlay_box</code> bekommt eine Zurück-Aktion: Tabelle und „Neu!“ schließen, Modulwahl zurück, nur Ergebnisse bleiben.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="T7"><summary><b>T7</b> Vom Üben führt der Pfeil an die falsche Stelle<br><span class="s s-mittel">mittel</span><span class="s">Bug</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Üben → „Einführung mit OKTA“ → Pfeil oben führt zu „Neuer Run · Roboter wählen“ statt zurück zum Üben. Die Geräte-Taste führt richtig.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>_rebuild_play</code>: im Modus „trial“ immer <code>show_run_start</code>, <code>_trial_back</code> wird nicht beachtet.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Man landet an einer fremden Stelle.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p><code>_trial_back</code> benutzen, wenn gesetzt.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="T8"><summary><b>T8</b> Mehrere Tippflächen sind zu klein<br><span class="s s-mittel">mittel</span><span class="s">Bedienung</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Mehrere Tippziele liegen unter 48 dp (= 126 Einheiten). <strong>Beleg (gemessen):</strong> Module im Rätsel 76×76 = 29 dp mit 4 dp Abstand, Regel-Pillen 76 hoch = 29 dp, „Stufe 2 ›“ 57 = 22 dp, „Mehr ›“ und „Einführung mit …“ 85 = 32 dp, 6x6/8x8 96 = 37 dp, Stationen und Filter 108 = 41 dp. 8x8-Zellen 98–104 = 37–40 dp mit Hinweisen am Rand. An Gabelungen ist die Schrift 34 = 13 dp.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Fehltipps, vor allem bei Modulen; Karte schwer lesbar bei Sehschwäche.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Module und Pillen auf 110–126, die Textzeilen bekommen mehr Höhe, Karte Schrift 40. Der Zwei-Finger-Zoom hilft im Raster, wird aber in keinem Text erwähnt.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="T9"><summary><b>T9</b> Texte zu Erinnerungen kennen die Station Speicher nicht<br><span class="s s-mittel">mittel</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Erinnerungen gibt es jetzt auch an der Station „Speicher“, die Texte kennen nur den Hauptrechner.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>mem_new</code> erscheint auch nach dem Speicher (<code>_run_solved</code>), dazu <code>archive_mem_hidden</code>, <code>goal_memories</code>, <code>ach_memory_1_d</code>. Englisch steht auf der Karte „Memory › Memory“ und darüber die Gegend „Memory“ (Bild bnb_en/14).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Falscher Weg zum Sammelziel, die englische Karte ist unverständlich.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>„Neue Erinnerung“ ohne Ort; Station auf Englisch „Memory bank“, Gegend „RAM“, Lohn „Story“.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="T10"><summary><b>T10</b> Dinge heißen uneinheitlich<br><span class="s s-klein">klein</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Dinge heißen uneinheitlich oder doppelt.</p></div></div>
+<div class="feld"><span>Beleg</span><div><ul><li>„Störung behoben“ steht für die Station (<code>run_win_c</code>) und für geräumtes Rauschen (<code>curse_noise_clear</code>).</li><li>„Spiegel“ heißen die Regel von MIRA und die andere Regel des Endgegners.</li><li>„Übertaktet“ ist der Erfolg für Stufe 3 und hat nichts mit Übertakten zu tun.</li><li>Endlos-Tabelle „Flüche“ statt „Ereignisse“.</li><li>Englisch: Relay/side computer, Mainframe/main computer, hint/tip (<code>besuch_PROBE_1</code>, <code>besuch_DUO_1</code>), Blackout/power cut, britische und amerikanische Schreibung gemischt (neighbour, centre neben color, gray).</li></ul></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Begriffe lernen dauert länger.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Kurze Wortliste, danach angleichen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="T11"><summary><b>T11</b> Der Endlos-Text widerspricht sich<br><span class="s s-klein">klein</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Endlos widerspricht sich: „ab Etage 91 so schwer wie es geht“, darunter „Nach Etage 100 wird es alle 20 Etagen härter“.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>endless_rules</code>, <code>endless_table_end</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Unklar, was gilt.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>„ab Etage 91 so schwer wie Stufe 5, nach 100 noch härter“.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="T12"><summary><b>T12</b> Antippen einer leeren Zelle sagt nichts<br><span class="s s-klein">klein</span><span class="s">Bedienung</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Antippen einer leeren Zelle im Run tut nichts und sagt nichts.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>_on_run_cell</code>: ohne Notiz-Taste nur <code>return</code>. Die Bedienzeile sieht im ersten Run nur, wer die Einführung übersprungen hat.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Wer nach einer Pause wiederkommt, findet das Wischen nicht wieder.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Nach dem zweiten leeren Tipp kurz „Nach oben wischen = 1, nach unten = 0“ zeigen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-klein" id="T13"><summary><b>T13</b> Reste und Kleinkram in den Texten<br><span class="s s-klein">klein</span><span class="s">Text</span><span class="s">nachgestellt</span></summary>
+<div class="feld"><span>Was</span><div><p>Reste und Kleinkram.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Kurztext von HEXA auf Englisch wird abgeschnitten (826 von 794 Einheiten). BYTE sagt zweimal dasselbe („GRUNDREGELN · nur die Grundregeln“, „Keine Zusatzregel, nur die Grundregeln“, Bild 12). Mindestens 20 Texte werden nicht mehr benutzt (z. B. <code>home_stats</code>, <code>run_path_title</code>, <code>design_*</code>).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>kaum spürbar.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>kürzen und aufräumen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<h2 id="b-A">Stil nach außen <span class="noteh">8/10</span></h2>
+<p>In den Apps passen Bits &amp; Bolts und WACHT gut zusammen: Startseite, Einstellungen, Roboterwahl, Statistik und Werkstatt kommen klar aus derselben Reihe. Nach außen passt es noch nicht: Die Website zeigt Bits &amp; Bolts auf einem alten Stand, und Website, Store-Text und Vorspann erzählen verschiedene Fassungen der BABEL-Familie.</p>
+<h3>Gut</h3><ul><li><strong>Startseite fast deckungsgleich</strong> – gleiche Knöpfe an gleicher Stelle. Die LED-Leisten von fünf der sieben Knöpfe weichen höchstens 1 Farbwert ab (z. B. Rangliste #bc89f2 / #bc89f1), Höhenlage höchstens 2 Bildpunkte Unterschied. Bild 1.</li><li><strong>Baukasten nicht auseinandergelaufen</strong> – <code>babel_look.gd</code>, <code>gehaeuse.gd</code>, <code>glas_box.gd</code> sind byte-gleich. <code>babel_link</code> ist bis auf Zeilenenden gleich, das <code>.aar</code> ebenso. WACHT fehlen nur <code>babel_vorspann.gd</code>, <code>babel_welt.gd</code> und <code>look_tests.gd</code>.</li><li><strong>Dieselben Roboter</strong> – acht verglichene Bilder (BYTE, OKTA, GATE, HEXA, MIRA, NULL, VOLT, XOR) sind byte-gleich.</li><li><strong>App-Icons sind Geschwister</strong> – gleicher Chip, gleicher Aufbau, und beide zeigen das heutige Spiel (LED-Raster, Sechsecke).</li><li><strong>Store-Bilder von B&amp;B</strong> – aktueller Look, 42 Roboter, passend zu 1.5.0.</li><li><strong>Darf verschieden bleiben</strong> – Titelfarbe je Spiel, Suchscheinwerfer statt Lichtstrahl, lila Platine, Sechseck-Bühne, Symbole statt Wörter als Archiv-Reiter, „Üben“ gegen „Anleitung“ (es sind verschiedene Dinge).</li></ul><h3>Funde</h3>
+<details class="fund r-hoch" id="A3" open><summary><b>A3</b> Die Website zeigt altes Icon, alten Look und 22 statt 42 Roboter<br><span class="s s-hoch">hoch</span><span class="s">Grafik</span><span class="s">belegt</span><span class="s ok">✔ nachgeprüft</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Website-Seite zeigt B&amp;B im Stand von 1.2.3: altes grünes Icon, alter Look, alte Roboterfiguren, „22 Roboter und fünf Geheime“. Store und App: 42 Roboter, neues Icon. Punkte und Boss-Regeln (1.5.0) fehlen.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>babel/img/bnb_01–08.jpg</code>, <code>icons/bits-and-bolts.png</code>, <code>babel/index.html</code> („22 Roboter“); <code>store/de/listing.md</code> („42 Roboter“); Bild 6.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Von der Website zum Store wechseln Icon und Look, das wirkt wie zwei Spiele. Die Seite verkauft das Spiel unter Wert.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Die acht fertigen Store-Bilder und das neue Icon übernehmen, Zahlen und Figuren neu aus <code>make_babel.py</code>.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+<figure><a href="bilder/6_website_bnb.webp"><img loading="lazy" src="bilder/6_website_bnb.webp" alt="Links die Website, rechts das Spiel heute."></a><figcaption>Links die Website, rechts das Spiel heute.</figcaption></figure></details>
+<details class="fund r-mittel" id="A4"><summary><b>A4</b> Drei Fassungen der BABEL-Familie<br><span class="s s-mittel">mittel</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Es gibt drei Fassungen der Familie. Website: fünf Spiele mit „Bots &amp; Buddies“, ohne Bots &amp; Boots und ohne Werkstatt als Spiel. Store-Text und Vorspann von B&amp;B: drei Spiele (B&amp;B, Bots &amp; Boots, Werkstatt). Vorspann von WACHT: die alten fünf, B&amp;B mit altem grünen Logo.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>babel/index.html</code>; <code>listing.md</code> „Ein alter PC, drei Spiele“; <code>addons/babel_look/babel_welt.gd:26</code>; <code>Amps-and-Arcs/ui/babel_intro.gd:22–32</code>; Bild <code>wacht/v_6200.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Wer zwei Spiele hat, sieht zwei verschiedene BABEL-Welten. In der von B&amp;B kommt Amps &amp; Arcs nicht vor.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Eine Liste festlegen (Vorschlag: B&amp;B, Bots &amp; Boots, Amps &amp; Arcs, Werkstatt), in <code>babel_welt.gd</code> eintragen und diese Datei auch in WACHT benutzen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="A8"><summary><b>A8</b> Gleiche Dinge heißen in beiden Spielen anders<br><span class="s s-mittel">mittel</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Gleiche Sache, andere Wörter: Run/Lauf, „Run abbrechen“/„Lauf aufgeben“, Errungenschaften/Erfolge, „28.12. 00:49“/„2026-12-27“. Auf Englisch heißt es in beiden „Run“.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>de.json:193, 329, 599</code>; <code>wacht_bildschirm.gd:1308, 2861, 1080</code>; <code>bnb/05_verlauf.png</code>, <code>wacht/verlauf.png</code>.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Kleine Stolperer, besonders auf sonst gleichen Seiten.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>„Run“ für beide (steht im Store von B&amp;B), dazu „Errungenschaften“, „abbrechen“ und das Datum wie in B&amp;B.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<h3>Passt der Stil zur Welt?</h3><p>Ja. Dunkles Gehäuse, Lampenlicht, Leiterbahnen und Pixel-Roboter erzählen in beiden Spielen denselben alten PC. B&amp;B ist ruhiger, weil der Roboter immer mitspielt. In WACHT sind die Roboter auf der Startseite stark, im Lauf bleibt nur ein kleines Bild auf der Fähigkeits-Taste. Etwas mehr Roboter im Lauf würde die Reihe stärken.</p>
+<h2 id="b-K">Technik und Veröffentlichung <span class="noteh">8/10</span></h2>
+<p>Bits &amp; Bolts ist technisch fast bereit für das Update: Alte Spielstände passen, Rechte und 16-KB-Seiten stimmen. Offen sind lange Ladezeiten auf den höchsten Stufen, die Startzeit und der Datenschutztext.</p>
+<h3>Gut</h3><ul><li><strong>Update von 1.5.0 klappt.</strong> 10 laufende Runs aus 1.5.0 ergeben heute genau dasselbe nächste Rätsel.</li><li><strong>Sicheres Speichern.</strong> Erst eine Nebendatei schreiben, prüfen, die alte als Sicherung behalten.</li><li><strong>Sparsame Rechte.</strong> Nur Vibration und die eigene BABEL-Verbindung, kein Internet.</li><li><strong>16-KB-Seiten, targetSdk 36, Zurück-Taste und Kamera-Aussparung</strong> sind erledigt.</li></ul><h3>Funde</h3>
+<details class="fund r-mittel" id="K4"><summary><b>K4</b> Rätsel auf den höchsten Stufen bauen lange<br><span class="s s-mittel">mittel</span><span class="s">Technik</span><span class="s">nachgestellt (Handywert geschätzt)</span></summary>
+<p class="hin">Derselbe Punkt wie <a href="#B2">B2</a>, von einem zweiten Prüfer gefunden.</p>
+<div class="feld"><span>Was</span><div><p>Rätsel auf den höchsten Stufen brauchen lange. Meist baut der Hintergrund sie vor. Wer schnell weitergeht oder die App neu öffnet, wartet auf einem stehenden Bild.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Am PC, unter Last durch andere Prüfungen, wenige Runs: Stufe 0 Mittel 0,2 s, höchstens 1,6 s. Stufe 5 Hauptrechner Mittel 2,0 s, höchstens 5,7 s. Übertakten 10 höchstens 6,7 s. Endlos Etage 100 Mittel 1,8 s. Gewartet wird im Hauptfaden (<code>main.gd:3112-3114</code>, <code>puzzle_cache.gd</code> <code>wait_for</code>).</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Am Handy geschätzt 5–20 s Stillstand im schlimmsten Fall.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Beim Warten nicht blockieren, sondern je Bild nachsehen und BYTE bewegen. Das fertige Rätsel im Run mitspeichern. Eine Zeitgrenze für den Generator.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-mittel" id="K5"><summary><b>K5</b> Die Bildrate wird in Ruhe nicht gesenkt<br><span class="s s-mittel">mittel</span><span class="s">Technik</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>In Ruhe wird die Bildrate nicht gesenkt.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Kein <code>max_fps</code> und kein <code>low_processor_usage_mode</code> in beiden Repos, gemessen 0 und aus. WACHT zeichnet in jedem Bild alles neu, auch in Pause und Menüs (<code>wacht_bildschirm.gd:512</code>). In B&amp;B laufen Staub und Roboter der Startseite dauernd.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Mehr Wärme und Akku als nötig.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>In Menüs und ruhiger Bauphase 30 Bilder je Sekunde, nach einer Berührung und in der Welle 60.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="K7"><summary><b>K7</b> Die Datenschutzseite nennt nicht alles<br><span class="s s-mittel">mittel</span><span class="s">Text</span><span class="s">belegt</span></summary>
+<div class="feld"><span>Was</span><div><p>Die Datenschutzseiten passen nicht mehr genau.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>Beide Seiten nennen bei der BABEL-Verbindung nur Lackierungen. B&amp;B teilt auch freigeschaltete Roboter und Rohstoffe (<code>autoload/game.gd</code>, <code>babel_own</code>), WACHT Rohstoffe. Die Amps-&amp;-Arcs-Seite beschreibt außerdem eine Google-Rangliste, Musik und „im Spiel den Spielstand löschen“. In WACHT gibt es das alles nicht.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Kein Datenabfluss, alles bleibt auf dem Gerät. Der Text muss aber stimmen, auch die Angaben in der Play Console.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Roboter und Rohstoffe in beiden Sprachen ergänzen (auch <code>store/privacy.md</code>), die Amps-&amp;-Arcs-Seite zusammen mit dem Tausch ändern, nicht vorher.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<details class="fund r-mittel" id="K9"><summary><b>K9</b> Die Hauptdatei lädt lange<br><span class="s s-mittel">mittel</span><span class="s">Technik</span><span class="s">nachgestellt am PC</span></summary>
+<div class="feld"><span>Was</span><div><p>Das Laden der Hauptdatei dauert lange.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p><code>scenes/main.gd</code> (4309 Zeilen) und was daran hängt: 3,3–3,5 s in drei Messungen, davon rund 2,4 s für <code>main.gd</code> selbst. WACHT: 1,2 s. Gemessen mit der Entwickler-Fassung von Godot, das fertige Spiel kann schneller sein.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Vermutlich einige Sekunden dunkles Bild vor dem Vorspann.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Startzeit am Handy messen. Ist sie über 3 s, seltene Seiten (Werkstatt, Archiv, Einstellungen) in eigene Dateien legen und erst bei Bedarf laden.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>M</p></div></div>
+</details>
+<details class="fund r-klein" id="K10"><summary><b>K10</b> Die Tests dauern lange<br><span class="s s-klein">klein</span><span class="s">Technik</span><span class="s">nachgestellt</span></summary>
+<div class="hin"><p><strong>Dazu:</strong> Der Prüfer konnte zwei Testläufe unter Last nicht beenden. In Teilen und parallel ausgeführt waren am 27.12. alle grün: 2750 Kern-, 24930 Oberflächen- und 43 Effekt-Tests.</p></div>
+<div class="feld"><span>Was</span><div><p>Die Tests helfen weniger, als sie könnten.</p></div></div>
+<div class="feld"><span>Beleg</span><div><p>WACHT: 594 bestanden in 25 s, aber 1637 Fehlerzeilen „Drawing is only allowed…“, darin gehen echte Fehler unter. B&amp;B: 43 Effekt-Tests bestanden, aber <code>run_tests</code> und <code>run_ui_tests</code> waren unter Last nach je 280 s nicht fertig und wurden abgebrochen, ihr Ergebnis ist hier offen. Test-Versionen haben in WACHT alles frei (<code>OS.is_debug_build</code>), die echte Freischaltung sieht man erst im fertigen Paket.</p></div></div>
+<div class="feld"><span>Folge für Spieler</span><div><p>Keine direkte.</p></div></div>
+<div class="feld"><span>Vorschlag</span><div><p>Schnelle und lange Tests trennen, eine Zeitgrenze für <code>_draw</code> prüfen, einen Schalter „wie im Store“ für Test-Versionen.</p></div></div>
+<div class="feld"><span>Aufwand</span><div><p>S</p></div></div>
+</details>
+<h3>Checkliste bis zur Veröffentlichung</h3><ul><li>Neue Versionsnummer über 1.5.0, Code ab 65, Versionshinweise DE/EN</li><li>Datenschutzseite und <code>store/privacy.md</code> ergänzen (F7)</li><li>Am Handy prüfen: Startzeit, Wartezeit auf Stufe 5, Update über 1.5.0 mit laufendem Run</li><li>Alle drei Testläufe einmal vollständig durchlaufen lassen</li><li>Store-Bilder mit der neuen Karte, möglichst auch F4</li></ul>
+<h2 id="bilder">Bilder vom heutigen Stand</h2><div class="galerie"><figure><a href="bilder/02_startseite.webp"><img loading="lazy" src="bilder/02_startseite.webp" alt="Startseite"></a><figcaption>Startseite</figcaption></figure><figure><a href="bilder/12_neuer_run.webp"><img loading="lazy" src="bilder/12_neuer_run.webp" alt="Roboter wählen"></a><figcaption>Roboter wählen</figcaption></figure><figure><a href="bilder/14_karte_gabelung.webp"><img loading="lazy" src="bilder/14_karte_gabelung.webp" alt="Karte mit Wegen"></a><figcaption>Karte mit Wegen</figcaption></figure><figure><a href="bilder/16_modulwahl.webp"><img loading="lazy" src="bilder/16_modulwahl.webp" alt="Modul wählen"></a><figcaption>Modul wählen</figcaption></figure><figure><a href="bilder/20_raetsel_GATE.webp"><img loading="lazy" src="bilder/20_raetsel_GATE.webp" alt="Rätsel mit GATE"></a><figcaption>Rätsel mit GATE</figcaption></figure><figure><a href="bilder/21_tipp_BYTE.webp"><img loading="lazy" src="bilder/21_tipp_BYTE.webp" alt="Tipp mit Begründung"></a><figcaption>Tipp mit Begründung</figcaption></figure><figure><a href="bilder/22_endgegner.webp"><img loading="lazy" src="bilder/22_endgegner.webp" alt="Hauptrechner"></a><figcaption>Hauptrechner</figcaption></figure><figure><a href="bilder/09_roboter_lacke.webp"><img loading="lazy" src="bilder/09_roboter_lacke.webp" alt="Lacke mit Bronze und Silber"></a><figcaption>Lacke mit Bronze und Silber</figcaption></figure><figure><a href="bilder/11_archiv_modules.webp"><img loading="lazy" src="bilder/11_archiv_modules.webp" alt="Archiv: Module"></a><figcaption>Archiv: Module</figcaption></figure><figure><a href="bilder/06_statistik.webp"><img loading="lazy" src="bilder/06_statistik.webp" alt="Statistik"></a><figcaption>Statistik</figcaption></figure></div>
+<h2 id="pruefung">So wurde geprüft</h2><p>Zehn Prüfer haben unabhängig voneinander gearbeitet, vier je Spiel und zwei für beide. Es waren KI-Agenten, keine Menschen. Sie haben Code, Texte und aktuelle Bilder gelesen und das Spiel mit eigenen Skripten ohne Fenster laufen lassen. Geändert wurde nichts.</p>
+<p>Die mit ✔ markierten Funde wurden beim Zusammenstellen noch einmal geprüft: am Code, am Bild oder durch einen eigenen Lauf. Alle anderen stehen hier so, wie der Prüfer sie belegt hat.</p>
+<p><strong>Wichtig:</strong> Niemand hat das Spiel auf einem echten Handy geprüft. Angaben zu Tempo und Akku am Handy sind Schätzungen, Siegquoten kommen von Bots oder aus Rechenmodellen.</p>
+<details class="fund"><summary>Fehlersuche: Vorgehen und was nicht geprüft wurde</summary><ul><li>Eigene Skripte in <code>arbeit/bnb_bugs/</code>, ohne Fenster, mit eigenem Speicherordner: Kartenprüfung, Rätselbau mit unabhängigem Lösungszähler, Bedienung der echten Hauptszene mit zufälligen Fehlern, Tipps, Modulen, Verlassen und Neustart.</li><li>Vergleich mit dem Code von 1.5.0 aus einer Kopie, beschädigte Spielstände von Hand.</li><li>Gelesen: Module, Karte, Vorrat, Spielstand, Wertung, Erfolge, Statistik, Teilen. Im Vorrat und Löser kein geteilter veränderlicher Zustand gefunden, der einen Wettlauf auslöst.</li><li>Nicht geprüft: echtes Handy (Wartezeiten, Fingertippen, App-Ende durch Android), Google-Rangliste und Google-Erfolge, jede Kombination von Modul und Roboter, alle Übertakten-Schritte in ganzen Runs (nur zufällig verteilt), englische Texte.</li></ul></details>
+<details class="fund"><summary>Spieldesign und Balance: Vorgehen und was nicht geprüft wurde</summary><ul><li><strong>Gemessen:</strong> 146 Runs mit allen Rätseln gebaut (16–17 je Stufe 0–5 und Übertakten 3, 6, 9), 3200 Karten nur als Plan, 24 simulierte Laufbahnen. Drei Runs auf Stufe 4 sind wegen F1 ausgelassen.</li><li><strong>Last</strong> = leere Zellen + 6 je Durchdenken + 2 je Regelschritt, wie in <code>balance_report.gd</code>.</li><li><strong>Modell, alles Annahmen:</strong> Fehler je Zelle 1,5 / 0,7 / 0,3 / 0,1 % und „kommt beim Durchdenken nicht weiter“ 40 / 20 / 8 / 2 % (Einsteiger, Geübt, Könner, Meister); Regelschritte 2-mal, Ereignisse 1,5-mal so fehleranfällig. Mit milderen oder härteren Werten ändern sich die Quoten stark (Stufe 3, Geübt, gerade/besonders: 80/99 bis 23/71 %), der Vorsprung der besonderen Wege bleibt. Die Werte der antippbaren Module, von Echo und Doppeltipp sind am unsichersten. Endlos ist nur angenähert.</li><li><strong>Nicht geprüft:</strong> echte Spielzeiten und Siegquoten (liegen nur auf Geräten), Laufdauer in Minuten, Bauzeit am Handy, Einstieg mit echten Neulingen, die Vorschläge zu F4–F7 im Spiel.</li><li>Skripte: <code>arbeit/bnb_design/</code>. Am Repo wurde nichts geändert.</li></ul></details>
+<details class="fund"><summary>Grafik und Stil: Vorgehen und was nicht geprüft wurde</summary><ul><li>Alle 34 deutschen Bilder einzeln angesehen, dazu vier englische (Übertakten, Karte, Belohnung, Roboterwahl).</li><li>Kontraste mit Python aus den Bildern gemessen (hellste 4 % gegen Median, mit Röhrenbild-Streifen) und aus den Farbwerten gerechnet; Farbenblindheit nach Machado simuliert.</li><li>Pixelfaktoren aus Bildgröße und Code gerechnet, Schriftzeichen in der Schriftdatei nachgeschlagen. Gelesen: die genannten Dateien, <code>board.gd</code>, <code>main.gd</code> und <code>babel_look</code> nur in Teilen.</li><li><strong>Nicht geprüft:</strong> Bewegung und Übergänge, echtes Handy, das Format 1080×1920, die Themes der Geheim-Roboter, der glatte LED-Stil, Endlos-Modus, Endbildschirme. Godot habe ich nicht gestartet.</li><li>Belege: <code>arbeit/bnb_grafik/belege/</code> (sechs Bilder, Namen oben).</li></ul></details>
+<details class="fund"><summary>Bedienung und Texte: Vorgehen und was nicht geprüft wurde</summary><ul><li>Fast alle Texte in de und en gelesen; bei Sprüchen (<code>sass_*</code>), Teilen-Texten, UNI- und Geheimtexten nur Schlüssel und Platzhalter geprüft.</li><li>Eigene Skripte in <code>arbeit/bnb_bedienung/</code>: <code>keys.py</code> (Schlüssel, Platzhalter, unbenutzt), <code>karte.gd</code> (Regeln und Größen je Stufe), <code>mess.gd</code> und <code>mess2.gd</code> (Tastengrößen, Zurück-Taste, Löschen, Übertakten bei 1080×2340 und 1080×1920).</li><li>Modul-, Übertakten- und Roboterbeschreibungen mit dem Code verglichen, soweit der Wert in <code>modules.gd</code> oder <code>run_logic.gd</code> steht; dort kein deutlicher Fehler.</li><li>Bilder bnb und bnb_en: Übersicht, zwölf deutsche und acht englische groß.</li><li><strong>Nicht geprüft:</strong> echtes Handy und echte Finger, Zwei-Finger-Zoom, Vorlesefunktion, Google-Anmeldung, Farbkontrast in Zahlen, Lesbarkeit bei Sonne. Die drei Personen sind gedacht.</li></ul></details>
+<details class="fund"><summary>Stil nach außen: Vorgehen und was nicht geprüft wurde</summary><ul><li>Bilder gleich groß gerechnet und nebeneinander verglichen (Start, Einstellungen, Roboterwahl, Archiv, Statistik, Verlauf, Spiel, Auswahlblatt); Farben und Lagen an den Bildern gemessen, Maße im Code gelesen.</li><li><code>addons/</code> beider Repos und die Logos über Prüfsummen verglichen.</li><li>Website und Store-Ordner im lokalen Stand gelesen, Bilder angesehen.</li><li>Pause: B&amp;B hat keinen eigenen Pause-Bildschirm unter den Bildern, daher kein Vergleich. Rangliste und Werkstatt nur über Übersicht und Code.</li><li>NICHT geprüft: Live-Website, echter Play-Store-Eintrag, Handy, englische Außentexte, Vorspann von B&amp;B in Bewegung (nur Code), Store-Video.</li><li>Die Kartenansicht im Store-Bild 4 von B&amp;B ist noch ohne Wege. Das ist richtig, solange die neue Karte nicht veröffentlicht ist; danach neu aufnehmen.</li></ul></details>
+<details class="fund"><summary>Technik und Veröffentlichung: Vorgehen und was nicht geprüft wurde</summary><ul><li>Ohne Fenster mit Godot 4.7.2: Zeichenzeit nach Welle, Wellenschritte bis Welle 80 (Bot, Kern künstlich gefüllt), Speichern, Rätselbau, Laden, Verhalten nach Pause. Die Zeichenzeiten enthalten nur die Rechenarbeit, nicht die Grafikkarte.</li><li>Zeiten entstanden, während andere Prüfungen liefen. Skripte: <code>arbeit/technik/</code>.</li><li>1.5.0 aus Git ausgepackt und Runs mit dem heutigen Stand verglichen.</li><li><strong>Nicht geprüft:</strong> echtes Handy (Bildrate, Akku, Start, Speicher), echte Installation über die alte Version, Angaben in der Play Console, 32-Bit-Geräte (beide Spiele liefern nur 64 Bit).</li></ul></details>
+</main>
+</body></html>
