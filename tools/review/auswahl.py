@@ -56,8 +56,31 @@ SPIELE = {
   "S3": "Ab Stufe 2 kostet der zweite und jeder weitere Kurzschluss im selben Rätsel 1 Ladung mehr. Der erste sagt das an. Endlos bleibt gleich, damit die Rangliste vergleichbar ist. Wer nur rät und besondere Wege nimmt, gewinnt im Modell auf Stufe 2 noch 59 statt 86 %, auf Stufe 3 noch 31 statt 66 % (zusammen mit S2).",
   "G1": "Die Zeile steht jetzt fest über „Run starten“ und ist mit Erklärung ganz zu sehen, auch auf kurzen Bildschirmen. Die Robotergalerie ist dafür etwas kürzer.",
   "T1": "„Fortschritt löschen“ und „Run abbrechen“ öffnen ein eigenes Fenster. „Behalten“ steht vorn, die rote Taste ist kurz gesperrt, und die Zurück-Taste behält alles.",
-  "T2": "Symbole und Text der Karte kommen aus einer gemeinsamen Liste mit allen Regeln. Ein Test vergleicht sie mit den gebauten Rätseln."},
- "danach": {"G1": [("n_uebertakten.webp", "Nachher: Übertakten steht fest über dem Startknopf.")], "T1": [("n_loeschen.webp", "Nachher: eigenes Fenster.")], "T2": [("n_karte.webp", "Nachher: Karte mit allen Regeln und dem Lohn für das Rätsel.")]},
+  "T2": "Symbole und Text der Karte kommen aus einer gemeinsamen Liste mit allen Regeln. Ein Test vergleicht sie mit den gebauten Rätseln.",
+  'B2': 'Das Rätsel entsteht jetzt nebenher. Das Bild läuft weiter, dein Roboter bewegt sich, und die Zurück-Taste bricht das Warten ab. Wer ein Rätsel verlässt und wiederkommt, wartet nicht noch einmal. Der Bau selbst dauert auf hohen Stufen so lange wie vorher.',
+  'B3': 'Eine Wartung zählt für Punkte und Fortschritt wie ein gelöstes Rätsel.',
+  'B4': 'Der offene Tipp kommt nach der Modul-Erklärung wieder. Ein bezahlter Tipp kostet nicht noch einmal, solange sich das Raster nicht ändert, auch nach dem Verlassen.',
+  'S4': 'Stufe 1 verliert die Erleichterung ab Etage 4. Stufe 4 hat im ersten Sektor und auf Etage 8 wieder ein 6×6-Raster. Siegquote im Modell (Profil „Geübt“, kluger Weg, 5 bis 24 Runs je Stufe) von Stufe 1 bis 5: 94, 89, 78, 54 und 29 %. Echte Spieler wurden nicht gemessen.',
+  'S5': 'Neue Reihenfolge: 1 nur zwei Modul-Plätze, 2 ein Tipp weniger, 3 Start mit 4 Ladungen, 4 weniger Ladung bei Zwischenrechner und Wartung, 5 8×8 ab Etage 5, 6 ein Ereignis mehr je Sektor, 7 ein Ereignis in jedem Rätsel ab Etage 3, 8 keine Ladung nach einem Sektor, 9 mehr vorausdenken, 10 Rückkopplung. Im Modell sinkt die Siegquote („Könner“) von 93 % ohne Übertakten auf 52 % bei Schritt 10, der größte Sprung ist jetzt 15 Punkte (Schritt 8). Je Schritt nur 4 bis 5 Karten, also grobe Werte.',
+  'S6': 'Stärker: Antenne sieht zwei Zellen weiter, Echo gibt zwei Notizen, Sortierer füllt die ganze Zeile, Doppeltipp gilt zweimal. Schwächer: Der Kühler schützt nur beim ersten Kurzschluss je Rätsel. Module gegen ein Ereignis sagen, wie oft es auf der Karte noch kommt, und fehlen im Angebot, wenn es nicht mehr kommt.',
+  'G2': 'Die Kacheln haben einen neutralen Rahmen, die Stufe steht als Zahl in der Ecke. Auf der Karte gilt: Rot für Störung und Ereignis, Amber für Modul und Regel, Grün für Wartung, Violett für Speicher, Rechner neutral. Die sechs Tasten der Startseite bleiben mit Absicht verschieden bunt.',
+  'G3': 'Die Symbole sind jetzt 48 Pixel groß. „Funkstille“ hat ein neues, helles Zeichen.',
+  'G4': 'Größere Schrift, hellere kommende Stationen und höhere Felder. Lange Karten lassen sich schieben. Die Gegend steht nur noch einmal da.',
+  'G5': 'Roboter und Symbole der genannten Stellen werden nur noch ganzzahlig vergrößert.',
+  'G6': 'Unter dem Raster bleibt Platz für den Tipp. Bei 1080×2340 bewegt es sich in sechs geprüften Fällen nicht mehr. Bei 1080×1920 schrumpft es noch, weil der Platz nicht reicht.',
+  'G8': 'Jede Art hat eine eigene Form: ein Strich, zwei Striche, Zacken, Punkte. Die Filtertasten zeigen sie auch. Geschaffte Stationen haben einen Haken.',
+  'T4': 'Die Seite hinter „Roboter“ heißt jetzt „Roboter“.',
+  'T5': 'Die Beschreibungen sind neu, die Zahlen kommen direkt aus den Regeln. Nach dem ersten Sieg auf Stufe 5 nennt das Spiel Übertakten als nächstes Ziel.',
+  'T6': 'Die Zurück-Taste schließt jetzt „Neu!“, die ASCII-Tabelle und die Modulwahl, wenn es dort einen Weg zurück gibt. Fenster, die eine Entscheidung brauchen, bleiben stehen.',
+  'T7': 'Der Pfeil führt zurück zum Üben.',
+  'T8': 'Pillen, Module und die genannten Tasten sind 110 bis 126 Punkte hoch. Nur auf kurzen Bildschirmen werden Pillen und Module flacher, solange ein Tipp offen ist. Beim ersten 8×8 erklärt der Roboter das Vergrößern mit zwei Fingern.',
+  'T9': 'Alle Texte nennen Hauptrechner und Speicher. Im Englischen heißt die Station jetzt „Memory bank“.',
+  'A4': 'Bits & Bolts und WACHT zeigen im Vorspann dieselben vier Spiele: Bits & Bolts, Bots & Boots, Amps & Arcs und BABEL Werkstatt. Der Store-Text ist angepasst, aber noch nicht hochgeladen. Offen: der Vorspann in Bots & Boots und der Werkstatt sowie die Website (A3).',
+  'A8': 'WACHT sagt jetzt auch „Run“, „Errungenschaften“ und „Run abbrechen“ und schreibt das Datum gleich.',
+  'K5': 'In Ruhe 30 statt 60 Bilder je Sekunde, nach jeder Berührung sofort wieder 60. Der Verbrauch am Handy ist nicht gemessen.',
+  'K7': 'Die Datenschutzseite nennt jetzt auch freigespielte Roboter und Rohstoffe für die Werkstatt.',
+  'K9': 'Beim Start steht sofort BYTE da, das Spiel lädt nebenher. Am PC dauert das Laden weiter rund 2 Sekunden, die längste Pause im Bild war 55 ms. Am Handy noch nicht gemessen.'},
+ "danach": {"G2": [("n_roboter.webp", "Nachher: neutrale Rahmen, Stufe als Zahl, Art als Form.")], "G4": [("n_karte2.webp", "Nachher: größere Schrift, Haken, höhere Felder.")], "G6": [("n_tipp.webp", "Nachher: Der Tipp hat unter dem Raster Platz.")], "K9": [("n_start.webp", "Nachher: das neue Startbild.")], "G1": [("n_uebertakten.webp", "Nachher: Übertakten steht fest über dem Startknopf.")], "T1": [("n_loeschen.webp", "Nachher: eigenes Fenster.")], "T2": [("n_karte.webp", "Nachher: Karte mit allen Regeln und dem Lohn für das Rätsel.")]},
  "zuerst_text": "In dieser Reihenfolge. Die ersten beiden Punkte betreffen auch Spieler der Store-Version. Durchgestrichen = erledigt.",
  "zuerst": [
   (["S1"], "Einfrieren beim Endgegner beheben", "MIRA darf nicht in einen Spiegel-Sektor. Dazu eine Grenze beim Rätselbau."),
@@ -68,17 +91,17 @@ SPIELE = {
   (["S2", "S3"], "Wege und Raten ausbalancieren", "Das normale Rätsel braucht einen eigenen Lohn. Der zweite Kurzschluss im selben Rätsel sollte mehr kosten."),
   (["B2"], "Beim Rätselbau nicht stehen bleiben", "Große Rätsel brauchen weiter einige Sekunden. In dieser Zeit soll das Bild nicht einfrieren."),
   (["T5", "T4", "T9"], "Texte angleichen", "Stufenbeschreibungen, die zwei „Werkstatt“-Seiten und die Erinnerungen am Speicher."),
-  (["A3", "K7"], "Website nachziehen", "Neues Icon, neue Bilder, 42 Roboter und ein vollständiger Datenschutztext.")],
+  (["A3"], "Website nachziehen", "Neues Icon, neue Bilder und 42 Roboter. Der Datenschutztext (K7) ist schon ergänzt.")],
  "gut": """- **Die Rätsel sind sauber.** 437 neue Rätsel gebaut: alle nur mit den Tipps lösbar, kein falscher Tipp.
 - **Der Spielstand hält.** 431 Neustarts mitten im Spiel, kein verlorener Stand. Runs aus 1.5.0 laufen unverändert weiter.
 - **Tipps erklären das Warum.** Die Einführung führt Schritt für Schritt, und das Spiel geht ganz ohne Ton.
 - **Eigener Look.** Dunkles Gehäuse, eine Schrift, klare Roboter. 0 und 1 erkennt man auch ohne Farbe.
 - **Viel Abwechslung.** 98 verschiedene Wegfolgen in 400 Karten, 42 Roboter, ein guter Sammelbogen.
 - **Übersetzung vollständig.** 1561 Texte auf Deutsch und Englisch, keiner fehlt.""",
- "entscheiden": """- **Wartung und Punkte** (B3): als Station mitzählen oder den Abzug auf der Karte nennen? Empfehlung: mitzählen.
+ "entscheiden": """- ~~**Wartung und Punkte** (B3)~~: erledigt, sie zählt mit.
 - ~~**Kurzschluss teurer** (S3)~~: erledigt, ab Stufe 2 kostet der zweite im selben Rätsel 1 mehr.
-- **Übertakten neu ordnen** (S5): spürbare Schritte nach vorn? Empfehlung: ja, solange es noch nicht im Store ist.
-- **Welche Spiele gehören zur Familie** (A4)? Website, Store und Vorspann nennen verschiedene.""",
+- ~~**Übertakten neu ordnen** (S5)~~: erledigt, spürbare Schritte stehen vorn.
+- ~~**Welche Spiele gehören zur Familie** (A4)~~: Bits & Bolts, Bots & Boots, Amps & Arcs und BABEL Werkstatt. Echoes & Encores pausiert.""",
  "belege": {"G1": [("b1_uebertakten_abgeschnitten.webp", "Die Tasten − und + sind unten abgeschnitten, die Erklärung fehlt.")], "G4": [("b2_karte_pixel_linien.webp", "Karte vergrößert: kleine, blasse Schrift bei den kommenden Stationen.")],
   "G2": [("b3_roboterkacheln.webp", "Rahmen und Leiste nutzen dieselben Farben für zwei verschiedene Dinge.")], "G3": [("b4_symbole_punkte_akku.webp", "Oben die zu kleinen Symbole, darunter Erinnerungs-Punkte und ERRORs Akku.")],
   "G11": [("b5_reiter_und_kopfzeile.webp", "„hast“ liegt auf den Lichtschlitzen.")], "G5": [("b6_roboter_40_auf_32.webp", "MIRA in voller Größe (links) und verkleinert auf 0,79 (rechts, nachgerechnet).")],
@@ -127,6 +150,9 @@ Ein Fehler muss sofort weg: Nach jedem Neustart der App gelten alle Erfolge als 
  "geprueft": ["B1", "B2", "B4", "T2", "T3", "K1", "K3", "G1", "G4"],
  "nachtrag": {"B1": "**Nachgestellt:** Vor dem Neustart steht `[2, 14]` im Speicher, danach `[2.0, 14.0]`. Die Abfrage nach Erfolg 2 ergibt dann „nein“.",
   "K1": "**Nachgeprüft** ist der Aufruf im Code: Die Abdeckung wird beim Zeichnen des Bretts und noch einmal für die Tasten gerechnet. Die Zeiten hat der Prüfer gemessen, am Handy ist nichts gemessen."},
+ "erledigt": {
+  'A4': 'Bits & Bolts und WACHT zeigen im Vorspann dieselben vier Spiele: Bits & Bolts, Bots & Boots, Amps & Arcs und BABEL Werkstatt. Der Store-Text ist angepasst, aber noch nicht hochgeladen. Offen: der Vorspann in Bots & Boots und der Werkstatt sowie die Website (A3).',
+  'A8': 'WACHT sagt jetzt auch „Run“, „Errungenschaften“ und „Run abbrechen“ und schreibt das Datum gleich.'},
  "zuerst_text": "In dieser Reihenfolge. Die ersten vier Punkte sind klein und lassen sich zusammen beheben.",
  "zuerst": [
   (["B1"], "Erfolge überleben den Neustart nicht", "Zahlen kommen aus der Datei als Kommazahlen zurück und werden nicht mehr erkannt. Eine kleine Umwandlung beim Laden reicht."),
