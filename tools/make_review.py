@@ -1,4 +1,4 @@
-"""Baut die Review-Seiten konzepte/review-bits-and-bolts/ und konzepte/review-wacht/ (Prüfung vom 28.12.2026).
+"""Baut die Review-Seiten konzepte/review-bits-and-bolts/, konzepte/review-wacht/ und konzepte/review-lines-and-loads/ (Prüfung vom 28.12.2026).
 Quelle: tools/review/*.md (Berichte der Prüfer) und tools/review/auswahl.py (Titel, Doppelte, Urteil).
 Aufruf: python tools/make_review.py"""
 import html, os, re, sys
@@ -183,7 +183,7 @@ def seite(spiel):
     o.append("</main>")
     kopf = ('<!DOCTYPE html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f'<title>{S["name"]}: Review</title>\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<style>{open(os.path.join(HIER, "review", "review.css"), encoding="utf-8").read()}</style></head><body>\n'
-            f'<nav class="oben"><a href="../">‹ Alle Konzepte</a><a href="../{A.SPIELE[S["anderes"]]["slug"]}/">{A.SPIELE[S["anderes"]]["name"]}: Review ›</a></nav>\n')
+            f'<nav class="oben"><a href="../">‹ Alle Konzepte</a>{"".join(f'<a href="../{x["slug"]}/">{x["name"]}: Review ›</a>' for k, x in A.SPIELE.items() if k != spiel)}</nav>\n')
     ziel = os.path.join(ROOT, "konzepte", S["slug"])
     seite_html = kopf + "\n".join(o) + "\n</body></html>\n"
     seite_html = seite_html.replace("rev/arbeit/", "arbeit/")

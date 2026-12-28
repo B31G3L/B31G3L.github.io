@@ -271,4 +271,93 @@ Ein Fehler muss sofort weg: Nach jedem Neustart der App gelten alle Erfolge als 
  "galerie": [("start.webp", "Startseite"), ("wahl.webp", "Roboter wählen"), ("w3_laden.webp", "Bauphase mit Laden"), ("v3_ziehen.webp", "Ziehen mit Vorschau"), ("w5_welle.webp", "Welle auf Karte 1"), ("karte2_welle.webp", "Karte 2: Netzwerkkarte"),
   ("karte3_bau.webp", "Karte 3: Grafikkarte"), ("w6_bios.webp", "BIOS-Meldung"), ("e3_ende.webp", "Niederlage"), ("stat.webp", "Statistik")],
  "pruefung": SCHLUSS},
+"ll": {
+ "name": "Lines & Loads", "slug": "review-lines-and-loads", "anderes": "bnb", "marke": "L&L", "check": "Lines & Loads",
+ "stand": "Testversion mit neuem Aussehen, noch nicht im Store",
+ "urteil": """Lines & Loads sieht gut aus und hat einen starken Kern: Alle 32 Ziele sind lösbar, die Regeln sind stimmig, die Roboter leben. **Spielbar im Sinne von „jemandem in die Hand geben“ ist es noch nicht.**
+
+Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Roboter lässt sich nicht bauen, weil der Knopf fehlt. BYTE steckt nach einem falschen Tipp für immer fest. Und nach jedem Neustart der App bleiben Roboter stehen. Die ersten beiden sind schnell behoben. Danach kommen der Programm-Editor und die Frage, wie das Spiel das Programmieren mehr belohnt.""",
+ "bereiche": [
+  {"kz": "B", "datei": "ll_bugs", "name": "Fehlersuche", "note": 5, "kurz": "Kein Absturz bei 16.000 Zufallstipps. Feststecken und Laden sind kaputt."},
+  {"kz": "E", "datei": "ll_neuling", "name": "Einstieg: die erste Stunde", "note": 4, "kurz": "Starke erste 20 Sekunden, dann fehlt der Knopf für den ersten Roboter."},
+  {"kz": "S", "datei": "ll_design", "name": "Spieldesign und Balance", "note": 6, "kurz": "Alles lösbar. Programmieren lohnt sich zu wenig."},
+  {"kz": "G", "datei": "ll_grafik", "name": "Grafik und Animation", "note": 7, "kurz": "Aus einem Guss, flüssige Wege. Gedränge auf der Karte ist unlesbar."},
+  {"kz": "T", "datei": "ll_bedienung", "name": "Bedienung und Texte", "note": 5, "kurz": "Alles mit einem Finger möglich. Der Editor verliert Arbeit, Tasten sind zu klein."},
+  {"kz": "A", "datei": "ll_aussen", "name": "Stil nach außen", "note": 6, "kurz": "Im Spiel klar aus der Familie. Store, Icon und Website zeigen das alte Spiel."},
+  {"kz": "K", "datei": "ll_technik", "name": "Technik und Veröffentlichung", "note": 6, "kurz": "Schneller, gut getesteter Kern. Spielstand ohne Sicherung, Paket nicht bereit."}],
+ "titel": {
+  "B1": "BYTE hebt Staub auf und wird ihn nie wieder los", "B2": "Nach dem Laden bleiben Roboter mit vollen Händen stehen", "B3": "SCHRITT bis zur Lösung führt in einen Bildschirm ohne Knöpfe",
+  "B4": "Ein Roboter mit leerem Akku ist verloren", "B5": "Ein erfülltes Ziel schließt den Editor und wirft Änderungen weg", "B6": "Abgelegtes Werkzeug und neue Gebäude klemmen Roboter ein",
+  "B7": "Ein unlesbarer Spielstand wird still überschrieben", "B8": "Ein fertiger Bauplatz lässt sich noch abreißen und verdoppelt Material", "B9": "GEHE ZU ohne Ort: kein Hinweis, nur Skriptfehler",
+  "B10": "Abbrechen nach einem Test holt das alte Programm nicht zurück", "B11": "Warten auf ein abgerissenes Gebäude endet nie", "B12": "Herausforderungen: Entwürfe gehen verloren, die Wertung ist austricksbar",
+  "B13": "Eigene Bausteine und fremde Disketten können bremsen", "B14": "Kleinkram bei Neuanfang, Besuchen und Montage",
+  "E1": "Der erste Roboter lässt sich nicht bauen, der Knopf fehlt", "E2": "BYTE kann nichts ablegen", "E3": "In der Übung verschwindet der Start-Knopf, die richtige Lösung zählt nicht", "E4": "Aus einer Schleife kommt man im Editor nicht heraus",
+  "E5": "Nach einem Fehler hängt auch das verbesserte Programm", "E6": "Die ersten vier Ziele gehen ganz ohne Roboter", "E7": "BYTE gibt falschen Rat, sobald man vom Weg abkommt", "E8": "Warum BYTE wartet, sieht man nicht",
+  "E9": "Beim Programmieren in der Übung ist die Aufgabe weg", "E10": "Zu viel Neues auf einmal, wichtige Wörter bleiben unerklärt", "E11": "Kleine Stolperer in Texten und Bild",
+  "S1": "Tragen von Hand ist am Anfang so schnell wie Programmieren", "S2": "Leere Roboter kommen nie wieder in Gang", "S3": "Nach dem ersten Drittel braucht kein Ziel einen neuen Baustein", "S4": "Viele Sorten, winzige Mengen: Automatisieren lohnt sich nicht",
+  "S5": "Programme kopieren geht erst ab dem achten Ziel", "S6": "„Selbst gebaut“ geht fast ganz von Hand", "S7": "Das Meisterstück zur Energie geht ohne Strom", "S8": "Zwei Herausforderungen haben unerreichbare Bestwerte",
+  "S9": "Vier Ziele laufen sehr lang, mehr Roboter helfen kaum", "S10": "Neues kommt in Stößen, danach lange nichts", "S11": "Generator und Ladeplatz sind nie nötig", "S12": "Nach dem letzten Ziel gibt es nichts zu tun", "S13": "Geschenkte Wertung und ungenutzte Freischaltungen",
+  "G1": "Wartende Roboter stehen fast deckungsgleich übereinander", "G2": "In Herausforderungen ist das Ziel abgeschnitten", "G3": "Blasen verdecken Ware und Gesichter", "G4": "Texte brechen mitten im Satz ab",
+  "G5": "Die Karte des CD-Laufwerks ist unscharf", "G6": "Ab neun Robotern zeigt nur noch ein Farbstrich den Zustand", "G7": "Herausforderungen lassen den halben Schirm leer", "G8": "Zierstriche laufen durch die Schrift",
+  "G9": "Kleine graue Texte liegen auf dem Lichtstrahl", "G10": "Beim Abbauen sieht man kurz ein Stück zu viel", "G11": "Vier Roboter gleiten ohne Beinbewegung", "G12": "Kleinkram: Pause, Bildpunktgrößen, Zeichen, Zoom-Tasten",
+  "T1": "Ein fertiges Ziel wirft den Entwurf im Editor weg", "T2": "Hinter einer Schleife kann man nicht weiterschreiben", "T3": "Fast alle Editor-Tasten sind zu klein", "T4": "Zurück und Abbrechen verwerfen Änderungen ohne Frage",
+  "T5": "„Beispiel“ ersetzt ein laufendes Programm ohne Warnung", "T6": "Eine Auswahl lässt sich nicht schließen", "T7": "Ein Programm auf andere Roboter zu übertragen ist mühsam", "T8": "Bei manchen Bedingungen fehlt die Taste „Sonst“",
+  "T9": "Erklärungen gibt es nur einmal", "T10": "Die Kamera springt zur falschen Zeit", "T11": "Texte sind zu klein oder laufen ineinander", "T12": "Gleiche Dinge heißen verschieden", "T13": "Drei Hilfetexte stimmen nicht", "T14": "Weitere Tasten sind schwach gesichert",
+  "A1": "Das Store-Paket verspricht ein anderes Spiel", "A2": "Die Website beschreibt das alte Spiel", "A3": "Das L von B.A.B.E.L. ist doppelt vergeben", "A4": "Das Icon zeigt Förderbänder, die es nicht mehr gibt",
+  "A5": "Der Datenschutztext passt nicht mehr", "A6": "Das Pause-Zeichen tut etwas anderes als in Amps & Arcs", "A7": "Die Titelfarbe ist nicht die Farbe des Spiels", "A8": "Geheime Roboter laufen offen herum",
+  "A9": "Die README beginnt mit dem alten Spiel", "A10": "Der Vorspann passt nicht zum Lageplan der Welt", "A11": "Ältere Fassung des Gehäuse-Hintergrunds", "A12": "Einstellungen in anderer Reihenfolge und mit anderen Worten",
+  "A13": "Kleine Widersprüche zur Welt", "A14": "Dieselbe Versionsnummer wie das alte Spiel",
+  "K1": "Keine Sicherung des Spielstands", "K2": "Das Android-Paket verlangt unnötige Rechte", "K3": "Store und Datenschutz beschreiben ein anderes Spiel", "K4": "In Ruhe wird mit voller Bildrate gezeichnet",
+  "K5": "Entwürfe in Herausforderungen gehen verloren", "K6": "Der offene Editor wird im Hintergrund nicht gespeichert", "K7": "Version und Code stammen vom alten Spiel", "K8": "Das alte Spiel steckt noch ganz im Paket",
+  "K9": "Das automatische Speichern hält das Bild kurz an", "K10": "Der Bildschirm steckt in einer einzigen großen Datei", "K11": "Den Tests fehlen Handy-Fälle und kaputte Daten", "K12": "„Neu anfangen“ löscht nicht alles"},
+ "schwere": {"B2": "kritisch"},
+ "doppelt": {"E2": "B1", "E4": "T2", "T1": "B5", "K6": "B5", "B10": "T4", "S2": "B4", "K1": "B7", "K5": "B12", "S5": "T7", "K3": "A1", "A14": "K7"},
+ "geprueft": ["B1", "B2", "B4", "B5", "B7", "E1", "T2"],
+ "nachtrag": {
+  "B1": "**Nachgestellt:** BYTE mit 4 Staub, danach ein Tipp auf jedes der 41 Dinge auf der Karte. Er behielt den Staub jedes Mal.",
+  "B2": "**Nachgestellt:** Ein Roboter mit einem einfachen Programm, an 20 Stellen gespeichert und geladen. 12-mal stand er danach mit einem Fehler still, ohne Neustart nie. Weil das praktisch jeden Spieler trifft, steht es hier als kritisch, der Prüfer hatte „hoch“ vergeben.",
+  "B4": "**Nachgestellt:** Mit leerem Akku und einem neuen Lade-Programm bewegte sich der Roboter in 2000 Takten kein Feld.",
+  "B5": "**Nachgestellt:** Entwurf im Editor, Ziel erfüllt, danach ist der Editor zu und das Programm des Roboters leer.",
+  "B7": "**Nachgeprüft:** Eine halbe Datei gilt beim Laden als „kein Spielstand“. Dass sie danach überschrieben wird, folgt aus dem Code.",
+  "E1": "**Nachgestellt:** Zweites Ziel, 3 Blech und 4 Draht in der Montage: Es gibt weder „Bit bauen“ noch „Rezept“. Ruft man den Bau direkt im Code auf, klappt er. Die Tests taten genau das und merkten deshalb nichts.",
+  "T2": "**Nachgeprüft** am Code: Ist die Schleife oder eine Zeile darin gewählt, landet jede neue Zeile in der Schleife. Einen Weg zum Abwählen gibt es nicht. Zwei Prüfer haben es unabhängig nachgestellt."},
+ "zuerst_text": "In dieser Reihenfolge. Die ersten drei Punkte entscheiden, ob man das Spiel überhaupt spielen kann. Erst danach lohnt sich ein Spieltest.",
+ "zuerst": [
+  (["E1"], "Knopf „Bit bauen“ zeigen", "Die Montage gleich auf „Bit“ stellen, sobald der Bauplan frei ist. Dazu ein Test, der den Knopf wirklich antippt."),
+  (["B1", "E5", "E7"], "Hände leeren können", "Ein Knopf „Ablegen“ für BYTE und für Roboter. Die Ware liegt danach als Haufen daneben, und BYTE sagt, was er gerade trägt."),
+  (["B2", "B7"], "Spielstand richtig speichern", "Programmstelle und laufende Arbeit mitspeichern, eine Sicherung behalten und unlesbare Dateien nie überschreiben."),
+  (["B4", "B3", "B6"], "Sackgassen schließen", "BYTE trägt leere Roboter zum Ladeplatz, SCHRITT endet richtig, niemand wird eingeklemmt."),
+  (["B5", "T4", "B12", "T5"], "Keine Arbeit mehr verlieren", "Der Besuch wartet, bis der Editor zu ist. Entwürfe bleiben gespeichert, vor dem Verwerfen und Ersetzen wird gefragt."),
+  (["T2", "T3", "T7", "T8"], "Den Editor fingertauglich machen", "Weiterschreiben nach Schleifen, Zeilen verschieben und kopieren, größere Tasten, Programme früher auf andere Roboter übertragen."),
+  (["E3", "E6", "S1"], "Bis zum ersten eigenen Programm führen", "Der erste Roboter wird ein eigener Schritt mit Pfeil. Übungen werten jede richtige Lösung. Das zweite Ziel wird so groß, dass der Roboter schneller ist als die Hand."),
+  (["G1", "G3", "G2", "G4", "G5"], "Die Karte lesbar machen", "Wartende als Schlange, Blasen neben die Ware, das Ziel ganz zeigen, keine halben Sätze, scharfe Karte im CD-Laufwerk."),
+  (["S3", "S4", "S12"], "Die zweite Hälfte lohnender machen", "Je Lehrer ein Ziel, das seinen Baustein wirklich braucht. Weniger Sorten, größere Mengen, mehr Dauerziele und etwas zu tun nach dem Ende."),
+  (["K2", "K4", "K7", "A1", "A2", "A4", "A5"], "Vor dem Store", "Unnötige Rechte entfernen, Bildrate begrenzen, neue Version, neues Icon, neue Store-Texte, Website und Datenschutz.")],
+ "gut": """- **Aus einem Guss.** Roboter, Maschinen, Waren und Boden haben dasselbe Pixelraster, jedes Laufwerk hat seine eigene Farbe.
+- **Flüssige Animation.** Vier Messläufe mit je 3600 Bildern ohne einen einzigen Sprung im Laufweg, auch bei vierfachem Tempo.
+- **Klar aus der Familie.** Startseite, Tasten, Schrift, Kopfzeile und Roboter passen zu Bits & Bolts und Amps & Arcs.
+- **Schneller erster Erfolg.** Mit fünf Tippern und rund 18 Sekunden ist das erste Ziel geschafft.
+- **Alles lösbar.** Die Testläufe schaffen alle 32 Ziele, 11 Herausforderungen und 8 Übungen.
+- **Stabil und schnell.** Rund 16.000 Zufallstipps ohne Absturz, 50 000 Takte ohne wachsenden Speicher.
+- **Ruhig.** Keine Uhr, kein Verlieren, Rohstoffe gehen nie aus.
+- **Ohne Ton spielbar.** Fehler, Warten und leerer Akku haben eigene Zeichen.""",
+ "entscheiden": """- **Das L in B.A.B.E.L.** (A3): Auf der Website gehört es Lines & Loads, im Vorspann der anderen Spiele der BABEL Werkstatt. Empfehlung: L für Lines & Loads, die Werkstatt ist das Zuhause in der Mitte ohne eigenen Buchstaben.
+- **Tragen von Hand** (S1): Soll BYTE schwächer werden oder das zweite Ziel größer? Empfehlung: das Ziel größer machen, dann bleibt BYTE angenehm schnell.
+- **Zweite Hälfte** (S3, S4): Ziele umbauen, damit neue Bausteine gebraucht werden? Empfehlung: ja, aber erst nach den Fehlern und einem Spieltest.
+- **Strom** (S11): Nebensache oder echte Aufgabe? Empfehlung: Nebensache lassen und nur ein Ziel ausdrücklich zur Strom-Prüfung machen.
+- **Geheime Roboter** (A8): DUO, LILY, REX und LUNA laufen hier offen mit. Empfehlung: austauschen und DUO als Belohnung für das Ende aufheben.
+- **Namen der Roboter** (A13): „Bit 1“ oder „HEXA“? Empfehlung: Name und Nummer zusammen.""",
+ "belege": {"G1": [("02_stapel_und_blasen.webp", "Mehrere Roboter auf einem Feld, die Blasen verdecken Ware und Gesichter.")], "G2": [("01_herausforderung_abgeschnitten.webp", "Unten links ist das blaue Ziel halb abgeschnitten.")],
+  "G4": [("03_texte_abgeschnitten.webp", "LOOP und ASKI enden mitten im Satz, in den Kacheln fehlt das Wortende.")], "G5": [("04_cd_karte_unscharf.webp", "Links das unscharfe CD-Laufwerk, rechts die scharfe Frontblende.")],
+  "G8": [("05_zierstreifen_und_licht.webp", "Zierstriche laufen durch die Tasten, graue Schrift liegt auf dem Licht.")], "G10": [("06_laufen_und_warenflug.webp", "Bildfolge: Laufen und Abbauen.")],
+  "A1": [("v4_store_gegen_spiel.webp", "Links Store-Bilder und README mit dem alten Spiel, rechts das Spiel heute.")], "A4": [("v1_start_und_icons.webp", "Startseiten und Icons im Vergleich.")],
+  "A6": [("v2_spielbildschirm.webp", "Spielbildschirme der drei Spiele.")], "A10": [("v5_vorspann_orte.webp", "Vorspann und die Seite „Laufwerke“.")], "A11": [("v3_seiten.webp", "Unterseiten neben denen von Bits & Bolts.")]},
+ "galerie": [("a1_start.webp", "Startseite"), ("b1_anfang.webp", "Das erste Ziel"), ("c1_bits.webp", "Mehrere Roboter bei der Arbeit"), ("c5_editor.webp", "Programm-Editor"), ("c6_besuch.webp", "Ein Lehrer kommt zu Besuch"),
+  ("d2_werkstatt.webp", "CD-Laufwerk"), ("d3_werkstatt.webp", "Diskettenlaufwerk"), ("d4_werkstatt.webp", "Frontblende mit 24 Robotern"), ("a2_anleitung.webp", "Anleitung"), ("a2_abschnitte.webp", "Laufwerke"), ("a2_roboter.webp", "Roboter"),
+  ("c7_liste.webp", "Herausforderungen"), ("a3_einstellungen.webp", "Einstellungen"), ("a4_pause.webp", "Pause")],
+ "pruefung": """Sieben Prüfer haben unabhängig voneinander gearbeitet, jeder mit eigenem Blickwinkel: Fehlersuche, Einstieg, Spieldesign, Grafik, Bedienung, Stil nach außen und Technik. Es waren KI-Agenten, keine Menschen. Sie haben Code, Texte und aktuelle Bilder gelesen und das Spiel mit eigenen Skripten laufen lassen. Geändert wurde nichts.
+
+Die mit ✔ markierten Funde wurden beim Zusammenstellen noch einmal geprüft: am Code oder durch einen eigenen Lauf. Alle anderen stehen hier so, wie der Prüfer sie belegt hat.
+
+**Wichtig:** Niemand hat das Spiel auf einem echten Handy geprüft, und kein Mensch hat es für diese Seite gespielt. Angaben zum Handy sind Schätzungen. Alle Minuten sind reine Laufzeit, keine Spielzeit."""},
 }
