@@ -12,7 +12,7 @@ SPIELE = {
  "stand": "Stand nach 1.5.0, mit Wegen, Modulen und Übertakten",
  "urteil": """Bits & Bolts ist ein gutes, stabiles Spiel mit eigenem Gesicht. Das Rätsel, die Tipps und die Roboter tragen es. Die Prüfung fand zwei ältere Fehler, die auch in der Store-Version 1.5.0 stecken: Manche Endgegner-Rätsel frieren das Spiel ein, und ein gelöstes Rätsel kann doppelt zählen.
 
-**Stand 28.12.2026:** Alle Funde sind behoben, bis auf einen kleinen (S9), der eine Entscheidung braucht. Durchgestrichen heißt: im Spiel geändert und getestet. Im Store ist es erst mit dem nächsten Update. Die Noten stammen von vor den Änderungen.""",
+**Stand 28.12.2026:** Alle Funde sind behoben. Durchgestrichen heißt: im Spiel geändert und getestet. Im Store ist es erst mit dem nächsten Update. Die Noten stammen von vor den Änderungen.""",
  "bereiche": [
   {"kz": "B", "datei": "bnb_bugs", "name": "Fehlersuche", "note": 7, "kurz": "431 Neustarts mitten im Spiel ohne verlorenen Stand. Ein Rätsel kann doppelt zählen."},
   {"kz": "S", "datei": "bnb_design", "name": "Spieldesign und Balance", "note": 6, "kurz": "Starker Kern. Wege fast ohne Preis, Raten lohnt sich zu sehr, ein Bauplan friert ein."},
@@ -87,6 +87,7 @@ SPIELE = {
   'B8': 'Ein beschädigter Run wird beim Laden erkannt und beendet, die Startseite sagt es einmal. Alles andere bleibt.',
   'B9': 'Mit dem Kühler steht bei Überspannung, was wirklich gilt: Der erste Kurzschluss kostet 1 Ladung, jeder weitere 2.',
   'B10': 'Wer den Kondensator ausbaut, gibt auch die Ladung vom Einbau zurück. Die letzte Ladung bleibt immer.',
+  'S9': 'Nach Etage 100 wird Endlos jetzt alle 10 statt 20 Etagen härter. Angefangene Runs behalten die alten Schritte. Bestwerte über 100 Etagen aus älteren Versionen sind damit nicht mehr ganz vergleichbar.',
   'S7': 'Die lange Kette ist kürzer: CHROMA nach 8 statt 15 Rätseln, PIXA, SWAP und CLUMP nach 5 statt 10.',
   'G9': 'Der Akku nutzt die LED-Farbe des Roboters. Bei ERROR ist er jetzt bernsteinfarben statt rot.',
   'G10': 'Erinnerungen sind kleine Pixel-LEDs, und das Zeichen für Endlos ist ein Pixelbild.',
@@ -115,7 +116,7 @@ SPIELE = {
 - **Eigener Look.** Dunkles Gehäuse, eine Schrift, klare Roboter. 0 und 1 erkennt man auch ohne Farbe.
 - **Viel Abwechslung.** 98 verschiedene Wegfolgen in 400 Karten, 42 Roboter, ein guter Sammelbogen.
 - **Übersetzung vollständig.** 1561 Texte auf Deutsch und Englisch, keiner fehlt.""",
- "entscheiden": """- **Endlos nach Etage 100 schneller härter** (S9): alle 10 statt 20 Etagen? Empfehlung: so lassen. Alte und neue Bestwerte wären in der Google-Rangliste sonst nicht mehr vergleichbar.
+ "entscheiden": """- ~~**Endlos nach Etage 100 schneller härter** (S9)~~: erledigt, alle 10 statt 20 Etagen.
 - ~~**Wartung und Punkte** (B3)~~: erledigt, sie zählt mit.
 - ~~**Kurzschluss teurer** (S3)~~: erledigt, ab Stufe 2 kostet der zweite im selben Rätsel 1 mehr.
 - ~~**Übertakten neu ordnen** (S5)~~: erledigt, spürbare Schritte stehen vorn.
