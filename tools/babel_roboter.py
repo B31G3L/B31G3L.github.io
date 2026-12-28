@@ -9,7 +9,7 @@ import os
 import shutil
 import sys
 
-import aa_turm
+import aa_neu
 from archiv_data import ORDER
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -44,7 +44,7 @@ BESUCH = "Kommt als Besucher mit Aufträgen."
 AA_TURM = "aa_turm"
 FEHLT = "Ist hier noch nicht dabei."
 # Was jeder Roboter heute in den Spielen tut: bb, aa, bnb, ee, ll. Die Spalte aa ist seit dem Tower Defense (08.12.2026)
-# nur ein Platzhalter: roles_html() holt Turm-Art, Fähigkeit und Anführer-Vorteil aus Amps-and-Arcs/core/turm.gd.
+# nur ein Platzhalter: roles_html() holt Vorteil und Fähigkeit aus aa_daten.json (aa_neu.py).
 ROLES = {
     "BYTE": ["Werte 3/3/3/3, heilt 2 je Zug.", AA_TURM, "Die Grundregel ohne Zusatz.", "Rätsel „Nullen &amp; Einsen“, +2 Tipps.", "Alles läuft 8 % schneller."],
     "OKTA": ["Rundumschlag: trifft alle Gegner.", AA_TURM, "Hinweise als Oktalzahlen.", "Rätsel „Minensuche“ (jede Zahl zählt 8 Nachbarn), +1 Ladung.", "Verteiler teilen auf drei Seiten."],
@@ -92,7 +92,7 @@ SECRET_INFO = {
              "einen Sieg auf Stufe 5, ohne dass ein Roboter ausfällt", "Kämpft mit den Werten von BYTE."),
 }
 ALL = ORDER + [s[0] for s in SECRET]
-AA_DATA = aa_turm.load()
+AA_DATA = aa_neu.load()
 TAPS = 7
 
 BB, AA, BUB, LL, EE = "Bits &amp; Bolts", "Amps &amp; Arcs", "Bots &amp; Buddies", "Lines &amp; Loads", "Echoes &amp; Encores"
@@ -233,13 +233,13 @@ def roles_html(b):
         for gid, gname, col in SPIELE:
             txt = own if gid == home else "Spielt wie BYTE mit Grundwerten, ohne Sonderregel, und bringt sein Thema mit."
             if gid == "aa":
-                txt = aa_turm.role_text(AA_DATA, {"ARA": "LUNA"}.get(b, b))
+                txt = aa_neu.role_text(AA_DATA, {"ARA": "LUNA"}.get(b, b))
             rows.append(f'<li style="--c:{col}"><b>{gname}</b><span>{txt}</span></li>')
         return "".join(rows)
     for gid, gname, col in SPIELE:
         now = ROLES[b][[s[0] for s in SPIELE].index(gid)]
         if now == AA_TURM:
-            now = aa_turm.role_text(AA_DATA, b)
+            now = aa_neu.role_text(AA_DATA, b)
         plan = PLAN.get(b, {}).get(gid)
         extra = f'<span class="lab-plan">geplant: {plan}</span>' if plan else ""
         rows.append(f'<li style="--c:{col}"><b>{gname}</b><span>{now}{extra}</span></li>')

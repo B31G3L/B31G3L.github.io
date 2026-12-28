@@ -1,0 +1,732 @@
+{
+	"bios": 30,
+	"chips": 34,
+	"erfolge": 30,
+	"gebaeude": {
+		"akku": {
+			"fam": "werk",
+			"name": "Akku"
+		},
+		"bogen": {
+			"fam": "wacht",
+			"name": "Bogenspule"
+		},
+		"bohrer": {
+			"fam": "wacht",
+			"name": "Bohrer"
+		},
+		"bolzer": {
+			"fam": "wacht",
+			"name": "Bolzer"
+		},
+		"bremse": {
+			"fam": "wacht",
+			"name": "Bremsspule"
+		},
+		"dynamo": {
+			"fam": "werk",
+			"name": "Dynamo"
+		},
+		"entlader": {
+			"fam": "wacht",
+			"name": "Entlader"
+		},
+		"erdung": {
+			"fam": "sperre",
+			"name": "Erdung"
+		},
+		"haken": {
+			"fam": "wacht",
+			"name": "Lufthaken"
+		},
+		"kleber": {
+			"fam": "sperre",
+			"name": "Klebefeld"
+		},
+		"kondensator": {
+			"fam": "netz",
+			"name": "Kondensator"
+		},
+		"kuehler": {
+			"fam": "netz",
+			"name": "Kühler"
+		},
+		"lanze": {
+			"fam": "wacht",
+			"name": "Lanze"
+		},
+		"licht": {
+			"fam": "netz",
+			"name": "Scheinwerfer"
+		},
+		"linse": {
+			"fam": "netz",
+			"name": "Linse"
+		},
+		"magnet": {
+			"fam": "werk",
+			"name": "Magnet"
+		},
+		"markierer": {
+			"fam": "wacht",
+			"name": "Markierer"
+		},
+		"mine": {
+			"fam": "sperre",
+			"name": "Mine"
+		},
+		"presse": {
+			"fam": "werk",
+			"name": "Presse"
+		},
+		"puls": {
+			"fam": "wacht",
+			"name": "Puls"
+		},
+		"relais": {
+			"fam": "netz",
+			"name": "Relais"
+		},
+		"rueckstoss": {
+			"fam": "sperre",
+			"name": "Rückstoß"
+		},
+		"sammler": {
+			"fam": "werk",
+			"name": "Schrottsammler"
+		},
+		"schott": {
+			"fam": "sperre",
+			"name": "Schott"
+		},
+		"sicherung": {
+			"fam": "werk",
+			"name": "Sicherung"
+		},
+		"stachel": {
+			"fam": "sperre",
+			"name": "Stachelmatte"
+		},
+		"stampfer": {
+			"fam": "wacht",
+			"name": "Stampfer"
+		},
+		"stecker": {
+			"fam": "werk",
+			"name": "Kernstecker"
+		},
+		"tresor": {
+			"fam": "werk",
+			"name": "Tresor"
+		},
+		"verstaerker": {
+			"fam": "netz",
+			"name": "Verstärker"
+		},
+		"verteiler": {
+			"fam": "netz",
+			"name": "Verteiler"
+		},
+		"wartung": {
+			"fam": "netz",
+			"name": "Wartung"
+		}
+	},
+	"gegner": {
+		"assel": {
+			"beute": 2.0,
+			"kern": 2,
+			"leben": 60,
+			"name": "Assel",
+			"panzer": 3,
+			"tempo": 0.7
+		},
+		"blaeh": {
+			"beute": 15.0,
+			"boss": true,
+			"kern": 10,
+			"leben": 600,
+			"name": "Blähkondensator",
+			"panzer": 2,
+			"tempo": 0.4
+		},
+		"blitzfisch": {
+			"beute": 3.0,
+			"elite": true,
+			"kern": 2,
+			"leben": 36,
+			"name": "Blitzfisch",
+			"panzer": 1,
+			"tempo": 3.0,
+			"unverwundbar": 2.0
+		},
+		"brumm": {
+			"beute": 2.0,
+			"eig": "stoer",
+			"kern": 2,
+			"leben": 70,
+			"name": "Brummschleife",
+			"panzer": 0,
+			"stoer": 0.3,
+			"stoer_u": 1,
+			"tempo": 0.8
+		},
+		"dieb": {
+			"beute": 2.0,
+			"eig": "dieb",
+			"kern": 1,
+			"leben": 30,
+			"name": "Stromdieb",
+			"panzer": 0,
+			"tempo": 1.4
+		},
+		"echo": {
+			"beute": 0.0,
+			"kern": 5,
+			"leben": 300,
+			"name": "Echo",
+			"panzer": 0,
+			"tempo": 1.0
+		},
+		"flitzer": {
+			"beute": 1.0,
+			"kern": 1,
+			"leben": 12,
+			"name": "Flitzer",
+			"panzer": 0,
+			"tempo": 2.0
+		},
+		"flocke": {
+			"beute": 0.0,
+			"eig": "pulk",
+			"kern": 1,
+			"leben": 6,
+			"name": "Staubflocke",
+			"panzer": 0,
+			"tempo": 1.2
+		},
+		"geist": {
+			"beute": 1.0,
+			"eig": "schatten",
+			"kern": 2,
+			"leben": 35,
+			"name": "Geisterbild",
+			"panzer": 0,
+			"tempo": 1.2
+		},
+		"grosskrabbler": {
+			"beute": 3.0,
+			"eig": "teiler2",
+			"elite": true,
+			"kern": 2,
+			"leben": 60,
+			"name": "Großkrabbler",
+			"panzer": 1,
+			"tempo": 1.0
+		},
+		"heilkolben": {
+			"beute": 6.0,
+			"eig": "heiler",
+			"elite": true,
+			"heil_u": 1,
+			"heilt": 6,
+			"heilt_sich": true,
+			"kern": 4,
+			"leben": 150,
+			"name": "Heilkolben",
+			"panzer": 2,
+			"tempo": 0.6
+		},
+		"hitze": {
+			"beute": 40.0,
+			"boss": true,
+			"eig": "stoer",
+			"kern": 20,
+			"leben": 2700,
+			"name": "Der Hitzestau",
+			"panzer": 3,
+			"stoer": 0.3,
+			"stoer_u": 2,
+			"tempo": 0.35
+		},
+		"hochisolator": {
+			"beute": 6.0,
+			"eig": "schild",
+			"elite": true,
+			"kern": 6,
+			"leben": 240,
+			"name": "Hochisolator",
+			"panzer": 3,
+			"schild": 30,
+			"schild_alle": 5.0,
+			"schild_u": 2,
+			"tempo": 0.7
+		},
+		"isolator": {
+			"beute": 2.0,
+			"eig": "schild",
+			"kern": 3,
+			"leben": 80,
+			"name": "Isolator",
+			"panzer": 2,
+			"schild": 15,
+			"schild_alle": 6.0,
+			"schild_u": 1,
+			"tempo": 0.7
+		},
+		"knaeuel": {
+			"beute": 1.0,
+			"eig": "teiler",
+			"kern": 2,
+			"leben": 40,
+			"name": "Staubknäuel",
+			"panzer": 0,
+			"tempo": 0.9
+		},
+		"krabbler": {
+			"beute": 1.0,
+			"kern": 1,
+			"leben": 20,
+			"name": "Krabbler",
+			"panzer": 0,
+			"tempo": 1.0
+		},
+		"kurz": {
+			"beute": 1.0,
+			"eig": "sprenger",
+			"kern": 2,
+			"leben": 25,
+			"name": "Kurzschluss",
+			"panzer": 0,
+			"tempo": 1.6
+		},
+		"motte": {
+			"beute": 1.0,
+			"eig": "flieger",
+			"kern": 1,
+			"leben": 18,
+			"name": "Motte",
+			"panzer": 0,
+			"tempo": 1.3
+		},
+		"mottenmutter": {
+			"beute": 3.0,
+			"eig": "flieger",
+			"elite": true,
+			"kern": 2,
+			"leben": 54,
+			"legt": 4.0,
+			"name": "Mottenmutter",
+			"panzer": 1,
+			"tempo": 1.3
+		},
+		"rauschen": {
+			"beute": 40.0,
+			"boss": true,
+			"kern": 20,
+			"leben": 3600,
+			"name": "Das Rauschen",
+			"panzer": 4,
+			"tempo": 0.35
+		},
+		"rauschen_h": {
+			"beute": 0.0,
+			"boss": true,
+			"kern": 10,
+			"leben": 1200,
+			"name": "Rauschen-Hälfte",
+			"panzer": 2,
+			"tempo": 0.5
+		},
+		"rost": {
+			"beute": 2.0,
+			"eig": "rost",
+			"kern": 2,
+			"leben": 45,
+			"name": "Rostfleck",
+			"panzer": 1,
+			"rost_max": 2,
+			"rost_u": 1,
+			"tempo": 0.8
+		},
+		"rostbluete": {
+			"beute": 6.0,
+			"eig": "rost",
+			"elite": true,
+			"kern": 4,
+			"leben": 135,
+			"name": "Rostblüte",
+			"panzer": 2,
+			"rost_max": 3,
+			"rost_u": 2,
+			"tempo": 0.8
+		},
+		"rueckkopplung": {
+			"beute": 6.0,
+			"eig": "stoer",
+			"elite": true,
+			"kern": 4,
+			"leben": 210,
+			"name": "Rückkopplung",
+			"panzer": 1,
+			"stoer": 0.5,
+			"stoer_u": 2,
+			"tempo": 0.8
+		},
+		"schnecke": {
+			"beute": 2.0,
+			"eig": "heiler",
+			"heil_u": 1,
+			"heilt": 3,
+			"kern": 2,
+			"leben": 50,
+			"name": "Lötschnecke",
+			"panzer": 1,
+			"tempo": 0.6
+		},
+		"springer": {
+			"beute": 1.0,
+			"eig": "springer",
+			"kern": 1,
+			"leben": 30,
+			"name": "Funkenspringer",
+			"panzer": 0,
+			"tempo": 1.1
+		},
+		"stahlassel": {
+			"beute": 6.0,
+			"elite": true,
+			"kern": 4,
+			"leben": 180,
+			"name": "Stahlassel",
+			"panzer": 6,
+			"tempo": 0.7
+		}
+	},
+	"gegner_text": {
+		"assel": "Panzer 3: billige Treffer machen wenig.",
+		"blaeh": "Boss. Erst Panzer, dann Staubflocken und Pfützen.",
+		"blitzfisch": "Elite. Sehr schnell, die ersten 2 s unverwundbar.",
+		"brumm": "Türme im Umkreis 1 schießen 30 % langsamer.",
+		"dieb": "Zapft Werke an der Spur an; am Kern klaut er Schrott.",
+		"echo": "Rest vom Rauschen. Schnell, ohne Panzer.",
+		"flitzer": "Doppelt so schnell, überholt alle.",
+		"flocke": "Kommt als dichter Pulk.",
+		"geist": "Ohne Sicht nur 50 % Schaden. Geht durch Sperren.",
+		"grosskrabbler": "Elite. Zerfällt in 2 Krabbler.",
+		"heilkolben": "Elite. Heilt 6/s, auch sich selbst.",
+		"hitze": "Endboss. Erreicht er den Kern, ist der Run verloren. Türme im Umkreis 2 schießen 30 % langsamer.",
+		"hochisolator": "Elite. Schild 30 im Umkreis 2.",
+		"isolator": "Schild 15 für alle im Umkreis 1.",
+		"knaeuel": "Zerfällt beim Tod in 3 Staubflocken.",
+		"krabbler": "Keine Eigenschaft. Der Maßstab für alles.",
+		"kurz": "Sprengt die erste Sperre seiner Spur.",
+		"motte": "Fliegt gerade vom Lufteinlass zum Kern.",
+		"mottenmutter": "Elite. Fliegt und legt Motten ab.",
+		"rauschen": "Endboss. Erreicht er den Kern, ist der Run verloren. Schaltet Netze ab, teilt sich.",
+		"rost": "Rostet Gebäude im Umkreis 1 (bis Wellenende aus).",
+		"rostbluete": "Elite. Rostet bis zu 3 Gebäude im Umkreis 2.",
+		"rueckkopplung": "Elite. Türme im Umkreis 2 schießen halb so schnell.",
+		"schnecke": "Heilt andere im Umkreis 1.",
+		"springer": "Springt alle 3 s 2 Felder vor, auch über Sperren.",
+		"stahlassel": "Elite. Panzer 6."
+	},
+	"karten": {
+		"1": {
+			"frei": [
+				"",
+				0,
+				"von Anfang an"
+			],
+			"name": "Soundkarte",
+			"regel": ""
+		},
+		"2": {
+			"frei": [
+				"welle10",
+				1,
+				"Welle 10 erreichen"
+			],
+			"name": "Netzwerkkarte",
+			"regel": ""
+		},
+		"3": {
+			"frei": [
+				"sieg_k2",
+				1,
+				"einen Run auf Karte 2 gewinnen"
+			],
+			"name": "Grafikkarte",
+			"regel": ""
+		}
+	},
+	"pakete": {
+		"luft": {
+			"name": "LUFT",
+			"text": "Mehr Flieger: Lufthaken und Puls am Kern."
+		},
+		"panzer": {
+			"name": "PANZER",
+			"text": "Mehr Panzer: starke Einzeltreffer helfen."
+		},
+		"schwarm": {
+			"name": "SCHWARM",
+			"text": "Viele kleine Gegner: Türme, die mehrere treffen."
+		}
+	},
+	"roboter": {
+		"BYTE": {
+			"aufladung": 2,
+			"bauplan": "bolzer",
+			"f_text": "5 s kein Kern-Schaden (nicht Bosse)",
+			"faehigkeit": "Notstrom",
+			"frei": [
+				"",
+				0,
+				"von Anfang an"
+			],
+			"kern": 35,
+			"spruch": "Schauen wir nach. Was soll schon schiefgehen.",
+			"stil": "Allrounder",
+			"text": "Kern 35 · erstes NEU je Bauphase gratis",
+			"ziel": ""
+		},
+		"CLUMP": {
+			"aufladung": 1,
+			"bauplan": "presse",
+			"f_text": "größtes Viertel 8 s eine Stufe höher",
+			"faehigkeit": "Kuscheln",
+			"frei": [
+				"viertel3",
+				1,
+				"ein Viertel III"
+			],
+			"kern": 30,
+			"schrott": 40,
+			"spruch": "Einsen gehören zusammen. Du auch. Rück mal.",
+			"stil": "Viertel",
+			"text": "Viertel schon ab 2/4/6 · Haken: allein stehend −25 %",
+			"ziel": ""
+		},
+		"GATE": {
+			"aufladung": 1,
+			"bauplan": "schott",
+			"f_text": "Spur antippen: Bodengegner 4 s Stopp",
+			"faehigkeit": "Zutritt verweigert",
+			"frei": [
+				"sperren",
+				5,
+				"5 Sperren gleichzeitig"
+			],
+			"kern": 30,
+			"schrott": 40,
+			"spruch": "Hier kommt keiner durch. Du fast auch nicht.",
+			"stil": "Sperren",
+			"text": "Sperren +50 % Leben · Gegner auf Sperren +2 je Treffer",
+			"ziel": "spur"
+		},
+		"HEXA": {
+			"aufladung": 1,
+			"bauplan": "bohrer",
+			"f_text": "nächster Schuss jedes Turms ×5",
+			"faehigkeit": "0xF",
+			"frei": [
+				"zwischenboss",
+				1,
+				"Zwischenboss besiegt"
+			],
+			"kern": 30,
+			"spruch": "0xC0FFEE. Hab ich verdient.",
+			"stil": "große Treffer",
+			"text": "jeder 16. Schuss jedes Turms ×5",
+			"ziel": ""
+		},
+		"LOOP": {
+			"aufladung": 1,
+			"bauplan": "haken",
+			"f_text": "Spur antippen: alle dort 2 Felder zurück",
+			"faehigkeit": "Zurückspulen",
+			"frei": [
+				"laeufe",
+				3,
+				"3 Runs beendet"
+			],
+			"kern": 30,
+			"spruch": "Ich war schon mal hier. Du hast denselben Fehler gemacht.",
+			"stil": "schnelle Türme",
+			"text": "jeder 3. Schuss jedes Turms kommt doppelt",
+			"ziel": "spur"
+		},
+		"MIRA": {
+			"aufladung": 1,
+			"bauplan": "",
+			"f_text": "stärkster Turm 6 s doppelt",
+			"faehigkeit": "Spiegelbild",
+			"frei": [
+				"chips",
+				3,
+				"3 Chips gleichzeitig"
+			],
+			"kern": 30,
+			"schrott": 40,
+			"spruch": "Zwei Wege. Beide sehen schlecht aus.",
+			"stil": "Chips, BIOS",
+			"text": "4 Karten bei Chip und BIOS · 7 Chip-Plätze",
+			"ziel": ""
+		},
+		"NULL": {
+			"aufladung": 2,
+			"bauplan": "lanze",
+			"f_text": "stärkster Gegner −50 % Leben, Panzer weg",
+			"faehigkeit": "Auf Null",
+			"frei": [
+				"siege",
+				1,
+				"ersten Run gewonnen"
+			],
+			"kern": 15,
+			"spruch": "Ich war die ganze Zeit schon da.",
+			"stil": "Risiko",
+			"text": "Grundeinkommen 10, ohne Kern-Schaden +4 · Haken: Kern 15",
+			"ziel": ""
+		},
+		"OKTA": {
+			"aufladung": 1,
+			"bauplan": "sammler",
+			"f_text": "8 s lang +2 Schrott je besiegtem Gegner, höchstens 12",
+			"faehigkeit": "Acht Arme",
+			"frei": [
+				"gespart",
+				50,
+				"50 Schrott nach einer Welle"
+			],
+			"kern": 30,
+			"spruch": "Blubb, acht Schrott! Und du wolltest das ausgeben?",
+			"stil": "Sparen",
+			"text": "Zinsen 1 je 8 Schrott, höchstens 8",
+			"ziel": ""
+		},
+		"PATCH": {
+			"aufladung": 1,
+			"bauplan": "kleber",
+			"f_text": "alle Sperren voll, 6 s unverwundbar",
+			"faehigkeit": "Notflicken",
+			"frei": [
+				"",
+				0,
+				"von Anfang an"
+			],
+			"kern": 30,
+			"schrott": 40,
+			"spruch": "Zeig mal, wo es wackelt. Ach, überall.",
+			"stil": "Umbauen",
+			"text": "Verkaufen 100 % · Sperren stehen nach jeder Welle wieder",
+			"ziel": ""
+		},
+		"REX": {
+			"aufladung": 2,
+			"bauplan": "kleber",
+			"f_text": "Bodengegner 2 s Stopp, Flieger 1 s für alle Türme treffbar",
+			"faehigkeit": "Stampfen",
+			"frei": [
+				"rex",
+				1,
+				"auf Stufe 5 gewinnen"
+			],
+			"kern": 30,
+			"schrott": 40,
+			"spruch": "ROAAR! Kleine Arme, große Füße.",
+			"stil": "Sperren",
+			"text": "Gegner auf Sperren nehmen 3 Schaden/s",
+			"ziel": ""
+		},
+		"SHIFT": {
+			"aufladung": 1,
+			"bauplan": "puls",
+			"f_text": "in der Welle ein Gebäude versetzen",
+			"faehigkeit": "Versetzen",
+			"frei": [
+				"flieger",
+				100,
+				"100 Flieger besiegt"
+			],
+			"kern": 30,
+			"spruch": "Ich bin schnell durch, hab nur kurz was verschoben.",
+			"stil": "beweglich",
+			"text": "Gebäude in der Bauphase gratis verschieben",
+			"ziel": "bau"
+		},
+		"VOLT": {
+			"aufladung": 1,
+			"bauplan": "kuehler",
+			"f_text": "5 s alle Türme doppelter Takt",
+			"faehigkeit": "Überspannung",
+			"frei": [
+				"netze",
+				4,
+				"4 Netze gleichzeitig"
+			],
+			"kern": 30,
+			"schrott": 40,
+			"spruch": "Plus und Minus, alles im Gleichgewicht. Bis ich komme.",
+			"stil": "Netze",
+			"text": "Netze +50 % Wirkung",
+			"ziel": ""
+		},
+		"XOR": {
+			"aufladung": 1,
+			"bauplan": "verteiler",
+			"f_text": "Gegner antippen: seine Art 6 s doppelter Schaden",
+			"faehigkeit": "Ausschluss",
+			"frei": [
+				"xor",
+				1,
+				"ein Gebäude neben 3 anderen Familien"
+			],
+			"kern": 30,
+			"schrott": 40,
+			"spruch": "Entweder so oder so. Bei mir nie beides.",
+			"stil": "Mischung",
+			"text": "+15 % je fremder Familie daneben · Haken: Viertel halb",
+			"ziel": "typ"
+		}
+	},
+	"saetze": {
+		"netz": "NETZE verstärken die Gebäude daneben.",
+		"sperre": "SPERREN stehen auf der Spur und bremsen.",
+		"wacht": "TÜRME schießen auf Gegner in Reichweite.",
+		"werk": "WERKE bringen nach jeder Welle Schrott."
+	},
+	"stufen": [
+		{
+			"leben": 1.0,
+			"name": "Einschalten",
+			"regel": "Grundspiel."
+		},
+		{
+			"leben": 1.06,
+			"name": "Vorhut",
+			"regel": "Eine Elite führt Spur A an. Flicken wird jedes Mal teurer."
+		},
+		{
+			"leben": 1.12,
+			"name": "Wackelkontakt",
+			"regel": "Gerade Wellen: das meistverbundene Gebäude wackelt."
+		},
+		{
+			"leben": 1.18,
+			"name": "Dritte Spur früh",
+			"regel": "Spur C bekommt schon ab Welle 6 Gegner."
+		},
+		{
+			"leben": 1.24,
+			"name": "Wütende Bosse",
+			"regel": "Bosse mit 3. Phase, Vorboten in Welle 8 und 15."
+		},
+		{
+			"leben": 1.3,
+			"name": "Wiederkehr",
+			"regel": "Wer den Kern erreicht, läuft noch einmal los."
+		}
+	]
+}

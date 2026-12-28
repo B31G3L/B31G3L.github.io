@@ -358,65 +358,49 @@ def bots_and_buddies():
 
 
 # ── Amps & Arcs ──────────────────────────────────────────────────────────────
-## Seit 08.12.2026 ein Tower Defense. Roboter, Fähigkeiten, Bauteile, Rauschen, Stufen und Bahnen kommen aus dem
-## Spielordner daneben (aa_turm.py liest core/turm.gd und core/kit.gd), die Bilder aus dessen Store-Paket.
-## Welches Rauschen auf welcher Steckkarte dazukommt (wie Turm.wave_groups), dann Störherd oder Wächter mit Welle
-AA_KARTEN = [
-    ("FF5252", ["knister", "laeufer", "panzer"], "herd", "Störherd · Welle 3"),
-    ("4DA8FF", ["ping"], "paketflut", "Störherd · Welle 6"),
-    ("FF5CF0", ["echo", "bit", "glimmer"], "rueckkopplung", "Störherd · Welle 9"),
-    ("4DE8FF", ["pixel", "nest"], "waechter", "Wächter · Welle 12"),
-]
+## Neu gebaut seit 0.30 (28.12.2026). Roboter, Gegner, Stufen und Karten kommen aus aa_daten.json (siehe aa_neu.py).
+AA_SHOTS = ["Tower Defense mit kleinen Robotern", "Bauen auf Sechsecken", "Die Welle läuft", "Karte 2: Netzwerkkarte",
+            "Karte 3: Grafikkarte", "BIOS: Vorteil gegen Nachteil", "13 Roboter", "Lacke und Glows"]
+AA_FAM = [("wacht", "Türme", "FF5252"), ("werk", "Werke", "FFB000"), ("netz", "Netze", "4DE8FF"), ("sperre", "Sperren", "B8BEC6")]
 
 
-def _aa_shots():
-    """Die acht Store-Bilder (Schlüssel 01–08) mit ihren Bildtexten aus store/store.json."""
-    import json
-    import aa_turm
-    shots = json.loads(aa_turm._read("store/store.json"))["shots"]["de"]
-    return [("%02d" % (i + 1), title, sub) for i, (_, title, sub) in enumerate(shots)]
+def _aa_bot(b, r, note):
+    col = SECRET_COLORS.get(b) or COLORS.get(b, "9AA5A0")
+    return (f'        <li class="babel-bot" style="--bc:#{col}">{bot_img(b)}<div><b>{b}</b> <span class="babel-tag">{r["stil"]}</span>'
+            f'<p>{r["text"]}. Fähigkeit „{r["faehigkeit"]}“: {r["f_text"]}.</p><small>{note}</small></div></li>')
 
 
-def _aa_bot(data, b, col, note):
-    t = data["bots"][b]
-    air = "" if t["air"] else " Trifft keine Flieger."
-    return (f'        <li class="babel-bot" style="--bc:#{col}">{bot_img(b)}<div><b>{b}</b> <span class="babel-tag">{t["ability"]}</span>'
-            f'<p>{t["role"]}.{air} Fähigkeit: {data["ability"].get(t["ability"], "")}.</p>'
-            f'<small>Als Anführer: {t["lead"]}{note}</small></div></li>')
+def _aa_foe(typ, g, text, col, label=""):
+    tag = f' <span class="babel-tag">{label}</span>' if label else ""
+    return (f'<li class="babel-foe" style="--bc:#{col}"><img class="pix" src="../img/aa_noise/{typ}.png" alt="" loading="lazy">'
+            f'<div><b>{g["name"]}</b>{tag}<p>{text}</p></div></li>')
 
 
 def amps_and_arcs():
-    import aa_turm
-    data = aa_turm.load()
-    shots = "\n".join(f'        <figure><img src="../img/aa_{k}.jpg" alt="{t}: {sub}" width="180" height="360" loading="lazy"><figcaption>{t}</figcaption></figure>'
-                      for k, t, sub in _aa_shots())
-    col = lambda b: SECRET_COLORS.get(b) or COLORS.get(b, "9AA5A0")
-    free = "\n".join(_aa_bot(data, b, col(b), "") for b in data["free"])
-    earn = "\n".join(_aa_bot(data, b, col(b), "<br>Frei: " + data["unlocks"][b])
-                     for b in data["order"] if b in data["unlocks"] and b != "REX")
-    guests = {"UNI": ("Bits &amp; Bolts", "er"), "LUNA": ("Echoes &amp; Encores", "sie"), "DUO": ("Lines &amp; Loads", "es"),
-              "LILY": ("Bots &amp; Buddies", "sie")}
-    secret = _aa_bot(data, "REX", col("REX"), "<br>Frei: aus dem Bernstein, der ab und zu auf der Startseite glimmt (dreimal erwischen), "
-                                                "oder mit einem Sieg auf Stufe 5.")
-    secret += "\n" + "\n".join(_aa_bot(data, b, col(b), f"<br>Gast aus {guests[b][0]}: kommt über die BABEL-Verbindung, sobald {guests[b][1]} dort frei ist.")
-                               for b in data["guests"])
-    noise = ""
-    for (c, kinds, boss, label), karte in zip(AA_KARTEN, data["karten"]):
-        e = data["enemies"]
-        items = "".join(
-            f'<li class="babel-foe" style="--bc:#{c}"><img class="pix" src="../img/aa_noise/{e[k]["sprite"]}.png" alt="" loading="lazy">'
-            f'<div><b>{e[k]["name"]}</b><p>{e[k]["text"].removeprefix(karte + ". ")}</p></div></li>' for k in kinds)
-        items += (f'<li class="babel-foe" style="--bc:#{c}"><img class="pix" src="../img/aa_noise/{e[boss]["sprite"]}.png" alt="" loading="lazy">'
-                  f'<div><b>{e[boss]["name"]}</b> <span class="babel-tag">{label}</span></div></li>')
-        noise += f"""
-    <h3 style="color:#{c}">{karte}</h3>
-    <ul class="babel-bots">{items}</ul>
-"""
-    parts = "; ".join(f'{p["name"]}: {p["text"]}' for p in data["parts"])
-    stufen = [[str(i), t, b] for i, (t, b) in enumerate(zip(data["stufen"], data["bahnen"]))]
-    stufen.append(["∞", "Endlos: nach Welle 12 geht es weiter, alles Rauschen kommt zusammen", data["bahn_endlos"]])
-    n = len(data["order"])
+    import aa_neu
+    d = aa_neu.load()
+    shots = "\n".join(f'        <figure><img src="../img/aa_{i + 1:02d}.jpg" alt="{t}" width="180" height="360" loading="lazy"><figcaption>{t}</figcaption></figure>'
+                      for i, t in enumerate(AA_SHOTS))
+    bots = d["roboter"]
+    free = "\n".join(_aa_bot(b, r, "Von Anfang an frei.") for b, r in bots.items() if r["frei"][0] == "")
+    earn = "\n".join(_aa_bot(b, r, "Frei: " + r["frei"][2]) for b, r in bots.items() if r["frei"][0] != "")
+    normal, elite, boss = "", "", ""
+    for typ, g in d["gegner"].items():
+        text = d["gegner_text"].get(typ, "")
+        if typ == "rauschen_h" or not text:
+            continue
+        if g.get("boss"):
+            boss += _aa_foe(typ, g, text, "B46CFF", "Welle 10" if typ == "blaeh" else "Welle 20")
+        elif g.get("elite"):
+            elite += _aa_foe(typ, g, text.removeprefix("Elite. "), "FFD24D", "Elite")
+        else:
+            normal += _aa_foe(typ, g, text, "E05CC8")
+    fams = "\n".join(f'      <li><b style="color:#{c}">{name}:</b> ' + ", ".join(g["name"] for g in d["gebaeude"].values() if g["fam"] == fam) + ".</li>"
+                     for fam, name, c in AA_FAM)
+    stufen = table(["Stufe", "Name", "Was dazukommt"], [[str(i), s["name"], s["regel"]] for i, s in enumerate(d["stufen"])])
     return f"""
+    <p>Amps &amp; Arcs ist seit Dezember 2026 ein neues Spiel. Diese Seite zeigt die neue Fassung, sie ist noch nicht im Store.</p>
+
     <h2>Bilder</h2>
     <div class="babel-shots">
 {shots}
@@ -424,49 +408,54 @@ def amps_and_arcs():
 
     <h2>Ein Run im Detail</h2>
     <ul class="babel-list">
-      <li><b>Das Brett:</b> eine Platine, schräg von vorn gesehen wie ein Spielbrett auf dem Tisch. Das Rauschen läuft über eine Bahn vom Anschluss zur CPU, was durchkommt, kostet Akku. Ist er leer, ist der Run vorbei.</li>
-      <li><b>Dein Anführer:</b> Der Roboter, den du am Anfang wählst, ist der erste Turm und bringt einen Vorteil für den ganzen Run mit.</li>
-      <li><b>Zwölf Wellen auf vier Steckkarten,</b> jede mit eigener Bahn und eigenem Rauschen. Beim Kartenwechsel bleibt die Aufstellung stehen, nur was jetzt auf der Bahn stünde, rückt daneben.</li>
-      <li><b>In der Welle</b> feuern die Roboter von selbst. Je Roboter gibt es einen Knopf für seine Fähigkeit, Funken auf dem Brett tippt man an. Pause und Tempo ×1, ×2, ×3.</li>
+      <li><b>Das Brett:</b> eine Steckkarte aus Sechsecken. Über bis zu drei Kupferbahnen laufen Störungen zum Chip in der Mitte. Kommt eine durch, verliert der Kern Leben.</li>
+      <li><b>Bauen:</b> Karten aus dem Laden auf ein freies Feld ziehen. Das Spiel zeigt vorher, was das Gebäude dort bringt. Ausbauen geht bis Stufe III, drei Türme dürfen auf Stufe IV.</li>
+      <li><b>Nachbarn zählen:</b> Netze verstärken, was neben ihnen steht. Drei Gleiche nebeneinander werden ein Viertel und geben einen Bonus.</li>
+      <li><b>Die Welle</b> läuft von selbst. Du kannst zusehen, das Tempo ändern, Ziele umstellen und die Fähigkeit deines Roboters einsetzen.</li>
+      <li><b>20 Wellen.</b> Jeder Abschnitt hat ein Thema, die Reihenfolge wechselt: Panzer, Luft oder Schwarm. In Welle 10 und 20 kommt ein Boss, am Ende einer von zweien.</li>
+      <li><b>Danach endlos,</b> so weit du kommst.</li>
     </ul>
 
-    <h2>Die vier Steckkarten</h2>
-    <p>Jede Karte bringt eigenes Rauschen dazu, das ältere kommt weiter mit. In Welle 3, 6 und 9 kommt ein Störherd, in Welle 12 der Wächter.</p>
-{noise}
-
-    <h2>Zwischen den Wellen</h2>
+    <h2>{len(d["gebaeude"])} Gebäude in vier Familien</h2>
     <ul class="babel-list">
-      <li><b>Der Laden</b> zeigt drei Angebote: neue Roboter (nur freigeschaltete), Upgrades und Bauteile. Bezahlt wird mit Funken. Ein Angebot lässt sich merken, neu mischen kostet etwas.</li>
-      <li><b>Gezielt aufwerten:</b> Einen gestellten Roboter antippen zeigt vorher und nachher, bis Stufe III.</li>
-      <li><b>Bauteile</b> stärken jeden Roboter rundherum. {parts}.</li>
-      <li><b>Umstellen:</b> Gestellte Roboter lassen sich umsetzen. Oben steht, was die nächste Welle bringt.</li>
+{fams}
     </ul>
 
-    <h2>Sechs Stufen, sechs Bahnen</h2>
-    <p>Wie in Bits &amp; Bolts: Ein Sieg auf einer Stufe öffnet die nächste. Jede Stufe hat ihr eigenes Bahn-Material.</p>
-    {table(["Stufe", "Was dazukommt", "Bahn"], stufen)}
+    <h2>Drei Steckkarten</h2>
+    <ul class="babel-list">
+      <li><b>Soundkarte:</b> zwei lange Schlangen, die dritte Spur kommt spät dazu. Hier fängst du an.</li>
+      <li><b>Netzwerkkarte:</b> Die Spuren laufen kurz vor dem Kern zusammen, die Gegner kommen in Paketen. Frei, sobald du Welle 10 erreicht hast.</li>
+      <li><b>Grafikkarte:</b> Löcher im Brett und ein Lüfter, der Flieger schneller macht. Frei mit einem Sieg auf der Netzwerkkarte.</li>
+    </ul>
 
-    <h2>Die {n} Roboter</h2>
-    <p>Jeder Roboter ist ein eigener Turm: Salven, Bremse, Gift, Ringe, Blitzketten, Minen, Einschläge, Strahlen, Funken, Stärkung oder Markierung. Dazu hat jeder eine Fähigkeit und einen Vorteil, wenn er die Mannschaft anführt.</p>
-    <h3>Von Anfang an frei</h3>
+    <h2>Abmachungen und Chips</h2>
+    <p>Alle paar Wellen meldet sich das BIOS mit drei Abmachungen: ein Vorteil, ein Nachteil, fünf Wellen lang. Dazu sammelst du Chips, die bis zum Ende des Runs wirken. Es gibt {d["bios"]} Abmachungen und {d["chips"]} Chips.</p>
+
+    <h2>Die {len(bots)} Roboter</h2>
+    <p>Du wählst einen Roboter für den ganzen Run. Er bringt einen Vorteil, eine Fähigkeit und einen ersten Bauplan mit.</p>
     <ul class="babel-bots">
 {free}
-    </ul>
-    <h3>Freispielen</h3>
-    <ul class="babel-bots">
 {earn}
     </ul>
-    <h3>Geheim und Gäste</h3>
-    <ul class="babel-bots">
-{secret}
-    </ul>
+
+    <h2>Die Störungen</h2>
+    <ul class="babel-bots">{normal}</ul>
+    <h3>Eliten</h3>
+    <ul class="babel-bots">{elite}</ul>
+    <h3>Bosse</h3>
+    <ul class="babel-bots">{boss}</ul>
+
+    <h2>Sechs Stufen</h2>
+    <p>Wie in Bits &amp; Bolts: Ein Sieg auf einer Stufe öffnet die nächste. Alles aus den Stufen davor bleibt.</p>
+    {stufen}
 
     <h2>Dazu</h2>
     <ul class="babel-list">
-      <li><b>Endlos</b> nach dem ersten Sieg, mit Rangliste über Google Play Games: Gezählt wird die weiteste Welle.</li>
-      <li><b>{data["achievements"]} Errungenschaften</b> und eine Statistik über alle Runs, ohne Konto.</li>
-      <li><b>Üben</b> ab einer späteren Steckkarte, ein Archiv mit Robotern, Rauschen und Bauteilen, ein Verlauf.</li>
-      <li>Die Werkstatt mit Lacken, auch aus den anderen B.A.B.E.L.-Spielen. Alles ist ohne Ton zu verstehen, Töne und Vibration lassen sich abschalten.</li>
+      <li><b>{d["erfolge"]} Errungenschaften,</b> viele schalten neue Abmachungen und Chips frei.</li>
+      <li><b>Archiv, Verlauf und Statistik.</b> Gebäude und Gegner erscheinen im Archiv, sobald du sie gesehen hast.</li>
+      <li><b>Lacke und Glows</b> gelten in allen B.A.B.E.L.-Spielen auf deinem Gerät. Jeder Run bringt Rohstoffe für die BABEL Werkstatt.</li>
+      <li><b>Wer das alte Amps &amp; Arcs gespielt hat,</b> behält Sprache, Lacke, Glows und passende Errungenschaften.</li>
+      <li>Alles ist ohne Ton zu verstehen. Deutsch und Englisch.</li>
     </ul>
 """
 

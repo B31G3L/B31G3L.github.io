@@ -30,15 +30,15 @@ GAMES = [
          links=[("Datenschutz / Privacy", "../../bolt-buddies/")]),
     dict(slug="amps-and-arcs", letter="A", name="Amps &amp; Arcs", color="#ff5252", category="Tower Defense",
          status=("dev", "In Arbeit"),
-         where="Anschlüsse bis Grafikkarte",
-         pitch="Ein Tower Defense. Über die Anschlüsse rieselt Rauschen in den PC und läuft über die Leiterbahnen zur CPU. "
-               "Die Roboter stellen sich neben die Bahn und entstören es Welle um Welle, zwölf Wellen auf vier Steckkarten, "
-               "bis der Wächter der Grafikkarte fällt.",
-         play=["Roboter neben die Bahn stellen, sie feuern von selbst. Was durchkommt, kostet Akku.",
-               "Zwischen den Wellen mit Funken neue Roboter, Upgrades und Bauteile kaufen, gezielt aufwerten und umstellen.",
-               "27 Roboter, jeder ein eigener Turm mit Fähigkeit. Der erste führt die Mannschaft an und bringt einen Vorteil mit.",
-               "Stufen 0 bis 5 wie in Bits &amp; Bolts, jede mit eigener Bahn von Kupfer bis Graphen, dazu Endlos mit Rangliste."],
-         places=["Anschlüsse", "Netzwerkkarte", "Soundkarte", "Grafikkarte"],
+         where="Soundkarte, Netzwerkkarte, Grafikkarte",
+         pitch="Ein Tower Defense auf Sechsecken. Störungen laufen über Kupferbahnen zum Kern der Steckkarte. "
+               "Du baust Türme, Werke, Netze und Sperren, und was nebeneinander steht, macht sich gegenseitig stärker. "
+               "20 Wellen, dann wartet der Endboss.",
+         play=["Karten aus dem Laden aufs Brett ziehen, das Spiel zeigt vorher, was sie dort bringen.",
+               "Netze stärken ihre Nachbarn, drei Gleiche werden ein Viertel. Werke bringen Schrott für mehr.",
+               "13 Roboter mit eigenem Vorteil und eigener Fähigkeit. Alle paar Wellen eine Abmachung mit dem BIOS.",
+               "Drei Steckkarten, Stufen 0 bis 5 wie in Bits &amp; Bolts, danach endlos."],
+         places=["Soundkarte", "Netzwerkkarte", "Grafikkarte"],
          links=[("Datenschutz / Privacy", "../../amps-and-arcs/")]),
     dict(slug="bits-and-bolts", letter="B", name="Bits &amp; Bolts", color="#ffb000", category="Rätsel-Roguelite",
          status=("live", "Im Play Store"),
@@ -126,7 +126,7 @@ def write(rel, html):
         f.write(html)
 
 
-# Amps & Arcs: Texte kommen aus dem alten Stand (aa_turm.AA_REV), die Bilder liegen fest in babel/img (seit 28.12.2026)
+# Amps & Arcs: Texte aus aa_daten.json, Bilder in babel/img; beides schreibt Amps-and-Arcs/tools/website_daten.gd
 copy_bnb_bots()
 CROWD = babel_art.crowd(bnb_regular())
 
