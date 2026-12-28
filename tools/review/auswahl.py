@@ -12,7 +12,7 @@ SPIELE = {
  "stand": "Stand nach 1.5.0, mit Wegen, Modulen und Übertakten",
  "urteil": """Bits & Bolts ist ein gutes, stabiles Spiel mit eigenem Gesicht. Das Rätsel, die Tipps und die Roboter tragen es. Die Prüfung fand zwei ältere Fehler, die auch in der Store-Version 1.5.0 stecken: Manche Endgegner-Rätsel frieren das Spiel ein, und ein gelöstes Rätsel kann doppelt zählen.
 
-**Stand 28.12.2026:** Alle kritischen und hohen Funde sind behoben, bis auf die Website (A3). Durchgestrichen heißt: im Spiel geändert und getestet. Im Store ist es erst mit dem nächsten Update. Die Noten stammen von vor den Änderungen.""",
+**Stand 28.12.2026:** Alle Funde sind behoben, bis auf einen kleinen (S9), der eine Entscheidung braucht. Durchgestrichen heißt: im Spiel geändert und getestet. Im Store ist es erst mit dem nächsten Update. Die Noten stammen von vor den Änderungen.""",
  "bereiche": [
   {"kz": "B", "datei": "bnb_bugs", "name": "Fehlersuche", "note": 7, "kurz": "431 Neustarts mitten im Spiel ohne verlorenen Stand. Ein Rätsel kann doppelt zählen."},
   {"kz": "S", "datei": "bnb_design", "name": "Spieldesign und Balance", "note": 6, "kurz": "Starker Kern. Wege fast ohne Preis, Raten lohnt sich zu sehr, ein Bauplan friert ein."},
@@ -75,12 +75,29 @@ SPIELE = {
   'T7': 'Der Pfeil führt zurück zum Üben.',
   'T8': 'Pillen, Module und die genannten Tasten sind 110 bis 126 Punkte hoch. Nur auf kurzen Bildschirmen werden Pillen und Module flacher, solange ein Tipp offen ist. Beim ersten 8×8 erklärt der Roboter das Vergrößern mit zwei Fingern.',
   'T9': 'Alle Texte nennen Hauptrechner und Speicher. Im Englischen heißt die Station jetzt „Memory bank“.',
-  'A4': 'Bits & Bolts und WACHT zeigen im Vorspann dieselben vier Spiele: Bits & Bolts, Bots & Boots, Amps & Arcs und BABEL Werkstatt. Der Store-Text ist angepasst, aber noch nicht hochgeladen. Offen: der Vorspann in Bots & Boots und der Werkstatt sowie die Website (A3).',
+  'A4': 'Bits & Bolts und WACHT zeigen im Vorspann dieselben vier Spiele: Bits & Bolts, Bots & Boots, Amps & Arcs und BABEL Werkstatt. Bots & Boots und die Werkstatt zeigen jetzt denselben Vorspann. Der Store-Text ist angepasst, aber noch nicht hochgeladen. Offen: die Seite zu Amps & Arcs auf der Website, sie beschreibt noch das alte Spiel.',
   'A8': 'WACHT sagt jetzt auch „Run“, „Errungenschaften“ und „Run abbrechen“ und schreibt das Datum gleich.',
   'K5': 'In Ruhe 30 statt 60 Bilder je Sekunde, nach jeder Berührung sofort wieder 60. Der Verbrauch am Handy ist nicht gemessen.',
   'K7': 'Die Datenschutzseite nennt jetzt auch freigespielte Roboter und Rohstoffe für die Werkstatt.',
-  'K9': 'Beim Start steht sofort BYTE da, das Spiel lädt nebenher. Am PC dauert das Laden weiter rund 2 Sekunden, die längste Pause im Bild war 55 ms. Am Handy noch nicht gemessen.'},
- "danach": {"G2": [("n_roboter.webp", "Nachher: neutrale Rahmen, Stufe als Zahl, Art als Form.")], "G4": [("n_karte2.webp", "Nachher: größere Schrift, Haken, höhere Felder.")], "G6": [("n_tipp.webp", "Nachher: Der Tipp hat unter dem Raster Platz.")], "K9": [("n_start.webp", "Nachher: das neue Startbild.")], "G1": [("n_uebertakten.webp", "Nachher: Übertakten steht fest über dem Startknopf.")], "T1": [("n_loeschen.webp", "Nachher: eigenes Fenster.")], "T2": [("n_karte.webp", "Nachher: Karte mit allen Regeln und dem Lohn für das Rätsel.")]},
+  'K9': 'Beim Start steht sofort BYTE da, das Spiel lädt nebenher. Am PC dauert das Laden weiter rund 2 Sekunden, die längste Pause im Bild war 55 ms. Am Handy noch nicht gemessen.',
+  'A3': 'Die Seite von Bits & Bolts zeigt 42 Roboter mit Art und Freischaltung, das neue Icon, die acht Store-Bilder, Punkte und Boss-Regeln. Die Texte kommen direkt aus der Fassung 1.5.0.',
+  'B5': 'Ziffern, die ein Modul setzt, helfen dir, zählen aber nicht mehr als dein Zug.',
+  'B6': 'Lupe und LUNA zeigen nie mehr auf eine Zelle im Störsignal.',
+  'B7': 'Übertakten bringt jetzt immer ein wirksames Ereignis mehr. Nebel wird neben „Einzigartig“ nicht mehr ausgewählt.',
+  'B8': 'Ein beschädigter Run wird beim Laden erkannt und beendet, die Startseite sagt es einmal. Alles andere bleibt.',
+  'B9': 'Mit dem Kühler steht bei Überspannung, was wirklich gilt: Der erste Kurzschluss kostet 1 Ladung, jeder weitere 2.',
+  'B10': 'Wer den Kondensator ausbaut, gibt auch die Ladung vom Einbau zurück. Die letzte Ladung bleibt immer.',
+  'S7': 'Die lange Kette ist kürzer: CHROMA nach 8 statt 15 Rätseln, PIXA, SWAP und CLUMP nach 5 statt 10.',
+  'G9': 'Der Akku nutzt die LED-Farbe des Roboters. Bei ERROR ist er jetzt bernsteinfarben statt rot.',
+  'G10': 'Erinnerungen sind kleine Pixel-LEDs, und das Zeichen für Endlos ist ein Pixelbild.',
+  'G11': 'Die Lichtschlitze beginnen weiter rechts, es sind fünf statt sechs. „Wähle deinen Weg“ hat normale Schriftfarbe.',
+  'G12': 'Alle Reiter im Archiv nutzen dieselbe Art Zeichen, die Rohstoffe haben Bilder, „+n“ sitzt neben dem Roboter statt auf der Antenne, die Boss-Regel heißt „Punktspiegel“, und schräge Wege sind Pixeltreppen.',
+  'T10': 'Die genannten Wörter sind geordnet: „Rauschen weg“, „Punktspiegel“, „Unter Strom“ statt „Übertaktet“ und „Ereignisse“ statt „Flüche“. Englisch nutzt überall relay, mainframe, hint und blackout. Offen: die Errungenschaft auch in der Play Console umbenennen.',
+  'T11': 'Der Text sagt jetzt: ab Etage 91 so schwer wie Stufe 5, nach Etage 100 noch härter.',
+  'T12': 'Wer zweimal nur tippt, bekommt den Hinweis: nach oben wischen = 1, nach unten = 0.',
+  'T13': 'HEXAs englischer Text passt in die Zeile, BYTE sagt nichts mehr doppelt, und 23 unbenutzte Texte sind weg.',
+  'K10': 'Die Tests laufen mit einem Befehl in Teilen nebeneinander, die langen Tipp-Tests getrennt. Die WACHT-Tests geben keine Fehlerzeilen mehr aus. In den Einstellungen der WACHT-Testversion gibt es „spielen wie im Store“.'},
+ "danach": {"G10": [("n_archiv.webp", "Nachher: LEDs für Erinnerungen, einheitliche Reiter.")], "G12": [("n_stoffe.webp", "Nachher: Rohstoffe mit Bildern."), ("n_karte3.webp", "Nachher: Wege als Pixeltreppen, Text in normaler Farbe.")], "B9": [("n_kuehler.webp", "Nachher: der Text mit Kühler.")], "G2": [("n_roboter.webp", "Nachher: neutrale Rahmen, Stufe als Zahl, Art als Form.")], "G4": [("n_karte2.webp", "Nachher: größere Schrift, Haken, höhere Felder.")], "G6": [("n_tipp.webp", "Nachher: Der Tipp hat unter dem Raster Platz.")], "K9": [("n_start.webp", "Nachher: das neue Startbild.")], "G1": [("n_uebertakten.webp", "Nachher: Übertakten steht fest über dem Startknopf.")], "T1": [("n_loeschen.webp", "Nachher: eigenes Fenster.")], "T2": [("n_karte.webp", "Nachher: Karte mit allen Regeln und dem Lohn für das Rätsel.")]},
  "zuerst_text": "In dieser Reihenfolge. Die ersten beiden Punkte betreffen auch Spieler der Store-Version. Durchgestrichen = erledigt.",
  "zuerst": [
   (["S1"], "Einfrieren beim Endgegner beheben", "MIRA darf nicht in einen Spiegel-Sektor. Dazu eine Grenze beim Rätselbau."),
@@ -98,7 +115,8 @@ SPIELE = {
 - **Eigener Look.** Dunkles Gehäuse, eine Schrift, klare Roboter. 0 und 1 erkennt man auch ohne Farbe.
 - **Viel Abwechslung.** 98 verschiedene Wegfolgen in 400 Karten, 42 Roboter, ein guter Sammelbogen.
 - **Übersetzung vollständig.** 1561 Texte auf Deutsch und Englisch, keiner fehlt.""",
- "entscheiden": """- ~~**Wartung und Punkte** (B3)~~: erledigt, sie zählt mit.
+ "entscheiden": """- **Endlos nach Etage 100 schneller härter** (S9): alle 10 statt 20 Etagen? Empfehlung: so lassen. Alte und neue Bestwerte wären in der Google-Rangliste sonst nicht mehr vergleichbar.
+- ~~**Wartung und Punkte** (B3)~~: erledigt, sie zählt mit.
 - ~~**Kurzschluss teurer** (S3)~~: erledigt, ab Stufe 2 kostet der zweite im selben Rätsel 1 mehr.
 - ~~**Übertakten neu ordnen** (S5)~~: erledigt, spürbare Schritte stehen vorn.
 - ~~**Welche Spiele gehören zur Familie** (A4)~~: Bits & Bolts, Bots & Boots, Amps & Arcs und BABEL Werkstatt. Echoes & Encores pausiert.""",
@@ -151,8 +169,9 @@ Ein Fehler muss sofort weg: Nach jedem Neustart der App gelten alle Erfolge als 
  "nachtrag": {"B1": "**Nachgestellt:** Vor dem Neustart steht `[2, 14]` im Speicher, danach `[2.0, 14.0]`. Die Abfrage nach Erfolg 2 ergibt dann „nein“.",
   "K1": "**Nachgeprüft** ist der Aufruf im Code: Die Abdeckung wird beim Zeichnen des Bretts und noch einmal für die Tasten gerechnet. Die Zeiten hat der Prüfer gemessen, am Handy ist nichts gemessen."},
  "erledigt": {
-  'A4': 'Bits & Bolts und WACHT zeigen im Vorspann dieselben vier Spiele: Bits & Bolts, Bots & Boots, Amps & Arcs und BABEL Werkstatt. Der Store-Text ist angepasst, aber noch nicht hochgeladen. Offen: der Vorspann in Bots & Boots und der Werkstatt sowie die Website (A3).',
-  'A8': 'WACHT sagt jetzt auch „Run“, „Errungenschaften“ und „Run abbrechen“ und schreibt das Datum gleich.'},
+  'A4': 'Bits & Bolts und WACHT zeigen im Vorspann dieselben vier Spiele: Bits & Bolts, Bots & Boots, Amps & Arcs und BABEL Werkstatt. Bots & Boots und die Werkstatt zeigen jetzt denselben Vorspann. Der Store-Text ist angepasst, aber noch nicht hochgeladen. Offen: die Seite zu Amps & Arcs auf der Website, sie beschreibt noch das alte Spiel.',
+  'A8': 'WACHT sagt jetzt auch „Run“, „Errungenschaften“ und „Run abbrechen“ und schreibt das Datum gleich.',
+  'K10': 'Die Tests zeichnen jetzt im richtigen Moment, die 1637 Fehlerzeilen sind weg. In den Einstellungen der Testversion gibt es „spielen wie im Store“, dann gilt die echte Freischaltung.'},
  "zuerst_text": "In dieser Reihenfolge. Die ersten vier Punkte sind klein und lassen sich zusammen beheben.",
  "zuerst": [
   (["B1"], "Erfolge überleben den Neustart nicht", "Zahlen kommen aus der Datei als Kommazahlen zurück und werden nicht mehr erkannt. Eine kleine Umwandlung beim Laden reicht."),

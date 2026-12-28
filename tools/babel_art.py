@@ -47,11 +47,11 @@ def logos():
     for name, fn in (("logo_echoes-and-encores.png", _echoes),):
         fn().resize((192, 192), Image.NEAREST).save(os.path.join(IMG, name))
     copies = [
-        (os.path.join(OUT, "icons", "bits-and-bolts.png"), "logo_bits-and-bolts.png"),
+        (os.path.join(OUT, "..", "Bits-and-Bolts", "assets", "icon", "icon_192.png"), "logo_bits-and-bolts.png"),
         (os.path.join(OUT, "icons", "bolt-buddies.png"), "logo_bots-and-buddies.png"),
         (os.path.join(OUT, "..", "Lines-and-Loads", "assets", "icon", "icon_192.png"), "logo_lines-and-loads.png"),
         # Seit dem Tower Defense (08.12.2026) das App-Icon: Kupferbahn mit Rauschen zur CPU
-        (os.path.join(OUT, "..", "Amps-and-Arcs", "assets", "icon", "icon_192.png"), "logo_amps-and-arcs.png"),
+        # Das Logo bleibt, bis die Seite das neue Spiel beschreibt (der Ordner enthält es seit Dezember 2026)
     ]
     for src, dst in copies:
         if os.path.exists(src):
@@ -59,19 +59,23 @@ def logos():
 
 
 def crowd(order):
-    """Alle Roboter als Gruppenbild in drei versetzten Reihen, BYTE vorn in der Mitte."""
+    """Alle Roboter als Gruppenbild in vier versetzten Reihen, die ersten vorn. Gibt Breite und Höhe zurück."""
     sprites = [Image.open(os.path.join(IMG, "bots", b.lower() + ".png")).convert("RGBA") for b in order]
-    rows = [sprites[14:22], sprites[7:14], sprites[0:7]]
+    n = len(sprites)
+    cut = [n * k // 4 for k in range(5)]
+    rows = [sprites[cut[k]:cut[k + 1]] for k in (3, 2, 1, 0)]
+    most = max(len(r) for r in rows)
     # Hintere Reihe zuerst, vorne zuletzt, damit die vorderen über den hinteren stehen
     step, w = 34, 40
-    width = step * 7 + w + 12
-    canvas = Image.new("RGBA", (width, 48 + 2 * 22 + 6), (0, 0, 0, 0))
+    width = step * (most - 1) + w + 12
+    canvas = Image.new("RGBA", (width, 48 + 3 * 22 + 6), (0, 0, 0, 0))
     for ri, row in enumerate(rows):
         offset = (width - (step * (len(row) - 1) + w)) // 2
         for k, sp in enumerate(row):
             y = ri * 22 + (2 if k % 2 else 0)
             canvas.alpha_composite(sp, (offset + k * step, y))
     canvas.resize((canvas.width * 4, canvas.height * 4), Image.NEAREST).save(os.path.join(IMG, "crowd.png"))
+    return canvas.width * 4, canvas.height * 4
 
 
 def foes(keys):

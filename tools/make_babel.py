@@ -9,7 +9,7 @@ import os
 import babel_art
 import babel_roboter
 from archiv_data import ORDER
-from babel_details import FOES, copy_images, copy_amps_images, extra
+from babel_details import FOES, bnb_regular, copy_bnb_bots, copy_images, extra
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # Version des Stylesheets aus seinem Inhalt, damit Browser nach jeder Änderung die neue Fassung laden
@@ -46,9 +46,9 @@ GAMES = [
          pitch="Binär-Rätsel als Roguelite. Ein Roboter klettert Etage für Etage über die Platine hinauf zum Hauptrechner, "
                "dem Gedächtnis des PCs. Jedes Rätsel setzt alte Daten wieder zusammen und holt ein Stück Erinnerung zurück.",
          play=["Nullen und Einsen nach wenigen, klaren Regeln eintragen.",
-               "22 Roboter, jeder mit einer eigenen Regel, die das Rätsel verändert, dazu fünf Geheim-Roboter.",
-               "Unterwegs Ereignisse wie Stromausfall oder Störsignal, oben der Hauptrechner als Ziel jedes Aufstiegs.",
-               "Endlos-Modus mit Rangliste und Meisterlacke, die in allen BABEL-Spielen gelten."],
+               "42 Roboter, fünf davon geheim. Fast jeder bringt eine eigene Regel mit, die das Rätsel verändert.",
+               "Unterwegs Ereignisse wie Stromausfall oder Störsignal, oben der Hauptrechner mit eigenen Boss-Regeln.",
+               "Punkte für jeden Run, ein Endlos-Modus mit Rangliste und Meisterlacke, die in allen BABEL-Spielen gelten."],
          places=["Steckkarten", "Knopfzelle", "Chipsatz", "Arbeitsspeicher", "Hauptrechner"],
          links=[("Im Play Store ↗", "https://play.google.com/store/apps/details?id=com.beigel.bitsandbolts"),
                 ("Datenschutz / Privacy", "../../bits-and-bolts/")]),
@@ -124,6 +124,11 @@ def write(rel, html):
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
+
+
+# Amps & Arcs: Texte kommen aus dem alten Stand (aa_turm.AA_REV), die Bilder liegen fest in babel/img (seit 28.12.2026)
+copy_bnb_bots()
+CROWD = babel_art.crowd(bnb_regular())
 
 
 # ── Titel und PC mit den fünf Spielen ────────────────────────────────────────
@@ -245,17 +250,17 @@ WORLD = """
         <li><b>Keine Menschen.</b> Wer den PC eingeschaltet hat, spielt keine Rolle.</li>
         <li><b>Keine Bedrohung.</b> Kein Feind, kein Zeitdruck. Es geht um Neugier, Freunde finden und den PC Stück für Stück herrichten.</li>
         <li><b>Störungen</b> gehören dazu wie Wetter: Oben auf der Platine flackern Wackelkontakte, Störsignale, Stromausfälle und Überspannung. Unten im Schacht wuchern sie zu Getier.</li>
-        <li><b>22 Roboter</b> leben hier, jeder mit einer Heimat im PC und einer Eigenart, die er in jedes Spiel mitbringt.</li>
+        <li><b>42 Roboter</b> leben hier, jeder mit einer Heimat im PC und einer Eigenart. Fünf davon sind geheim.</li>
       </ul>
       <p class="babel-name"><b>Der Name.</b> Wie der Turm von Babel ist BABEL ein Turm, in dem jeder anders spricht: in Bits, in Strömen, in Tönen. Und die Anfangsbuchstaben der fünf Spiele ergeben genau dieses Wort.</p>
     </section>"""
 
-PEOPLE = """
+PEOPLE = f"""
     <section class="babel-band" id="bewohner">
-      <h2 class="section-title">Die Bewohner <span>// 22 Roboter</span></h2>
-      <p>Sie sind mit dem Strom aufgewacht, jeder mit einer Heimat irgendwo im PC und einer Eigenart, die er in jedes Spiel mitbringt.
+      <h2 class="section-title">Die Bewohner <span>// 42 Roboter</span></h2>
+      <p>Sie sind mit dem Strom aufgewacht, jeder mit einer Heimat irgendwo im PC und einer Eigenart. Fünf Geheim-Roboter fehlen auf dem Bild.
       In <a href="bots-and-buddies/">Bots &amp; Buddies</a> holt man sie aus dem Schacht, in <a href="bits-and-bolts/">Bits &amp; Bolts</a> ihre Erinnerungen zurück.</p>
-      <img class="pix babel-crowd" src="img/crowd.png" alt="Alle 22 Roboter als Gruppenbild" width="1160" height="392" loading="lazy">
+      <img class="pix babel-crowd" src="img/crowd.png" alt="37 Roboter als Gruppenbild" width="{CROWD[0]}" height="{CROWD[1]}" loading="lazy">
       <p><a class="babel-more" href="roboter/">Alle Roboter ansehen und mit Lack und Glow ausprobieren →</a></p>
     </section>
 
@@ -280,10 +285,8 @@ index_body = f"""  <div class="wrap wrap-wide">
   </div>"""
 
 copy_images()
-copy_amps_images()
 babel_roboter.build_images()
 babel_art.logos()
-babel_art.crowd(ORDER)
 babel_art.foes([f[0] for f in FOES])
 
 write("babel", skeleton("../", "B.A.B.E.L. – fünf Spiele in einem alten PC",

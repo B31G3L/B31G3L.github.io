@@ -6,13 +6,17 @@ Stufen, Bahnen). So bleibt die Seite beim nächsten Erzeugen auf dem Stand des S
 """
 import os
 import re
+import subprocess
 
 AA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Amps-and-Arcs")
 
 
+## Der Ordner enthält seit Dezember 2026 das neue Spiel. Die Seite beschreibt noch das Tower Defense davor, darum aus dem Verlauf.
+AA_REV = "549584a"
+
+
 def _read(rel):
-    with open(os.path.join(AA, rel), encoding="utf-8") as f:
-        return f.read()
+    return subprocess.run(["git", "-C", AA, "show", f"{AA_REV}:{rel}"], capture_output=True, check=True).stdout.decode("utf-8")
 
 
 def _block(src, name):

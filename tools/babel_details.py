@@ -41,8 +41,8 @@ FOES = [
      "Brummt so laut, dass er das ganze Team zugleich trifft. Wer ihn trifft, verbrennt sich: 3 Schaden zurück. Kommt mit Überhitzer und Frostbug.", True, ""),
 ]
 
-SHOTS = [("01", "Nur Nullen und Einsen"), ("02", "10 Etagen bis zum Hauptrechner"), ("03", "Tipps erklären statt verraten"),
-         ("04", "Spiegel, Hex, Pixel und mehr"), ("05", "Der Hauptrechner"), ("06", "22 Roboter und fünf Geheime"),
+SHOTS = [("01", "Nur Logik, kein Raten"), ("02", "42 Roboter"), ("03", "Immer neue Regeln"),
+         ("04", "10 Etagen bis zum Hauptrechner"), ("05", "Tipps erklären statt verraten"), ("06", "Der Hauptrechner"),
          ("07", "Werkstatt mit Meisterlacken"), ("08", "BABEL im Archiv")]
 
 
@@ -74,24 +74,35 @@ def bot_img(b, size=40):
 ## Seit 08.12.2026 (Stand 1.2.3): Roboter, Freischaltungen, Ereignisse und Stufen kommen direkt aus dem Spiel
 ## (Bits-and-Bolts/i18n/de.json und core/run_logic.gd daneben), damit die Seite nicht wieder veraltet.
 BNB = os.path.join(OUT, "..", "Bits-and-Bolts")
+## Die Seite beschreibt die Fassung im Store, nicht den Arbeitsstand: Commit von 1.5.0 (Code 64). Beim nächsten Update anheben.
+BNB_REV = "9af5f20"
+
+
+def _bnb_file(rel):
+    import subprocess
+    return subprocess.run(["git", "-C", BNB, "show", f"{BNB_REV}:{rel}"], capture_output=True, check=True).stdout.decode("utf-8")
+
+
 BNB_SECRET = {"UNI": ("Joker", "Stufe 5 ohne Kurzschluss gewinnen, oder ein Geheimnis auf der Startseite"),
               "REX": ("Gast aus Amps &amp; Arcs", "kommt, sobald er in Amps &amp; Arcs frei ist"),
               "LUNA": ("Gast aus Echoes &amp; Encores", "kommt, sobald sie in Echoes &amp; Encores frei ist"),
               "DUO": ("Gast aus Lines &amp; Loads", "kommt, sobald es in Lines &amp; Loads frei ist"),
-              "LILY": ("Gast aus Bots &amp; Buddies", "kommt, sobald sie in Bots &amp; Buddies frei ist")}
+              "LILY": ("Gast aus Bots &amp; Boots", "kommt, sobald sie in Bots &amp; Boots frei ist")}
+## Art der Roboter, die nach den ersten 22 dazukamen (die anderen stehen in archiv_data.ROLE)
+ROLE_NEW = {**{b: "Rätselhinweis" for b in ("SWAP", "SYM", "CLUMP")}, **{b: "Zusatzregel" for b in ("QUAD", "STEP", "EDGE", "FLICK")},
+            **{b: "Ereignis" for b in ("DIMM", "AMP", "FUZZ")}, **{b: "Fähigkeit" for b in ("FUSE", "VOLT", "SORT", "PING", "PROBE")}}
 SECRET_COLORS = {"UNI": "FF9EDB", "REX": "9CC46E", "LUNA": "E0A84A", "DUO": "EDE24A", "LILY": "FF8FC7"}
 
 
 def _bnb_text():
     import json
-    with open(os.path.join(BNB, "i18n", "de.json"), encoding="utf-8") as f:
-        return json.load(f)
+    return json.loads(_bnb_file("i18n/de.json"))
 
 
 def _bnb_logic():
     """BOTS und UNLOCKS aus core/run_logic.gd."""
     import re
-    src = open(os.path.join(BNB, "core", "run_logic.gd"), encoding="utf-8").read()
+    src = _bnb_file("core/run_logic.gd")
     bots = re.findall(r'"(\w+)"', re.search(r"^const BOTS := \[(.*?)\]", src, re.S | re.M).group(1))
     unlocks = {}
     for m in re.finditer(r'"(\w+)": \{"(wins|stat)": (\d+|\[[^\]]*\])(?:, "need": (\d+))?', src[src.index("const UNLOCKS"):]):
@@ -100,6 +111,26 @@ def _bnb_logic():
         else:
             unlocks[m.group(1)] = ("stat", int(m.group(4)), re.findall(r'"([\w:]+)"', m.group(3)))
     return bots, unlocks
+
+
+def bnb_regular():
+    """Die 37 Roboter ohne die geheimen, in der Reihenfolge des Spiels."""
+    return [b for b in _bnb_logic()[0] if b not in BNB_SECRET]
+
+
+def _bnb_colors():
+    """ROBOT_COLORS aus ui/style.gd."""
+    import re
+    src = _bnb_file("ui/style.gd")
+    return dict(re.findall(r'"(\w+)": Color\("(\w+)"\)', src[src.index("const ROBOT_COLORS"):].split("\n}", 1)[0]))
+
+
+def copy_bnb_bots():
+    """Bilder aller Roboter aus Bits & Bolts."""
+    import shutil
+    os.makedirs(os.path.join(IMG, "bots"), exist_ok=True)
+    for b in _bnb_logic()[0]:
+        shutil.copyfile(os.path.join(BNB, "assets", "robots", b.lower() + ".png"), os.path.join(IMG, "bots", b.lower() + ".png"))
 
 
 def _bnb_unlock(bot, unlocks, t):
@@ -113,7 +144,8 @@ def _bnb_unlock(bot, unlocks, t):
         return "Frei nach %d Rätseln mit „%s“" % (need, t["rule_%s_name" % key[5:]])
     if key.startswith("event:"):
         return "Frei nach %d Rätseln mit %s" % (need, " oder ".join("„%s“" % t["curse_" + s[6:]] for s in stats))
-    return {"zaps": "Frei nach %d überstandenen Kurzschlüssen", "size8": "Frei nach %d Rätseln in 8×8",
+    return {"zap_solved": "Frei nach %d Rätseln, die trotz Kurzschluss gelöst sind", "tips": "Frei nach %d genutzten Tipps",
+            "two_events": "Frei nach %d Rätseln mit zwei Ereignissen", "size8": "Frei nach %d Rätseln in 8×8",
             "bots_won": "Frei nach Siegen mit %d verschiedenen Robotern"}[key] % need
 
 
@@ -123,8 +155,11 @@ def bits_and_bolts():
     shots = "\n".join(f'        <figure><img src="../img/bnb_{k}.jpg" alt="{n}" width="180" height="360" loading="lazy"><figcaption>{n}</figcaption></figure>'
                       for k, n in SHOTS)
     regular = [b for b in bots if b not in BNB_SECRET]
+    colors, role = _bnb_colors(), {**ROLE, **ROLE_NEW}
+    memories = 3 * len(bots)
+    awards = _bnb_file("core/achievements.gd").count('{"id":')
     bot_items = "\n".join(
-        f'        <li class="babel-bot" style="--bc:#{COLORS[b]}">{bot_img(b)}<div><b>{b}</b> <span class="babel-tag">{ROLE[b]}</span>'
+        f'        <li class="babel-bot" style="--bc:#{colors[b]}">{bot_img(b)}<div><b>{b}</b> <span class="babel-tag">{role[b]}</span>'
         f'<p>{t["bot_%s_d" % b.lower()]}</p><small>{_bnb_unlock(b, unlocks, t)}</small></div></li>'
         for b in regular)
     secret_items = "\n".join(
@@ -133,6 +168,7 @@ def bits_and_bolts():
         for b in bots if b in BNB_SECRET)
     ev = lambda k: f'<b>{t["curse_" + k]}:</b> {t["curse_" + k + "_d"]}'
     events = "\n".join(f"      <li>{ev(k)}</li>" for k in ["dark", "surge", "noise", "err", "virus", "rush", "fog"])
+    bosses = "\n".join(f'      <li><b>{t["boss_%s_name" % k]}:</b> {t["boss_%s_short" % k]}.</li>' for k in ("silence", "mirror", "feedback"))
     levels = [["0", t["level_none"].replace("6x6", "6×6")]] + [[str(n), t["level_fx_%d" % n].replace("8x8", "8×8")] for n in range(1, 6)]
     return f"""
     <h2>Bilder</h2>
@@ -153,11 +189,12 @@ def bits_and_bolts():
 
     <h2>Ein Run</h2>
     <ul class="babel-list">
-      <li><b>Kurzschluss:</b> Eine falsche Ziffer wird nicht eingetragen, sie kostet eine Ladung, und der Roboter sagt, warum sie falsch war. Ist der Akku leer, ist der Run vorbei.</li>
+      <li><b>Kurzschluss:</b> Eine falsche Ziffer wird nicht eingetragen, sie kostet eine Ladung, und der Roboter hilft weiter. Ab Stufe 2 verrät er die richtige Ziffer nicht mehr, die Lernhilfe lässt sich einstellen. Ist der Akku leer, ist der Run vorbei.</li>
       <li><b>5 Ladungen und 3 Tipps</b> zum Start, für jeden Roboter gleich. Tipps erklären den nächsten Schritt, statt die Lösung zu verraten.</li>
       <li><b>10 Etagen:</b> 7 Rätsel, 2 Zwischenrechner (Etage 4 und 7, schwerer, mit Ereignis, danach +2 Ladungen, ab Stufe 4 +3, oder +1 Tipp) und oben der Hauptrechner mit 1 bis 4 Sektoren, nach jedem +1 Ladung.</li>
       <li><b>Gastroboter:</b> Die ersten zwei Etagen kommen vom gewählten Roboter, danach mischen andere freigeschaltete Roboter mit ihren Regeln mit.</li>
       <li><b>Der Roboter spielt mit:</b> Er lebt unter dem Raster, atmet, schaut zu, nickt bei einer fertigen Linie und zuckt beim Kurzschluss. Wer mag, hört freche Sprüche, passiv-sarkastisch, nie beleidigend. Abschaltbar.</li>
+      <li><b>Punkte:</b> Jeder Run bringt Punkte, höhere Stufen bis zum Fünffachen. Ohne Kurzschluss, ohne Tipp und mit Tempo gibt es mehr dazu, und jeder Roboter hat seine eigene Bestmarke.</li>
       <li><b>Nächstes Ziel:</b> Nach jedem Run steht da, was als Nächstes erreichbar ist.</li>
       <li>Ein unterbrochener Run geht genau so weiter, mit derselben Karte und denselben Rätseln.</li>
     </ul>
@@ -175,24 +212,30 @@ def bits_and_bolts():
 {events}
     </ul>
 
+    <h2>Der Hauptrechner wehrt sich</h2>
+    <p>Ab Stufe 1 hat jeder Sektor im Hauptrechner eine eigene Boss-Regel, auf Stufe 5 kommen am Ende zwei zusammen:</p>
+    <ul class="babel-list">
+{bosses}
+    </ul>
+
     <h2>Sechs Stufen</h2>
     <p>Jeder Sieg öffnet die nächste Stufe. Die Stufe ändert nicht Ladung und Tipps, sie macht die Rätsel schwerer.</p>
     {table(["Stufe", "Was dazukommt"], levels)}
 
     <h2>Endlos und Rangliste</h2>
     <ul class="babel-list">
-      <li><b>Endlos</b> öffnet sich nach dem ersten Sieg: ein Rätsel nach dem anderen, Etage um Etage, jede etwas schwerer, ab Etage 91 so schwer wie es geht. Akku und Tipps bleiben, jede 10. Etage gibt Ladung oder einen Tipp. Eine Tabelle zeigt vorher, ab welcher Etage welche Stufe, welches Raster und wie viel Vorausdenken kommt, und markiert die eigene Bestmarke.</li>
+      <li><b>Endlos</b> öffnet sich nach dem ersten Sieg: ein Rätsel nach dem anderen, Etage um Etage, jede etwas schwerer, ab Etage 91 so schwer wie Stufe 5 und nach Etage 100 noch härter. Akku und Tipps bleiben, jede 10. Etage gibt Ladung oder einen Tipp. Eine Tabelle zeigt vorher, ab welcher Etage welche Stufe, welches Raster und wie viel Vorausdenken kommt, und markiert die eigene Bestmarke.</li>
       <li><b>Rangliste</b> über Google Play Games, mit Freunden oder allen. Nach jeder Etage steht der eigene Platz da, im Rätsel sogar live: wie viele Etagen bis zum nächsten Platz fehlen. Ohne Anmeldung zählt einfach die eigene Bestmarke.</li>
     </ul>
 
-    <h2>Die 22 Roboter</h2>
-    <p>Jeder Roboter bringt einen Hinweis, eine Zusatzregel, ein Ereignis oder eine Fähigkeit mit, jeder mit einem kurzen Probespiel. Die ersten sechs kommen mit den Siegen, alle anderen schaltet frei, was man gespielt hat. Jeder Roboter hat seine eigene Ansicht: Farben und ein leises Motiv im Hintergrund, auf der Karte und in seinen Rätseln.</p>
+    <h2>Die {len(regular)} Roboter</h2>
+    <p>Fast jeder Roboter bringt einen Hinweis, eine Zusatzregel, ein Ereignis oder eine Fähigkeit mit, jeder mit einem kurzen Probespiel. Die ersten sechs kommen mit den Siegen, alle anderen schaltet frei, was man gespielt hat. Jeder Roboter hat seine eigene Ansicht: Farben und ein leises Motiv im Hintergrund, auf der Karte und in seinen Rätseln.</p>
     <ul class="babel-bots">
 {bot_items}
     </ul>
 
     <h2>Geheim-Roboter</h2>
-    <p>Dazu kommen fünf Geheim-Roboter, je einer aus jedem BABEL-Spiel. Bis sie frei sind, bleiben sie verborgen. Wer einen spielt, bekommt sein Thema mit Farben und Gästen im Rätsel und einmal je Run eine eigene Fähigkeit.</p>
+    <p>Dazu kommen fünf Geheim-Roboter, zusammen sind es {len(bots)}. Bis sie frei sind, bleiben sie verborgen. Wer einen spielt, bekommt sein Thema mit Farben und Gästen im Rätsel und einmal je Run eine eigene Fähigkeit.</p>
     <ul class="babel-bots">
 {secret_items}
     </ul>
@@ -206,8 +249,8 @@ def bits_and_bolts():
 
     <h2>Erinnerungen und Archiv</h2>
     <ul class="babel-list">
-      <li><b>66 Erinnerungen:</b> Der Hauptrechner ist das Gedächtnis des PCs. Jeder gelöste Sektor bringt eine Erinnerung des Roboters zurück, von dem er stammt, drei je Roboter. Roboter mit offenen Erinnerungen kommen dort zuerst dran.</li>
-      <li><b>27 Errungenschaften</b> im Spiel, jede mit einem eigenen Abzeichen im Pixelstil der Roboter, Reihen in Bronze, Silber und Gold. Wer mag, sammelt sie zusätzlich bei Google Play Games.</li>
+      <li><b>{memories} Erinnerungen:</b> Der Hauptrechner ist das Gedächtnis des PCs. Jeder gelöste Sektor bringt eine Erinnerung des Roboters zurück, von dem er stammt, drei je Roboter. Roboter mit offenen Erinnerungen kommen dort zuerst dran.</li>
+      <li><b>{awards} Errungenschaften</b> im Spiel, jede mit einem eigenen Abzeichen im Pixelstil der Roboter, Reihen in Bronze, Silber und Gold. Wer mag, sammelt sie zusätzlich bei Google Play Games.</li>
       <li><b>Üben</b> in 6×6 und 8×8, auch mit mehreren Robotern zugleich, ein Verlauf aller Runs und eine Statistik über alles Gespielte.</li>
       <li>Deutsch und Englisch. Musik im 8-Bit-Stil: ein ruhiger Leerlauf in den Menüs, im Run ein eigenes Stück, im Hauptrechner noch eine Spur mehr. Alles abschaltbar, und nichts im Spiel braucht den Ton.</li>
     </ul>
@@ -317,7 +360,6 @@ def bots_and_buddies():
 # ── Amps & Arcs ──────────────────────────────────────────────────────────────
 ## Seit 08.12.2026 ein Tower Defense. Roboter, Fähigkeiten, Bauteile, Rauschen, Stufen und Bahnen kommen aus dem
 ## Spielordner daneben (aa_turm.py liest core/turm.gd und core/kit.gd), die Bilder aus dessen Store-Paket.
-AA_DIR = os.path.join(OUT, "..", "Amps-and-Arcs")
 ## Welches Rauschen auf welcher Steckkarte dazukommt (wie Turm.wave_groups), dann Störherd oder Wächter mit Welle
 AA_KARTEN = [
     ("FF5252", ["knister", "laeufer", "panzer"], "herd", "Störherd · Welle 3"),
@@ -330,30 +372,9 @@ AA_KARTEN = [
 def _aa_shots():
     """Die acht Store-Bilder (Schlüssel 01–08) mit ihren Bildtexten aus store/store.json."""
     import json
-    with open(os.path.join(AA_DIR, "store", "store.json"), encoding="utf-8") as f:
-        shots = json.load(f)["shots"]["de"]
-    return [("%02d" % (i + 1), title, sub) for i, (_, title, sub) in enumerate(shots)]
-
-
-def copy_amps_images():
-    """Store-Bilder und Rauschen aus dem Ordner Amps-and-Arcs daneben, verkleinert wie bei Bits & Bolts."""
-    from PIL import Image
     import aa_turm
-    src = os.path.join(AA_DIR, "store", "de", "screenshots")
-    for key, _, _ in _aa_shots():
-        p = os.path.join(src, key + ".png")
-        if os.path.exists(p):
-            Image.open(p).convert("RGB").resize((360, 720), Image.LANCZOS).save(os.path.join(IMG, "aa_" + key + ".jpg"), quality=82)
-    data = aa_turm.load()
-    noise = os.path.join(AA_DIR, "assets", "noise")
-    os.makedirs(os.path.join(IMG, "aa_noise"), exist_ok=True)
-    for _, kinds, boss, _ in AA_KARTEN:
-        for kind in kinds + [boss]:
-            sprite = data["enemies"][kind]["sprite"]
-            p = os.path.join(noise, sprite + ".png")
-            if os.path.exists(p):
-                im = Image.open(p).convert("RGBA")
-                im.resize((im.width * 3, im.height * 3), Image.NEAREST).save(os.path.join(IMG, "aa_noise", sprite + ".png"))
+    shots = json.loads(aa_turm._read("store/store.json"))["shots"]["de"]
+    return [("%02d" % (i + 1), title, sub) for i, (_, title, sub) in enumerate(shots)]
 
 
 def _aa_bot(data, b, col, note):

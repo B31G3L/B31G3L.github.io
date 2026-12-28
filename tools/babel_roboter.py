@@ -312,7 +312,7 @@ def body():
       {chr(10).join("      " + s for s in inputs).strip()}
       <div class="lab-head">
         <h1 class="page-title">Die Roboter<span class="lab-tap">{taps}</span></h1>
-        <p class="lead">{n} Roboter wohnen in BABEL, jeder mit einem Zuhause im PC und einer Eigenart, die er in jedes Spiel mitbringt. Tipp einen an.</p>
+        <p class="lead">Die ersten {n} Roboter von BABEL, jeder mit einem Zuhause im PC und einer Eigenart, die er in jedes Spiel mitbringt. Tipp einen an. Alle 42 stehen auf der Seite von <a href="../bits-and-bolts/">Bits &amp; Bolts</a>.</p>
       </div>
       <div class="lab-body">
         <div class="lab-bots">
