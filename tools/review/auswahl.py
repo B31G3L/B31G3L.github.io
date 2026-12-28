@@ -276,7 +276,9 @@ Ein Fehler muss sofort weg: Nach jedem Neustart der App gelten alle Erfolge als 
  "stand": "Testversion mit neuem Aussehen, noch nicht im Store",
  "urteil": """Lines & Loads sieht gut aus und hat einen starken Kern: Alle 32 Ziele sind lösbar, die Regeln sind stimmig, die Roboter leben. **Spielbar im Sinne von „jemandem in die Hand geben“ ist es noch nicht.**
 
-Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Roboter lässt sich nicht bauen, weil der Knopf fehlt. BYTE steckt nach einem falschen Tipp für immer fest. Und nach jedem Neustart der App bleiben Roboter stehen. Die ersten beiden sind schnell behoben. Danach kommen der Programm-Editor und die Frage, wie das Spiel das Programmieren mehr belohnt.""",
+Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Roboter lässt sich nicht bauen, weil der Knopf fehlt. BYTE steckt nach einem falschen Tipp für immer fest. Und nach jedem Neustart der App bleiben Roboter stehen. Die ersten beiden sind schnell behoben. Danach kommen der Programm-Editor und die Frage, wie das Spiel das Programmieren mehr belohnt.
+
+**Nachtrag 28.12.2026:** Die drei kritischen Fehler sind behoben und getestet. Durchgestrichen heißt: im Spiel geändert. Die Noten stammen von vor den Änderungen.""",
  "bereiche": [
   {"kz": "B", "datei": "ll_bugs", "name": "Fehlersuche", "note": 5, "kurz": "Kein Absturz bei 16.000 Zufallstipps. Feststecken und Laden sind kaputt."},
   {"kz": "E", "datei": "ll_neuling", "name": "Einstieg: die erste Stunde", "note": 4, "kurz": "Starke erste 20 Sekunden, dann fehlt der Knopf für den ersten Roboter."},
@@ -321,6 +323,11 @@ Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Ro
   "B7": "**Nachgeprüft:** Eine halbe Datei gilt beim Laden als „kein Spielstand“. Dass sie danach überschrieben wird, folgt aus dem Code.",
   "E1": "**Nachgestellt:** Zweites Ziel, 3 Blech und 4 Draht in der Montage: Es gibt weder „Bit bauen“ noch „Rezept“. Ruft man den Bau direkt im Code auf, klappt er. Die Tests taten genau das und merkten deshalb nichts.",
   "T2": "**Nachgeprüft** am Code: Ist die Schleife oder eine Zeile darin gewählt, landet jede neue Zeile in der Schleife. Einen Weg zum Abwählen gibt es nicht. Zwei Prüfer haben es unabhängig nachgestellt."},
+ "erledigt": {
+  "E1": "Die Montage steht auf „Bit“, sobald der Bauplan frei ist. Damit ist „Bit bauen“ da, auch in alten Spielständen. Ein neuer Test spielt bis zum ersten Roboter und drückt dabei den echten Knopf.",
+  "B1": "BYTE hat die Taste „Ablegen“. Rohstoffe legt es zurück, alles andere liegt als Haufen daneben und lässt sich wieder aufheben. Der Haufen versperrt nie einen Weg.",
+  "B2": "Programmstelle, laufende Arbeit und besetzte Plätze werden mitgespeichert. Im Test lief eine geladene Fabrik an 120 Speicherpunkten genauso weiter wie ohne Neustart. In alten Spielständen machen einfache Programme mit vollen Händen beim Ablegen weiter.",
+  "E7": "BYTE sagt jetzt, wenn niemand seine Ware braucht, und nennt den Ausweg."},
  "zuerst_text": "In dieser Reihenfolge. Die ersten drei Punkte entscheiden, ob man das Spiel überhaupt spielen kann. Erst danach lohnt sich ein Spieltest.",
  "zuerst": [
   (["E1"], "Knopf „Bit bauen“ zeigen", "Die Montage gleich auf „Bit“ stellen, sobald der Bauplan frei ist. Dazu ein Test, der den Knopf wirklich antippt."),
