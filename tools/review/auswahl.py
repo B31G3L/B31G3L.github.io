@@ -280,7 +280,7 @@ Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Ro
 
 **Nachtrag 28.12.2026:** Die drei kritischen Fehler und alle hohen Funde sind behoben und getestet, bis auf das doppelte L (A3), das auch andere Spiele betrifft.
 
-**Nachtrag 29.12.2026:** Auch die mittleren Funde sind bearbeitet, der Flug durch das Gehäuse im Vorspann (A10) wartet auf das L. Offen sind außerdem die kleinen Funde. Ein Spieltest auf dem Handy fehlt noch. Durchgestrichen heißt: geändert. Die Noten stammen von vor den Änderungen.""",
+**Nachtrag 29.12.2026:** Auch die mittleren Funde sind bearbeitet, der Flug durch das Gehäuse im Vorspann (A10) wartet auf das L. Die 16 kleinen Funde sind ebenfalls bearbeitet, bei S13 und G12 bleibt ein Rest. Ein Spieltest auf dem Handy fehlt noch. Durchgestrichen heißt: geändert. Die Noten stammen von vor den Änderungen.""",
  "bereiche": [
   {"kz": "B", "datei": "ll_bugs", "name": "Fehlersuche", "note": 5, "kurz": "Kein Absturz bei 16.000 Zufallstipps. Feststecken und Laden sind kaputt."},
   {"kz": "E", "datei": "ll_neuling", "name": "Einstieg: die erste Stunde", "note": 4, "kurz": "Starke erste 20 Sekunden, dann fehlt der Knopf für den ersten Roboter."},
@@ -387,7 +387,23 @@ Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Ro
   "K7": "Version 0.2.0, Code 16.",
   "K8": "Das alte Spiel und seine Bilder sind nicht mehr im Paket. Ein Probe-Export startet fehlerfrei am PC, ein Android-Paket ist noch nicht gebaut.",
   "K9": "Gespeichert wird nur bei Änderungen, gepackt und nebenher. Am PC hält es das Bild noch 12 statt 58 ms auf, die Datei ist 7 statt 465 KB groß.",
-  "K10": "Aus einer Datei mit 4100 Zeilen sind sechs geworden, die größte hat 1370."},
+  "K10": "Aus einer Datei mit 4100 Zeilen sind sechs geworden, die größte hat 1370.",
+  "B13": "Alle eigenen Bausteine eines Roboters teilen sich je Takt einen festen Rechenvorrat. Fremde Disketten werden genauer geprüft.",
+  "B14": "Neu anfangen setzt wirklich alles zurück. Ungelesene Besuche überstehen das Beenden der App. Eine zugebaute Montage sagt, was los ist, und verliert kein Material.",
+  "E11": "Die genannten Texte sind umgeschrieben, das erste Ziel heißt „Schrott fehlt“. Der Pfeil steht frei über dem Schrott.",
+  "S13": "In sechs Herausforderungen gibt es die volle Bits-Wertung nur noch mit einem Roboter. #06 braucht wirklich zwei. Die Upgrades sind nur als „kein Muss“ beschriftet, an ein Ziel gebunden sind sie nicht.",
+  "G8": "Auf schmalen Tasten, in Listen und überall, wo er durch die Schrift liefe, fehlt der Zierstrich jetzt.",
+  "G9": "Erklärungen stehen im Kasten, die Schrift ist größer, und auf Unterseiten ist das Licht gedämpft.",
+  "G10": "Ein Stück zählt erst, wenn es auf dem Kopf gelandet ist.",
+  "G11": "HEXA, PIXA, SHIFT und DUO schweben und ziehen beim Fahren eine kleine Staubspur.",
+  "G12": "In der Pause steht auch die Arbeit still. Fehlende Zeichen kommen aus einer eigenen kleinen Pixelschrift, die Zoom-Tasten sind halb durchsichtig. Lastbits sind auf der Karte weiter um ein Viertel vergrößert.",
+  "T12": "Eine Wortliste gilt überall: Laufwerk, Ader, Haufen nur für Abgelegtes. Taste und Programmzeile heißen gleich, und die Artikel stimmen.",
+  "T13": "Farbhilfe, Anleitung und der Text zum Löschen sagen, was wirklich passiert.",
+  "T14": "Löschen fragt auf einem eigenen Blatt an anderer Stelle. Nach Abreißen, Wegwerfen und dem Löschen von Zonen gibt es „Rückgängig“. Eigene Bausteine lassen sich umbenennen und löschen.",
+  "A12": "Reihenfolge und Wörter wie in Bits & Bolts. Die Messwerte erscheinen nur in Testversionen.",
+  "A13": "BYTE ist auf der Roboter-Seite von Anfang an bekannt, neue Roboter stellen sich mit Namen und Nummer vor. Die Sätze über Menschen und über ASKI und MIRA sind geändert.",
+  "K11": "Neue Tests für unlesbare Stände, Hintergrund, Schließen, Autospeichern und den Rand am Handy. Skriptfehler lassen jeden Test scheitern, und ein Aufruf startet alle 17.",
+  "K12": "„Fortschritt löschen“ löscht auch die Herausforderungen. Der Vorspann reicht bis an die Kante, auf einem Handy noch nicht geprüft."},
  "zuerst_text": "In dieser Reihenfolge. Die ersten drei Punkte entscheiden, ob man das Spiel überhaupt spielen kann. Erst danach lohnt sich ein Spieltest.",
  "zuerst": [
   (["E1"], "Knopf „Bit bauen“ zeigen", "Die Montage gleich auf „Bit“ stellen, sobald der Bauplan frei ist. Dazu ein Test, der den Knopf wirklich antippt."),
@@ -411,7 +427,7 @@ Drei Fehler treffen fast jeden Spieler in der ersten Stunde: Der erste eigene Ro
  "entscheiden": """- **Das L in B.A.B.E.L.** (A3): Auf der Website gehört es Lines & Loads, im Vorspann der anderen Spiele der BABEL Werkstatt. Empfehlung: L für Lines & Loads, die Werkstatt ist das Zuhause in der Mitte ohne eigenen Buchstaben.
 - ~~**Strom** (S11)~~: erledigt wie empfohlen, bleibt Nebensache mit einer Strom-Prüfung.
 - ~~**Geheime Roboter** (A8)~~: erledigt wie empfohlen, DUO ist die Belohnung am Ende.
-- **Namen der Roboter** (A13): „Bit 1“ oder „HEXA“? Empfehlung: Name und Nummer zusammen.""",
+- ~~**Namen der Roboter** (A13)~~: erledigt wie empfohlen, Name und Nummer stehen zusammen.""",
  "belege": {"G1": [("02_stapel_und_blasen.webp", "Mehrere Roboter auf einem Feld, die Blasen verdecken Ware und Gesichter.")], "G2": [("01_herausforderung_abgeschnitten.webp", "Unten links ist das blaue Ziel halb abgeschnitten.")],
   "G4": [("03_texte_abgeschnitten.webp", "LOOP und ASKI enden mitten im Satz, in den Kacheln fehlt das Wortende.")], "G5": [("04_cd_karte_unscharf.webp", "Links das unscharfe CD-Laufwerk, rechts die scharfe Frontblende.")],
   "G8": [("05_zierstreifen_und_licht.webp", "Zierstriche laufen durch die Tasten, graue Schrift liegt auf dem Licht.")], "G10": [("06_laufen_und_warenflug.webp", "Bildfolge: Laufen und Abbauen.")],

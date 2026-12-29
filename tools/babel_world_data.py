@@ -108,7 +108,7 @@ PLACES = {
         short="Eine alte Scheibe, die sich dreht.",
         look="Ein schwerer Kasten, darin eine spiegelnde Scheibe, über die ein Lesearm schwingt.",
         sound="Ruhig, bis die Scheibe anläuft. Dann surrt und klackert es.",
-        special="Alles, was je gespeichert wurde, liegt hier in endlosen Spuren, wie in einer Bibliothek. Anders als der Hauptrechner bewahrt sie Dinge auf, keine Erinnerungen. Beim Neustart ist sie nur halb erwacht. Die Fabrik liefert ihr Teil für Teil, was sie braucht, bis sie wieder läuft. Dann kehren ASKI und MIRA nach Hause zurück."),
+        special="Alles, was je gespeichert wurde, liegt hier in endlosen Spuren, wie in einer Bibliothek. Anders als der Hauptrechner bewahrt sie Dinge auf, keine Erinnerungen. Beim Neustart ist sie nur halb erwacht. Die Fabrik liefert ihr Teil für Teil, was sie braucht, bis sie wieder läuft. ASKI und MIRA sind hier zu Hause. Solange repariert wird, helfen beide in den anderen Laufwerken mit."),
     "lautsprecher": dict(
         name="PC-Lautsprecher", part="vorne unten", game=NONE,
         short="Die Stimme des PCs.",
